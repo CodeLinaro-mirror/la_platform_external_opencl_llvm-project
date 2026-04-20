@@ -13,7 +13,7 @@ namespace llvm::Intrinsic {
 
 enum PPCIntrinsics : unsigned {
 // Enum values for intrinsics.
-    ppc_addex = 11267,                                 // llvm.ppc.addex (IntrinsicsPowerPC.td:2090)
+    ppc_addex = 11278,                                 // llvm.ppc.addex (IntrinsicsPowerPC.td:2090)
     ppc_addf128_round_to_odd,                  // llvm.ppc.addf128.round.to.odd (IntrinsicsPowerPC.td:119)
     ppc_addg6s,                                // llvm.ppc.addg6s (IntrinsicsPowerPC.td:682)
     ppc_addg6sd,                               // llvm.ppc.addg6sd (IntrinsicsPowerPC.td:676)

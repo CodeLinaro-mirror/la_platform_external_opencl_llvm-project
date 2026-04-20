@@ -3502,7 +3502,7 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
       return AttributeCommonInfo::AT_RISCVVectorCC;	 // "riscv::vector_cc"
     }
     break;
-  case 17:	 // 13 strings to match.
+  case 17:	 // 14 strings to match.
     switch (Name[0]) {
     default: break;
     case 'c':	 // 11 strings to match.
@@ -3578,6 +3578,10 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
         return AttributeCommonInfo::AT_VectorCall;	 // "clang::vectorcall"
       }
       break;
+    case 'm':	 // 1 string to match.
+      if (memcmp(Name.data()+1, "svc::forceinline", 16) != 0)
+        break;
+      return AttributeCommonInfo::AT_AlwaysInline;	 // "msvc::forceinline"
     case 'n':	 // 1 string to match.
       if (memcmp(Name.data()+1, "o_unique_address", 16) != 0)
         break;
@@ -4260,7 +4264,7 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
       return AttributeCommonInfo::AT_HLSLVkExtBuiltinOutput;	 // "vk::ext_builtin_output"
     }
     break;
-  case 23:	 // 16 strings to match.
+  case 23:	 // 17 strings to match.
     switch (Name[0]) {
     default: break;
     case 'c':	 // 12 strings to match.
@@ -4354,10 +4358,21 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
         return AttributeCommonInfo::AT_WarnUnusedResult;	 // "gnu::warn_unused_result"
       }
       break;
-    case 'm':	 // 1 string to match.
-      if (memcmp(Name.data()+1, "svc::no_unique_address", 22) != 0)
+    case 'm':	 // 2 strings to match.
+      if (memcmp(Name.data()+1, "svc::", 5) != 0)
         break;
-      return AttributeCommonInfo::AT_NoUniqueAddress;	 // "msvc::no_unique_address"
+      switch (Name[6]) {
+      default: break;
+      case 'f':	 // 1 string to match.
+        if (memcmp(Name.data()+7, "orceinline_calls", 16) != 0)
+          break;
+        return AttributeCommonInfo::AT_AlwaysInline;	 // "msvc::forceinline_calls"
+      case 'n':	 // 1 string to match.
+        if (memcmp(Name.data()+7, "o_unique_address", 16) != 0)
+          break;
+        return AttributeCommonInfo::AT_NoUniqueAddress;	 // "msvc::no_unique_address"
+      }
+      break;
     }
     break;
   case 24:	 // 9 strings to match.
@@ -5846,57 +5861,66 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
       return AttributeCommonInfo::AT_RISCVVectorCC;	 // "riscv::vector_cc"
     }
     break;
-  case 17:	 // 8 strings to match.
-    if (memcmp(Name.data()+0, "clang::", 7) != 0)
-      break;
-    switch (Name[7]) {
+  case 17:	 // 9 strings to match.
+    switch (Name[0]) {
     default: break;
-    case 'a':	 // 1 string to match.
-      if (memcmp(Name.data()+8, "llocating", 9) != 0)
+    case 'c':	 // 8 strings to match.
+      if (memcmp(Name.data()+1, "lang::", 6) != 0)
         break;
-      return AttributeCommonInfo::AT_Allocating;	 // "clang::allocating"
-    case 'c':	 // 3 strings to match.
-      if (Name[8] != 'o')
-        break;
-      switch (Name[9]) {
+      switch (Name[7]) {
       default: break;
-      case 'd':	 // 1 string to match.
-        if (memcmp(Name.data()+10, "e_align", 7) != 0)
+      case 'a':	 // 1 string to match.
+        if (memcmp(Name.data()+8, "llocating", 9) != 0)
           break;
-        return AttributeCommonInfo::AT_CodeAlign;	 // "clang::code_align"
-      case 'n':	 // 1 string to match.
-        if (memcmp(Name.data()+10, "vergent", 7) != 0)
+        return AttributeCommonInfo::AT_Allocating;	 // "clang::allocating"
+      case 'c':	 // 3 strings to match.
+        if (Name[8] != 'o')
           break;
-        return AttributeCommonInfo::AT_Convergent;	 // "clang::convergent"
+        switch (Name[9]) {
+        default: break;
+        case 'd':	 // 1 string to match.
+          if (memcmp(Name.data()+10, "e_align", 7) != 0)
+            break;
+          return AttributeCommonInfo::AT_CodeAlign;	 // "clang::code_align"
+        case 'n':	 // 1 string to match.
+          if (memcmp(Name.data()+10, "vergent", 7) != 0)
+            break;
+          return AttributeCommonInfo::AT_Convergent;	 // "clang::convergent"
+        case 'u':	 // 1 string to match.
+          if (memcmp(Name.data()+10, "nted_by", 7) != 0)
+            break;
+          return AttributeCommonInfo::AT_CountedBy;	 // "clang::counted_by"
+        }
+        break;
+      case 'n':	 // 2 strings to match.
+        if (memcmp(Name.data()+8, "o_", 2) != 0)
+          break;
+        switch (Name[10]) {
+        default: break;
+        case 'b':	 // 1 string to match.
+          if (memcmp(Name.data()+11, "uiltin", 6) != 0)
+            break;
+          return AttributeCommonInfo::AT_NoBuiltin;	 // "clang::no_builtin"
+        case 'o':	 // 1 string to match.
+          if (memcmp(Name.data()+11, "utline", 6) != 0)
+            break;
+          return AttributeCommonInfo::AT_NoOutline;	 // "clang::no_outline"
+        }
+        break;
       case 'u':	 // 1 string to match.
-        if (memcmp(Name.data()+10, "nted_by", 7) != 0)
+        if (memcmp(Name.data()+8, "se_handle", 9) != 0)
           break;
-        return AttributeCommonInfo::AT_CountedBy;	 // "clang::counted_by"
+        return AttributeCommonInfo::AT_UseHandle;	 // "clang::use_handle"
+      case 'v':	 // 1 string to match.
+        if (memcmp(Name.data()+8, "ectorcall", 9) != 0)
+          break;
+        return AttributeCommonInfo::AT_VectorCall;	 // "clang::vectorcall"
       }
       break;
-    case 'n':	 // 2 strings to match.
-      if (memcmp(Name.data()+8, "o_", 2) != 0)
+    case 'm':	 // 1 string to match.
+      if (memcmp(Name.data()+1, "svc::forceinline", 16) != 0)
         break;
-      switch (Name[10]) {
-      default: break;
-      case 'b':	 // 1 string to match.
-        if (memcmp(Name.data()+11, "uiltin", 6) != 0)
-          break;
-        return AttributeCommonInfo::AT_NoBuiltin;	 // "clang::no_builtin"
-      case 'o':	 // 1 string to match.
-        if (memcmp(Name.data()+11, "utline", 6) != 0)
-          break;
-        return AttributeCommonInfo::AT_NoOutline;	 // "clang::no_outline"
-      }
-      break;
-    case 'u':	 // 1 string to match.
-      if (memcmp(Name.data()+8, "se_handle", 9) != 0)
-        break;
-      return AttributeCommonInfo::AT_UseHandle;	 // "clang::use_handle"
-    case 'v':	 // 1 string to match.
-      if (memcmp(Name.data()+8, "ectorcall", 9) != 0)
-        break;
-      return AttributeCommonInfo::AT_VectorCall;	 // "clang::vectorcall"
+      return AttributeCommonInfo::AT_AlwaysInline;	 // "msvc::forceinline"
     }
     break;
   case 18:	 // 23 strings to match.
@@ -6416,7 +6440,7 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
       return AttributeCommonInfo::AT_TransparentUnion;	 // "gnu::transparent_union"
     }
     break;
-  case 23:	 // 13 strings to match.
+  case 23:	 // 14 strings to match.
     switch (Name[0]) {
     default: break;
     case 'c':	 // 10 strings to match.
@@ -6497,6 +6521,10 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
         return AttributeCommonInfo::AT_WarnUnusedResult;	 // "gnu::warn_unused_result"
       }
       break;
+    case 'm':	 // 1 string to match.
+      if (memcmp(Name.data()+1, "svc::forceinline_calls", 22) != 0)
+        break;
+      return AttributeCommonInfo::AT_AlwaysInline;	 // "msvc::forceinline_calls"
     }
     break;
   case 24:	 // 7 strings to match.

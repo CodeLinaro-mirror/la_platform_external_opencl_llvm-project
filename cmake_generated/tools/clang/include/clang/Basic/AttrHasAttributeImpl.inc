@@ -855,8 +855,10 @@ if (ScopeName == "") {
     .Default(0);
 } else if (ScopeName == "msvc") {
   return llvm::StringSwitch<int>(Name)
+    .Case("forceinline", (1))
     .Case("noinline", (1))
     .Case("constexpr", (1))
+    .Case("forceinline_calls", (1))
     .Case("no_unique_address", (true && (T.getArch() == llvm::Triple::x86 || T.getArch() == llvm::Triple::x86_64 || T.getArch() == llvm::Triple::arm || T.getArch() == llvm::Triple::thumb || T.getArch() == llvm::Triple::aarch64 || T.getArch() == llvm::Triple::amdgcn || T.getArch() == llvm::Triple::nvptx || T.getArch() == llvm::Triple::nvptx64 || T.getArch() == llvm::Triple::spirv || T.getArch() == llvm::Triple::spirv32 || T.getArch() == llvm::Triple::spirv64) && ( Target.hasMicrosoftRecordLayout() ) ? 201803 : 0))
     .Default(0);
 } else if (ScopeName == "omp") {
@@ -1190,7 +1192,9 @@ if (ScopeName == "") {
     .Default(0);
 } else if (ScopeName == "msvc") {
   return llvm::StringSwitch<int>(Name)
+    .Case("forceinline", (1))
     .Case("noinline", (1))
+    .Case("forceinline_calls", (1))
     .Default(0);
 } else if (ScopeName == "riscv") {
   return llvm::StringSwitch<int>(Name)

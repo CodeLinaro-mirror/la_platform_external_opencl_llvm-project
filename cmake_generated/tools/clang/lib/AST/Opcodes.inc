@@ -28855,6 +28855,42 @@ bool EvalEmitter::emitGetPtrVirtBasePop( const RecordDecl * A0, SourceInfo L) {
 }
 #endif
 #ifdef GET_OPCODE_NAMES
+OP_GetRefLocal,
+#endif
+#ifdef GET_INTERPFN_LIST
+&Interp_GetRefLocal,
+#endif
+#ifdef GET_INTERPFN_DISPATCHERS
+PRESERVE_NONE
+static bool Interp_GetRefLocal(InterpState &S, CodePtr &PC) {
+  {
+    CodePtr OpPC = PC;
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    if (!GetRefLocal(S, OpPC, V0))
+      return false;
+  }
+#if USE_TAILCALLS
+  MUSTTAIL return InterpNext(S, PC);
+#else
+  return true;
+#endif
+}
+#endif
+#ifdef GET_DISASM
+case OP_GetRefLocal:
+  Text.Op = PrintName("GetRefLocal");
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  break;
+#endif
+#if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
+bool emitGetRefLocal( uint32_t , SourceInfo);
+#endif
+#ifdef GET_LINK_IMPL
+bool ByteCodeEmitter::emitGetRefLocal( uint32_t A0, SourceInfo L) {
+  return emitOp<uint32_t>(OP_GetRefLocal, A0, L);
+}
+#endif
+#ifdef GET_OPCODE_NAMES
 OP_GetThisFieldSint8,
 OP_GetThisFieldUint8,
 OP_GetThisFieldSint16,
@@ -31672,8 +31708,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitField<PT_Sint8>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitField<PT_Sint8>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -31686,8 +31723,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitField<PT_Uint8>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitField<PT_Uint8>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -31700,8 +31738,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitField<PT_Sint16>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitField<PT_Sint16>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -31714,8 +31753,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitField<PT_Uint16>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitField<PT_Uint16>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -31728,8 +31768,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitField<PT_Sint32>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitField<PT_Sint32>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -31742,8 +31783,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitField<PT_Uint32>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitField<PT_Uint32>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -31756,8 +31798,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitField<PT_Sint64>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitField<PT_Sint64>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -31770,8 +31813,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitField<PT_Uint64>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitField<PT_Uint64>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -31784,8 +31828,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitField<PT_IntAP>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitField<PT_IntAP>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -31798,8 +31843,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitField<PT_IntAPS>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitField<PT_IntAPS>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -31812,8 +31858,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitField<PT_Bool>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitField<PT_Bool>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -31826,64 +31873,75 @@ static bool Interp_InitBitFieldBool(InterpState &S, CodePtr &PC) {
 #ifdef GET_DISASM
 case OP_InitBitFieldSint8:
   Text.Op = PrintName("InitBitFieldSint8");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldUint8:
   Text.Op = PrintName("InitBitFieldUint8");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldSint16:
   Text.Op = PrintName("InitBitFieldSint16");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldUint16:
   Text.Op = PrintName("InitBitFieldUint16");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldSint32:
   Text.Op = PrintName("InitBitFieldSint32");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldUint32:
   Text.Op = PrintName("InitBitFieldUint32");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldSint64:
   Text.Op = PrintName("InitBitFieldSint64");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldUint64:
   Text.Op = PrintName("InitBitFieldUint64");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldIntAP:
   Text.Op = PrintName("InitBitFieldIntAP");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldIntAPS:
   Text.Op = PrintName("InitBitFieldIntAPS");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldBool:
   Text.Op = PrintName("InitBitFieldBool");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 #endif
 #if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
-bool emitInitBitFieldSint8( const Record::Field * , SourceInfo);
-bool emitInitBitFieldUint8( const Record::Field * , SourceInfo);
-bool emitInitBitFieldSint16( const Record::Field * , SourceInfo);
-bool emitInitBitFieldUint16( const Record::Field * , SourceInfo);
-bool emitInitBitFieldSint32( const Record::Field * , SourceInfo);
-bool emitInitBitFieldUint32( const Record::Field * , SourceInfo);
-bool emitInitBitFieldSint64( const Record::Field * , SourceInfo);
-bool emitInitBitFieldUint64( const Record::Field * , SourceInfo);
-bool emitInitBitFieldIntAP( const Record::Field * , SourceInfo);
-bool emitInitBitFieldIntAPS( const Record::Field * , SourceInfo);
-bool emitInitBitFieldBool( const Record::Field * , SourceInfo);
+bool emitInitBitFieldSint8( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldUint8( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldSint16( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldUint16( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldSint32( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldUint32( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldSint64( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldUint64( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldIntAP( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldIntAPS( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldBool( uint32_t ,  uint32_t , SourceInfo);
 #endif
 #if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
-[[nodiscard]] bool emitInitBitField(PrimType, const Record::Field *, SourceInfo I);
+[[nodiscard]] bool emitInitBitField(PrimType, uint32_t, uint32_t, SourceInfo I);
 #endif
 #if defined(GET_EVAL_IMPL) || defined(GET_LINK_IMPL)
 bool
@@ -31892,125 +31950,125 @@ EvalEmitter
 #else
 ByteCodeEmitter
 #endif
-::emitInitBitField(PrimType T0,  const Record::Field * A0, SourceInfo I) {
+::emitInitBitField(PrimType T0,  uint32_t A0,  uint32_t A1, SourceInfo I) {
   switch (T0) {
   case PT_Sint8:
-    return emitInitBitFieldSint8(A0, I);
+    return emitInitBitFieldSint8(A0, A1, I);
   case PT_Uint8:
-    return emitInitBitFieldUint8(A0, I);
+    return emitInitBitFieldUint8(A0, A1, I);
   case PT_Sint16:
-    return emitInitBitFieldSint16(A0, I);
+    return emitInitBitFieldSint16(A0, A1, I);
   case PT_Uint16:
-    return emitInitBitFieldUint16(A0, I);
+    return emitInitBitFieldUint16(A0, A1, I);
   case PT_Sint32:
-    return emitInitBitFieldSint32(A0, I);
+    return emitInitBitFieldSint32(A0, A1, I);
   case PT_Uint32:
-    return emitInitBitFieldUint32(A0, I);
+    return emitInitBitFieldUint32(A0, A1, I);
   case PT_Sint64:
-    return emitInitBitFieldSint64(A0, I);
+    return emitInitBitFieldSint64(A0, A1, I);
   case PT_Uint64:
-    return emitInitBitFieldUint64(A0, I);
+    return emitInitBitFieldUint64(A0, A1, I);
   case PT_IntAP:
-    return emitInitBitFieldIntAP(A0, I);
+    return emitInitBitFieldIntAP(A0, A1, I);
   case PT_IntAPS:
-    return emitInitBitFieldIntAPS(A0, I);
+    return emitInitBitFieldIntAPS(A0, A1, I);
   case PT_Bool:
-    return emitInitBitFieldBool(A0, I);
+    return emitInitBitFieldBool(A0, A1, I);
   default: llvm_unreachable("invalid type: emitInitBitField");
   }
   llvm_unreachable("invalid enum value");
 }
 #endif
 #ifdef GET_LINK_IMPL
-bool ByteCodeEmitter::emitInitBitFieldSint8( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldSint8, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldSint8( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldSint8, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldUint8( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldUint8, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldUint8( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldUint8, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldSint16( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldSint16, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldSint16( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldSint16, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldUint16( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldUint16, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldUint16( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldUint16, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldSint32( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldSint32, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldSint32( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldSint32, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldUint32( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldUint32, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldUint32( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldUint32, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldSint64( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldSint64, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldSint64( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldSint64, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldUint64( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldUint64, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldUint64( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldUint64, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldIntAP( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldIntAP, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldIntAP( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldIntAP, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldIntAPS( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldIntAPS, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldIntAPS( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldIntAPS, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldBool( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldBool, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldBool( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldBool, A0, A1, L);
 }
 #endif
 #ifdef GET_EVAL_IMPL
-bool EvalEmitter::emitInitBitFieldSint8( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldSint8( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitField<PT_Sint8>(S, OpPC, A0);
+  return InitBitField<PT_Sint8>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldUint8( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldUint8( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitField<PT_Uint8>(S, OpPC, A0);
+  return InitBitField<PT_Uint8>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldSint16( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldSint16( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitField<PT_Sint16>(S, OpPC, A0);
+  return InitBitField<PT_Sint16>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldUint16( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldUint16( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitField<PT_Uint16>(S, OpPC, A0);
+  return InitBitField<PT_Uint16>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldSint32( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldSint32( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitField<PT_Sint32>(S, OpPC, A0);
+  return InitBitField<PT_Sint32>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldUint32( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldUint32( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitField<PT_Uint32>(S, OpPC, A0);
+  return InitBitField<PT_Uint32>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldSint64( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldSint64( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitField<PT_Sint64>(S, OpPC, A0);
+  return InitBitField<PT_Sint64>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldUint64( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldUint64( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitField<PT_Uint64>(S, OpPC, A0);
+  return InitBitField<PT_Uint64>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldIntAP( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldIntAP( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitField<PT_IntAP>(S, OpPC, A0);
+  return InitBitField<PT_IntAP>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldIntAPS( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldIntAPS( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitField<PT_IntAPS>(S, OpPC, A0);
+  return InitBitField<PT_IntAPS>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldBool( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldBool( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitField<PT_Bool>(S, OpPC, A0);
+  return InitBitField<PT_Bool>(S, OpPC, A0, A1);
 }
 #endif
 #ifdef GET_OPCODE_NAMES
@@ -32044,8 +32102,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldActivateSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitFieldActivate<PT_Sint8>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitFieldActivate<PT_Sint8>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -32058,8 +32117,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldActivateUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitFieldActivate<PT_Uint8>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitFieldActivate<PT_Uint8>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -32072,8 +32132,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldActivateSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitFieldActivate<PT_Sint16>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitFieldActivate<PT_Sint16>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -32086,8 +32147,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldActivateUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitFieldActivate<PT_Uint16>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitFieldActivate<PT_Uint16>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -32100,8 +32162,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldActivateSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitFieldActivate<PT_Sint32>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitFieldActivate<PT_Sint32>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -32114,8 +32177,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldActivateUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitFieldActivate<PT_Uint32>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitFieldActivate<PT_Uint32>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -32128,8 +32192,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldActivateSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitFieldActivate<PT_Sint64>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitFieldActivate<PT_Sint64>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -32142,8 +32207,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldActivateUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitFieldActivate<PT_Uint64>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitFieldActivate<PT_Uint64>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -32156,8 +32222,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldActivateIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitFieldActivate<PT_IntAP>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitFieldActivate<PT_IntAP>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -32170,8 +32237,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldActivateIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitFieldActivate<PT_IntAPS>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitFieldActivate<PT_IntAPS>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -32184,8 +32252,9 @@ PRESERVE_NONE
 static bool Interp_InitBitFieldActivateBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    if (!InitBitFieldActivate<PT_Bool>(S, OpPC, V0))
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    const auto V1 = ReadArg<uint32_t>(S, PC);
+    if (!InitBitFieldActivate<PT_Bool>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -32198,64 +32267,75 @@ static bool Interp_InitBitFieldActivateBool(InterpState &S, CodePtr &PC) {
 #ifdef GET_DISASM
 case OP_InitBitFieldActivateSint8:
   Text.Op = PrintName("InitBitFieldActivateSint8");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldActivateUint8:
   Text.Op = PrintName("InitBitFieldActivateUint8");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldActivateSint16:
   Text.Op = PrintName("InitBitFieldActivateSint16");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldActivateUint16:
   Text.Op = PrintName("InitBitFieldActivateUint16");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldActivateSint32:
   Text.Op = PrintName("InitBitFieldActivateSint32");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldActivateUint32:
   Text.Op = PrintName("InitBitFieldActivateUint32");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldActivateSint64:
   Text.Op = PrintName("InitBitFieldActivateSint64");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldActivateUint64:
   Text.Op = PrintName("InitBitFieldActivateUint64");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldActivateIntAP:
   Text.Op = PrintName("InitBitFieldActivateIntAP");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldActivateIntAPS:
   Text.Op = PrintName("InitBitFieldActivateIntAPS");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitBitFieldActivateBool:
   Text.Op = PrintName("InitBitFieldActivateBool");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 #endif
 #if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
-bool emitInitBitFieldActivateSint8( const Record::Field * , SourceInfo);
-bool emitInitBitFieldActivateUint8( const Record::Field * , SourceInfo);
-bool emitInitBitFieldActivateSint16( const Record::Field * , SourceInfo);
-bool emitInitBitFieldActivateUint16( const Record::Field * , SourceInfo);
-bool emitInitBitFieldActivateSint32( const Record::Field * , SourceInfo);
-bool emitInitBitFieldActivateUint32( const Record::Field * , SourceInfo);
-bool emitInitBitFieldActivateSint64( const Record::Field * , SourceInfo);
-bool emitInitBitFieldActivateUint64( const Record::Field * , SourceInfo);
-bool emitInitBitFieldActivateIntAP( const Record::Field * , SourceInfo);
-bool emitInitBitFieldActivateIntAPS( const Record::Field * , SourceInfo);
-bool emitInitBitFieldActivateBool( const Record::Field * , SourceInfo);
+bool emitInitBitFieldActivateSint8( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldActivateUint8( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldActivateSint16( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldActivateUint16( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldActivateSint32( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldActivateUint32( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldActivateSint64( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldActivateUint64( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldActivateIntAP( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldActivateIntAPS( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitBitFieldActivateBool( uint32_t ,  uint32_t , SourceInfo);
 #endif
 #if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
-[[nodiscard]] bool emitInitBitFieldActivate(PrimType, const Record::Field *, SourceInfo I);
+[[nodiscard]] bool emitInitBitFieldActivate(PrimType, uint32_t, uint32_t, SourceInfo I);
 #endif
 #if defined(GET_EVAL_IMPL) || defined(GET_LINK_IMPL)
 bool
@@ -32264,125 +32344,125 @@ EvalEmitter
 #else
 ByteCodeEmitter
 #endif
-::emitInitBitFieldActivate(PrimType T0,  const Record::Field * A0, SourceInfo I) {
+::emitInitBitFieldActivate(PrimType T0,  uint32_t A0,  uint32_t A1, SourceInfo I) {
   switch (T0) {
   case PT_Sint8:
-    return emitInitBitFieldActivateSint8(A0, I);
+    return emitInitBitFieldActivateSint8(A0, A1, I);
   case PT_Uint8:
-    return emitInitBitFieldActivateUint8(A0, I);
+    return emitInitBitFieldActivateUint8(A0, A1, I);
   case PT_Sint16:
-    return emitInitBitFieldActivateSint16(A0, I);
+    return emitInitBitFieldActivateSint16(A0, A1, I);
   case PT_Uint16:
-    return emitInitBitFieldActivateUint16(A0, I);
+    return emitInitBitFieldActivateUint16(A0, A1, I);
   case PT_Sint32:
-    return emitInitBitFieldActivateSint32(A0, I);
+    return emitInitBitFieldActivateSint32(A0, A1, I);
   case PT_Uint32:
-    return emitInitBitFieldActivateUint32(A0, I);
+    return emitInitBitFieldActivateUint32(A0, A1, I);
   case PT_Sint64:
-    return emitInitBitFieldActivateSint64(A0, I);
+    return emitInitBitFieldActivateSint64(A0, A1, I);
   case PT_Uint64:
-    return emitInitBitFieldActivateUint64(A0, I);
+    return emitInitBitFieldActivateUint64(A0, A1, I);
   case PT_IntAP:
-    return emitInitBitFieldActivateIntAP(A0, I);
+    return emitInitBitFieldActivateIntAP(A0, A1, I);
   case PT_IntAPS:
-    return emitInitBitFieldActivateIntAPS(A0, I);
+    return emitInitBitFieldActivateIntAPS(A0, A1, I);
   case PT_Bool:
-    return emitInitBitFieldActivateBool(A0, I);
+    return emitInitBitFieldActivateBool(A0, A1, I);
   default: llvm_unreachable("invalid type: emitInitBitFieldActivate");
   }
   llvm_unreachable("invalid enum value");
 }
 #endif
 #ifdef GET_LINK_IMPL
-bool ByteCodeEmitter::emitInitBitFieldActivateSint8( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldActivateSint8, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldActivateSint8( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldActivateSint8, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldActivateUint8( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldActivateUint8, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldActivateUint8( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldActivateUint8, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldActivateSint16( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldActivateSint16, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldActivateSint16( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldActivateSint16, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldActivateUint16( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldActivateUint16, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldActivateUint16( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldActivateUint16, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldActivateSint32( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldActivateSint32, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldActivateSint32( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldActivateSint32, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldActivateUint32( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldActivateUint32, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldActivateUint32( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldActivateUint32, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldActivateSint64( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldActivateSint64, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldActivateSint64( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldActivateSint64, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldActivateUint64( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldActivateUint64, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldActivateUint64( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldActivateUint64, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldActivateIntAP( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldActivateIntAP, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldActivateIntAP( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldActivateIntAP, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldActivateIntAPS( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldActivateIntAPS, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldActivateIntAPS( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldActivateIntAPS, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitBitFieldActivateBool( const Record::Field * A0, SourceInfo L) {
-  return emitOp<const Record::Field *>(OP_InitBitFieldActivateBool, A0, L);
+bool ByteCodeEmitter::emitInitBitFieldActivateBool( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitBitFieldActivateBool, A0, A1, L);
 }
 #endif
 #ifdef GET_EVAL_IMPL
-bool EvalEmitter::emitInitBitFieldActivateSint8( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldActivateSint8( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitFieldActivate<PT_Sint8>(S, OpPC, A0);
+  return InitBitFieldActivate<PT_Sint8>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldActivateUint8( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldActivateUint8( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitFieldActivate<PT_Uint8>(S, OpPC, A0);
+  return InitBitFieldActivate<PT_Uint8>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldActivateSint16( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldActivateSint16( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitFieldActivate<PT_Sint16>(S, OpPC, A0);
+  return InitBitFieldActivate<PT_Sint16>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldActivateUint16( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldActivateUint16( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitFieldActivate<PT_Uint16>(S, OpPC, A0);
+  return InitBitFieldActivate<PT_Uint16>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldActivateSint32( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldActivateSint32( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitFieldActivate<PT_Sint32>(S, OpPC, A0);
+  return InitBitFieldActivate<PT_Sint32>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldActivateUint32( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldActivateUint32( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitFieldActivate<PT_Uint32>(S, OpPC, A0);
+  return InitBitFieldActivate<PT_Uint32>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldActivateSint64( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldActivateSint64( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitFieldActivate<PT_Sint64>(S, OpPC, A0);
+  return InitBitFieldActivate<PT_Sint64>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldActivateUint64( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldActivateUint64( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitFieldActivate<PT_Uint64>(S, OpPC, A0);
+  return InitBitFieldActivate<PT_Uint64>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldActivateIntAP( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldActivateIntAP( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitFieldActivate<PT_IntAP>(S, OpPC, A0);
+  return InitBitFieldActivate<PT_IntAP>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldActivateIntAPS( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldActivateIntAPS( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitFieldActivate<PT_IntAPS>(S, OpPC, A0);
+  return InitBitFieldActivate<PT_IntAPS>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitBitFieldActivateBool( const Record::Field * A0, SourceInfo L) {
+bool EvalEmitter::emitInitBitFieldActivateBool( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
-  return InitBitFieldActivate<PT_Bool>(S, OpPC, A0);
+  return InitBitFieldActivate<PT_Bool>(S, OpPC, A0, A1);
 }
 #endif
 #ifdef GET_OPCODE_NAMES
@@ -35903,7 +35983,6 @@ OP_InitThisBitFieldUint64,
 OP_InitThisBitFieldIntAP,
 OP_InitThisBitFieldIntAPS,
 OP_InitThisBitFieldBool,
-OP_InitThisBitFieldFixedPoint,
 #endif
 #ifdef GET_INTERPFN_LIST
 &Interp_InitThisBitFieldSint8,
@@ -35917,14 +35996,13 @@ OP_InitThisBitFieldFixedPoint,
 &Interp_InitThisBitFieldIntAP,
 &Interp_InitThisBitFieldIntAPS,
 &Interp_InitThisBitFieldBool,
-&Interp_InitThisBitFieldFixedPoint,
 #endif
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_InitThisBitFieldSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
+    const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     if (!InitThisBitField<PT_Sint8>(S, OpPC, V0, V1))
       return false;
@@ -35939,7 +36017,7 @@ PRESERVE_NONE
 static bool Interp_InitThisBitFieldUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
+    const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     if (!InitThisBitField<PT_Uint8>(S, OpPC, V0, V1))
       return false;
@@ -35954,7 +36032,7 @@ PRESERVE_NONE
 static bool Interp_InitThisBitFieldSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
+    const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     if (!InitThisBitField<PT_Sint16>(S, OpPC, V0, V1))
       return false;
@@ -35969,7 +36047,7 @@ PRESERVE_NONE
 static bool Interp_InitThisBitFieldUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
+    const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     if (!InitThisBitField<PT_Uint16>(S, OpPC, V0, V1))
       return false;
@@ -35984,7 +36062,7 @@ PRESERVE_NONE
 static bool Interp_InitThisBitFieldSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
+    const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     if (!InitThisBitField<PT_Sint32>(S, OpPC, V0, V1))
       return false;
@@ -35999,7 +36077,7 @@ PRESERVE_NONE
 static bool Interp_InitThisBitFieldUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
+    const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     if (!InitThisBitField<PT_Uint32>(S, OpPC, V0, V1))
       return false;
@@ -36014,7 +36092,7 @@ PRESERVE_NONE
 static bool Interp_InitThisBitFieldSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
+    const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     if (!InitThisBitField<PT_Sint64>(S, OpPC, V0, V1))
       return false;
@@ -36029,7 +36107,7 @@ PRESERVE_NONE
 static bool Interp_InitThisBitFieldUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
+    const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     if (!InitThisBitField<PT_Uint64>(S, OpPC, V0, V1))
       return false;
@@ -36044,7 +36122,7 @@ PRESERVE_NONE
 static bool Interp_InitThisBitFieldIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
+    const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     if (!InitThisBitField<PT_IntAP>(S, OpPC, V0, V1))
       return false;
@@ -36059,7 +36137,7 @@ PRESERVE_NONE
 static bool Interp_InitThisBitFieldIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
+    const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     if (!InitThisBitField<PT_IntAPS>(S, OpPC, V0, V1))
       return false;
@@ -36074,24 +36152,9 @@ PRESERVE_NONE
 static bool Interp_InitThisBitFieldBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
+    const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     if (!InitThisBitField<PT_Bool>(S, OpPC, V0, V1))
-      return false;
-  }
-#if USE_TAILCALLS
-  MUSTTAIL return InterpNext(S, PC);
-#else
-  return true;
-#endif
-}
-PRESERVE_NONE
-static bool Interp_InitThisBitFieldFixedPoint(InterpState &S, CodePtr &PC) {
-  {
-    CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitField<PT_FixedPoint>(S, OpPC, V0, V1))
       return false;
   }
 #if USE_TAILCALLS
@@ -36104,81 +36167,75 @@ static bool Interp_InitThisBitFieldFixedPoint(InterpState &S, CodePtr &PC) {
 #ifdef GET_DISASM
 case OP_InitThisBitFieldSint8:
   Text.Op = PrintName("InitThisBitFieldSint8");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitThisBitFieldUint8:
   Text.Op = PrintName("InitThisBitFieldUint8");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitThisBitFieldSint16:
   Text.Op = PrintName("InitThisBitFieldSint16");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitThisBitFieldUint16:
   Text.Op = PrintName("InitThisBitFieldUint16");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitThisBitFieldSint32:
   Text.Op = PrintName("InitThisBitFieldSint32");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitThisBitFieldUint32:
   Text.Op = PrintName("InitThisBitFieldUint32");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitThisBitFieldSint64:
   Text.Op = PrintName("InitThisBitFieldSint64");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitThisBitFieldUint64:
   Text.Op = PrintName("InitThisBitFieldUint64");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitThisBitFieldIntAP:
   Text.Op = PrintName("InitThisBitFieldIntAP");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitThisBitFieldIntAPS:
   Text.Op = PrintName("InitThisBitFieldIntAPS");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
   Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 case OP_InitThisBitFieldBool:
   Text.Op = PrintName("InitThisBitFieldBool");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
   Text.Args.push_back(printArg<uint32_t>(P, PC));
-  break;
-case OP_InitThisBitFieldFixedPoint:
-  Text.Op = PrintName("InitThisBitFieldFixedPoint");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
   Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
 #endif
 #if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
-bool emitInitThisBitFieldSint8( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldUint8( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldSint16( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldUint16( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldSint32( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldUint32( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldSint64( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldUint64( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldIntAP( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldIntAPS( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldBool( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldFixedPoint( const Record::Field * ,  uint32_t , SourceInfo);
+bool emitInitThisBitFieldSint8( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitThisBitFieldUint8( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitThisBitFieldSint16( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitThisBitFieldUint16( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitThisBitFieldSint32( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitThisBitFieldUint32( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitThisBitFieldSint64( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitThisBitFieldUint64( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitThisBitFieldIntAP( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitThisBitFieldIntAPS( uint32_t ,  uint32_t , SourceInfo);
+bool emitInitThisBitFieldBool( uint32_t ,  uint32_t , SourceInfo);
 #endif
 #if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
-[[nodiscard]] bool emitInitThisBitField(PrimType, const Record::Field *, uint32_t, SourceInfo I);
+[[nodiscard]] bool emitInitThisBitField(PrimType, uint32_t, uint32_t, SourceInfo I);
 #endif
 #if defined(GET_EVAL_IMPL) || defined(GET_LINK_IMPL)
 bool
@@ -36187,7 +36244,7 @@ EvalEmitter
 #else
 ByteCodeEmitter
 #endif
-::emitInitThisBitField(PrimType T0,  const Record::Field * A0,  uint32_t A1, SourceInfo I) {
+::emitInitThisBitField(PrimType T0,  uint32_t A0,  uint32_t A1, SourceInfo I) {
   switch (T0) {
   case PT_Sint8:
     return emitInitThisBitFieldSint8(A0, A1, I);
@@ -36211,538 +36268,101 @@ ByteCodeEmitter
     return emitInitThisBitFieldIntAPS(A0, A1, I);
   case PT_Bool:
     return emitInitThisBitFieldBool(A0, A1, I);
-  case PT_FixedPoint:
-    return emitInitThisBitFieldFixedPoint(A0, A1, I);
   default: llvm_unreachable("invalid type: emitInitThisBitField");
   }
   llvm_unreachable("invalid enum value");
 }
 #endif
 #ifdef GET_LINK_IMPL
-bool ByteCodeEmitter::emitInitThisBitFieldSint8( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldSint8, A0, A1, L);
+bool ByteCodeEmitter::emitInitThisBitFieldSint8( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitThisBitFieldSint8, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitThisBitFieldUint8( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldUint8, A0, A1, L);
+bool ByteCodeEmitter::emitInitThisBitFieldUint8( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitThisBitFieldUint8, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitThisBitFieldSint16( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldSint16, A0, A1, L);
+bool ByteCodeEmitter::emitInitThisBitFieldSint16( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitThisBitFieldSint16, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitThisBitFieldUint16( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldUint16, A0, A1, L);
+bool ByteCodeEmitter::emitInitThisBitFieldUint16( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitThisBitFieldUint16, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitThisBitFieldSint32( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldSint32, A0, A1, L);
+bool ByteCodeEmitter::emitInitThisBitFieldSint32( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitThisBitFieldSint32, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitThisBitFieldUint32( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldUint32, A0, A1, L);
+bool ByteCodeEmitter::emitInitThisBitFieldUint32( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitThisBitFieldUint32, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitThisBitFieldSint64( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldSint64, A0, A1, L);
+bool ByteCodeEmitter::emitInitThisBitFieldSint64( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitThisBitFieldSint64, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitThisBitFieldUint64( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldUint64, A0, A1, L);
+bool ByteCodeEmitter::emitInitThisBitFieldUint64( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitThisBitFieldUint64, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitThisBitFieldIntAP( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldIntAP, A0, A1, L);
+bool ByteCodeEmitter::emitInitThisBitFieldIntAP( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitThisBitFieldIntAP, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitThisBitFieldIntAPS( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldIntAPS, A0, A1, L);
+bool ByteCodeEmitter::emitInitThisBitFieldIntAPS( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitThisBitFieldIntAPS, A0, A1, L);
 }
-bool ByteCodeEmitter::emitInitThisBitFieldBool( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldBool, A0, A1, L);
-}
-bool ByteCodeEmitter::emitInitThisBitFieldFixedPoint( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldFixedPoint, A0, A1, L);
+bool ByteCodeEmitter::emitInitThisBitFieldBool( uint32_t A0,  uint32_t A1, SourceInfo L) {
+  return emitOp<uint32_t, uint32_t>(OP_InitThisBitFieldBool, A0, A1, L);
 }
 #endif
 #ifdef GET_EVAL_IMPL
-bool EvalEmitter::emitInitThisBitFieldSint8( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
+bool EvalEmitter::emitInitThisBitFieldSint8( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return InitThisBitField<PT_Sint8>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitThisBitFieldUint8( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
+bool EvalEmitter::emitInitThisBitFieldUint8( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return InitThisBitField<PT_Uint8>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitThisBitFieldSint16( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
+bool EvalEmitter::emitInitThisBitFieldSint16( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return InitThisBitField<PT_Sint16>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitThisBitFieldUint16( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
+bool EvalEmitter::emitInitThisBitFieldUint16( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return InitThisBitField<PT_Uint16>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitThisBitFieldSint32( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
+bool EvalEmitter::emitInitThisBitFieldSint32( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return InitThisBitField<PT_Sint32>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitThisBitFieldUint32( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
+bool EvalEmitter::emitInitThisBitFieldUint32( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return InitThisBitField<PT_Uint32>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitThisBitFieldSint64( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
+bool EvalEmitter::emitInitThisBitFieldSint64( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return InitThisBitField<PT_Sint64>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitThisBitFieldUint64( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
+bool EvalEmitter::emitInitThisBitFieldUint64( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return InitThisBitField<PT_Uint64>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitThisBitFieldIntAP( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
+bool EvalEmitter::emitInitThisBitFieldIntAP( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return InitThisBitField<PT_IntAP>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitThisBitFieldIntAPS( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
+bool EvalEmitter::emitInitThisBitFieldIntAPS( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return InitThisBitField<PT_IntAPS>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitInitThisBitFieldBool( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
+bool EvalEmitter::emitInitThisBitFieldBool( uint32_t A0,  uint32_t A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return InitThisBitField<PT_Bool>(S, OpPC, A0, A1);
-}
-bool EvalEmitter::emitInitThisBitFieldFixedPoint( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  if (!isActive()) return true;
-  CurrentSource = L;
-  return InitThisBitField<PT_FixedPoint>(S, OpPC, A0, A1);
-}
-#endif
-#ifdef GET_OPCODE_NAMES
-OP_InitThisBitFieldActivateSint8,
-OP_InitThisBitFieldActivateUint8,
-OP_InitThisBitFieldActivateSint16,
-OP_InitThisBitFieldActivateUint16,
-OP_InitThisBitFieldActivateSint32,
-OP_InitThisBitFieldActivateUint32,
-OP_InitThisBitFieldActivateSint64,
-OP_InitThisBitFieldActivateUint64,
-OP_InitThisBitFieldActivateIntAP,
-OP_InitThisBitFieldActivateIntAPS,
-OP_InitThisBitFieldActivateBool,
-OP_InitThisBitFieldActivateFixedPoint,
-#endif
-#ifdef GET_INTERPFN_LIST
-&Interp_InitThisBitFieldActivateSint8,
-&Interp_InitThisBitFieldActivateUint8,
-&Interp_InitThisBitFieldActivateSint16,
-&Interp_InitThisBitFieldActivateUint16,
-&Interp_InitThisBitFieldActivateSint32,
-&Interp_InitThisBitFieldActivateUint32,
-&Interp_InitThisBitFieldActivateSint64,
-&Interp_InitThisBitFieldActivateUint64,
-&Interp_InitThisBitFieldActivateIntAP,
-&Interp_InitThisBitFieldActivateIntAPS,
-&Interp_InitThisBitFieldActivateBool,
-&Interp_InitThisBitFieldActivateFixedPoint,
-#endif
-#ifdef GET_INTERPFN_DISPATCHERS
-PRESERVE_NONE
-static bool Interp_InitThisBitFieldActivateSint8(InterpState &S, CodePtr &PC) {
-  {
-    CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitFieldActivate<PT_Sint8>(S, OpPC, V0, V1))
-      return false;
-  }
-#if USE_TAILCALLS
-  MUSTTAIL return InterpNext(S, PC);
-#else
-  return true;
-#endif
-}
-PRESERVE_NONE
-static bool Interp_InitThisBitFieldActivateUint8(InterpState &S, CodePtr &PC) {
-  {
-    CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitFieldActivate<PT_Uint8>(S, OpPC, V0, V1))
-      return false;
-  }
-#if USE_TAILCALLS
-  MUSTTAIL return InterpNext(S, PC);
-#else
-  return true;
-#endif
-}
-PRESERVE_NONE
-static bool Interp_InitThisBitFieldActivateSint16(InterpState &S, CodePtr &PC) {
-  {
-    CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitFieldActivate<PT_Sint16>(S, OpPC, V0, V1))
-      return false;
-  }
-#if USE_TAILCALLS
-  MUSTTAIL return InterpNext(S, PC);
-#else
-  return true;
-#endif
-}
-PRESERVE_NONE
-static bool Interp_InitThisBitFieldActivateUint16(InterpState &S, CodePtr &PC) {
-  {
-    CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitFieldActivate<PT_Uint16>(S, OpPC, V0, V1))
-      return false;
-  }
-#if USE_TAILCALLS
-  MUSTTAIL return InterpNext(S, PC);
-#else
-  return true;
-#endif
-}
-PRESERVE_NONE
-static bool Interp_InitThisBitFieldActivateSint32(InterpState &S, CodePtr &PC) {
-  {
-    CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitFieldActivate<PT_Sint32>(S, OpPC, V0, V1))
-      return false;
-  }
-#if USE_TAILCALLS
-  MUSTTAIL return InterpNext(S, PC);
-#else
-  return true;
-#endif
-}
-PRESERVE_NONE
-static bool Interp_InitThisBitFieldActivateUint32(InterpState &S, CodePtr &PC) {
-  {
-    CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitFieldActivate<PT_Uint32>(S, OpPC, V0, V1))
-      return false;
-  }
-#if USE_TAILCALLS
-  MUSTTAIL return InterpNext(S, PC);
-#else
-  return true;
-#endif
-}
-PRESERVE_NONE
-static bool Interp_InitThisBitFieldActivateSint64(InterpState &S, CodePtr &PC) {
-  {
-    CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitFieldActivate<PT_Sint64>(S, OpPC, V0, V1))
-      return false;
-  }
-#if USE_TAILCALLS
-  MUSTTAIL return InterpNext(S, PC);
-#else
-  return true;
-#endif
-}
-PRESERVE_NONE
-static bool Interp_InitThisBitFieldActivateUint64(InterpState &S, CodePtr &PC) {
-  {
-    CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitFieldActivate<PT_Uint64>(S, OpPC, V0, V1))
-      return false;
-  }
-#if USE_TAILCALLS
-  MUSTTAIL return InterpNext(S, PC);
-#else
-  return true;
-#endif
-}
-PRESERVE_NONE
-static bool Interp_InitThisBitFieldActivateIntAP(InterpState &S, CodePtr &PC) {
-  {
-    CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitFieldActivate<PT_IntAP>(S, OpPC, V0, V1))
-      return false;
-  }
-#if USE_TAILCALLS
-  MUSTTAIL return InterpNext(S, PC);
-#else
-  return true;
-#endif
-}
-PRESERVE_NONE
-static bool Interp_InitThisBitFieldActivateIntAPS(InterpState &S, CodePtr &PC) {
-  {
-    CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitFieldActivate<PT_IntAPS>(S, OpPC, V0, V1))
-      return false;
-  }
-#if USE_TAILCALLS
-  MUSTTAIL return InterpNext(S, PC);
-#else
-  return true;
-#endif
-}
-PRESERVE_NONE
-static bool Interp_InitThisBitFieldActivateBool(InterpState &S, CodePtr &PC) {
-  {
-    CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitFieldActivate<PT_Bool>(S, OpPC, V0, V1))
-      return false;
-  }
-#if USE_TAILCALLS
-  MUSTTAIL return InterpNext(S, PC);
-#else
-  return true;
-#endif
-}
-PRESERVE_NONE
-static bool Interp_InitThisBitFieldActivateFixedPoint(InterpState &S, CodePtr &PC) {
-  {
-    CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Record::Field *>(S, PC);
-    const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitFieldActivate<PT_FixedPoint>(S, OpPC, V0, V1))
-      return false;
-  }
-#if USE_TAILCALLS
-  MUSTTAIL return InterpNext(S, PC);
-#else
-  return true;
-#endif
-}
-#endif
-#ifdef GET_DISASM
-case OP_InitThisBitFieldActivateSint8:
-  Text.Op = PrintName("InitThisBitFieldActivateSint8");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
-  Text.Args.push_back(printArg<uint32_t>(P, PC));
-  break;
-case OP_InitThisBitFieldActivateUint8:
-  Text.Op = PrintName("InitThisBitFieldActivateUint8");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
-  Text.Args.push_back(printArg<uint32_t>(P, PC));
-  break;
-case OP_InitThisBitFieldActivateSint16:
-  Text.Op = PrintName("InitThisBitFieldActivateSint16");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
-  Text.Args.push_back(printArg<uint32_t>(P, PC));
-  break;
-case OP_InitThisBitFieldActivateUint16:
-  Text.Op = PrintName("InitThisBitFieldActivateUint16");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
-  Text.Args.push_back(printArg<uint32_t>(P, PC));
-  break;
-case OP_InitThisBitFieldActivateSint32:
-  Text.Op = PrintName("InitThisBitFieldActivateSint32");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
-  Text.Args.push_back(printArg<uint32_t>(P, PC));
-  break;
-case OP_InitThisBitFieldActivateUint32:
-  Text.Op = PrintName("InitThisBitFieldActivateUint32");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
-  Text.Args.push_back(printArg<uint32_t>(P, PC));
-  break;
-case OP_InitThisBitFieldActivateSint64:
-  Text.Op = PrintName("InitThisBitFieldActivateSint64");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
-  Text.Args.push_back(printArg<uint32_t>(P, PC));
-  break;
-case OP_InitThisBitFieldActivateUint64:
-  Text.Op = PrintName("InitThisBitFieldActivateUint64");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
-  Text.Args.push_back(printArg<uint32_t>(P, PC));
-  break;
-case OP_InitThisBitFieldActivateIntAP:
-  Text.Op = PrintName("InitThisBitFieldActivateIntAP");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
-  Text.Args.push_back(printArg<uint32_t>(P, PC));
-  break;
-case OP_InitThisBitFieldActivateIntAPS:
-  Text.Op = PrintName("InitThisBitFieldActivateIntAPS");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
-  Text.Args.push_back(printArg<uint32_t>(P, PC));
-  break;
-case OP_InitThisBitFieldActivateBool:
-  Text.Op = PrintName("InitThisBitFieldActivateBool");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
-  Text.Args.push_back(printArg<uint32_t>(P, PC));
-  break;
-case OP_InitThisBitFieldActivateFixedPoint:
-  Text.Op = PrintName("InitThisBitFieldActivateFixedPoint");
-  Text.Args.push_back(printArg<const Record::Field *>(P, PC));
-  Text.Args.push_back(printArg<uint32_t>(P, PC));
-  break;
-#endif
-#if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
-bool emitInitThisBitFieldActivateSint8( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldActivateUint8( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldActivateSint16( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldActivateUint16( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldActivateSint32( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldActivateUint32( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldActivateSint64( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldActivateUint64( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldActivateIntAP( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldActivateIntAPS( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldActivateBool( const Record::Field * ,  uint32_t , SourceInfo);
-bool emitInitThisBitFieldActivateFixedPoint( const Record::Field * ,  uint32_t , SourceInfo);
-#endif
-#if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
-[[nodiscard]] bool emitInitThisBitFieldActivate(PrimType, const Record::Field *, uint32_t, SourceInfo I);
-#endif
-#if defined(GET_EVAL_IMPL) || defined(GET_LINK_IMPL)
-bool
-#if defined(GET_EVAL_IMPL)
-EvalEmitter
-#else
-ByteCodeEmitter
-#endif
-::emitInitThisBitFieldActivate(PrimType T0,  const Record::Field * A0,  uint32_t A1, SourceInfo I) {
-  switch (T0) {
-  case PT_Sint8:
-    return emitInitThisBitFieldActivateSint8(A0, A1, I);
-  case PT_Uint8:
-    return emitInitThisBitFieldActivateUint8(A0, A1, I);
-  case PT_Sint16:
-    return emitInitThisBitFieldActivateSint16(A0, A1, I);
-  case PT_Uint16:
-    return emitInitThisBitFieldActivateUint16(A0, A1, I);
-  case PT_Sint32:
-    return emitInitThisBitFieldActivateSint32(A0, A1, I);
-  case PT_Uint32:
-    return emitInitThisBitFieldActivateUint32(A0, A1, I);
-  case PT_Sint64:
-    return emitInitThisBitFieldActivateSint64(A0, A1, I);
-  case PT_Uint64:
-    return emitInitThisBitFieldActivateUint64(A0, A1, I);
-  case PT_IntAP:
-    return emitInitThisBitFieldActivateIntAP(A0, A1, I);
-  case PT_IntAPS:
-    return emitInitThisBitFieldActivateIntAPS(A0, A1, I);
-  case PT_Bool:
-    return emitInitThisBitFieldActivateBool(A0, A1, I);
-  case PT_FixedPoint:
-    return emitInitThisBitFieldActivateFixedPoint(A0, A1, I);
-  default: llvm_unreachable("invalid type: emitInitThisBitFieldActivate");
-  }
-  llvm_unreachable("invalid enum value");
-}
-#endif
-#ifdef GET_LINK_IMPL
-bool ByteCodeEmitter::emitInitThisBitFieldActivateSint8( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldActivateSint8, A0, A1, L);
-}
-bool ByteCodeEmitter::emitInitThisBitFieldActivateUint8( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldActivateUint8, A0, A1, L);
-}
-bool ByteCodeEmitter::emitInitThisBitFieldActivateSint16( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldActivateSint16, A0, A1, L);
-}
-bool ByteCodeEmitter::emitInitThisBitFieldActivateUint16( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldActivateUint16, A0, A1, L);
-}
-bool ByteCodeEmitter::emitInitThisBitFieldActivateSint32( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldActivateSint32, A0, A1, L);
-}
-bool ByteCodeEmitter::emitInitThisBitFieldActivateUint32( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldActivateUint32, A0, A1, L);
-}
-bool ByteCodeEmitter::emitInitThisBitFieldActivateSint64( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldActivateSint64, A0, A1, L);
-}
-bool ByteCodeEmitter::emitInitThisBitFieldActivateUint64( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldActivateUint64, A0, A1, L);
-}
-bool ByteCodeEmitter::emitInitThisBitFieldActivateIntAP( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldActivateIntAP, A0, A1, L);
-}
-bool ByteCodeEmitter::emitInitThisBitFieldActivateIntAPS( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldActivateIntAPS, A0, A1, L);
-}
-bool ByteCodeEmitter::emitInitThisBitFieldActivateBool( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldActivateBool, A0, A1, L);
-}
-bool ByteCodeEmitter::emitInitThisBitFieldActivateFixedPoint( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  return emitOp<const Record::Field *, uint32_t>(OP_InitThisBitFieldActivateFixedPoint, A0, A1, L);
-}
-#endif
-#ifdef GET_EVAL_IMPL
-bool EvalEmitter::emitInitThisBitFieldActivateSint8( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  if (!isActive()) return true;
-  CurrentSource = L;
-  return InitThisBitFieldActivate<PT_Sint8>(S, OpPC, A0, A1);
-}
-bool EvalEmitter::emitInitThisBitFieldActivateUint8( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  if (!isActive()) return true;
-  CurrentSource = L;
-  return InitThisBitFieldActivate<PT_Uint8>(S, OpPC, A0, A1);
-}
-bool EvalEmitter::emitInitThisBitFieldActivateSint16( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  if (!isActive()) return true;
-  CurrentSource = L;
-  return InitThisBitFieldActivate<PT_Sint16>(S, OpPC, A0, A1);
-}
-bool EvalEmitter::emitInitThisBitFieldActivateUint16( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  if (!isActive()) return true;
-  CurrentSource = L;
-  return InitThisBitFieldActivate<PT_Uint16>(S, OpPC, A0, A1);
-}
-bool EvalEmitter::emitInitThisBitFieldActivateSint32( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  if (!isActive()) return true;
-  CurrentSource = L;
-  return InitThisBitFieldActivate<PT_Sint32>(S, OpPC, A0, A1);
-}
-bool EvalEmitter::emitInitThisBitFieldActivateUint32( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  if (!isActive()) return true;
-  CurrentSource = L;
-  return InitThisBitFieldActivate<PT_Uint32>(S, OpPC, A0, A1);
-}
-bool EvalEmitter::emitInitThisBitFieldActivateSint64( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  if (!isActive()) return true;
-  CurrentSource = L;
-  return InitThisBitFieldActivate<PT_Sint64>(S, OpPC, A0, A1);
-}
-bool EvalEmitter::emitInitThisBitFieldActivateUint64( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  if (!isActive()) return true;
-  CurrentSource = L;
-  return InitThisBitFieldActivate<PT_Uint64>(S, OpPC, A0, A1);
-}
-bool EvalEmitter::emitInitThisBitFieldActivateIntAP( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  if (!isActive()) return true;
-  CurrentSource = L;
-  return InitThisBitFieldActivate<PT_IntAP>(S, OpPC, A0, A1);
-}
-bool EvalEmitter::emitInitThisBitFieldActivateIntAPS( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  if (!isActive()) return true;
-  CurrentSource = L;
-  return InitThisBitFieldActivate<PT_IntAPS>(S, OpPC, A0, A1);
-}
-bool EvalEmitter::emitInitThisBitFieldActivateBool( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  if (!isActive()) return true;
-  CurrentSource = L;
-  return InitThisBitFieldActivate<PT_Bool>(S, OpPC, A0, A1);
-}
-bool EvalEmitter::emitInitThisBitFieldActivateFixedPoint( const Record::Field * A0,  uint32_t A1, SourceInfo L) {
-  if (!isActive()) return true;
-  CurrentSource = L;
-  return InitThisBitFieldActivate<PT_FixedPoint>(S, OpPC, A0, A1);
 }
 #endif
 #ifdef GET_OPCODE_NAMES

@@ -13,7 +13,7 @@ namespace llvm::Intrinsic {
 
 enum AARCH64Intrinsics : unsigned {
 // Enum values for intrinsics.
-    aarch64_addg = 525,                              // llvm.aarch64.addg (IntrinsicsAArch64.td:911)
+    aarch64_addg = 531,                              // llvm.aarch64.addg (IntrinsicsAArch64.td:911)
     aarch64_break,                             // llvm.aarch64.break (IntrinsicsAArch64.td:75)
     aarch64_chkfeat,                           // llvm.aarch64.chkfeat (IntrinsicsAArch64.td:118)
     aarch64_clrex,                             // llvm.aarch64.clrex (IntrinsicsAArch64.td:35)

@@ -1106,6 +1106,10 @@ public:
     CXX11_clang_always_inline = 3,
     C23_clang_always_inline = 4,
     Keyword_forceinline = 5,
+    CXX11_msvc_forceinline = 6,
+    C23_msvc_forceinline = 7,
+    CXX11_msvc_forceinline_calls = 8,
+    C23_msvc_forceinline_calls = 9,
   SpellingNotCalculated = 15
 
   };
@@ -1127,6 +1131,10 @@ public:
   Spelling getSemanticSpelling() const;
   bool isClangAlwaysInline() const { return getAttributeSpellingListIndex() == 3 ||
     getAttributeSpellingListIndex() == 4; }
+  bool isMSVCForceInline() const { return getAttributeSpellingListIndex() == 6 ||
+    getAttributeSpellingListIndex() == 7; }
+  bool isMSVCForceInlineCalls() const { return getAttributeSpellingListIndex() == 8 ||
+    getAttributeSpellingListIndex() == 9; }
   bool isEquivalent(const AlwaysInlineAttr &Other, StructuralEquivalenceContext &Context) const;
 
 

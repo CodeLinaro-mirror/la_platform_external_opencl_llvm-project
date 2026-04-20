@@ -13,7 +13,7 @@ namespace llvm::Intrinsic {
 
 enum RISCVIntrinsics : unsigned {
 // Enum values for intrinsics.
-    riscv_aes32dsi = 11998,                            // llvm.riscv.aes32dsi (IntrinsicsRISCV.td:1812)
+    riscv_aes32dsi = 12009,                            // llvm.riscv.aes32dsi (IntrinsicsRISCV.td:1812)
     riscv_aes32dsmi,                           // llvm.riscv.aes32dsmi (IntrinsicsRISCV.td:1814)
     riscv_aes32esi,                            // llvm.riscv.aes32esi (IntrinsicsRISCV.td:1826)
     riscv_aes32esmi,                           // llvm.riscv.aes32esmi (IntrinsicsRISCV.td:1828)

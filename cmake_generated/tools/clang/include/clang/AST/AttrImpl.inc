@@ -3453,6 +3453,14 @@ AlwaysInlineAttr *AlwaysInlineAttr::CreateImplicit(ASTContext &Ctx, SourceRange 
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_C23, C23_clang_always_inline, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
     case Keyword_forceinline:
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_Keyword, Keyword_forceinline, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    case CXX11_msvc_forceinline:
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_CXX11, CXX11_msvc_forceinline, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    case C23_msvc_forceinline:
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_C23, C23_msvc_forceinline, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    case CXX11_msvc_forceinline_calls:
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_CXX11, CXX11_msvc_forceinline_calls, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    case C23_msvc_forceinline_calls:
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_C23, C23_msvc_forceinline_calls, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
     default:
       llvm_unreachable("Unknown attribute spelling!");
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_GNU, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
@@ -3476,6 +3484,14 @@ AlwaysInlineAttr *AlwaysInlineAttr::Create(ASTContext &Ctx, SourceRange Range, S
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_C23, C23_clang_always_inline, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
     case Keyword_forceinline:
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_Keyword, Keyword_forceinline, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    case CXX11_msvc_forceinline:
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_CXX11, CXX11_msvc_forceinline, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    case C23_msvc_forceinline:
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_C23, C23_msvc_forceinline, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    case CXX11_msvc_forceinline_calls:
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_CXX11, CXX11_msvc_forceinline_calls, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    case C23_msvc_forceinline_calls:
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_C23, C23_msvc_forceinline_calls, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
     default:
       llvm_unreachable("Unknown attribute spelling!");
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_GNU, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
@@ -3499,6 +3515,10 @@ AlwaysInlineAttr::Spelling AlwaysInlineAttr::getSemanticSpelling() const {
     case 3: return CXX11_clang_always_inline;
     case 4: return C23_clang_always_inline;
     case 5: return Keyword_forceinline;
+    case 6: return CXX11_msvc_forceinline;
+    case 7: return C23_msvc_forceinline;
+    case 8: return CXX11_msvc_forceinline_calls;
+    case 9: return C23_msvc_forceinline_calls;
   }
 }
 bool AlwaysInlineAttr::isEquivalent(const AlwaysInlineAttr &Other, StructuralEquivalenceContext &Context) const {
@@ -3552,6 +3572,26 @@ void AlwaysInlineAttr::printPretty(raw_ostream &OS, const PrintingPolicy &Policy
     OS << "";
     break;
   }
+  case 6 : {
+    OS << "[[msvc::forceinline";
+    OS << "]]";
+    break;
+  }
+  case 7 : {
+    OS << "[[msvc::forceinline";
+    OS << "]]";
+    break;
+  }
+  case 8 : {
+    OS << "[[msvc::forceinline_calls";
+    OS << "]]";
+    break;
+  }
+  case 9 : {
+    OS << "[[msvc::forceinline_calls";
+    OS << "]]";
+    break;
+  }
 }
 }
 
@@ -3572,6 +3612,14 @@ const char *AlwaysInlineAttr::getSpelling() const {
     return "always_inline";
   case 5:
     return "__forceinline";
+  case 6:
+    return "forceinline";
+  case 7:
+    return "forceinline";
+  case 8:
+    return "forceinline_calls";
+  case 9:
+    return "forceinline_calls";
   }
 }
 

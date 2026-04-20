@@ -5,7 +5,7 @@
 // *** DO NOT MODIFY MANUALLY ***
 // ******************************
 //
-// https://github.com/rjodinchr/ninja-to-soong
+// https://github.com/google/ninja-to-soong
 //
 
 package {
@@ -995,6 +995,7 @@ cc_binary {
         "llvm-project_lib_libclangParse_a",
         "llvm-project_lib_libclangRewriteFrontend_a",
         "llvm-project_lib_libclangRewrite_a",
+        "llvm-project_lib_libclangScalableStaticAnalysisFrameworkAnalyses_a",
         "llvm-project_lib_libclangScalableStaticAnalysisFrameworkCore_a",
         "llvm-project_lib_libclangScalableStaticAnalysisFrameworkFrontend_a",
         "llvm-project_lib_libclangSema_a",
@@ -1097,6 +1098,21 @@ cc_library_static {
     local_include_dirs: [
         "clang/include",
         "clang/lib/ScalableStaticAnalysisFramework/Core",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangScalableStaticAnalysisFrameworkAnalyses_a",
+    srcs: [
+        "clang/lib/ScalableStaticAnalysisFramework/Analyses/CallGraph/*.cpp",
+        "clang/lib/ScalableStaticAnalysisFramework/Analyses/EntityPointerLevel/EntityPointerLevel.cpp",
+        "clang/lib/ScalableStaticAnalysisFramework/Analyses/UnsafeBufferUsage/*.cpp",
+    ],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/ScalableStaticAnalysisFramework/Analyses",
         "cmake_generated/tools/clang/include",
     ],
     defaults: ["llvm-project-defaults"],
@@ -1257,6 +1273,7 @@ cc_defaults {
     optimize_for_size: true,
     vendor_available: true,
     host_supported: true,
+    cpp_std: "c++17",
     cflags: [
         "-Wno-error",
         "-Wno-unreachable-code-loop-increment",

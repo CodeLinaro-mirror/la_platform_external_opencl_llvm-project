@@ -1237,6 +1237,10 @@ static constexpr ParsedAttrInfo::Spelling AlwaysInlineSpellings[] = {
   {AttributeCommonInfo::AS_CXX11, "clang::always_inline"},
   {AttributeCommonInfo::AS_C23, "clang::always_inline"},
   {AttributeCommonInfo::AS_Keyword, "__forceinline"},
+  {AttributeCommonInfo::AS_CXX11, "msvc::forceinline"},
+  {AttributeCommonInfo::AS_C23, "msvc::forceinline"},
+  {AttributeCommonInfo::AS_CXX11, "msvc::forceinline_calls"},
+  {AttributeCommonInfo::AS_C23, "msvc::forceinline_calls"},
 };
 struct ParsedAttrInfoAlwaysInline final : public ParsedAttrInfo {
   constexpr ParsedAttrInfoAlwaysInline() : ParsedAttrInfo(
@@ -1290,6 +1294,10 @@ unsigned spellingIndexToSemanticSpelling(const ParsedAttr &Attr) const override 
     CXX11_clang_always_inline = 3,
     C23_clang_always_inline = 4,
     Keyword_forceinline = 5,
+    CXX11_msvc_forceinline = 6,
+    C23_msvc_forceinline = 7,
+    CXX11_msvc_forceinline_calls = 8,
+    C23_msvc_forceinline_calls = 9,
   SpellingNotCalculated = 15
 
   };
@@ -1303,6 +1311,10 @@ unsigned spellingIndexToSemanticSpelling(const ParsedAttr &Attr) const override 
     case 3: return CXX11_clang_always_inline;
     case 4: return C23_clang_always_inline;
     case 5: return Keyword_forceinline;
+    case 6: return CXX11_msvc_forceinline;
+    case 7: return C23_msvc_forceinline;
+    case 8: return CXX11_msvc_forceinline_calls;
+    case 9: return C23_msvc_forceinline_calls;
   }
 }
 

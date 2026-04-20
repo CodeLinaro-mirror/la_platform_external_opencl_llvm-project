@@ -68,6 +68,7 @@ static const RISCVSupportedExtension SupportedExtensions[] = {
     {"xandesvpackfph", {5, 0}},
     {"xandesvsinth", {5, 0}},
     {"xandesvsintload", {5, 0}},
+    {"xcheriot", {1, 0}},
     {"xcvalu", {1, 0}},
     {"xcvbi", {1, 0}},
     {"xcvbitmanip", {1, 0}},
@@ -301,6 +302,9 @@ static constexpr ImpliedExtsEntry ImpliedExts[] = {
     { {"xandesvpackfph"}, "f"},
     { {"xandesvsinth"}, "zve32x"},
     { {"xandesvsintload"}, "zve32x"},
+    { {"xcheriot"}, "zca"},
+    { {"xcheriot"}, "e"},
+    { {"xcheriot"}, "m"},
     { {"xqccmp"}, "zca"},
     { {"xqci"}, "xqcia"},
     { {"xqci"}, "xqciac"},
@@ -633,6 +637,8 @@ static const RISCVExtensionBitmask ExtensionBitmask[]={
     {"zilsd", 1, 8ULL},
     {"zclsd", 1, 9ULL},
     {"zcmp", 1, 10ULL},
+    {"zifencei", 1, 11ULL},
+    {"zmmul", 1, 12ULL},
 };
 #endif
 
