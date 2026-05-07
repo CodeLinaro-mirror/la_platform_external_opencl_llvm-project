@@ -1108,6 +1108,7 @@ cc_library_static {
     srcs: [
         "clang/lib/ScalableStaticAnalysisFramework/Analyses/CallGraph/*.cpp",
         "clang/lib/ScalableStaticAnalysisFramework/Analyses/EntityPointerLevel/EntityPointerLevel.cpp",
+        "clang/lib/ScalableStaticAnalysisFramework/Analyses/SSAFAnalysesCommon.cpp",
         "clang/lib/ScalableStaticAnalysisFramework/Analyses/UnsafeBufferUsage/*.cpp",
     ],
     local_include_dirs: [

@@ -19522,6 +19522,98 @@ case RISCVVector::BI__builtin_rvv_vor_vx_mu:
   Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
   IntrinsicTypes = {ResultType, Ops[2]->getType(), Ops.back()->getType()};
   break;
+case RISCVVector::BI__builtin_rvv_vpaire_vv_tu:
+  ID = Intrinsic::riscv_vpaire;
+  PolicyAttrs = 2;
+  SegInstSEW = 0;
+  IntrinsicTypes = {ResultType, Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vpaire_vv:
+  ID = Intrinsic::riscv_vpaire;
+  PolicyAttrs = 3;
+  SegInstSEW = 0;
+  Ops.insert(Ops.begin(), llvm::PoisonValue::get(ResultType));
+  IntrinsicTypes = {ResultType, Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vpaire_vv_tum:
+  ID = Intrinsic::riscv_vpaire_mask;
+  PolicyAttrs = 2;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  IntrinsicTypes = {ResultType, Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vpaire_vv_m:
+  ID = Intrinsic::riscv_vpaire_mask;
+  PolicyAttrs = 3;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  Ops.insert(Ops.begin(), llvm::PoisonValue::get(ResultType));
+  IntrinsicTypes = {ResultType, Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vpaire_vv_tumu:
+  ID = Intrinsic::riscv_vpaire_mask;
+  PolicyAttrs = 0;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  IntrinsicTypes = {ResultType, Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vpaire_vv_mu:
+  ID = Intrinsic::riscv_vpaire_mask;
+  PolicyAttrs = 1;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  IntrinsicTypes = {ResultType, Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vpairo_vv_tu:
+  ID = Intrinsic::riscv_vpairo;
+  PolicyAttrs = 2;
+  SegInstSEW = 0;
+  IntrinsicTypes = {ResultType, Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vpairo_vv:
+  ID = Intrinsic::riscv_vpairo;
+  PolicyAttrs = 3;
+  SegInstSEW = 0;
+  Ops.insert(Ops.begin(), llvm::PoisonValue::get(ResultType));
+  IntrinsicTypes = {ResultType, Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vpairo_vv_tum:
+  ID = Intrinsic::riscv_vpairo_mask;
+  PolicyAttrs = 2;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  IntrinsicTypes = {ResultType, Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vpairo_vv_m:
+  ID = Intrinsic::riscv_vpairo_mask;
+  PolicyAttrs = 3;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  Ops.insert(Ops.begin(), llvm::PoisonValue::get(ResultType));
+  IntrinsicTypes = {ResultType, Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vpairo_vv_tumu:
+  ID = Intrinsic::riscv_vpairo_mask;
+  PolicyAttrs = 0;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  IntrinsicTypes = {ResultType, Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vpairo_vv_mu:
+  ID = Intrinsic::riscv_vpairo_mask;
+  PolicyAttrs = 1;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  IntrinsicTypes = {ResultType, Ops.back()->getType()};
+  break;
 case RISCVVector::BI__builtin_rvv_vredand_vs_tu:
   ID = Intrinsic::riscv_vredand;
   PolicyAttrs = 2;
@@ -23998,6 +24090,98 @@ IsMasked = true;
           this, E, ReturnValue, ResultType, ID, Ops, PolicyAttrs, IsMasked,
           SegInstSEW);
             break;
+case RISCVVector::BI__builtin_rvv_vunzipe_v_tu:
+  ID = Intrinsic::riscv_vunzipe;
+  PolicyAttrs = 2;
+  SegInstSEW = 0;
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vunzipe_v:
+  ID = Intrinsic::riscv_vunzipe;
+  PolicyAttrs = 3;
+  SegInstSEW = 0;
+  Ops.insert(Ops.begin(), llvm::PoisonValue::get(ResultType));
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vunzipe_v_tum:
+  ID = Intrinsic::riscv_vunzipe_mask;
+  PolicyAttrs = 2;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vunzipe_v_m:
+  ID = Intrinsic::riscv_vunzipe_mask;
+  PolicyAttrs = 3;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  Ops.insert(Ops.begin(), llvm::PoisonValue::get(ResultType));
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vunzipe_v_tumu:
+  ID = Intrinsic::riscv_vunzipe_mask;
+  PolicyAttrs = 0;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vunzipe_v_mu:
+  ID = Intrinsic::riscv_vunzipe_mask;
+  PolicyAttrs = 1;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vunzipo_v_tu:
+  ID = Intrinsic::riscv_vunzipo;
+  PolicyAttrs = 2;
+  SegInstSEW = 0;
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vunzipo_v:
+  ID = Intrinsic::riscv_vunzipo;
+  PolicyAttrs = 3;
+  SegInstSEW = 0;
+  Ops.insert(Ops.begin(), llvm::PoisonValue::get(ResultType));
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vunzipo_v_tum:
+  ID = Intrinsic::riscv_vunzipo_mask;
+  PolicyAttrs = 2;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vunzipo_v_m:
+  ID = Intrinsic::riscv_vunzipo_mask;
+  PolicyAttrs = 3;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  Ops.insert(Ops.begin(), llvm::PoisonValue::get(ResultType));
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vunzipo_v_tumu:
+  ID = Intrinsic::riscv_vunzipo_mask;
+  PolicyAttrs = 0;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vunzipo_v_mu:
+  ID = Intrinsic::riscv_vunzipo_mask;
+  PolicyAttrs = 1;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
 case RISCVVector::BI__builtin_rvv_vwabda_vv_tu:
   ID = Intrinsic::riscv_vwabda;
   PolicyAttrs = 2;
@@ -25278,6 +25462,52 @@ case RISCVVector::BI__builtin_rvv_vzext_vf2_mu:
 case RISCVVector::BI__builtin_rvv_vzext_vf4_mu:
 case RISCVVector::BI__builtin_rvv_vzext_vf8_mu:
   ID = Intrinsic::riscv_vzext_mask;
+  PolicyAttrs = 1;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vzip_vv_tu:
+  ID = Intrinsic::riscv_vzip;
+  PolicyAttrs = 2;
+  SegInstSEW = 0;
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vzip_vv:
+  ID = Intrinsic::riscv_vzip;
+  PolicyAttrs = 3;
+  SegInstSEW = 0;
+  Ops.insert(Ops.begin(), llvm::PoisonValue::get(ResultType));
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vzip_vv_tum:
+  ID = Intrinsic::riscv_vzip_mask;
+  PolicyAttrs = 2;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vzip_vv_m:
+  ID = Intrinsic::riscv_vzip_mask;
+  PolicyAttrs = 3;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  Ops.insert(Ops.begin(), llvm::PoisonValue::get(ResultType));
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vzip_vv_tumu:
+  ID = Intrinsic::riscv_vzip_mask;
+  PolicyAttrs = 0;
+  SegInstSEW = 0;
+  std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);
+  Ops.push_back(ConstantInt::get(Ops.back()->getType(), PolicyAttrs));
+  IntrinsicTypes = {ResultType, Ops[1]->getType(), Ops.back()->getType()};
+  break;
+case RISCVVector::BI__builtin_rvv_vzip_vv_mu:
+  ID = Intrinsic::riscv_vzip_mask;
   PolicyAttrs = 1;
   SegInstSEW = 0;
   std::rotate(Ops.begin(), Ops.begin() + 1, Ops.end() - 1);

@@ -200,7 +200,6 @@
     OS << " " << SA->getPriority();
     if (SA->getEnvironment())
       OS << " " << SA->getEnvironment()->getName();
-    OS << " " << SA->getOrigAnyAppleOSVersion();
   }
   void VisitBTFDeclTagAttr(const BTFDeclTagAttr *A) {
     const auto *SA = cast<BTFDeclTagAttr>(A); (void)SA;
@@ -447,6 +446,9 @@
     const auto *SA = cast<HLSLLoopHintAttr>(A); (void)SA;
     OS << " " << A->getSpelling();
     OS << " " << SA->getDirective();
+  }
+  void VisitHLSLMatrixLayoutAttr(const HLSLMatrixLayoutAttr *A) {
+    OS << " " << A->getSpelling();
   }
   void VisitHLSLNumThreadsAttr(const HLSLNumThreadsAttr *A) {
     const auto *SA = cast<HLSLNumThreadsAttr>(A); (void)SA;

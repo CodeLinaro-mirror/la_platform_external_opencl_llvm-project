@@ -761,6 +761,10 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<HLSLLoopHintAttr>(At);
       return A->clone(C);
     }
+    case attr::HLSLMatrixLayout: {
+      const auto *A = cast<HLSLMatrixLayoutAttr>(At);
+      return A->clone(C);
+    }
     case attr::HLSLNumThreads: {
       const auto *A = cast<HLSLNumThreadsAttr>(At);
       return A->clone(C);
@@ -2543,6 +2547,9 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
       return nullptr;
     }
     case attr::HLSLLoopHint: {
+      return nullptr;
+    }
+    case attr::HLSLMatrixLayout: {
       return nullptr;
     }
     case attr::HLSLNumThreads: {

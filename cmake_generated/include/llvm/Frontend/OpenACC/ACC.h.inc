@@ -4,6 +4,7 @@
 #include "llvm/ADT/ArrayRef.h"
 #include "llvm/ADT/BitmaskEnum.h"
 #include "llvm/ADT/Sequence.h"
+#include "llvm/ADT/STLExtras.h"
 #include "llvm/ADT/StringRef.h"
 #include "llvm/Frontend/Directive/Spelling.h"
 #include "llvm/Support/Compiler.h"
@@ -209,6 +210,158 @@ enum class DefaultValue {
 constexpr auto ACC_Default_present = DefaultValue::ACC_Default_present;
 constexpr auto ACC_Default_none = DefaultValue::ACC_Default_none;
 
+// Constexpr functions.
+
+constexpr Association getDirectiveAssociation(Directive Dir) {
+  switch (Dir) {
+  case ACCD_atomic:
+    return Association::Block;
+  case ACCD_cache:
+    return Association::None;
+  case ACCD_data:
+    return Association::Block;
+  case ACCD_declare:
+    return Association::None;
+  case ACCD_enter_data:
+    return Association::None;
+  case ACCD_exit_data:
+    return Association::None;
+  case ACCD_host_data:
+    return Association::Block;
+  case ACCD_init:
+    return Association::None;
+  case ACCD_kernels:
+    return Association::Block;
+  case ACCD_kernels_loop:
+    return Association::LoopNest;
+  case ACCD_loop:
+    return Association::LoopNest;
+  case ACCD_parallel:
+    return Association::Block;
+  case ACCD_parallel_loop:
+    return Association::LoopNest;
+  case ACCD_routine:
+    return Association::Declaration;
+  case ACCD_serial:
+    return Association::Block;
+  case ACCD_serial_loop:
+    return Association::LoopNest;
+  case ACCD_set:
+    return Association::None;
+  case ACCD_shutdown:
+    return Association::None;
+  case ACCD_unknown:
+    return Association::None;
+  case ACCD_update:
+    return Association::None;
+  case ACCD_wait:
+    return Association::None;
+  } // switch (Dir)
+  assert(llvm::to_underlying(Dir) >= llvm::to_underlying(Directive::First_) &&
+         llvm::to_underlying(Dir) <= llvm::to_underlying(Directive::Last_) &&
+         "Unexpected directive");
+}
+
+constexpr Category getDirectiveCategory(Directive Dir) {
+  switch (Dir) {
+  case ACCD_atomic:
+    return Category::Executable;
+  case ACCD_cache:
+    return Category::Executable;
+  case ACCD_data:
+    return Category::Executable;
+  case ACCD_declare:
+    return Category::Declarative;
+  case ACCD_enter_data:
+    return Category::Executable;
+  case ACCD_exit_data:
+    return Category::Executable;
+  case ACCD_host_data:
+    return Category::Executable;
+  case ACCD_init:
+    return Category::Executable;
+  case ACCD_kernels:
+    return Category::Executable;
+  case ACCD_kernels_loop:
+    return Category::Executable;
+  case ACCD_loop:
+    return Category::Executable;
+  case ACCD_parallel:
+    return Category::Executable;
+  case ACCD_parallel_loop:
+    return Category::Executable;
+  case ACCD_routine:
+    return Category::Declarative;
+  case ACCD_serial:
+    return Category::Executable;
+  case ACCD_serial_loop:
+    return Category::Executable;
+  case ACCD_set:
+    return Category::Executable;
+  case ACCD_shutdown:
+    return Category::Executable;
+  case ACCD_unknown:
+    return Category::Utility;
+  case ACCD_update:
+    return Category::Executable;
+  case ACCD_wait:
+    return Category::Executable;
+  } // switch (Dir)
+  assert(llvm::to_underlying(Dir) >= llvm::to_underlying(Directive::First_) &&
+         llvm::to_underlying(Dir) <= llvm::to_underlying(Directive::Last_) &&
+         "Unexpected directive");
+}
+
+constexpr SourceLanguage getDirectiveLanguages(Directive D) {
+  switch (D) {
+  case ACCD_atomic:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_cache:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_data:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_declare:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_enter_data:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_exit_data:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_host_data:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_init:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_kernels:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_kernels_loop:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_loop:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_parallel:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_parallel_loop:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_routine:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_serial:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_serial_loop:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_set:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_shutdown:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_unknown:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_update:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case ACCD_wait:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  } // switch(D)
+  assert(llvm::to_underlying(D) >= llvm::to_underlying(Directive::First_) &&
+         llvm::to_underlying(D) <= llvm::to_underlying(Directive::Last_) &&
+         "Unexpected directive");
+}
+
 // Enumeration helper functions
 LLVM_ABI std::pair<Directive, directive::VersionRange> getOpenACCDirectiveKindAndVersions(StringRef Str);
 inline Directive getOpenACCDirectiveKind(StringRef Str) {
@@ -229,9 +382,6 @@ LLVM_ABI StringRef getOpenACCClauseName(Clause C, unsigned Ver = 0);
 LLVM_ABI bool isAllowedClauseForDirective(Directive D, Clause C, unsigned Version);
 
 constexpr std::size_t getMaxLeafCount() { return 2; }
-LLVM_ABI Association getDirectiveAssociation(Directive D);
-LLVM_ABI Category getDirectiveCategory(Directive D);
-LLVM_ABI SourceLanguage getDirectiveLanguages(Directive D);
 LLVM_ABI DefaultValue getDefaultValue(StringRef Str);
 LLVM_ABI StringRef getOpenACCDefaultValueName(DefaultValue x);
 

@@ -4,6 +4,7 @@
 #include "llvm/ADT/ArrayRef.h"
 #include "llvm/ADT/BitmaskEnum.h"
 #include "llvm/ADT/Sequence.h"
+#include "llvm/ADT/STLExtras.h"
 #include "llvm/ADT/StringRef.h"
 #include "llvm/Frontend/Directive/Spelling.h"
 #include "llvm/Support/Compiler.h"
@@ -697,6 +698,782 @@ constexpr auto OMP_SCHEDULE_Runtime = ScheduleKind::OMP_SCHEDULE_Runtime;
 constexpr auto OMP_SCHEDULE_Distribute = ScheduleKind::OMP_SCHEDULE_Distribute;
 constexpr auto OMP_SCHEDULE_Default = ScheduleKind::OMP_SCHEDULE_Default;
 
+// Constexpr functions.
+
+constexpr Association getDirectiveAssociation(Directive Dir) {
+  switch (Dir) {
+  case OMPD_allocate:
+    return Association::None;
+  case OMPD_allocators:
+    return Association::Block;
+  case OMPD_assume:
+    return Association::Block;
+  case OMPD_assumes:
+    return Association::None;
+  case OMPD_atomic:
+    return Association::Block;
+  case OMPD_barrier:
+    return Association::None;
+  case OMPD_begin_assumes:
+    return Association::Delimited;
+  case OMPD_begin_declare_target:
+    return Association::Delimited;
+  case OMPD_begin_declare_variant:
+    return Association::Delimited;
+  case OMPD_cancel:
+    return Association::None;
+  case OMPD_cancellation_point:
+    return Association::None;
+  case OMPD_critical:
+    return Association::Block;
+  case OMPD_declare_induction:
+    return Association::None;
+  case OMPD_declare_mapper:
+    return Association::None;
+  case OMPD_declare_reduction:
+    return Association::None;
+  case OMPD_declare_simd:
+    return Association::Declaration;
+  case OMPD_declare_target:
+    return Association::None;
+  case OMPD_declare_variant:
+    return Association::Declaration;
+  case OMPD_depobj:
+    return Association::None;
+  case OMPD_distribute:
+    return Association::LoopNest;
+  case OMPD_distribute_parallel_do:
+    return Association::LoopNest;
+  case OMPD_distribute_parallel_do_simd:
+    return Association::LoopNest;
+  case OMPD_distribute_parallel_for:
+    return Association::LoopNest;
+  case OMPD_distribute_parallel_for_simd:
+    return Association::LoopNest;
+  case OMPD_distribute_simd:
+    return Association::LoopNest;
+  case OMPD_do:
+    return Association::LoopNest;
+  case OMPD_do_simd:
+    return Association::LoopNest;
+  case OMPD_end_assumes:
+    return Association::Delimited;
+  case OMPD_end_declare_target:
+    return Association::Delimited;
+  case OMPD_end_declare_variant:
+    return Association::Delimited;
+  case OMPD_end_do:
+    return Association::LoopNest;
+  case OMPD_end_do_simd:
+    return Association::LoopNest;
+  case OMPD_end_scope:
+    return Association::Block;
+  case OMPD_end_sections:
+    return Association::Block;
+  case OMPD_end_single:
+    return Association::Block;
+  case OMPD_end_workdistribute:
+    return Association::Block;
+  case OMPD_end_workshare:
+    return Association::Block;
+  case OMPD_error:
+    return Association::None;
+  case OMPD_flatten:
+    return Association::LoopNest;
+  case OMPD_flush:
+    return Association::None;
+  case OMPD_for:
+    return Association::LoopNest;
+  case OMPD_for_simd:
+    return Association::LoopNest;
+  case OMPD_fuse:
+    return Association::LoopSeq;
+  case OMPD_groupprivate:
+    return Association::None;
+  case OMPD_interchange:
+    return Association::LoopNest;
+  case OMPD_masked_taskloop:
+    return Association::LoopNest;
+  case OMPD_masked_taskloop_simd:
+    return Association::LoopNest;
+  case OMPD_master:
+    return Association::Block;
+  case OMPD_master_taskloop:
+    return Association::LoopNest;
+  case OMPD_master_taskloop_simd:
+    return Association::LoopNest;
+  case OMPD_metadirective:
+    return Association::None;
+  case OMPD_nothing:
+    return Association::None;
+  case OMPD_ordered:
+    return Association::None;
+  case OMPD_parallel:
+    return Association::Block;
+  case OMPD_parallel_do:
+    return Association::LoopNest;
+  case OMPD_parallel_do_simd:
+    return Association::LoopNest;
+  case OMPD_parallel_for:
+    return Association::LoopNest;
+  case OMPD_parallel_for_simd:
+    return Association::LoopNest;
+  case OMPD_parallel_masked:
+    return Association::Block;
+  case OMPD_parallel_masked_taskloop:
+    return Association::LoopNest;
+  case OMPD_parallel_masked_taskloop_simd:
+    return Association::LoopNest;
+  case OMPD_parallel_master:
+    return Association::Block;
+  case OMPD_parallel_master_taskloop:
+    return Association::LoopNest;
+  case OMPD_parallel_master_taskloop_simd:
+    return Association::LoopNest;
+  case OMPD_parallel_sections:
+    return Association::Block;
+  case OMPD_parallel_workshare:
+    return Association::Block;
+  case OMPD_requires:
+    return Association::None;
+  case OMPD_reverse:
+    return Association::LoopNest;
+  case OMPD_scan:
+    return Association::Separating;
+  case OMPD_scope:
+    return Association::Block;
+  case OMPD_section:
+    return Association::Separating;
+  case OMPD_sections:
+    return Association::Block;
+  case OMPD_simd:
+    return Association::LoopNest;
+  case OMPD_single:
+    return Association::Block;
+  case OMPD_split:
+    return Association::LoopNest;
+  case OMPD_stripe:
+    return Association::LoopNest;
+  case OMPD_target:
+    return Association::Block;
+  case OMPD_target_data:
+    return Association::Block;
+  case OMPD_target_enter_data:
+    return Association::None;
+  case OMPD_target_exit_data:
+    return Association::None;
+  case OMPD_target_parallel:
+    return Association::Block;
+  case OMPD_target_parallel_do:
+    return Association::LoopNest;
+  case OMPD_target_parallel_do_simd:
+    return Association::LoopNest;
+  case OMPD_target_parallel_for:
+    return Association::LoopNest;
+  case OMPD_target_parallel_for_simd:
+    return Association::LoopNest;
+  case OMPD_target_simd:
+    return Association::LoopNest;
+  case OMPD_target_teams:
+    return Association::Block;
+  case OMPD_target_teams_distribute:
+    return Association::LoopNest;
+  case OMPD_target_teams_distribute_parallel_do:
+    return Association::LoopNest;
+  case OMPD_target_teams_distribute_parallel_do_simd:
+    return Association::LoopNest;
+  case OMPD_target_teams_distribute_parallel_for:
+    return Association::LoopNest;
+  case OMPD_target_teams_distribute_parallel_for_simd:
+    return Association::LoopNest;
+  case OMPD_target_teams_distribute_simd:
+    return Association::LoopNest;
+  case OMPD_target_teams_workdistribute:
+    return Association::Block;
+  case OMPD_target_update:
+    return Association::None;
+  case OMPD_task:
+    return Association::Block;
+  case OMPD_taskgroup:
+    return Association::Block;
+  case OMPD_taskloop:
+    return Association::LoopNest;
+  case OMPD_taskloop_simd:
+    return Association::LoopNest;
+  case OMPD_taskwait:
+    return Association::None;
+  case OMPD_taskyield:
+    return Association::None;
+  case OMPD_taskgraph:
+    return Association::Block;
+  case OMPD_teams:
+    return Association::Block;
+  case OMPD_teams_distribute:
+    return Association::LoopNest;
+  case OMPD_teams_distribute_parallel_do:
+    return Association::LoopNest;
+  case OMPD_teams_distribute_parallel_do_simd:
+    return Association::LoopNest;
+  case OMPD_teams_distribute_parallel_for:
+    return Association::LoopNest;
+  case OMPD_teams_distribute_parallel_for_simd:
+    return Association::LoopNest;
+  case OMPD_teams_distribute_simd:
+    return Association::LoopNest;
+  case OMPD_teams_workdistribute:
+    return Association::Block;
+  case OMPD_threadprivate:
+    return Association::None;
+  case OMPD_tile:
+    return Association::LoopNest;
+  case OMPD_unknown:
+    return Association::None;
+  case OMPD_unroll:
+    return Association::LoopNest;
+  case OMPD_workdistribute:
+    return Association::Block;
+  case OMPD_workshare:
+    return Association::Block;
+  case OMPD_dispatch:
+    return Association::Block;
+  case OMPD_interop:
+    return Association::None;
+  case OMPD_loop:
+    return Association::LoopNest;
+  case OMPD_masked:
+    return Association::Block;
+  case OMPD_parallel_loop:
+    return Association::LoopNest;
+  case OMPD_target_loop:
+    return Association::LoopNest;
+  case OMPD_target_parallel_loop:
+    return Association::LoopNest;
+  case OMPD_target_teams_loop:
+    return Association::LoopNest;
+  case OMPD_teams_loop:
+    return Association::LoopNest;
+  } // switch (Dir)
+  assert(llvm::to_underlying(Dir) >= llvm::to_underlying(Directive::First_) &&
+         llvm::to_underlying(Dir) <= llvm::to_underlying(Directive::Last_) &&
+         "Unexpected directive");
+}
+
+constexpr Category getDirectiveCategory(Directive Dir) {
+  switch (Dir) {
+  case OMPD_allocate:
+    return Category::Declarative;
+  case OMPD_allocators:
+    return Category::Executable;
+  case OMPD_assume:
+    return Category::Informational;
+  case OMPD_assumes:
+    return Category::Informational;
+  case OMPD_atomic:
+    return Category::Executable;
+  case OMPD_barrier:
+    return Category::Executable;
+  case OMPD_begin_assumes:
+    return Category::Informational;
+  case OMPD_begin_declare_target:
+    return Category::Declarative;
+  case OMPD_begin_declare_variant:
+    return Category::Declarative;
+  case OMPD_cancel:
+    return Category::Executable;
+  case OMPD_cancellation_point:
+    return Category::Executable;
+  case OMPD_critical:
+    return Category::Executable;
+  case OMPD_declare_induction:
+    return Category::Declarative;
+  case OMPD_declare_mapper:
+    return Category::Declarative;
+  case OMPD_declare_reduction:
+    return Category::Declarative;
+  case OMPD_declare_simd:
+    return Category::Declarative;
+  case OMPD_declare_target:
+    return Category::Declarative;
+  case OMPD_declare_variant:
+    return Category::Declarative;
+  case OMPD_depobj:
+    return Category::Executable;
+  case OMPD_distribute:
+    return Category::Executable;
+  case OMPD_distribute_parallel_do:
+    return Category::Executable;
+  case OMPD_distribute_parallel_do_simd:
+    return Category::Executable;
+  case OMPD_distribute_parallel_for:
+    return Category::Executable;
+  case OMPD_distribute_parallel_for_simd:
+    return Category::Executable;
+  case OMPD_distribute_simd:
+    return Category::Executable;
+  case OMPD_do:
+    return Category::Executable;
+  case OMPD_do_simd:
+    return Category::Executable;
+  case OMPD_end_assumes:
+    return Category::Informational;
+  case OMPD_end_declare_target:
+    return Category::Declarative;
+  case OMPD_end_declare_variant:
+    return Category::Declarative;
+  case OMPD_end_do:
+    return Category::Executable;
+  case OMPD_end_do_simd:
+    return Category::Executable;
+  case OMPD_end_scope:
+    return Category::Executable;
+  case OMPD_end_sections:
+    return Category::Executable;
+  case OMPD_end_single:
+    return Category::Executable;
+  case OMPD_end_workdistribute:
+    return Category::Executable;
+  case OMPD_end_workshare:
+    return Category::Executable;
+  case OMPD_error:
+    return Category::Utility;
+  case OMPD_flatten:
+    return Category::Executable;
+  case OMPD_flush:
+    return Category::Executable;
+  case OMPD_for:
+    return Category::Executable;
+  case OMPD_for_simd:
+    return Category::Executable;
+  case OMPD_fuse:
+    return Category::Executable;
+  case OMPD_groupprivate:
+    return Category::Declarative;
+  case OMPD_interchange:
+    return Category::Executable;
+  case OMPD_masked_taskloop:
+    return Category::Executable;
+  case OMPD_masked_taskloop_simd:
+    return Category::Executable;
+  case OMPD_master:
+    return Category::Executable;
+  case OMPD_master_taskloop:
+    return Category::Executable;
+  case OMPD_master_taskloop_simd:
+    return Category::Executable;
+  case OMPD_metadirective:
+    return Category::Meta;
+  case OMPD_nothing:
+    return Category::Utility;
+  case OMPD_ordered:
+    return Category::Executable;
+  case OMPD_parallel:
+    return Category::Executable;
+  case OMPD_parallel_do:
+    return Category::Executable;
+  case OMPD_parallel_do_simd:
+    return Category::Executable;
+  case OMPD_parallel_for:
+    return Category::Executable;
+  case OMPD_parallel_for_simd:
+    return Category::Executable;
+  case OMPD_parallel_masked:
+    return Category::Executable;
+  case OMPD_parallel_masked_taskloop:
+    return Category::Executable;
+  case OMPD_parallel_masked_taskloop_simd:
+    return Category::Executable;
+  case OMPD_parallel_master:
+    return Category::Executable;
+  case OMPD_parallel_master_taskloop:
+    return Category::Executable;
+  case OMPD_parallel_master_taskloop_simd:
+    return Category::Executable;
+  case OMPD_parallel_sections:
+    return Category::Executable;
+  case OMPD_parallel_workshare:
+    return Category::Executable;
+  case OMPD_requires:
+    return Category::Informational;
+  case OMPD_reverse:
+    return Category::Executable;
+  case OMPD_scan:
+    return Category::Subsidiary;
+  case OMPD_scope:
+    return Category::Executable;
+  case OMPD_section:
+    return Category::Subsidiary;
+  case OMPD_sections:
+    return Category::Executable;
+  case OMPD_simd:
+    return Category::Executable;
+  case OMPD_single:
+    return Category::Executable;
+  case OMPD_split:
+    return Category::Executable;
+  case OMPD_stripe:
+    return Category::Executable;
+  case OMPD_target:
+    return Category::Executable;
+  case OMPD_target_data:
+    return Category::Executable;
+  case OMPD_target_enter_data:
+    return Category::Executable;
+  case OMPD_target_exit_data:
+    return Category::Executable;
+  case OMPD_target_parallel:
+    return Category::Executable;
+  case OMPD_target_parallel_do:
+    return Category::Executable;
+  case OMPD_target_parallel_do_simd:
+    return Category::Executable;
+  case OMPD_target_parallel_for:
+    return Category::Executable;
+  case OMPD_target_parallel_for_simd:
+    return Category::Executable;
+  case OMPD_target_simd:
+    return Category::Executable;
+  case OMPD_target_teams:
+    return Category::Executable;
+  case OMPD_target_teams_distribute:
+    return Category::Executable;
+  case OMPD_target_teams_distribute_parallel_do:
+    return Category::Executable;
+  case OMPD_target_teams_distribute_parallel_do_simd:
+    return Category::Executable;
+  case OMPD_target_teams_distribute_parallel_for:
+    return Category::Executable;
+  case OMPD_target_teams_distribute_parallel_for_simd:
+    return Category::Executable;
+  case OMPD_target_teams_distribute_simd:
+    return Category::Executable;
+  case OMPD_target_teams_workdistribute:
+    return Category::Executable;
+  case OMPD_target_update:
+    return Category::Executable;
+  case OMPD_task:
+    return Category::Executable;
+  case OMPD_taskgroup:
+    return Category::Executable;
+  case OMPD_taskloop:
+    return Category::Executable;
+  case OMPD_taskloop_simd:
+    return Category::Executable;
+  case OMPD_taskwait:
+    return Category::Executable;
+  case OMPD_taskyield:
+    return Category::Executable;
+  case OMPD_taskgraph:
+    return Category::Executable;
+  case OMPD_teams:
+    return Category::Executable;
+  case OMPD_teams_distribute:
+    return Category::Executable;
+  case OMPD_teams_distribute_parallel_do:
+    return Category::Executable;
+  case OMPD_teams_distribute_parallel_do_simd:
+    return Category::Executable;
+  case OMPD_teams_distribute_parallel_for:
+    return Category::Executable;
+  case OMPD_teams_distribute_parallel_for_simd:
+    return Category::Executable;
+  case OMPD_teams_distribute_simd:
+    return Category::Executable;
+  case OMPD_teams_workdistribute:
+    return Category::Executable;
+  case OMPD_threadprivate:
+    return Category::Declarative;
+  case OMPD_tile:
+    return Category::Executable;
+  case OMPD_unknown:
+    return Category::Utility;
+  case OMPD_unroll:
+    return Category::Executable;
+  case OMPD_workdistribute:
+    return Category::Executable;
+  case OMPD_workshare:
+    return Category::Executable;
+  case OMPD_dispatch:
+    return Category::Executable;
+  case OMPD_interop:
+    return Category::Executable;
+  case OMPD_loop:
+    return Category::Executable;
+  case OMPD_masked:
+    return Category::Executable;
+  case OMPD_parallel_loop:
+    return Category::Executable;
+  case OMPD_target_loop:
+    return Category::Executable;
+  case OMPD_target_parallel_loop:
+    return Category::Executable;
+  case OMPD_target_teams_loop:
+    return Category::Executable;
+  case OMPD_teams_loop:
+    return Category::Executable;
+  } // switch (Dir)
+  assert(llvm::to_underlying(Dir) >= llvm::to_underlying(Directive::First_) &&
+         llvm::to_underlying(Dir) <= llvm::to_underlying(Directive::Last_) &&
+         "Unexpected directive");
+}
+
+constexpr SourceLanguage getDirectiveLanguages(Directive D) {
+  switch (D) {
+  case OMPD_allocate:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_allocators:
+    return SourceLanguage::Fortran;
+  case OMPD_assume:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_assumes:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_atomic:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_barrier:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_begin_assumes:
+    return SourceLanguage::C;
+  case OMPD_begin_declare_target:
+    return SourceLanguage::C;
+  case OMPD_begin_declare_variant:
+    return SourceLanguage::C;
+  case OMPD_cancel:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_cancellation_point:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_critical:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_declare_induction:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_declare_mapper:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_declare_reduction:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_declare_simd:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_declare_target:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_declare_variant:
+    return SourceLanguage::C;
+  case OMPD_depobj:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_distribute:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_distribute_parallel_do:
+    return SourceLanguage::Fortran;
+  case OMPD_distribute_parallel_do_simd:
+    return SourceLanguage::Fortran;
+  case OMPD_distribute_parallel_for:
+    return SourceLanguage::C;
+  case OMPD_distribute_parallel_for_simd:
+    return SourceLanguage::C;
+  case OMPD_distribute_simd:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_do:
+    return SourceLanguage::Fortran;
+  case OMPD_do_simd:
+    return SourceLanguage::Fortran;
+  case OMPD_end_assumes:
+    return SourceLanguage::C;
+  case OMPD_end_declare_target:
+    return SourceLanguage::C;
+  case OMPD_end_declare_variant:
+    return SourceLanguage::C;
+  case OMPD_end_do:
+    return SourceLanguage::Fortran;
+  case OMPD_end_do_simd:
+    return SourceLanguage::Fortran;
+  case OMPD_end_scope:
+    return SourceLanguage::Fortran;
+  case OMPD_end_sections:
+    return SourceLanguage::Fortran;
+  case OMPD_end_single:
+    return SourceLanguage::Fortran;
+  case OMPD_end_workdistribute:
+    return SourceLanguage::Fortran;
+  case OMPD_end_workshare:
+    return SourceLanguage::Fortran;
+  case OMPD_error:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_flatten:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_flush:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_for:
+    return SourceLanguage::C;
+  case OMPD_for_simd:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_fuse:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_groupprivate:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_interchange:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_masked_taskloop:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_masked_taskloop_simd:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_master:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_master_taskloop:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_master_taskloop_simd:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_metadirective:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_nothing:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_ordered:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_parallel:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_parallel_do:
+    return SourceLanguage::Fortran;
+  case OMPD_parallel_do_simd:
+    return SourceLanguage::Fortran;
+  case OMPD_parallel_for:
+    return SourceLanguage::C;
+  case OMPD_parallel_for_simd:
+    return SourceLanguage::C;
+  case OMPD_parallel_masked:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_parallel_masked_taskloop:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_parallel_masked_taskloop_simd:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_parallel_master:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_parallel_master_taskloop:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_parallel_master_taskloop_simd:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_parallel_sections:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_parallel_workshare:
+    return SourceLanguage::Fortran;
+  case OMPD_requires:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_reverse:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_scan:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_scope:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_section:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_sections:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_simd:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_single:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_split:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_stripe:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_target:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_target_data:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_target_enter_data:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_target_exit_data:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_target_parallel:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_target_parallel_do:
+    return SourceLanguage::Fortran;
+  case OMPD_target_parallel_do_simd:
+    return SourceLanguage::Fortran;
+  case OMPD_target_parallel_for:
+    return SourceLanguage::C;
+  case OMPD_target_parallel_for_simd:
+    return SourceLanguage::C;
+  case OMPD_target_simd:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_target_teams:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_target_teams_distribute:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_target_teams_distribute_parallel_do:
+    return SourceLanguage::Fortran;
+  case OMPD_target_teams_distribute_parallel_do_simd:
+    return SourceLanguage::Fortran;
+  case OMPD_target_teams_distribute_parallel_for:
+    return SourceLanguage::C;
+  case OMPD_target_teams_distribute_parallel_for_simd:
+    return SourceLanguage::C;
+  case OMPD_target_teams_distribute_simd:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_target_teams_workdistribute:
+    return SourceLanguage::Fortran;
+  case OMPD_target_update:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_task:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_taskgroup:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_taskloop:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_taskloop_simd:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_taskwait:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_taskyield:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_taskgraph:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_teams:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_teams_distribute:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_teams_distribute_parallel_do:
+    return SourceLanguage::Fortran;
+  case OMPD_teams_distribute_parallel_do_simd:
+    return SourceLanguage::Fortran;
+  case OMPD_teams_distribute_parallel_for:
+    return SourceLanguage::C;
+  case OMPD_teams_distribute_parallel_for_simd:
+    return SourceLanguage::C;
+  case OMPD_teams_distribute_simd:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_teams_workdistribute:
+    return SourceLanguage::Fortran;
+  case OMPD_threadprivate:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_tile:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_unknown:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_unroll:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_workdistribute:
+    return SourceLanguage::Fortran;
+  case OMPD_workshare:
+    return SourceLanguage::Fortran;
+  case OMPD_dispatch:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_interop:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_loop:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_masked:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_parallel_loop:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_target_loop:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_target_parallel_loop:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_target_teams_loop:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  case OMPD_teams_loop:
+    return SourceLanguage::C | SourceLanguage::Fortran;
+  } // switch(D)
+  assert(llvm::to_underlying(D) >= llvm::to_underlying(Directive::First_) &&
+         llvm::to_underlying(D) <= llvm::to_underlying(Directive::Last_) &&
+         "Unexpected directive");
+}
+
 // Enumeration helper functions
 LLVM_ABI std::pair<Directive, directive::VersionRange> getOpenMPDirectiveKindAndVersions(StringRef Str);
 inline Directive getOpenMPDirectiveKind(StringRef Str) {
@@ -717,9 +1494,6 @@ LLVM_ABI StringRef getOpenMPClauseName(Clause C, unsigned Ver = 0);
 LLVM_ABI bool isAllowedClauseForDirective(Directive D, Clause C, unsigned Version);
 
 constexpr std::size_t getMaxLeafCount() { return 6; }
-LLVM_ABI Association getDirectiveAssociation(Directive D);
-LLVM_ABI Category getDirectiveCategory(Directive D);
-LLVM_ABI SourceLanguage getDirectiveLanguages(Directive D);
 LLVM_ABI BindKind getBindKind(StringRef Str);
 LLVM_ABI StringRef getOpenMPBindKindName(BindKind x);
 LLVM_ABI CancellationConstructType getCancellationConstructType(StringRef Str);

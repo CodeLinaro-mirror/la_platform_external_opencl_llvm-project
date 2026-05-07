@@ -666,6 +666,12 @@ FRIEND(Friend, Decl)
 FILESCOPEASM(FileScopeAsm, Decl)
 #undef FILESCOPEASM
 
+#ifndef EXPLICITINSTANTIATION
+#  define EXPLICITINSTANTIATION(Type, Base) DECL(Type, Base)
+#endif
+EXPLICITINSTANTIATION(ExplicitInstantiation, Decl)
+#undef EXPLICITINSTANTIATION
+
 #ifndef EMPTY
 #  define EMPTY(Type, Base) DECL(Type, Base)
 #endif

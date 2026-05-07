@@ -79,6 +79,11 @@
     Visit(SA->getAlignment());
     Visit(SA->getOffset());
   }
+  void VisitAvailabilityAttr(const AvailabilityAttr *A) {
+    const auto *SA = cast<AvailabilityAttr>(A); (void)SA;
+    if (auto *W = SA->getInferredAttr())
+      Visit(W);
+  }
   void VisitCUDAClusterDimsAttr(const CUDAClusterDimsAttr *A) {
     const auto *SA = cast<CUDAClusterDimsAttr>(A); (void)SA;
     Visit(SA->getX());

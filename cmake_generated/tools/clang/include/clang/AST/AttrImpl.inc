@@ -6771,22 +6771,22 @@ const char *AtomicAttr::getSpelling() const {
 
 // AvailabilityAttr implementation
 
-AvailabilityAttr *AvailabilityAttr::CreateImplicit(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, VersionTuple OrigAnyAppleOSVersion, const AttributeCommonInfo &CommonInfo) {
-  auto *A = new (Ctx) AvailabilityAttr(Ctx, CommonInfo, Platform, Introduced, Deprecated, Obsoleted, Unavailable, Message, Strict, Replacement, Priority, Environment, OrigAnyAppleOSVersion);
+AvailabilityAttr *AvailabilityAttr::CreateImplicit(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, Attr * InferredAttr, const AttributeCommonInfo &CommonInfo) {
+  auto *A = new (Ctx) AvailabilityAttr(Ctx, CommonInfo, Platform, Introduced, Deprecated, Obsoleted, Unavailable, Message, Strict, Replacement, Priority, Environment, InferredAttr);
   A->setImplicit(true);
   if (!A->isAttributeSpellingListCalculated() && !A->getAttrName())
     A->setAttributeSpellingListIndex(0);
   return A;
 }
 
-AvailabilityAttr *AvailabilityAttr::Create(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, VersionTuple OrigAnyAppleOSVersion, const AttributeCommonInfo &CommonInfo) {
-  auto *A = new (Ctx) AvailabilityAttr(Ctx, CommonInfo, Platform, Introduced, Deprecated, Obsoleted, Unavailable, Message, Strict, Replacement, Priority, Environment, OrigAnyAppleOSVersion);
+AvailabilityAttr *AvailabilityAttr::Create(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, Attr * InferredAttr, const AttributeCommonInfo &CommonInfo) {
+  auto *A = new (Ctx) AvailabilityAttr(Ctx, CommonInfo, Platform, Introduced, Deprecated, Obsoleted, Unavailable, Message, Strict, Replacement, Priority, Environment, InferredAttr);
   if (!A->isAttributeSpellingListCalculated() && !A->getAttrName())
     A->setAttributeSpellingListIndex(0);
   return A;
 }
 
-AvailabilityAttr *AvailabilityAttr::CreateImplicit(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, VersionTuple OrigAnyAppleOSVersion, SourceRange Range, Spelling S) {
+AvailabilityAttr *AvailabilityAttr::CreateImplicit(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, Attr * InferredAttr, SourceRange Range, Spelling S) {
   AttributeCommonInfo I(Range, NoSemaHandlerAttribute, [&]() {
     switch (S) {
     case GNU_availability:
@@ -6800,10 +6800,10 @@ AvailabilityAttr *AvailabilityAttr::CreateImplicit(ASTContext &Ctx, const Identi
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_GNU, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
     }
   }());
-  return CreateImplicit(Ctx, Platform, Introduced, Deprecated, Obsoleted, Unavailable, Message, Strict, Replacement, Priority, Environment, OrigAnyAppleOSVersion, I);
+  return CreateImplicit(Ctx, Platform, Introduced, Deprecated, Obsoleted, Unavailable, Message, Strict, Replacement, Priority, Environment, InferredAttr, I);
 }
 
-AvailabilityAttr *AvailabilityAttr::Create(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, VersionTuple OrigAnyAppleOSVersion, SourceRange Range, Spelling S) {
+AvailabilityAttr *AvailabilityAttr::Create(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, Attr * InferredAttr, SourceRange Range, Spelling S) {
   AttributeCommonInfo I(Range, NoSemaHandlerAttribute, [&]() {
     switch (S) {
     case GNU_availability:
@@ -6817,56 +6817,7 @@ AvailabilityAttr *AvailabilityAttr::Create(ASTContext &Ctx, const IdentifierInfo
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_GNU, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
     }
   }());
-  return Create(Ctx, Platform, Introduced, Deprecated, Obsoleted, Unavailable, Message, Strict, Replacement, Priority, Environment, OrigAnyAppleOSVersion, I);
-}
-
-AvailabilityAttr *AvailabilityAttr::CreateImplicit(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, const AttributeCommonInfo &CommonInfo) {
-  auto *A = new (Ctx) AvailabilityAttr(Ctx, CommonInfo, Platform, Introduced, Deprecated, Obsoleted, Unavailable, Message, Strict, Replacement, Priority, Environment);
-  A->setImplicit(true);
-  if (!A->isAttributeSpellingListCalculated() && !A->getAttrName())
-    A->setAttributeSpellingListIndex(0);
-  return A;
-}
-
-AvailabilityAttr *AvailabilityAttr::Create(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, const AttributeCommonInfo &CommonInfo) {
-  auto *A = new (Ctx) AvailabilityAttr(Ctx, CommonInfo, Platform, Introduced, Deprecated, Obsoleted, Unavailable, Message, Strict, Replacement, Priority, Environment);
-  if (!A->isAttributeSpellingListCalculated() && !A->getAttrName())
-    A->setAttributeSpellingListIndex(0);
-  return A;
-}
-
-AvailabilityAttr *AvailabilityAttr::CreateImplicit(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, SourceRange Range, Spelling S) {
-  AttributeCommonInfo I(Range, NoSemaHandlerAttribute, [&]() {
-    switch (S) {
-    case GNU_availability:
-      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_GNU, GNU_availability, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
-    case CXX11_clang_availability:
-      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_CXX11, CXX11_clang_availability, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
-    case C23_clang_availability:
-      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_C23, C23_clang_availability, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
-    default:
-      llvm_unreachable("Unknown attribute spelling!");
-      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_GNU, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
-    }
-  }());
-  return CreateImplicit(Ctx, Platform, Introduced, Deprecated, Obsoleted, Unavailable, Message, Strict, Replacement, Priority, Environment, I);
-}
-
-AvailabilityAttr *AvailabilityAttr::Create(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, SourceRange Range, Spelling S) {
-  AttributeCommonInfo I(Range, NoSemaHandlerAttribute, [&]() {
-    switch (S) {
-    case GNU_availability:
-      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_GNU, GNU_availability, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
-    case CXX11_clang_availability:
-      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_CXX11, CXX11_clang_availability, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
-    case C23_clang_availability:
-      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_C23, C23_clang_availability, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
-    default:
-      llvm_unreachable("Unknown attribute spelling!");
-      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_GNU, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
-    }
-  }());
-  return Create(Ctx, Platform, Introduced, Deprecated, Obsoleted, Unavailable, Message, Strict, Replacement, Priority, Environment, I);
+  return Create(Ctx, Platform, Introduced, Deprecated, Obsoleted, Unavailable, Message, Strict, Replacement, Priority, Environment, InferredAttr, I);
 }
 
 AvailabilityAttr::AvailabilityAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
@@ -6880,7 +6831,7 @@ AvailabilityAttr::AvailabilityAttr(ASTContext &Ctx, const AttributeCommonInfo &C
               , llvm::StringRef Replacement
               , int Priority
               , const IdentifierInfo * Environment
-              , VersionTuple OrigAnyAppleOSVersion
+              , Attr * InferredAttr
              )
   : InheritableAttr(Ctx, CommonInfo, attr::Availability, /*IsLateParsed=*/false, true)
               , platform(Platform)
@@ -6893,7 +6844,7 @@ AvailabilityAttr::AvailabilityAttr(ASTContext &Ctx, const AttributeCommonInfo &C
               , replacementLength(Replacement.size()),replacement(new (Ctx, 1) char[replacementLength])
               , priority(Priority)
               , environment(Environment)
-              , origAnyAppleOSVersion(OrigAnyAppleOSVersion)
+              , inferredAttr(InferredAttr)
   {
     if (!Message.empty())
       std::memcpy(message, Message.data(), messageLength);
@@ -6924,7 +6875,7 @@ AvailabilityAttr::AvailabilityAttr(ASTContext &Ctx, const AttributeCommonInfo &C
               , replacementLength(Replacement.size()),replacement(new (Ctx, 1) char[replacementLength])
               , priority(Priority)
               , environment(Environment)
-              , origAnyAppleOSVersion()
+              , inferredAttr()
   {
     if (!Message.empty())
       std::memcpy(message, Message.data(), messageLength);
@@ -6975,13 +6926,13 @@ bool AvailabilityAttr::isEquivalent(const AvailabilityAttr &Other, StructuralEqu
     return false;
   if (!equalAttrArgs(getEnvironment(), Other.getEnvironment(), Context))
     return false;
-  if (!equalAttrArgs(getOrigAnyAppleOSVersion(), Other.getOrigAnyAppleOSVersion(), Context))
+  if (!equalAttrArgs(getInferredAttr(), Other.getInferredAttr(), Context))
     return false;
   return true;
 }
 
 AvailabilityAttr *AvailabilityAttr::clone(ASTContext &C) const {
-  auto *A = new (C) AvailabilityAttr(C, *this, platform, getIntroduced(), getDeprecated(), getObsoleted(), unavailable, getMessage(), strict, getReplacement(), priority, environment, getOrigAnyAppleOSVersion());
+  auto *A = new (C) AvailabilityAttr(C, *this, platform, getIntroduced(), getDeprecated(), getObsoleted(), unavailable, getMessage(), strict, getReplacement(), priority, environment, inferredAttr);
   A->Inherited = Inherited;
   A->IsPackExpansion = IsPackExpansion;
   A->setImplicit(Implicit);
@@ -7009,6 +6960,8 @@ void AvailabilityAttr::printPretty(raw_ostream &OS, const PrintingPolicy &Policy
   }
   case 1 : {
     OS << "[[clang::availability";
+    if (!getInferredAttr())
+      ++TrailingOmittedArgs;
     DelimitAttributeArgument(OS, IsFirstArgument);
     OS << "" << (getPlatform() ? getPlatform()->getName() : "") << "";
     DelimitAttributeArgument(OS, IsFirstArgument);
@@ -7029,6 +6982,10 @@ void AvailabilityAttr::printPretty(raw_ostream &OS, const PrintingPolicy &Policy
     OS << "" << getPriority() << "";
     DelimitAttributeArgument(OS, IsFirstArgument);
     OS << "" << (getEnvironment() ? getEnvironment()->getName() : "") << "";
+    if (!(!getInferredAttr())) {
+    DelimitAttributeArgument(OS, IsFirstArgument);
+    OS << "";
+    }
     if (!IsFirstArgument)
       OS << ")";
     OS << "]]";
@@ -7036,6 +6993,8 @@ void AvailabilityAttr::printPretty(raw_ostream &OS, const PrintingPolicy &Policy
   }
   case 2 : {
     OS << "[[clang::availability";
+    if (!getInferredAttr())
+      ++TrailingOmittedArgs;
     DelimitAttributeArgument(OS, IsFirstArgument);
     OS << "" << (getPlatform() ? getPlatform()->getName() : "") << "";
     DelimitAttributeArgument(OS, IsFirstArgument);
@@ -7056,6 +7015,10 @@ void AvailabilityAttr::printPretty(raw_ostream &OS, const PrintingPolicy &Policy
     OS << "" << getPriority() << "";
     DelimitAttributeArgument(OS, IsFirstArgument);
     OS << "" << (getEnvironment() ? getEnvironment()->getName() : "") << "";
+    if (!(!getInferredAttr())) {
+    DelimitAttributeArgument(OS, IsFirstArgument);
+    OS << "";
+    }
     if (!IsFirstArgument)
       OS << ")";
     OS << "]]";
@@ -19908,6 +19871,111 @@ const char *HLSLLoopHintAttr::getSpelling() const {
     return "unroll";
   case 1:
     return "loop";
+  }
+}
+
+
+// HLSLMatrixLayoutAttr implementation
+
+HLSLMatrixLayoutAttr *HLSLMatrixLayoutAttr::CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo) {
+  auto *A = new (Ctx) HLSLMatrixLayoutAttr(Ctx, CommonInfo);
+  A->setImplicit(true);
+  if (!A->isAttributeSpellingListCalculated() && !A->getAttrName())
+    A->setAttributeSpellingListIndex(0);
+  return A;
+}
+
+HLSLMatrixLayoutAttr *HLSLMatrixLayoutAttr::Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo) {
+  auto *A = new (Ctx) HLSLMatrixLayoutAttr(Ctx, CommonInfo);
+  return A;
+}
+
+HLSLMatrixLayoutAttr *HLSLMatrixLayoutAttr::CreateImplicit(ASTContext &Ctx, SourceRange Range, Spelling S) {
+  AttributeCommonInfo I(Range, NoSemaHandlerAttribute, [&]() {
+    switch (S) {
+    case Keyword_row_major:
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_Keyword, Keyword_row_major, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    case Keyword_column_major:
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_Keyword, Keyword_column_major, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    default:
+      llvm_unreachable("Unknown attribute spelling!");
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_Keyword, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    }
+  }());
+  return CreateImplicit(Ctx, I);
+}
+
+HLSLMatrixLayoutAttr *HLSLMatrixLayoutAttr::Create(ASTContext &Ctx, SourceRange Range, Spelling S) {
+  AttributeCommonInfo I(Range, NoSemaHandlerAttribute, [&]() {
+    switch (S) {
+    case Keyword_row_major:
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_Keyword, Keyword_row_major, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    case Keyword_column_major:
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_Keyword, Keyword_column_major, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    default:
+      llvm_unreachable("Unknown attribute spelling!");
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_Keyword, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    }
+  }());
+  return Create(Ctx, I);
+}
+
+HLSLMatrixLayoutAttr::HLSLMatrixLayoutAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             )
+  : InheritableAttr(Ctx, CommonInfo, attr::HLSLMatrixLayout, /*IsLateParsed=*/false, false)
+  {
+}
+
+HLSLMatrixLayoutAttr::Spelling HLSLMatrixLayoutAttr::getSemanticSpelling() const {
+  switch (getAttributeSpellingListIndex()) {
+    default: llvm_unreachable("Unknown spelling list index");
+    case 0: return Keyword_row_major;
+    case 1: return Keyword_column_major;
+  }
+}
+bool HLSLMatrixLayoutAttr::isEquivalent(const HLSLMatrixLayoutAttr &Other, StructuralEquivalenceContext &Context) const {
+  if (getSpelling() != Other.getSpelling()) return false;
+
+  return true;
+}
+
+HLSLMatrixLayoutAttr *HLSLMatrixLayoutAttr::clone(ASTContext &C) const {
+  auto *A = new (C) HLSLMatrixLayoutAttr(C, *this);
+  A->Inherited = Inherited;
+  A->IsPackExpansion = IsPackExpansion;
+  A->setImplicit(Implicit);
+  return A;
+}
+
+void HLSLMatrixLayoutAttr::printPretty(raw_ostream &OS, const PrintingPolicy &Policy) const {
+  bool IsFirstArgument = true; (void)IsFirstArgument;
+  unsigned TrailingOmittedArgs = 0; (void)TrailingOmittedArgs;
+  switch (getAttributeSpellingListIndex()) {
+  default:
+    llvm_unreachable("Unknown attribute spelling!");
+    break;
+  case 0 : {
+    OS << "row_major";
+    OS << "";
+    break;
+  }
+  case 1 : {
+    OS << "column_major";
+    OS << "";
+    break;
+  }
+}
+}
+
+const char *HLSLMatrixLayoutAttr::getSpelling() const {
+  switch (getAttributeSpellingListIndex()) {
+  default:
+    llvm_unreachable("Unknown attribute spelling!");
+    return "(No spelling)";
+  case 0:
+    return "row_major";
+  case 1:
+    return "column_major";
   }
 }
 
@@ -54284,6 +54352,8 @@ const char *Attr::getSpelling() const {
     return cast<HLSLIsCounterAttr>(this)->getSpelling();
   case attr::HLSLLoopHint:
     return cast<HLSLLoopHintAttr>(this)->getSpelling();
+  case attr::HLSLMatrixLayout:
+    return cast<HLSLMatrixLayoutAttr>(this)->getSpelling();
   case attr::HLSLNumThreads:
     return cast<HLSLNumThreadsAttr>(this)->getSpelling();
   case attr::HLSLPackOffset:
@@ -55216,6 +55286,8 @@ Attr *Attr::clone(ASTContext &C) const {
     return cast<HLSLIsCounterAttr>(this)->clone(C);
   case attr::HLSLLoopHint:
     return cast<HLSLLoopHintAttr>(this)->clone(C);
+  case attr::HLSLMatrixLayout:
+    return cast<HLSLMatrixLayoutAttr>(this)->clone(C);
   case attr::HLSLNumThreads:
     return cast<HLSLNumThreadsAttr>(this)->clone(C);
   case attr::HLSLPackOffset:
@@ -56148,6 +56220,8 @@ void Attr::printPretty(raw_ostream &OS, const PrintingPolicy &Policy) const {
     return cast<HLSLIsCounterAttr>(this)->printPretty(OS, Policy);
   case attr::HLSLLoopHint:
     return cast<HLSLLoopHintAttr>(this)->printPretty(OS, Policy);
+  case attr::HLSLMatrixLayout:
+    return cast<HLSLMatrixLayoutAttr>(this)->printPretty(OS, Policy);
   case attr::HLSLNumThreads:
     return cast<HLSLNumThreadsAttr>(this)->printPretty(OS, Policy);
   case attr::HLSLPackOffset:
@@ -57082,6 +57156,8 @@ if (getKind() != Other.getKind()) return false;
     return cast<HLSLIsCounterAttr>(this)->isEquivalent(cast<HLSLIsCounterAttr>(Other), Context);
   case attr::HLSLLoopHint:
     return cast<HLSLLoopHintAttr>(this)->isEquivalent(cast<HLSLLoopHintAttr>(Other), Context);
+  case attr::HLSLMatrixLayout:
+    return cast<HLSLMatrixLayoutAttr>(this)->isEquivalent(cast<HLSLMatrixLayoutAttr>(Other), Context);
   case attr::HLSLNumThreads:
     return cast<HLSLNumThreadsAttr>(this)->isEquivalent(cast<HLSLNumThreadsAttr>(Other), Context);
   case attr::HLSLPackOffset:

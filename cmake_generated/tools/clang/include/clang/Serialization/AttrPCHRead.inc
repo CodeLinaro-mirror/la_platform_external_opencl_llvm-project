@@ -680,8 +680,7 @@
     std::string replacement= Record.readString();
     int priority = Record.readInt();
     const IdentifierInfo * environment = Record.readIdentifier();
-    VersionTuple origAnyAppleOSVersion= Record.readVersionTuple();
-    New = new (Context) AvailabilityAttr(Context, Info, platform, introduced, deprecated, obsoleted, unavailable, message, strict, replacement, priority, environment, origAnyAppleOSVersion);
+    Attr *inferredAttr = Record.readAttr();    New = new (Context) AvailabilityAttr(Context, Info, platform, introduced, deprecated, obsoleted, unavailable, message, strict, replacement, priority, environment, inferredAttr);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -1850,6 +1849,16 @@
     bool isPackExpansion = Record.readInt();
     unsigned directive = Record.readInt();
     New = new (Context) HLSLLoopHintAttr(Context, Info, directive);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::HLSLMatrixLayout: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) HLSLMatrixLayoutAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
     break;

@@ -2146,8 +2146,7 @@ int priority;
 
 const IdentifierInfo * environment;
 
-VersionTuple origAnyAppleOSVersion;
-
+Attr * inferredAttr;
 
 public:
   enum Spelling {
@@ -2159,14 +2158,10 @@ public:
   };
 
   // Factory methods
-  static AvailabilityAttr *CreateImplicit(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, VersionTuple OrigAnyAppleOSVersion, const AttributeCommonInfo &CommonInfo);
-  static AvailabilityAttr *Create(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, VersionTuple OrigAnyAppleOSVersion, const AttributeCommonInfo &CommonInfo);
-  static AvailabilityAttr *CreateImplicit(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, VersionTuple OrigAnyAppleOSVersion, SourceRange Range = {}, Spelling S = GNU_availability);
-  static AvailabilityAttr *Create(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, VersionTuple OrigAnyAppleOSVersion, SourceRange Range = {}, Spelling S = GNU_availability);
-  static AvailabilityAttr *CreateImplicit(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, const AttributeCommonInfo &CommonInfo);
-  static AvailabilityAttr *Create(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, const AttributeCommonInfo &CommonInfo);
-  static AvailabilityAttr *CreateImplicit(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, SourceRange Range = {}, Spelling S = GNU_availability);
-  static AvailabilityAttr *Create(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, SourceRange Range = {}, Spelling S = GNU_availability);
+  static AvailabilityAttr *CreateImplicit(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, Attr * InferredAttr, const AttributeCommonInfo &CommonInfo);
+  static AvailabilityAttr *Create(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, Attr * InferredAttr, const AttributeCommonInfo &CommonInfo);
+  static AvailabilityAttr *CreateImplicit(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, Attr * InferredAttr, SourceRange Range = {}, Spelling S = GNU_availability);
+  static AvailabilityAttr *Create(ASTContext &Ctx, const IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const IdentifierInfo * Environment, Attr * InferredAttr, SourceRange Range = {}, Spelling S = GNU_availability);
 
   // Constructors
   AvailabilityAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
@@ -2180,7 +2175,7 @@ public:
               , llvm::StringRef Replacement
               , int Priority
               , const IdentifierInfo * Environment
-              , VersionTuple OrigAnyAppleOSVersion
+              , Attr * InferredAttr
              );
   AvailabilityAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
               , const IdentifierInfo * Platform
@@ -2266,11 +2261,17 @@ public:
     return environment;
   }
 
-  VersionTuple getOrigAnyAppleOSVersion() const {
-    return origAnyAppleOSVersion;
+  Attr *getInferredAttr() const {
+    return inferredAttr;
   }
-  void setOrigAnyAppleOSVersion(ASTContext &C, VersionTuple V) {
-    origAnyAppleOSVersion = V;
+  void setInferredAttr(Attr *V) {
+    inferredAttr = V;
+  }
+  AvailabilityAttr *getInferredAttrAs() const {
+    return llvm::cast_or_null<AvailabilityAttr>(inferredAttr);
+  }
+  void setInferredAttrAs(AvailabilityAttr *V) {
+    inferredAttr = V;
   }
 
   bool isEquivalent(const AvailabilityAttr &Other, StructuralEquivalenceContext &Context) const;
@@ -2408,6 +2409,20 @@ static llvm::Triple::OSType getOSType(llvm::StringRef Platform) {
              .Case("xros", OSType::XROS)
              .Case("xros_app_extension", OSType::XROS)
              .Default(OSType::UnknownOS);
+}
+
+const AvailabilityAttr *getEffectiveAttr() const {
+  if (auto *Inf = getInferredAttrAs())
+    return Inf;
+  return this;
+}
+AvailabilityAttr *getEffectiveAttr() {
+  return const_cast<AvailabilityAttr *>(
+      static_cast<const AvailabilityAttr *>(this)->getEffectiveAttr());
+}
+VersionTuple getEffectiveIntroduced() const { return getEffectiveAttr()->getIntroduced(); }
+const IdentifierInfo *getEffectiveEnvironment() const {
+  return getEffectiveAttr()->getEnvironment();
 }
 
 
@@ -6417,6 +6432,36 @@ public:
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLLoopHint; }
+};
+
+class CLANG_ABI HLSLMatrixLayoutAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    Keyword_row_major = 0,
+    Keyword_column_major = 1,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static HLSLMatrixLayoutAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLMatrixLayoutAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLMatrixLayoutAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = Keyword_row_major);
+  static HLSLMatrixLayoutAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = Keyword_row_major);
+
+  // Constructors
+  HLSLMatrixLayoutAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  HLSLMatrixLayoutAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  Spelling getSemanticSpelling() const;
+  bool isEquivalent(const HLSLMatrixLayoutAttr &Other, StructuralEquivalenceContext &Context) const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::HLSLMatrixLayout; }
 };
 
 class CLANG_ABI HLSLNumThreadsAttr : public InheritableAttr {
@@ -15394,8 +15439,11 @@ public:
     version = V;
   }
 
-  Attr * getAdditionalAttr() const {
+  Attr *getAdditionalAttr() const {
     return additionalAttr;
+  }
+  void setAdditionalAttr(Attr *V) {
+    additionalAttr = V;
   }
 
   bool getIsReplacedByActive() const {

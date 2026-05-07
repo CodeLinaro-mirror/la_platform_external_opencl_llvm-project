@@ -699,9 +699,9 @@ struct ParsedAttrInfoAcquireCapability final : public ParsedAttrInfo {
     /*Spellings=*/AcquireCapabilitySpellings,
     /*ArgNames=*/AcquireCapabilityArgNames) {}
 bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<FunctionDecl>(D) && !isa<ParmVarDecl>(D)) {
+  if (!isa<FunctionDecl>(D) && !isa<VarDecl>(D) && !isa<FieldDecl>(D)) {
     S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "functions and parameters";
+      << Attr << Attr.isRegularKeywordAttribute() << "functions, variables, and non-static data members";
     return false;
   }
   return true;
@@ -2238,9 +2238,9 @@ struct ParsedAttrInfoAssertCapability final : public ParsedAttrInfo {
     /*Spellings=*/AssertCapabilitySpellings,
     /*ArgNames=*/AssertCapabilityArgNames) {}
 bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<FunctionDecl>(D)) {
+  if (!isa<FunctionDecl>(D) && !isa<VarDecl>(D) && !isa<FieldDecl>(D)) {
     S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "functions";
+      << Attr << Attr.isRegularKeywordAttribute() << "functions, variables, and non-static data members";
     return false;
   }
   return true;
@@ -2382,13 +2382,13 @@ static constexpr ParsedAttrInfo::Spelling AvailabilitySpellings[] = {
   {AttributeCommonInfo::AS_C23, "clang::availability"},
 };
 static constexpr const char *AvailabilityArgNames[] = {
-"platform","introduced","deprecated","obsoleted","unavailable","message","strict","replacement","priority","environment",};
+"platform","introduced","deprecated","obsoleted","unavailable","message","strict","replacement","priority","environment","InferredAttr",};
 struct ParsedAttrInfoAvailability final : public ParsedAttrInfo {
   constexpr ParsedAttrInfoAvailability() : ParsedAttrInfo(
     /*AttrKind=*/ParsedAttr::AT_Availability,
     /*NumArgs=*/10,
-    /*OptArgs=*/0,
-    /*NumArgMembers=*/10,
+    /*OptArgs=*/1,
+    /*NumArgMembers=*/11,
     /*HasCustomParsing=*/1,
     /*AcceptsExprPack=*/0,
     /*IsTargetSpecific=*/0,
@@ -7842,6 +7842,67 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoHLSLLoopHint Instance;
 };
 const ParsedAttrInfoHLSLLoopHint ParsedAttrInfoHLSLLoopHint::Instance;
+static constexpr ParsedAttrInfo::Spelling HLSLMatrixLayoutSpellings[] = {
+  {AttributeCommonInfo::AS_Keyword, "row_major"},
+  {AttributeCommonInfo::AS_Keyword, "column_major"},
+};
+struct ParsedAttrInfoHLSLMatrixLayout final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoHLSLMatrixLayout() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_HLSLMatrixLayout,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/HLSLMatrixLayoutSpellings,
+    /*ArgNames=*/{}) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<VarDecl>(D) && !isa<TypedefNameDecl>(D) && !isa<FieldDecl>(D) && !isa<FunctionDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "variables, typedefs, non-static data members, and functions";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.HLSL;
+}
+
+unsigned spellingIndexToSemanticSpelling(const ParsedAttr &Attr) const override {
+  enum Spelling {
+    Keyword_row_major = 0,
+    Keyword_column_major = 1,
+  SpellingNotCalculated = 15
+
+  };
+
+  unsigned Idx = Attr.getAttributeSpellingListIndex();
+  switch (Idx) {
+    default: llvm_unreachable("Unknown spelling list index");
+    case 0: return Keyword_row_major;
+    case 1: return Keyword_column_major;
+  }
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoHLSLMatrixLayout Instance;
+};
+const ParsedAttrInfoHLSLMatrixLayout ParsedAttrInfoHLSLMatrixLayout::Instance;
 static constexpr ParsedAttrInfo::Spelling HLSLNumThreadsSpellings[] = {
   {AttributeCommonInfo::AS_Microsoft, "numthreads"},
 };
@@ -9442,9 +9503,9 @@ struct ParsedAttrInfoLocksExcluded final : public ParsedAttrInfo {
     /*Spellings=*/LocksExcludedSpellings,
     /*ArgNames=*/LocksExcludedArgNames) {}
 bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<FunctionDecl>(D) && !isa<ParmVarDecl>(D)) {
+  if (!isa<FunctionDecl>(D) && !isa<VarDecl>(D) && !isa<FieldDecl>(D)) {
     S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "functions and parameters";
+      << Attr << Attr.isRegularKeywordAttribute() << "functions, variables, and non-static data members";
     return false;
   }
   return true;
@@ -16625,9 +16686,9 @@ struct ParsedAttrInfoReleaseCapability final : public ParsedAttrInfo {
     /*Spellings=*/ReleaseCapabilitySpellings,
     /*ArgNames=*/ReleaseCapabilityArgNames) {}
 bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<FunctionDecl>(D) && !isa<ParmVarDecl>(D)) {
+  if (!isa<FunctionDecl>(D) && !isa<VarDecl>(D) && !isa<FieldDecl>(D)) {
     S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "functions and parameters";
+      << Attr << Attr.isRegularKeywordAttribute() << "functions, variables, and non-static data members";
     return false;
   }
   return true;
@@ -16796,9 +16857,9 @@ struct ParsedAttrInfoRequiresCapability final : public ParsedAttrInfo {
     /*Spellings=*/RequiresCapabilitySpellings,
     /*ArgNames=*/RequiresCapabilityArgNames) {}
 bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<FunctionDecl>(D) && !isa<ParmVarDecl>(D)) {
+  if (!isa<FunctionDecl>(D) && !isa<VarDecl>(D) && !isa<FieldDecl>(D)) {
     S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "functions and parameters";
+      << Attr << Attr.isRegularKeywordAttribute() << "functions, variables, and non-static data members";
     return false;
   }
   return true;
@@ -19276,9 +19337,9 @@ struct ParsedAttrInfoTryAcquireCapability final : public ParsedAttrInfo {
     /*Spellings=*/TryAcquireCapabilitySpellings,
     /*ArgNames=*/TryAcquireCapabilityArgNames) {}
 bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<FunctionDecl>(D)) {
+  if (!isa<FunctionDecl>(D) && !isa<VarDecl>(D) && !isa<FieldDecl>(D)) {
     S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "functions";
+      << Attr << Attr.isRegularKeywordAttribute() << "functions, variables, and non-static data members";
     return false;
   }
   return true;
@@ -21002,6 +21063,7 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoHLSLGroupSharedAddressSpace::Instance,
 &ParsedAttrInfoHLSLIsCounter::Instance,
 &ParsedAttrInfoHLSLLoopHint::Instance,
+&ParsedAttrInfoHLSLMatrixLayout::Instance,
 &ParsedAttrInfoHLSLNumThreads::Instance,
 &ParsedAttrInfoHLSLPackOffset::Instance,
 &ParsedAttrInfoHLSLParamModifier::Instance,

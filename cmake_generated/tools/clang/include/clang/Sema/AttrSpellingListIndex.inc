@@ -1294,6 +1294,13 @@
       return 1;
     break;
   }
+  case AT_HLSLMatrixLayout: {
+    if (Name.size() == 9 && getSyntax() == AttributeCommonInfo::AS_Keyword && ComputedScope == AttributeCommonInfo::Scope::NONE)
+      return 0;
+    if (Name.size() == 12 && getSyntax() == AttributeCommonInfo::AS_Keyword && ComputedScope == AttributeCommonInfo::Scope::NONE)
+      return 1;
+    break;
+  }
   case AT_HLSLNumThreads: {
     return 0;
     break;

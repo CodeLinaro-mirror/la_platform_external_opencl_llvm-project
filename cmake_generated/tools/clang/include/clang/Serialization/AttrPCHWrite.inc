@@ -461,8 +461,7 @@ Record.push_back(static_cast<uint64_t>(SA->getInterrupt()));
     Record.AddString(SA->getReplacement());
     Record.push_back(SA->getPriority());
     Record.AddIdentifierRef(SA->getEnvironment());
-    Record.AddVersionTuple(SA->getOrigAnyAppleOSVersion());
-    break;
+    AddAttr(SA->getInferredAttr());    break;
   }
   case attr::AvailableOnlyInDefaultEvalMethod: {
     const auto *SA = cast<AvailableOnlyInDefaultEvalMethodAttr>(A);
@@ -1292,6 +1291,13 @@ Record.push_back(static_cast<uint64_t>(SA->getThunkType()));
     Record.push_back(A->isImplicit());
     Record.push_back(A->isPackExpansion());
     Record.push_back(SA->getDirective());
+    break;
+  }
+  case attr::HLSLMatrixLayout: {
+    const auto *SA = cast<HLSLMatrixLayoutAttr>(A);
+    Record.push_back(SA->isInherited());
+    Record.push_back(A->isImplicit());
+    Record.push_back(A->isPackExpansion());
     break;
   }
   case attr::HLSLNumThreads: {

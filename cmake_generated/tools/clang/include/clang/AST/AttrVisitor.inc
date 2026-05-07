@@ -665,6 +665,10 @@
   bool VisitHLSLLoopHintAttr(HLSLLoopHintAttr *A) {
     return true; 
   }
+  bool TraverseHLSLMatrixLayoutAttr(HLSLMatrixLayoutAttr *A);
+  bool VisitHLSLMatrixLayoutAttr(HLSLMatrixLayoutAttr *A) {
+    return true; 
+  }
   bool TraverseHLSLNumThreadsAttr(HLSLNumThreadsAttr *A);
   bool VisitHLSLNumThreadsAttr(HLSLNumThreadsAttr *A) {
     return true; 
@@ -3502,6 +3506,15 @@ bool VISITORCLASS<Derived>::TraverseHLSLLoopHintAttr(HLSLLoopHintAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitHLSLLoopHintAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseHLSLMatrixLayoutAttr(HLSLMatrixLayoutAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitHLSLMatrixLayoutAttr(A))
     return false;
   return true;
 }
@@ -6731,6 +6744,8 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseHLSLIsCounterAttr(cast<HLSLIsCounterAttr>(A));
     case attr::HLSLLoopHint:
       return getDerived().TraverseHLSLLoopHintAttr(cast<HLSLLoopHintAttr>(A));
+    case attr::HLSLMatrixLayout:
+      return getDerived().TraverseHLSLMatrixLayoutAttr(cast<HLSLMatrixLayoutAttr>(A));
     case attr::HLSLNumThreads:
       return getDerived().TraverseHLSLNumThreadsAttr(cast<HLSLNumThreadsAttr>(A));
     case attr::HLSLPackOffset:

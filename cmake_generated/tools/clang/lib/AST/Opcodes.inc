@@ -12543,6 +12543,44 @@ bool EvalEmitter::emitCheckPseudoDtor(SourceInfo L) {
 }
 #endif
 #ifdef GET_OPCODE_NAMES
+OP_CheckRefInit,
+#endif
+#ifdef GET_INTERPFN_LIST
+&Interp_CheckRefInit,
+#endif
+#ifdef GET_INTERPFN_DISPATCHERS
+PRESERVE_NONE
+static bool Interp_CheckRefInit(InterpState &S, CodePtr &PC) {
+  if (!CheckRefInit(S, PC))
+    return false;
+#if USE_TAILCALLS
+  MUSTTAIL return InterpNext(S, PC);
+#else
+  return true;
+#endif
+}
+#endif
+#ifdef GET_DISASM
+case OP_CheckRefInit:
+  Text.Op = PrintName("CheckRefInit");
+  break;
+#endif
+#if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
+bool emitCheckRefInit(SourceInfo);
+#endif
+#ifdef GET_LINK_IMPL
+bool ByteCodeEmitter::emitCheckRefInit(SourceInfo L) {
+  return emitOp<>(OP_CheckRefInit, L);
+}
+#endif
+#ifdef GET_EVAL_IMPL
+bool EvalEmitter::emitCheckRefInit(SourceInfo L) {
+  if (!isActive()) return true;
+  CurrentSource = L;
+  return CheckRefInit(S, OpPC);
+}
+#endif
+#ifdef GET_OPCODE_NAMES
 OP_CompSint8,
 OP_CompUint8,
 OP_CompSint16,
@@ -13945,6 +13983,51 @@ bool EvalEmitter::emitCopyArrayFloat( uint32_t A0,  uint32_t A1,  uint32_t A2, S
   if (!isActive()) return true;
   CurrentSource = L;
   return CopyArray<PT_Float>(S, OpPC, A0, A1, A2);
+}
+#endif
+#ifdef GET_OPCODE_NAMES
+OP_CopyMemberPtrPath,
+#endif
+#ifdef GET_INTERPFN_LIST
+&Interp_CopyMemberPtrPath,
+#endif
+#ifdef GET_INTERPFN_DISPATCHERS
+PRESERVE_NONE
+static bool Interp_CopyMemberPtrPath(InterpState &S, CodePtr &PC) {
+  {
+    CodePtr OpPC = PC;
+    const auto V0 = ReadArg<const RecordDecl *>(S, PC);
+    const auto V1 = ReadArg<bool>(S, PC);
+    if (!CopyMemberPtrPath(S, OpPC, V0, V1))
+      return false;
+  }
+#if USE_TAILCALLS
+  MUSTTAIL return InterpNext(S, PC);
+#else
+  return true;
+#endif
+}
+#endif
+#ifdef GET_DISASM
+case OP_CopyMemberPtrPath:
+  Text.Op = PrintName("CopyMemberPtrPath");
+  Text.Args.push_back(printArg<const RecordDecl *>(P, PC));
+  Text.Args.push_back(printArg<bool>(P, PC));
+  break;
+#endif
+#if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
+bool emitCopyMemberPtrPath( const RecordDecl * ,  bool , SourceInfo);
+#endif
+#ifdef GET_LINK_IMPL
+bool ByteCodeEmitter::emitCopyMemberPtrPath( const RecordDecl * A0,  bool A1, SourceInfo L) {
+  return emitOp<const RecordDecl *, bool>(OP_CopyMemberPtrPath, A0, A1, L);
+}
+#endif
+#ifdef GET_EVAL_IMPL
+bool EvalEmitter::emitCopyMemberPtrPath( const RecordDecl * A0,  bool A1, SourceInfo L) {
+  if (!isActive()) return true;
+  CurrentSource = L;
+  return CopyMemberPtrPath(S, OpPC, A0, A1);
 }
 #endif
 #ifdef GET_OPCODE_NAMES
@@ -39507,6 +39590,44 @@ bool EvalEmitter::emitLoadPopFloat(SourceInfo L) {
 }
 #endif
 #ifdef GET_OPCODE_NAMES
+OP_MarkDestroyed,
+#endif
+#ifdef GET_INTERPFN_LIST
+&Interp_MarkDestroyed,
+#endif
+#ifdef GET_INTERPFN_DISPATCHERS
+PRESERVE_NONE
+static bool Interp_MarkDestroyed(InterpState &S, CodePtr &PC) {
+  if (!MarkDestroyed(S, PC))
+    return false;
+#if USE_TAILCALLS
+  MUSTTAIL return InterpNext(S, PC);
+#else
+  return true;
+#endif
+}
+#endif
+#ifdef GET_DISASM
+case OP_MarkDestroyed:
+  Text.Op = PrintName("MarkDestroyed");
+  break;
+#endif
+#if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
+bool emitMarkDestroyed(SourceInfo);
+#endif
+#ifdef GET_LINK_IMPL
+bool ByteCodeEmitter::emitMarkDestroyed(SourceInfo L) {
+  return emitOp<>(OP_MarkDestroyed, L);
+}
+#endif
+#ifdef GET_EVAL_IMPL
+bool EvalEmitter::emitMarkDestroyed(SourceInfo L) {
+  if (!isActive()) return true;
+  CurrentSource = L;
+  return MarkDestroyed(S, OpPC);
+}
+#endif
+#ifdef GET_OPCODE_NAMES
 OP_Memcpy,
 #endif
 #ifdef GET_INTERPFN_LIST
@@ -52602,44 +52723,6 @@ bool EvalEmitter::emitSizelessVectorElementSize(SourceInfo L) {
 }
 #endif
 #ifdef GET_OPCODE_NAMES
-OP_StartLifetime,
-#endif
-#ifdef GET_INTERPFN_LIST
-&Interp_StartLifetime,
-#endif
-#ifdef GET_INTERPFN_DISPATCHERS
-PRESERVE_NONE
-static bool Interp_StartLifetime(InterpState &S, CodePtr &PC) {
-  if (!StartLifetime(S, PC))
-    return false;
-#if USE_TAILCALLS
-  MUSTTAIL return InterpNext(S, PC);
-#else
-  return true;
-#endif
-}
-#endif
-#ifdef GET_DISASM
-case OP_StartLifetime:
-  Text.Op = PrintName("StartLifetime");
-  break;
-#endif
-#if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
-bool emitStartLifetime(SourceInfo);
-#endif
-#ifdef GET_LINK_IMPL
-bool ByteCodeEmitter::emitStartLifetime(SourceInfo L) {
-  return emitOp<>(OP_StartLifetime, L);
-}
-#endif
-#ifdef GET_EVAL_IMPL
-bool EvalEmitter::emitStartLifetime(SourceInfo L) {
-  if (!isActive()) return true;
-  CurrentSource = L;
-  return StartLifetime(S, OpPC);
-}
-#endif
-#ifdef GET_OPCODE_NAMES
 OP_StartSpeculation,
 #endif
 #ifdef GET_INTERPFN_LIST
@@ -52675,6 +52758,82 @@ bool EvalEmitter::emitStartSpeculation(SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return StartSpeculation(S, OpPC);
+}
+#endif
+#ifdef GET_OPCODE_NAMES
+OP_StartThisLifetime,
+#endif
+#ifdef GET_INTERPFN_LIST
+&Interp_StartThisLifetime,
+#endif
+#ifdef GET_INTERPFN_DISPATCHERS
+PRESERVE_NONE
+static bool Interp_StartThisLifetime(InterpState &S, CodePtr &PC) {
+  if (!StartThisLifetime(S, PC))
+    return false;
+#if USE_TAILCALLS
+  MUSTTAIL return InterpNext(S, PC);
+#else
+  return true;
+#endif
+}
+#endif
+#ifdef GET_DISASM
+case OP_StartThisLifetime:
+  Text.Op = PrintName("StartThisLifetime");
+  break;
+#endif
+#if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
+bool emitStartThisLifetime(SourceInfo);
+#endif
+#ifdef GET_LINK_IMPL
+bool ByteCodeEmitter::emitStartThisLifetime(SourceInfo L) {
+  return emitOp<>(OP_StartThisLifetime, L);
+}
+#endif
+#ifdef GET_EVAL_IMPL
+bool EvalEmitter::emitStartThisLifetime(SourceInfo L) {
+  if (!isActive()) return true;
+  CurrentSource = L;
+  return StartThisLifetime(S, OpPC);
+}
+#endif
+#ifdef GET_OPCODE_NAMES
+OP_StartThisLifetime1,
+#endif
+#ifdef GET_INTERPFN_LIST
+&Interp_StartThisLifetime1,
+#endif
+#ifdef GET_INTERPFN_DISPATCHERS
+PRESERVE_NONE
+static bool Interp_StartThisLifetime1(InterpState &S, CodePtr &PC) {
+  if (!StartThisLifetime1(S, PC))
+    return false;
+#if USE_TAILCALLS
+  MUSTTAIL return InterpNext(S, PC);
+#else
+  return true;
+#endif
+}
+#endif
+#ifdef GET_DISASM
+case OP_StartThisLifetime1:
+  Text.Op = PrintName("StartThisLifetime1");
+  break;
+#endif
+#if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
+bool emitStartThisLifetime1(SourceInfo);
+#endif
+#ifdef GET_LINK_IMPL
+bool ByteCodeEmitter::emitStartThisLifetime1(SourceInfo L) {
+  return emitOp<>(OP_StartThisLifetime1, L);
+}
+#endif
+#ifdef GET_EVAL_IMPL
+bool EvalEmitter::emitStartThisLifetime1(SourceInfo L) {
+  if (!isActive()) return true;
+  CurrentSource = L;
+  return StartThisLifetime1(S, OpPC);
 }
 #endif
 #ifdef GET_OPCODE_NAMES

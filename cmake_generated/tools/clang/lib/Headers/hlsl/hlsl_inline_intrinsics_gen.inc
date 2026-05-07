@@ -5,7 +5,7 @@
 /// \brief Returns the absolute value of the input value, \a Val.
 /// \param Val The input value.
 ///
-/// Unsigned overload — unsigned values are already non-negative, so this
+/// Unsigned overload - unsigned values are already non-negative, so this
 /// function returns its input unchanged.
 // abs overloads
 #ifdef __HLSL_ENABLE_16_BIT

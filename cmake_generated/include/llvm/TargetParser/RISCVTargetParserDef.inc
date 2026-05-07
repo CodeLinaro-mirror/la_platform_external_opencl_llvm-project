@@ -239,7 +239,6 @@ static const RISCVSupportedExtension SupportedExtensions[] = {
     {"zvl65536b", {1, 0}},
     {"zvl8192b", {1, 0}},
 };
-
 static const RISCVSupportedExtension SupportedExperimentalExtensions[] = {
     {"p", {0, 21}},
     {"smpmpmt", {0, 6}},
@@ -496,7 +495,6 @@ static constexpr RISCVProfile SupportedProfiles[] = {
     {"rvi20u32","rv32i2p1"},
     {"rvi20u64","rv64i2p1"},
 };
-
 static constexpr RISCVProfile SupportedExperimentalProfiles[] = {
     {"rvm23u32","rv32i2p1_m2p0_b1p0_zicbop1p0_zicond1p0_zihintntl1p0_zihintpause2p0_zimop1p0_zce1p0_zcmop1p0"},
 };
@@ -576,6 +574,7 @@ TUNE_PROC(SIFIVE_7, "sifive-7-series")
 
 #undef TUNE_PROC
 #ifdef GET_RISCVExtensionBitmaskTable_IMPL
+
 static const RISCVExtensionBitmask ExtensionBitmask[]={
     {"a", 0, 0ULL},
     {"b", 0, 1ULL},
@@ -640,7 +639,9 @@ static const RISCVExtensionBitmask ExtensionBitmask[]={
     {"zifencei", 1, 11ULL},
     {"zmmul", 1, 12ULL},
 };
-#endif
+
+#undef GET_RISCVExtensionBitmaskTable_IMPL
+#endif // GET_RISCVExtensionBitmaskTable_IMPL
 
 #ifdef GET_TUNE_FEATURES
 #undef GET_TUNE_FEATURES
@@ -744,3 +745,4 @@ static constexpr RISCVConfigurableTuneFeatures ConfigurableTuneFeatures[] = {
 };
 
 #endif // GET_CONFIGURABLE_TUNE_FEATURES
+

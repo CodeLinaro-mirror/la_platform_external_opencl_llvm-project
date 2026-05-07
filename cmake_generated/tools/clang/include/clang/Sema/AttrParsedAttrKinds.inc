@@ -7325,7 +7325,7 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
       return AttributeCommonInfo::AT_OpenCLConstantAddressSpace;	 // "constant"
     }
     break;
-  case 9:	 // 13 strings to match.
+  case 9:	 // 14 strings to match.
     switch (Name[0]) {
     default: break;
     case '_':	 // 11 strings to match.
@@ -7398,10 +7398,19 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
       if (memcmp(Name.data()+1, "onstinit", 8) != 0)
         break;
       return AttributeCommonInfo::AT_ConstInit;	 // "constinit"
-    case 'r':	 // 1 string to match.
-      if (memcmp(Name.data()+1, "ead_only", 8) != 0)
-        break;
-      return AttributeCommonInfo::AT_OpenCLAccess;	 // "read_only"
+    case 'r':	 // 2 strings to match.
+      switch (Name[1]) {
+      default: break;
+      case 'e':	 // 1 string to match.
+        if (memcmp(Name.data()+2, "ad_only", 7) != 0)
+          break;
+        return AttributeCommonInfo::AT_OpenCLAccess;	 // "read_only"
+      case 'o':	 // 1 string to match.
+        if (memcmp(Name.data()+2, "w_major", 7) != 0)
+          break;
+        return AttributeCommonInfo::AT_HLSLMatrixLayout;	 // "row_major"
+      }
+      break;
     }
     break;
   case 10:	 // 5 strings to match.
@@ -7467,27 +7476,36 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
       return AttributeCommonInfo::AT_HLSLGroupSharedAddressSpace;	 // "groupshared"
     }
     break;
-  case 12:	 // 4 strings to match.
-    if (memcmp(Name.data()+0, "__", 2) != 0)
-      break;
-    switch (Name[2]) {
+  case 12:	 // 5 strings to match.
+    switch (Name[0]) {
     default: break;
-    case 'n':	 // 1 string to match.
-      if (memcmp(Name.data()+3, "oinline__", 9) != 0)
+    case '_':	 // 4 strings to match.
+      if (Name[1] != '_')
         break;
-      return AttributeCommonInfo::AT_NoInline;	 // "__noinline__"
-    case 'r':	 // 1 string to match.
-      if (memcmp(Name.data()+3, "ead_write", 9) != 0)
+      switch (Name[2]) {
+      default: break;
+      case 'n':	 // 1 string to match.
+        if (memcmp(Name.data()+3, "oinline__", 9) != 0)
+          break;
+        return AttributeCommonInfo::AT_NoInline;	 // "__noinline__"
+      case 'r':	 // 1 string to match.
+        if (memcmp(Name.data()+3, "ead_write", 9) != 0)
+          break;
+        return AttributeCommonInfo::AT_OpenCLAccess;	 // "__read_write"
+      case 'v':	 // 1 string to match.
+        if (memcmp(Name.data()+3, "ectorcall", 9) != 0)
+          break;
+        return AttributeCommonInfo::AT_VectorCall;	 // "__vectorcall"
+      case 'w':	 // 1 string to match.
+        if (memcmp(Name.data()+3, "rite_only", 9) != 0)
+          break;
+        return AttributeCommonInfo::AT_OpenCLAccess;	 // "__write_only"
+      }
+      break;
+    case 'c':	 // 1 string to match.
+      if (memcmp(Name.data()+1, "olumn_major", 11) != 0)
         break;
-      return AttributeCommonInfo::AT_OpenCLAccess;	 // "__read_write"
-    case 'v':	 // 1 string to match.
-      if (memcmp(Name.data()+3, "ectorcall", 9) != 0)
-        break;
-      return AttributeCommonInfo::AT_VectorCall;	 // "__vectorcall"
-    case 'w':	 // 1 string to match.
-      if (memcmp(Name.data()+3, "rite_only", 9) != 0)
-        break;
-      return AttributeCommonInfo::AT_OpenCLAccess;	 // "__write_only"
+      return AttributeCommonInfo::AT_HLSLMatrixLayout;	 // "column_major"
     }
     break;
   case 13:	 // 1 string to match.
