@@ -60,6 +60,14 @@ static bool isNonTLSGlobalVar(const Decl *D) {
   return false;
 }
 
+static bool isExternalGlobalVar(const Decl *D) {
+  if (const auto *S = dyn_cast<VarDecl>(D))
+    return S->hasGlobalStorage() &&
+                               S->getStorageClass()!=StorageClass::SC_Static &&
+                               !S->isLocalExternDecl();
+  return false;
+}
+
 static bool isHLSLEntry(const Decl *D) {
   if (const auto *S = dyn_cast<FunctionDecl>(D))
     return S->isExternallyVisible() && !isa<CXXMethodDecl>(S);
@@ -72,11 +80,19 @@ static bool isHLSLBufferObj(const Decl *D) {
   return false;
 }
 
-static bool isExternalGlobalVar(const Decl *D) {
+static bool isHLSLInputBuiltin(const Decl *D) {
   if (const auto *S = dyn_cast<VarDecl>(D))
     return S->hasGlobalStorage() &&
-                               S->getStorageClass()!=StorageClass::SC_Static &&
-                               !S->isLocalExternDecl();
+                           S->getStorageClass() == StorageClass::SC_Static &&
+                           S->getType().isConstQualified();
+  return false;
+}
+
+static bool isHLSLOutputBuiltin(const Decl *D) {
+  if (const auto *S = dyn_cast<VarDecl>(D))
+    return S->hasGlobalStorage() &&
+                           S->getStorageClass() == StorageClass::SC_Static &&
+                           !S->getType().isConstQualified();
   return false;
 }
 
@@ -260,33 +276,6 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoAMDGPUFlatWorkGroupSize Instance;
 };
 const ParsedAttrInfoAMDGPUFlatWorkGroupSize ParsedAttrInfoAMDGPUFlatWorkGroupSize::Instance;
-static constexpr ParsedAttrInfo::Spelling AMDGPUKernelCallSpellings[] = {
-  {AttributeCommonInfo::AS_GNU, "amdgpu_kernel"},
-  {AttributeCommonInfo::AS_CXX11, "clang::amdgpu_kernel"},
-  {AttributeCommonInfo::AS_C23, "clang::amdgpu_kernel"},
-};
-struct ParsedAttrInfoAMDGPUKernelCall final : public ParsedAttrInfo {
-  constexpr ParsedAttrInfoAMDGPUKernelCall() : ParsedAttrInfo(
-    /*AttrKind=*/ParsedAttr::AT_AMDGPUKernelCall,
-    /*NumArgs=*/0,
-    /*OptArgs=*/0,
-    /*NumArgMembers=*/0,
-    /*HasCustomParsing=*/0,
-    /*AcceptsExprPack=*/0,
-    /*IsTargetSpecific=*/0,
-    /*IsType=*/1,
-    /*IsStmt=*/0,
-    /*IsKnownToGCC=*/0,
-    /*IsSupportedByPragmaAttribute=*/0,
-    /*Spellings=*/AMDGPUKernelCallSpellings,
-    /*ArgNames=*/{}) {}
-bool isParamExpr(size_t N) const override {
-  return false;
-}
-
-static const ParsedAttrInfoAMDGPUKernelCall Instance;
-};
-const ParsedAttrInfoAMDGPUKernelCall ParsedAttrInfoAMDGPUKernelCall::Instance;
 static constexpr ParsedAttrInfo::Spelling AMDGPUMaxNumWorkGroupsSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "amdgpu_max_num_work_groups"},
   {AttributeCommonInfo::AS_CXX11, "clang::amdgpu_max_num_work_groups"},
@@ -499,7 +488,7 @@ struct ParsedAttrInfoInterrupt final : public ParsedAttrInfo {
     /*ArgNames=*/InterruptArgNames) {}
 bool existsInTarget(const TargetInfo &Target) const override {
   const llvm::Triple &T = Target.getTriple(); (void)T;
-  return true && (T.getArch() == llvm::Triple::arm || T.getArch() == llvm::Triple::thumb || T.getArch() == llvm::Triple::armeb || T.getArch() == llvm::Triple::thumbeb || T.getArch() == llvm::Triple::avr || T.getArch() == llvm::Triple::x86 || T.getArch() == llvm::Triple::x86_64 || T.getArch() == llvm::Triple::m68k || T.getArch() == llvm::Triple::msp430 || T.getArch() == llvm::Triple::mips || T.getArch() == llvm::Triple::mipsel || T.getArch() == llvm::Triple::riscv32 || T.getArch() == llvm::Triple::riscv64);
+  return true && (T.getArch() == llvm::Triple::arm || T.getArch() == llvm::Triple::thumb || T.getArch() == llvm::Triple::armeb || T.getArch() == llvm::Triple::thumbeb || T.getArch() == llvm::Triple::avr || T.getArch() == llvm::Triple::x86 || T.getArch() == llvm::Triple::x86_64 || T.getArch() == llvm::Triple::m68k || T.getArch() == llvm::Triple::msp430 || T.getArch() == llvm::Triple::mips || T.getArch() == llvm::Triple::mipsel || T.getArch() == llvm::Triple::riscv32 || T.getArch() == llvm::Triple::riscv64 || T.getArch() == llvm::Triple::riscv32be || T.getArch() == llvm::Triple::riscv64be);
 }
 
 bool isParamExpr(size_t N) const override {
@@ -509,6 +498,80 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoInterrupt Instance;
 };
 const ParsedAttrInfoInterrupt ParsedAttrInfoInterrupt::Instance;
+static constexpr ParsedAttrInfo::Spelling ARMInterruptSaveFPSpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "interrupt_save_fp"},
+};
+static constexpr const char *ARMInterruptSaveFPArgNames[] = {
+"Interrupt",};
+struct ParsedAttrInfoARMInterruptSaveFP final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoARMInterruptSaveFP() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_ARMInterruptSaveFP,
+    /*NumArgs=*/0,
+    /*OptArgs=*/1,
+    /*NumArgMembers=*/1,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/1,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/ARMInterruptSaveFPSpellings,
+    /*ArgNames=*/ARMInterruptSaveFPArgNames) {}
+bool existsInTarget(const TargetInfo &Target) const override {
+  const llvm::Triple &T = Target.getTriple(); (void)T;
+  return true && (T.getArch() == llvm::Triple::arm || T.getArch() == llvm::Triple::thumb || T.getArch() == llvm::Triple::armeb || T.getArch() == llvm::Triple::thumbeb);
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoARMInterruptSaveFP Instance;
+};
+const ParsedAttrInfoARMInterruptSaveFP ParsedAttrInfoARMInterruptSaveFP::Instance;
+struct ParsedAttrInfoARMSaveFP final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoARMSaveFP() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_ARMSaveFP,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/1,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/{},
+    /*ArgNames=*/{}) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<FunctionDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "functions";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+bool existsInTarget(const TargetInfo &Target) const override {
+  const llvm::Triple &T = Target.getTriple(); (void)T;
+  return true && (T.getArch() == llvm::Triple::arm || T.getArch() == llvm::Triple::thumb || T.getArch() == llvm::Triple::armeb || T.getArch() == llvm::Triple::thumbeb);
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoARMSaveFP Instance;
+};
+const ParsedAttrInfoARMSaveFP ParsedAttrInfoARMSaveFP::Instance;
 static constexpr ParsedAttrInfo::Spelling AVRSignalSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "signal"},
   {AttributeCommonInfo::AS_CXX11, "gnu::signal"},
@@ -627,7 +690,7 @@ struct ParsedAttrInfoAcquireCapability final : public ParsedAttrInfo {
     /*OptArgs=*/15,
     /*NumArgMembers=*/1,
     /*HasCustomParsing=*/0,
-    /*AcceptsExprPack=*/0,
+    /*AcceptsExprPack=*/1,
     /*IsTargetSpecific=*/0,
     /*IsType=*/0,
     /*IsStmt=*/0,
@@ -636,9 +699,9 @@ struct ParsedAttrInfoAcquireCapability final : public ParsedAttrInfo {
     /*Spellings=*/AcquireCapabilitySpellings,
     /*ArgNames=*/AcquireCapabilityArgNames) {}
 bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<FunctionDecl>(D) && !isa<ParmVarDecl>(D)) {
+  if (!isa<FunctionDecl>(D) && !isa<VarDecl>(D) && !isa<FieldDecl>(D)) {
     S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "functions and parameters";
+      << Attr << Attr.isRegularKeywordAttribute() << "functions, variables, and non-static data members";
     return false;
   }
   return true;
@@ -743,7 +806,7 @@ struct ParsedAttrInfoAcquiredAfter final : public ParsedAttrInfo {
     /*OptArgs=*/15,
     /*NumArgMembers=*/1,
     /*HasCustomParsing=*/0,
-    /*AcceptsExprPack=*/0,
+    /*AcceptsExprPack=*/1,
     /*IsTargetSpecific=*/0,
     /*IsType=*/0,
     /*IsStmt=*/0,
@@ -785,7 +848,7 @@ struct ParsedAttrInfoAcquiredBefore final : public ParsedAttrInfo {
     /*OptArgs=*/15,
     /*NumArgMembers=*/1,
     /*HasCustomParsing=*/0,
-    /*AcceptsExprPack=*/0,
+    /*AcceptsExprPack=*/1,
     /*IsTargetSpecific=*/0,
     /*IsType=*/0,
     /*IsStmt=*/0,
@@ -1174,6 +1237,10 @@ static constexpr ParsedAttrInfo::Spelling AlwaysInlineSpellings[] = {
   {AttributeCommonInfo::AS_CXX11, "clang::always_inline"},
   {AttributeCommonInfo::AS_C23, "clang::always_inline"},
   {AttributeCommonInfo::AS_Keyword, "__forceinline"},
+  {AttributeCommonInfo::AS_CXX11, "msvc::forceinline"},
+  {AttributeCommonInfo::AS_C23, "msvc::forceinline"},
+  {AttributeCommonInfo::AS_CXX11, "msvc::forceinline_calls"},
+  {AttributeCommonInfo::AS_C23, "msvc::forceinline_calls"},
 };
 struct ParsedAttrInfoAlwaysInline final : public ParsedAttrInfo {
   constexpr ParsedAttrInfoAlwaysInline() : ParsedAttrInfo(
@@ -1227,6 +1294,10 @@ unsigned spellingIndexToSemanticSpelling(const ParsedAttr &Attr) const override 
     CXX11_clang_always_inline = 3,
     C23_clang_always_inline = 4,
     Keyword_forceinline = 5,
+    CXX11_msvc_forceinline = 6,
+    C23_msvc_forceinline = 7,
+    CXX11_msvc_forceinline_calls = 8,
+    C23_msvc_forceinline_calls = 9,
   SpellingNotCalculated = 15
 
   };
@@ -1240,6 +1311,10 @@ unsigned spellingIndexToSemanticSpelling(const ParsedAttr &Attr) const override 
     case 3: return CXX11_clang_always_inline;
     case 4: return C23_clang_always_inline;
     case 5: return Keyword_forceinline;
+    case 6: return CXX11_msvc_forceinline;
+    case 7: return C23_msvc_forceinline;
+    case 8: return CXX11_msvc_forceinline_calls;
+    case 9: return C23_msvc_forceinline_calls;
   }
 }
 
@@ -2154,7 +2229,7 @@ struct ParsedAttrInfoAssertCapability final : public ParsedAttrInfo {
     /*OptArgs=*/15,
     /*NumArgMembers=*/1,
     /*HasCustomParsing=*/0,
-    /*AcceptsExprPack=*/0,
+    /*AcceptsExprPack=*/1,
     /*IsTargetSpecific=*/0,
     /*IsType=*/0,
     /*IsStmt=*/0,
@@ -2163,9 +2238,9 @@ struct ParsedAttrInfoAssertCapability final : public ParsedAttrInfo {
     /*Spellings=*/AssertCapabilitySpellings,
     /*ArgNames=*/AssertCapabilityArgNames) {}
 bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<FunctionDecl>(D)) {
+  if (!isa<FunctionDecl>(D) && !isa<VarDecl>(D) && !isa<FieldDecl>(D)) {
     S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "functions";
+      << Attr << Attr.isRegularKeywordAttribute() << "functions, variables, and non-static data members";
     return false;
   }
   return true;
@@ -2307,13 +2382,13 @@ static constexpr ParsedAttrInfo::Spelling AvailabilitySpellings[] = {
   {AttributeCommonInfo::AS_C23, "clang::availability"},
 };
 static constexpr const char *AvailabilityArgNames[] = {
-"platform","introduced","deprecated","obsoleted","unavailable","message","strict","replacement","priority","environment",};
+"platform","introduced","deprecated","obsoleted","unavailable","message","strict","replacement","priority","environment","InferredAttr",};
 struct ParsedAttrInfoAvailability final : public ParsedAttrInfo {
   constexpr ParsedAttrInfoAvailability() : ParsedAttrInfo(
     /*AttrKind=*/ParsedAttr::AT_Availability,
     /*NumArgs=*/10,
-    /*OptArgs=*/0,
-    /*NumArgMembers=*/10,
+    /*OptArgs=*/1,
+    /*NumArgMembers=*/11,
     /*HasCustomParsing=*/1,
     /*AcceptsExprPack=*/0,
     /*IsTargetSpecific=*/0,
@@ -3032,6 +3107,85 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoCFICanonicalJumpTable Instance;
 };
 const ParsedAttrInfoCFICanonicalJumpTable ParsedAttrInfoCFICanonicalJumpTable::Instance;
+static constexpr ParsedAttrInfo::Spelling CFISaltSpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "cfi_salt"},
+  {AttributeCommonInfo::AS_CXX11, "clang::cfi_salt"},
+  {AttributeCommonInfo::AS_C23, "clang::cfi_salt"},
+};
+static constexpr const char *CFISaltArgNames[] = {
+"Salt",};
+struct ParsedAttrInfoCFISalt final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoCFISalt() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_CFISalt,
+    /*NumArgs=*/1,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/1,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/1,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/CFISaltSpellings,
+    /*ArgNames=*/CFISaltArgNames) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isFunctionLike(D)) {
+    S.Diag(Attr.getLoc(), diag::err_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "functions and function pointers";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return (!LangOpts.CPlusPlus);
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_hasType_functionType, /*IsSupported=*/true));
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoCFISalt Instance;
+};
+const ParsedAttrInfoCFISalt ParsedAttrInfoCFISalt::Instance;
+static constexpr ParsedAttrInfo::Spelling CFIUncheckedCalleeSpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "cfi_unchecked_callee"},
+  {AttributeCommonInfo::AS_CXX11, "clang::cfi_unchecked_callee"},
+  {AttributeCommonInfo::AS_C23, "clang::cfi_unchecked_callee"},
+};
+struct ParsedAttrInfoCFIUncheckedCallee final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoCFIUncheckedCallee() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_CFIUncheckedCallee,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/1,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/CFIUncheckedCalleeSpellings,
+    /*ArgNames=*/{}) {}
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoCFIUncheckedCallee Instance;
+};
+const ParsedAttrInfoCFIUncheckedCallee ParsedAttrInfoCFIUncheckedCallee::Instance;
 static constexpr ParsedAttrInfo::Spelling CFReturnsNotRetainedSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "cf_returns_not_retained"},
   {AttributeCommonInfo::AS_CXX11, "clang::cf_returns_not_retained"},
@@ -3298,6 +3452,68 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoCPUSpecific Instance;
 };
 const ParsedAttrInfoCPUSpecific ParsedAttrInfoCPUSpecific::Instance;
+static constexpr ParsedAttrInfo::Spelling CUDAClusterDimsSpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "cluster_dims"},
+};
+static constexpr const char *CUDAClusterDimsArgNames[] = {
+"X","Y","Z",};
+struct ParsedAttrInfoCUDAClusterDims final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoCUDAClusterDims() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_CUDAClusterDims,
+    /*NumArgs=*/1,
+    /*OptArgs=*/2,
+    /*NumArgMembers=*/3,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/CUDAClusterDimsSpellings,
+    /*ArgNames=*/CUDAClusterDimsArgNames) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<ObjCMethodDecl>(D) && !isFunctionLike(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "Objective-C methods, functions, and function pointers";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+  using ParsedAttrInfo::diagMutualExclusion;
+
+  bool diagMutualExclusion(Sema &S, const ParsedAttr &AL, const Decl *D) const override {
+    if (const auto *A = D->getAttr<CUDANoClusterAttr>()) {
+      S.Diag(AL.getLoc(), diag::err_attributes_are_not_compatible) << AL << A << (AL.isRegularKeywordAttribute() || A->isRegularKeywordAttribute());
+      S.Diag(A->getLocation(), diag::note_conflicting_attribute);      
+return false;
+    }
+    return true;
+  }
+
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.CUDA;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_objc_method, /*IsSupported=*/LangOpts.ObjC));
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_hasType_functionType, /*IsSupported=*/true));
+}
+
+bool isParamExpr(size_t N) const override {
+  return (N == 0) || (N == 1) || (N == 2) || false;
+}
+
+static const ParsedAttrInfoCUDAClusterDims Instance;
+};
+const ParsedAttrInfoCUDAClusterDims ParsedAttrInfoCUDAClusterDims::Instance;
 static constexpr ParsedAttrInfo::Spelling CUDAConstantSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "constant"},
   {AttributeCommonInfo::AS_Declspec, "__constant__"},
@@ -3826,6 +4042,66 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoCUDALaunchBounds Instance;
 };
 const ParsedAttrInfoCUDALaunchBounds ParsedAttrInfoCUDALaunchBounds::Instance;
+static constexpr ParsedAttrInfo::Spelling CUDANoClusterSpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "no_cluster"},
+};
+struct ParsedAttrInfoCUDANoCluster final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoCUDANoCluster() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_CUDANoCluster,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/CUDANoClusterSpellings,
+    /*ArgNames=*/{}) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<ObjCMethodDecl>(D) && !isFunctionLike(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "Objective-C methods, functions, and function pointers";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+  using ParsedAttrInfo::diagMutualExclusion;
+
+  bool diagMutualExclusion(Sema &S, const ParsedAttr &AL, const Decl *D) const override {
+    if (const auto *A = D->getAttr<CUDAClusterDimsAttr>()) {
+      S.Diag(AL.getLoc(), diag::err_attributes_are_not_compatible) << AL << A << (AL.isRegularKeywordAttribute() || A->isRegularKeywordAttribute());
+      S.Diag(A->getLocation(), diag::note_conflicting_attribute);      
+return false;
+    }
+    return true;
+  }
+
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.CUDA;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_objc_method, /*IsSupported=*/LangOpts.ObjC));
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_hasType_functionType, /*IsSupported=*/true));
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoCUDANoCluster Instance;
+};
+const ParsedAttrInfoCUDANoCluster ParsedAttrInfoCUDANoCluster::Instance;
 static constexpr ParsedAttrInfo::Spelling CUDASharedSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "shared"},
   {AttributeCommonInfo::AS_Declspec, "__shared__"},
@@ -4852,7 +5128,7 @@ void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectM
 }
 
 bool isParamExpr(size_t N) const override {
-  return false;
+  return (N == 0) || false;
 }
 
 static const ParsedAttrInfoConstructor Instance;
@@ -5603,6 +5879,48 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoDLLExport Instance;
 };
 const ParsedAttrInfoDLLExport ParsedAttrInfoDLLExport::Instance;
+struct ParsedAttrInfoDLLExportOnDecl final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoDLLExportOnDecl() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_DLLExportOnDecl,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/1,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/{},
+    /*ArgNames=*/{}) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<CXXRecordDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "classes";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+bool existsInTarget(const TargetInfo &Target) const override {
+  const llvm::Triple &T = Target.getTriple(); (void)T;
+  return true && ( Target.getTriple().hasDLLImportExport() );
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoDLLExportOnDecl Instance;
+};
+const ParsedAttrInfoDLLExportOnDecl ParsedAttrInfoDLLExportOnDecl::Instance;
 struct ParsedAttrInfoDLLExportStaticLocal final : public ParsedAttrInfo {
   constexpr ParsedAttrInfoDLLExportStaticLocal() : ParsedAttrInfo(
     /*AttrKind=*/ParsedAttr::AT_DLLExportStaticLocal,
@@ -5816,12 +6134,80 @@ void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectM
 }
 
 bool isParamExpr(size_t N) const override {
-  return false;
+  return (N == 0) || false;
 }
 
 static const ParsedAttrInfoDestructor Instance;
 };
 const ParsedAttrInfoDestructor ParsedAttrInfoDestructor::Instance;
+static constexpr ParsedAttrInfo::Spelling DeviceKernelSpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "device_kernel"},
+  {AttributeCommonInfo::AS_CXX11, "clang::device_kernel"},
+  {AttributeCommonInfo::AS_C23, "clang::device_kernel"},
+  {AttributeCommonInfo::AS_GNU, "nvptx_kernel"},
+  {AttributeCommonInfo::AS_CXX11, "clang::nvptx_kernel"},
+  {AttributeCommonInfo::AS_C23, "clang::nvptx_kernel"},
+  {AttributeCommonInfo::AS_GNU, "amdgpu_kernel"},
+  {AttributeCommonInfo::AS_CXX11, "clang::amdgpu_kernel"},
+  {AttributeCommonInfo::AS_C23, "clang::amdgpu_kernel"},
+  {AttributeCommonInfo::AS_Keyword, "__kernel"},
+  {AttributeCommonInfo::AS_Keyword, "kernel"},
+};
+struct ParsedAttrInfoDeviceKernel final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoDeviceKernel() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_DeviceKernel,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/DeviceKernelSpellings,
+    /*ArgNames=*/{}) {}
+unsigned spellingIndexToSemanticSpelling(const ParsedAttr &Attr) const override {
+  enum Spelling {
+    GNU_device_kernel = 0,
+    CXX11_clang_device_kernel = 1,
+    C23_clang_device_kernel = 2,
+    GNU_nvptx_kernel = 3,
+    CXX11_clang_nvptx_kernel = 4,
+    C23_clang_nvptx_kernel = 5,
+    GNU_amdgpu_kernel = 6,
+    CXX11_clang_amdgpu_kernel = 7,
+    C23_clang_amdgpu_kernel = 8,
+    Keyword_kernel = 9,
+  SpellingNotCalculated = 15
+
+  };
+
+  unsigned Idx = Attr.getAttributeSpellingListIndex();
+  switch (Idx) {
+    default: llvm_unreachable("Unknown spelling list index");
+    case 0: return GNU_device_kernel;
+    case 1: return CXX11_clang_device_kernel;
+    case 2: return C23_clang_device_kernel;
+    case 3: return GNU_nvptx_kernel;
+    case 4: return CXX11_clang_nvptx_kernel;
+    case 5: return C23_clang_nvptx_kernel;
+    case 6: return GNU_amdgpu_kernel;
+    case 7: return CXX11_clang_amdgpu_kernel;
+    case 8: return C23_clang_amdgpu_kernel;
+    case 9: return Keyword_kernel;
+    case 10: return Keyword_kernel;
+  }
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoDeviceKernel Instance;
+};
+const ParsedAttrInfoDeviceKernel ParsedAttrInfoDeviceKernel::Instance;
 static constexpr ParsedAttrInfo::Spelling DiagnoseAsBuiltinSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "diagnose_as_builtin"},
   {AttributeCommonInfo::AS_CXX11, "clang::diagnose_as_builtin"},
@@ -6063,7 +6449,7 @@ bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const o
 
 bool existsInTarget(const TargetInfo &Target) const override {
   const llvm::Triple &T = Target.getTriple(); (void)T;
-  return true && (T.getArch() == llvm::Triple::x86 || T.getArch() == llvm::Triple::x86_64 || T.getArch() == llvm::Triple::arm || T.getArch() == llvm::Triple::thumb || T.getArch() == llvm::Triple::aarch64) && ( Target.getCXXABI().isMicrosoft() );
+  return true && (T.getArch() == llvm::Triple::x86 || T.getArch() == llvm::Triple::x86_64 || T.getArch() == llvm::Triple::arm || T.getArch() == llvm::Triple::thumb || T.getArch() == llvm::Triple::aarch64 || T.getArch() == llvm::Triple::amdgcn || T.getArch() == llvm::Triple::nvptx || T.getArch() == llvm::Triple::nvptx64 || T.getArch() == llvm::Triple::spirv || T.getArch() == llvm::Triple::spirv32 || T.getArch() == llvm::Triple::spirv64) && ( Target.hasMicrosoftRecordLayout() );
 }
 
 AttrHandling handleDeclAttribute(Sema &S, Decl *D,const ParsedAttr &Attr) const override {
@@ -6901,6 +7287,52 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoFunctionReturnThunks Instance;
 };
 const ParsedAttrInfoFunctionReturnThunks ParsedAttrInfoFunctionReturnThunks::Instance;
+static constexpr ParsedAttrInfo::Spelling GCCStructSpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "gcc_struct"},
+  {AttributeCommonInfo::AS_CXX11, "gnu::gcc_struct"},
+  {AttributeCommonInfo::AS_C23, "gnu::gcc_struct"},
+};
+struct ParsedAttrInfoGCCStruct final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoGCCStruct() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_GCCStruct,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/1,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/GCCStructSpellings,
+    /*ArgNames=*/{}) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<RecordDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "structs, unions, and classes";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_record, /*IsSupported=*/true));
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoGCCStruct Instance;
+};
+const ParsedAttrInfoGCCStruct ParsedAttrInfoGCCStruct::Instance;
 static constexpr ParsedAttrInfo::Spelling GNUInlineSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "gnu_inline"},
   {AttributeCommonInfo::AS_CXX11, "gnu::gnu_inline"},
@@ -6951,12 +7383,12 @@ static constexpr ParsedAttrInfo::Spelling GuardedBySpellings[] = {
   {AttributeCommonInfo::AS_GNU, "guarded_by"},
 };
 static constexpr const char *GuardedByArgNames[] = {
-"Arg",};
+"Args...",};
 struct ParsedAttrInfoGuardedBy final : public ParsedAttrInfo {
   constexpr ParsedAttrInfoGuardedBy() : ParsedAttrInfo(
     /*AttrKind=*/ParsedAttr::AT_GuardedBy,
-    /*NumArgs=*/1,
-    /*OptArgs=*/0,
+    /*NumArgs=*/0,
+    /*OptArgs=*/15,
     /*NumArgMembers=*/1,
     /*HasCustomParsing=*/0,
     /*AcceptsExprPack=*/0,
@@ -7100,6 +7532,92 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoHIPManaged Instance;
 };
 const ParsedAttrInfoHIPManaged ParsedAttrInfoHIPManaged::Instance;
+static constexpr const char *HLSLAppliedSemanticArgNames[] = {
+"SemanticName","SemanticIndex",};
+struct ParsedAttrInfoHLSLAppliedSemantic final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoHLSLAppliedSemantic() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_HLSLAppliedSemantic,
+    /*NumArgs=*/2,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/2,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/{},
+    /*ArgNames=*/HLSLAppliedSemanticArgNames) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<ParmVarDecl>(D) && !isa<FieldDecl>(D) && !isa<FunctionDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "parameters, non-static data members, and functions";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.HLSL;
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoHLSLAppliedSemantic Instance;
+};
+const ParsedAttrInfoHLSLAppliedSemantic ParsedAttrInfoHLSLAppliedSemantic::Instance;
+static constexpr const char *HLSLAssociatedResourceDeclArgNames[] = {
+"ResDecl",};
+struct ParsedAttrInfoHLSLAssociatedResourceDecl final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoHLSLAssociatedResourceDecl() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_HLSLAssociatedResourceDecl,
+    /*NumArgs=*/1,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/1,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/{},
+    /*ArgNames=*/HLSLAssociatedResourceDeclArgNames) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isExternalGlobalVar(D)) {
+    S.Diag(Attr.getLoc(), diag::err_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "external global variables";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.HLSL;
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoHLSLAssociatedResourceDecl Instance;
+};
+const ParsedAttrInfoHLSLAssociatedResourceDecl ParsedAttrInfoHLSLAssociatedResourceDecl::Instance;
 static constexpr ParsedAttrInfo::Spelling HLSLContainedTypeSpellings[] = {
   {AttributeCommonInfo::AS_CXX11, "hlsl::contained_type"},
 };
@@ -7232,6 +7750,35 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoHLSLGroupSharedAddressSpace Instance;
 };
 const ParsedAttrInfoHLSLGroupSharedAddressSpace ParsedAttrInfoHLSLGroupSharedAddressSpace::Instance;
+static constexpr ParsedAttrInfo::Spelling HLSLIsCounterSpellings[] = {
+  {AttributeCommonInfo::AS_CXX11, "hlsl::is_counter"},
+};
+struct ParsedAttrInfoHLSLIsCounter final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoHLSLIsCounter() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_HLSLIsCounter,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/1,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/HLSLIsCounterSpellings,
+    /*ArgNames=*/{}) {}
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.HLSL;
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoHLSLIsCounter Instance;
+};
+const ParsedAttrInfoHLSLIsCounter ParsedAttrInfoHLSLIsCounter::Instance;
 static constexpr ParsedAttrInfo::Spelling HLSLLoopHintSpellings[] = {
   {AttributeCommonInfo::AS_Microsoft, "unroll"},
   {AttributeCommonInfo::AS_Microsoft, "loop"},
@@ -7295,6 +7842,67 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoHLSLLoopHint Instance;
 };
 const ParsedAttrInfoHLSLLoopHint ParsedAttrInfoHLSLLoopHint::Instance;
+static constexpr ParsedAttrInfo::Spelling HLSLMatrixLayoutSpellings[] = {
+  {AttributeCommonInfo::AS_Keyword, "row_major"},
+  {AttributeCommonInfo::AS_Keyword, "column_major"},
+};
+struct ParsedAttrInfoHLSLMatrixLayout final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoHLSLMatrixLayout() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_HLSLMatrixLayout,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/HLSLMatrixLayoutSpellings,
+    /*ArgNames=*/{}) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<VarDecl>(D) && !isa<TypedefNameDecl>(D) && !isa<FieldDecl>(D) && !isa<FunctionDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "variables, typedefs, non-static data members, and functions";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.HLSL;
+}
+
+unsigned spellingIndexToSemanticSpelling(const ParsedAttr &Attr) const override {
+  enum Spelling {
+    Keyword_row_major = 0,
+    Keyword_column_major = 1,
+  SpellingNotCalculated = 15
+
+  };
+
+  unsigned Idx = Attr.getAttributeSpellingListIndex();
+  switch (Idx) {
+    default: llvm_unreachable("Unknown spelling list index");
+    case 0: return Keyword_row_major;
+    case 1: return Keyword_column_major;
+  }
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoHLSLMatrixLayout Instance;
+};
+const ParsedAttrInfoHLSLMatrixLayout ParsedAttrInfoHLSLMatrixLayout::Instance;
 static constexpr ParsedAttrInfo::Spelling HLSLNumThreadsSpellings[] = {
   {AttributeCommonInfo::AS_Microsoft, "numthreads"},
 };
@@ -7432,6 +8040,49 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoHLSLParamModifier Instance;
 };
 const ParsedAttrInfoHLSLParamModifier ParsedAttrInfoHLSLParamModifier::Instance;
+static constexpr const char *HLSLParsedSemanticArgNames[] = {
+"SemanticName","SemanticIndex",};
+struct ParsedAttrInfoHLSLParsedSemantic final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoHLSLParsedSemantic() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_HLSLParsedSemantic,
+    /*NumArgs=*/2,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/2,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/{},
+    /*ArgNames=*/HLSLParsedSemanticArgNames) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<ParmVarDecl>(D) && !isa<FieldDecl>(D) && !isa<FunctionDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "parameters, non-static data members, and functions";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.HLSL;
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoHLSLParsedSemantic Instance;
+};
+const ParsedAttrInfoHLSLParsedSemantic ParsedAttrInfoHLSLParsedSemantic::Instance;
 static constexpr ParsedAttrInfo::Spelling HLSLROVSpellings[] = {
   {AttributeCommonInfo::AS_CXX11, "hlsl::is_rov"},
 };
@@ -7567,39 +8218,26 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoHLSLResourceClass Instance;
 };
 const ParsedAttrInfoHLSLResourceClass ParsedAttrInfoHLSLResourceClass::Instance;
-static constexpr ParsedAttrInfo::Spelling HLSLSV_DispatchThreadIDSpellings[] = {
-  {AttributeCommonInfo::AS_HLSLAnnotation, "sv_dispatchthreadid"},
+static constexpr ParsedAttrInfo::Spelling HLSLResourceDimensionSpellings[] = {
+  {AttributeCommonInfo::AS_CXX11, "hlsl::dimension"},
 };
-struct ParsedAttrInfoHLSLSV_DispatchThreadID final : public ParsedAttrInfo {
-  constexpr ParsedAttrInfoHLSLSV_DispatchThreadID() : ParsedAttrInfo(
-    /*AttrKind=*/ParsedAttr::AT_HLSLSV_DispatchThreadID,
-    /*NumArgs=*/0,
+static constexpr const char *HLSLResourceDimensionArgNames[] = {
+"Dimension",};
+struct ParsedAttrInfoHLSLResourceDimension final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoHLSLResourceDimension() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_HLSLResourceDimension,
+    /*NumArgs=*/1,
     /*OptArgs=*/0,
-    /*NumArgMembers=*/0,
+    /*NumArgMembers=*/1,
     /*HasCustomParsing=*/0,
     /*AcceptsExprPack=*/0,
     /*IsTargetSpecific=*/0,
-    /*IsType=*/0,
+    /*IsType=*/1,
     /*IsStmt=*/0,
     /*IsKnownToGCC=*/0,
     /*IsSupportedByPragmaAttribute=*/0,
-    /*Spellings=*/HLSLSV_DispatchThreadIDSpellings,
-    /*ArgNames=*/{}) {}
-bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<ParmVarDecl>(D) && !isa<FieldDecl>(D)) {
-    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "parameters and non-static data members";
-    return false;
-  }
-  return true;
-}
-
-bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
-  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
-    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
-  return false;
-}
-
+    /*Spellings=*/HLSLResourceDimensionSpellings,
+    /*ArgNames=*/HLSLResourceDimensionArgNames) {}
 bool acceptsLangOpts(const LangOptions &LangOpts) const override {
   return LangOpts.HLSL;
 }
@@ -7608,141 +8246,9 @@ bool isParamExpr(size_t N) const override {
   return false;
 }
 
-static const ParsedAttrInfoHLSLSV_DispatchThreadID Instance;
+static const ParsedAttrInfoHLSLResourceDimension Instance;
 };
-const ParsedAttrInfoHLSLSV_DispatchThreadID ParsedAttrInfoHLSLSV_DispatchThreadID::Instance;
-static constexpr ParsedAttrInfo::Spelling HLSLSV_GroupIDSpellings[] = {
-  {AttributeCommonInfo::AS_HLSLAnnotation, "sv_groupid"},
-};
-struct ParsedAttrInfoHLSLSV_GroupID final : public ParsedAttrInfo {
-  constexpr ParsedAttrInfoHLSLSV_GroupID() : ParsedAttrInfo(
-    /*AttrKind=*/ParsedAttr::AT_HLSLSV_GroupID,
-    /*NumArgs=*/0,
-    /*OptArgs=*/0,
-    /*NumArgMembers=*/0,
-    /*HasCustomParsing=*/0,
-    /*AcceptsExprPack=*/0,
-    /*IsTargetSpecific=*/0,
-    /*IsType=*/0,
-    /*IsStmt=*/0,
-    /*IsKnownToGCC=*/0,
-    /*IsSupportedByPragmaAttribute=*/0,
-    /*Spellings=*/HLSLSV_GroupIDSpellings,
-    /*ArgNames=*/{}) {}
-bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<ParmVarDecl>(D) && !isa<FieldDecl>(D)) {
-    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "parameters and non-static data members";
-    return false;
-  }
-  return true;
-}
-
-bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
-  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
-    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
-  return false;
-}
-
-bool acceptsLangOpts(const LangOptions &LangOpts) const override {
-  return LangOpts.HLSL;
-}
-
-bool isParamExpr(size_t N) const override {
-  return false;
-}
-
-static const ParsedAttrInfoHLSLSV_GroupID Instance;
-};
-const ParsedAttrInfoHLSLSV_GroupID ParsedAttrInfoHLSLSV_GroupID::Instance;
-static constexpr ParsedAttrInfo::Spelling HLSLSV_GroupIndexSpellings[] = {
-  {AttributeCommonInfo::AS_HLSLAnnotation, "sv_groupindex"},
-};
-struct ParsedAttrInfoHLSLSV_GroupIndex final : public ParsedAttrInfo {
-  constexpr ParsedAttrInfoHLSLSV_GroupIndex() : ParsedAttrInfo(
-    /*AttrKind=*/ParsedAttr::AT_HLSLSV_GroupIndex,
-    /*NumArgs=*/0,
-    /*OptArgs=*/0,
-    /*NumArgMembers=*/0,
-    /*HasCustomParsing=*/0,
-    /*AcceptsExprPack=*/0,
-    /*IsTargetSpecific=*/0,
-    /*IsType=*/0,
-    /*IsStmt=*/0,
-    /*IsKnownToGCC=*/0,
-    /*IsSupportedByPragmaAttribute=*/0,
-    /*Spellings=*/HLSLSV_GroupIndexSpellings,
-    /*ArgNames=*/{}) {}
-bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<ParmVarDecl>(D) && !isGlobalVar(D)) {
-    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "parameters and global variables";
-    return false;
-  }
-  return true;
-}
-
-bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
-  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
-    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
-  return false;
-}
-
-bool acceptsLangOpts(const LangOptions &LangOpts) const override {
-  return LangOpts.HLSL;
-}
-
-bool isParamExpr(size_t N) const override {
-  return false;
-}
-
-static const ParsedAttrInfoHLSLSV_GroupIndex Instance;
-};
-const ParsedAttrInfoHLSLSV_GroupIndex ParsedAttrInfoHLSLSV_GroupIndex::Instance;
-static constexpr ParsedAttrInfo::Spelling HLSLSV_GroupThreadIDSpellings[] = {
-  {AttributeCommonInfo::AS_HLSLAnnotation, "sv_groupthreadid"},
-};
-struct ParsedAttrInfoHLSLSV_GroupThreadID final : public ParsedAttrInfo {
-  constexpr ParsedAttrInfoHLSLSV_GroupThreadID() : ParsedAttrInfo(
-    /*AttrKind=*/ParsedAttr::AT_HLSLSV_GroupThreadID,
-    /*NumArgs=*/0,
-    /*OptArgs=*/0,
-    /*NumArgMembers=*/0,
-    /*HasCustomParsing=*/0,
-    /*AcceptsExprPack=*/0,
-    /*IsTargetSpecific=*/0,
-    /*IsType=*/0,
-    /*IsStmt=*/0,
-    /*IsKnownToGCC=*/0,
-    /*IsSupportedByPragmaAttribute=*/0,
-    /*Spellings=*/HLSLSV_GroupThreadIDSpellings,
-    /*ArgNames=*/{}) {}
-bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<ParmVarDecl>(D) && !isa<FieldDecl>(D)) {
-    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "parameters and non-static data members";
-    return false;
-  }
-  return true;
-}
-
-bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
-  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
-    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
-  return false;
-}
-
-bool acceptsLangOpts(const LangOptions &LangOpts) const override {
-  return LangOpts.HLSL;
-}
-
-bool isParamExpr(size_t N) const override {
-  return false;
-}
-
-static const ParsedAttrInfoHLSLSV_GroupThreadID Instance;
-};
-const ParsedAttrInfoHLSLSV_GroupThreadID ParsedAttrInfoHLSLSV_GroupThreadID::Instance;
+const ParsedAttrInfoHLSLResourceDimension ParsedAttrInfoHLSLResourceDimension::Instance;
 static constexpr ParsedAttrInfo::Spelling HLSLShaderSpellings[] = {
   {AttributeCommonInfo::AS_Microsoft, "shader"},
 };
@@ -7789,6 +8295,333 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoHLSLShader Instance;
 };
 const ParsedAttrInfoHLSLShader ParsedAttrInfoHLSLShader::Instance;
+static constexpr const char *HLSLUnparsedSemanticArgNames[] = {
+"Index","ExplicitIndex",};
+struct ParsedAttrInfoHLSLUnparsedSemantic final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoHLSLUnparsedSemantic() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_HLSLUnparsedSemantic,
+    /*NumArgs=*/0,
+    /*OptArgs=*/2,
+    /*NumArgMembers=*/2,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/{},
+    /*ArgNames=*/HLSLUnparsedSemanticArgNames) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<ParmVarDecl>(D) && !isa<FieldDecl>(D) && !isa<FunctionDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "parameters, non-static data members, and functions";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.HLSL;
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoHLSLUnparsedSemantic Instance;
+};
+const ParsedAttrInfoHLSLUnparsedSemantic ParsedAttrInfoHLSLUnparsedSemantic::Instance;
+static constexpr ParsedAttrInfo::Spelling HLSLVkBindingSpellings[] = {
+  {AttributeCommonInfo::AS_CXX11, "vk::binding"},
+};
+static constexpr const char *HLSLVkBindingArgNames[] = {
+"Binding","Set",};
+struct ParsedAttrInfoHLSLVkBinding final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoHLSLVkBinding() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_HLSLVkBinding,
+    /*NumArgs=*/1,
+    /*OptArgs=*/1,
+    /*NumArgMembers=*/2,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/HLSLVkBindingSpellings,
+    /*ArgNames=*/HLSLVkBindingArgNames) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isHLSLBufferObj(D) && !isExternalGlobalVar(D)) {
+    S.Diag(Attr.getLoc(), diag::err_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "cbuffer/tbuffer and external global variables";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.HLSL;
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoHLSLVkBinding Instance;
+};
+const ParsedAttrInfoHLSLVkBinding ParsedAttrInfoHLSLVkBinding::Instance;
+static constexpr ParsedAttrInfo::Spelling HLSLVkConstantIdSpellings[] = {
+  {AttributeCommonInfo::AS_CXX11, "vk::constant_id"},
+};
+static constexpr const char *HLSLVkConstantIdArgNames[] = {
+"Id",};
+struct ParsedAttrInfoHLSLVkConstantId final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoHLSLVkConstantId() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_HLSLVkConstantId,
+    /*NumArgs=*/1,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/1,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/HLSLVkConstantIdSpellings,
+    /*ArgNames=*/HLSLVkConstantIdArgNames) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isExternalGlobalVar(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "external global variables";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.HLSL;
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoHLSLVkConstantId Instance;
+};
+const ParsedAttrInfoHLSLVkConstantId ParsedAttrInfoHLSLVkConstantId::Instance;
+static constexpr ParsedAttrInfo::Spelling HLSLVkExtBuiltinInputSpellings[] = {
+  {AttributeCommonInfo::AS_CXX11, "vk::ext_builtin_input"},
+};
+static constexpr const char *HLSLVkExtBuiltinInputArgNames[] = {
+"BuiltIn",};
+struct ParsedAttrInfoHLSLVkExtBuiltinInput final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoHLSLVkExtBuiltinInput() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_HLSLVkExtBuiltinInput,
+    /*NumArgs=*/1,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/1,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/HLSLVkExtBuiltinInputSpellings,
+    /*ArgNames=*/HLSLVkExtBuiltinInputArgNames) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isHLSLInputBuiltin(D)) {
+    S.Diag(Attr.getLoc(), diag::err_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "static const globals";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.HLSL;
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoHLSLVkExtBuiltinInput Instance;
+};
+const ParsedAttrInfoHLSLVkExtBuiltinInput ParsedAttrInfoHLSLVkExtBuiltinInput::Instance;
+static constexpr ParsedAttrInfo::Spelling HLSLVkExtBuiltinOutputSpellings[] = {
+  {AttributeCommonInfo::AS_CXX11, "vk::ext_builtin_output"},
+};
+static constexpr const char *HLSLVkExtBuiltinOutputArgNames[] = {
+"BuiltIn",};
+struct ParsedAttrInfoHLSLVkExtBuiltinOutput final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoHLSLVkExtBuiltinOutput() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_HLSLVkExtBuiltinOutput,
+    /*NumArgs=*/1,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/1,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/HLSLVkExtBuiltinOutputSpellings,
+    /*ArgNames=*/HLSLVkExtBuiltinOutputArgNames) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isHLSLOutputBuiltin(D)) {
+    S.Diag(Attr.getLoc(), diag::err_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "non-const static globals";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.HLSL;
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoHLSLVkExtBuiltinOutput Instance;
+};
+const ParsedAttrInfoHLSLVkExtBuiltinOutput ParsedAttrInfoHLSLVkExtBuiltinOutput::Instance;
+static constexpr ParsedAttrInfo::Spelling HLSLVkLocationSpellings[] = {
+  {AttributeCommonInfo::AS_CXX11, "vk::location"},
+};
+static constexpr const char *HLSLVkLocationArgNames[] = {
+"Location",};
+struct ParsedAttrInfoHLSLVkLocation final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoHLSLVkLocation() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_HLSLVkLocation,
+    /*NumArgs=*/1,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/1,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/HLSLVkLocationSpellings,
+    /*ArgNames=*/HLSLVkLocationArgNames) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<ParmVarDecl>(D) && !isa<FieldDecl>(D) && !isa<FunctionDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::err_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "parameters, non-static data members, and functions";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.HLSL;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_variable_is_parameter, /*IsSupported=*/true));
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_field, /*IsSupported=*/true));
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_function, /*IsSupported=*/true));
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoHLSLVkLocation Instance;
+};
+const ParsedAttrInfoHLSLVkLocation ParsedAttrInfoHLSLVkLocation::Instance;
+static constexpr ParsedAttrInfo::Spelling HLSLVkPushConstantSpellings[] = {
+  {AttributeCommonInfo::AS_CXX11, "vk::push_constant"},
+};
+struct ParsedAttrInfoHLSLVkPushConstant final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoHLSLVkPushConstant() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_HLSLVkPushConstant,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/HLSLVkPushConstantSpellings,
+    /*ArgNames=*/{}) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isGlobalVar(D)) {
+    S.Diag(Attr.getLoc(), diag::err_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "global variables";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.HLSL;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_variable_is_global, /*IsSupported=*/true));
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoHLSLVkPushConstant Instance;
+};
+const ParsedAttrInfoHLSLVkPushConstant ParsedAttrInfoHLSLVkPushConstant::Instance;
 static constexpr ParsedAttrInfo::Spelling HLSLWaveSizeSpellings[] = {
   {AttributeCommonInfo::AS_Microsoft, "WaveSize"},
 };
@@ -8334,7 +9167,7 @@ bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const o
 
 bool existsInTarget(const TargetInfo &Target) const override {
   const llvm::Triple &T = Target.getTriple(); (void)T;
-  return true && (T.getArch() == llvm::Triple::x86 || T.getArch() == llvm::Triple::x86_64 || T.getArch() == llvm::Triple::arm || T.getArch() == llvm::Triple::thumb || T.getArch() == llvm::Triple::aarch64) && ( Target.getCXXABI().isMicrosoft() );
+  return true && (T.getArch() == llvm::Triple::x86 || T.getArch() == llvm::Triple::x86_64 || T.getArch() == llvm::Triple::arm || T.getArch() == llvm::Triple::thumb || T.getArch() == llvm::Triple::aarch64 || T.getArch() == llvm::Triple::amdgcn || T.getArch() == llvm::Triple::nvptx || T.getArch() == llvm::Triple::nvptx64 || T.getArch() == llvm::Triple::spirv || T.getArch() == llvm::Triple::spirv32 || T.getArch() == llvm::Triple::spirv64) && ( Target.hasMicrosoftRecordLayout() );
 }
 
 bool isParamExpr(size_t N) const override {
@@ -8661,7 +9494,7 @@ struct ParsedAttrInfoLocksExcluded final : public ParsedAttrInfo {
     /*OptArgs=*/15,
     /*NumArgMembers=*/1,
     /*HasCustomParsing=*/0,
-    /*AcceptsExprPack=*/0,
+    /*AcceptsExprPack=*/1,
     /*IsTargetSpecific=*/0,
     /*IsType=*/0,
     /*IsStmt=*/0,
@@ -8670,9 +9503,9 @@ struct ParsedAttrInfoLocksExcluded final : public ParsedAttrInfo {
     /*Spellings=*/LocksExcludedSpellings,
     /*ArgNames=*/LocksExcludedArgNames) {}
 bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<FunctionDecl>(D) && !isa<ParmVarDecl>(D)) {
+  if (!isa<FunctionDecl>(D) && !isa<VarDecl>(D) && !isa<FieldDecl>(D)) {
     S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "functions and parameters";
+      << Attr << Attr.isRegularKeywordAttribute() << "functions, variables, and non-static data members";
     return false;
   }
   return true;
@@ -9078,11 +9911,6 @@ void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectM
   MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_record, /*IsSupported=*/true));
 }
 
-AttrHandling handleDeclAttribute(Sema &S, Decl *D,const ParsedAttr &Attr) const override {
-  D->addAttr(::new (S.Context) MSStructAttr(S.Context, Attr));
-  return AttributeApplied;
-}
-
 bool isParamExpr(size_t N) const override {
   return false;
 }
@@ -9090,6 +9918,52 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoMSStruct Instance;
 };
 const ParsedAttrInfoMSStruct ParsedAttrInfoMSStruct::Instance;
+static constexpr ParsedAttrInfo::Spelling MallocSpanSpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "malloc_span"},
+  {AttributeCommonInfo::AS_CXX11, "clang::malloc_span"},
+  {AttributeCommonInfo::AS_C23, "clang::malloc_span"},
+};
+struct ParsedAttrInfoMallocSpan final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoMallocSpan() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_MallocSpan,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/MallocSpanSpellings,
+    /*ArgNames=*/{}) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<FunctionDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "functions";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_function, /*IsSupported=*/true));
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoMallocSpan Instance;
+};
+const ParsedAttrInfoMallocSpan ParsedAttrInfoMallocSpan::Instance;
 static constexpr ParsedAttrInfo::Spelling MatrixTypeSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "matrix_type"},
   {AttributeCommonInfo::AS_CXX11, "clang::matrix_type"},
@@ -9683,6 +10557,54 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoMode Instance;
 };
 const ParsedAttrInfoMode ParsedAttrInfoMode::Instance;
+static constexpr ParsedAttrInfo::Spelling ModularFormatSpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "modular_format"},
+  {AttributeCommonInfo::AS_CXX11, "clang::modular_format"},
+  {AttributeCommonInfo::AS_C23, "clang::modular_format"},
+};
+static constexpr const char *ModularFormatArgNames[] = {
+"ModularImplFn","ImplName","Aspects...",};
+struct ParsedAttrInfoModularFormat final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoModularFormat() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_ModularFormat,
+    /*NumArgs=*/2,
+    /*OptArgs=*/15,
+    /*NumArgMembers=*/3,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/ModularFormatSpellings,
+    /*ArgNames=*/ModularFormatArgNames) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<FunctionDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "functions";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_function, /*IsSupported=*/true));
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoModularFormat Instance;
+};
+const ParsedAttrInfoModularFormat ParsedAttrInfoModularFormat::Instance;
 static constexpr ParsedAttrInfo::Spelling MustTailSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "musttail"},
   {AttributeCommonInfo::AS_CXX11, "clang::musttail"},
@@ -9696,7 +10618,7 @@ struct ParsedAttrInfoMustTail final : public ParsedAttrInfo {
     /*NumArgMembers=*/0,
     /*HasCustomParsing=*/0,
     /*AcceptsExprPack=*/0,
-    /*IsTargetSpecific=*/0,
+    /*IsTargetSpecific=*/1,
     /*IsType=*/0,
     /*IsStmt=*/1,
     /*IsKnownToGCC=*/0,
@@ -9716,6 +10638,11 @@ bool diagAppertainsToStmt(Sema &S, const ParsedAttr &Attr, const Stmt *St) const
     return false;
   }
   return true;
+}
+
+bool existsInTarget(const TargetInfo &Target) const override {
+  const llvm::Triple &T = Target.getTriple(); (void)T;
+  return true && ( Target.hasMustTail() );
 }
 
 bool isParamExpr(size_t N) const override {
@@ -9949,57 +10876,6 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoNSReturnsRetained Instance;
 };
 const ParsedAttrInfoNSReturnsRetained ParsedAttrInfoNSReturnsRetained::Instance;
-static constexpr ParsedAttrInfo::Spelling NVPTXKernelSpellings[] = {
-  {AttributeCommonInfo::AS_GNU, "nvptx_kernel"},
-  {AttributeCommonInfo::AS_CXX11, "clang::nvptx_kernel"},
-  {AttributeCommonInfo::AS_C23, "clang::nvptx_kernel"},
-};
-struct ParsedAttrInfoNVPTXKernel final : public ParsedAttrInfo {
-  constexpr ParsedAttrInfoNVPTXKernel() : ParsedAttrInfo(
-    /*AttrKind=*/ParsedAttr::AT_NVPTXKernel,
-    /*NumArgs=*/0,
-    /*OptArgs=*/0,
-    /*NumArgMembers=*/0,
-    /*HasCustomParsing=*/0,
-    /*AcceptsExprPack=*/0,
-    /*IsTargetSpecific=*/1,
-    /*IsType=*/0,
-    /*IsStmt=*/0,
-    /*IsKnownToGCC=*/0,
-    /*IsSupportedByPragmaAttribute=*/1,
-    /*Spellings=*/NVPTXKernelSpellings,
-    /*ArgNames=*/{}) {}
-bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<FunctionDecl>(D)) {
-    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "functions";
-    return false;
-  }
-  return true;
-}
-
-bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
-  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
-    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
-  return false;
-}
-
-bool existsInTarget(const TargetInfo &Target) const override {
-  const llvm::Triple &T = Target.getTriple(); (void)T;
-  return true && (T.getArch() == llvm::Triple::nvptx || T.getArch() == llvm::Triple::nvptx64);
-}
-
-void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
-  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_function, /*IsSupported=*/true));
-}
-
-bool isParamExpr(size_t N) const override {
-  return false;
-}
-
-static const ParsedAttrInfoNVPTXKernel Instance;
-};
-const ParsedAttrInfoNVPTXKernel ParsedAttrInfoNVPTXKernel::Instance;
 static constexpr ParsedAttrInfo::Spelling NakedSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "naked"},
   {AttributeCommonInfo::AS_CXX11, "gnu::naked"},
@@ -10559,6 +11435,52 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoNoEscape Instance;
 };
 const ParsedAttrInfoNoEscape ParsedAttrInfoNoEscape::Instance;
+static constexpr ParsedAttrInfo::Spelling NoFieldProtectionSpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "no_field_protection"},
+  {AttributeCommonInfo::AS_CXX11, "clang::no_field_protection"},
+  {AttributeCommonInfo::AS_C23, "clang::no_field_protection"},
+};
+struct ParsedAttrInfoNoFieldProtection final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoNoFieldProtection() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_NoFieldProtection,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/1,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/NoFieldProtectionSpellings,
+    /*ArgNames=*/{}) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<FieldDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::err_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "non-static data members";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_field, /*IsSupported=*/true));
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoNoFieldProtection Instance;
+};
+const ParsedAttrInfoNoFieldProtection ParsedAttrInfoNoFieldProtection::Instance;
 static constexpr ParsedAttrInfo::Spelling NoInlineSpellings[] = {
   {AttributeCommonInfo::AS_Keyword, "__noinline__"},
   {AttributeCommonInfo::AS_GNU, "noinline"},
@@ -10833,6 +11755,59 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoNoMips16 Instance;
 };
 const ParsedAttrInfoNoMips16 ParsedAttrInfoNoMips16::Instance;
+static constexpr ParsedAttrInfo::Spelling NoOutlineSpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "no_outline"},
+  {AttributeCommonInfo::AS_CXX11, "clang::no_outline"},
+  {AttributeCommonInfo::AS_C23, "clang::no_outline"},
+};
+struct ParsedAttrInfoNoOutline final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoNoOutline() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_NoOutline,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/1,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/NoOutlineSpellings,
+    /*ArgNames=*/{}) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<FunctionDecl>(D) && !isa<ObjCMethodDecl>(D) && !isa<BlockDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::err_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "functions, Objective-C methods, and blocks";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_function, /*IsSupported=*/true));
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_objc_method, /*IsSupported=*/LangOpts.ObjC));
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_block, /*IsSupported=*/LangOpts.Blocks));
+}
+
+AttrHandling handleDeclAttribute(Sema &S, Decl *D,const ParsedAttr &Attr) const override {
+  D->addAttr(::new (S.Context) NoOutlineAttr(S.Context, Attr));
+  return AttributeApplied;
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoNoOutline Instance;
+};
+const ParsedAttrInfoNoOutline ParsedAttrInfoNoOutline::Instance;
 static constexpr ParsedAttrInfo::Spelling NoProfileFunctionSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "no_profile_instrument_function"},
   {AttributeCommonInfo::AS_CXX11, "gnu::no_profile_instrument_function"},
@@ -11025,23 +12000,17 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoNoSanitize Instance;
 };
 const ParsedAttrInfoNoSanitize ParsedAttrInfoNoSanitize::Instance;
-static constexpr ParsedAttrInfo::Spelling NoSanitizeSpecificSpellings[] = {
+static constexpr ParsedAttrInfo::Spelling NoSanitizeAddressSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "no_address_safety_analysis"},
   {AttributeCommonInfo::AS_CXX11, "gnu::no_address_safety_analysis"},
   {AttributeCommonInfo::AS_C23, "gnu::no_address_safety_analysis"},
   {AttributeCommonInfo::AS_GNU, "no_sanitize_address"},
   {AttributeCommonInfo::AS_CXX11, "gnu::no_sanitize_address"},
   {AttributeCommonInfo::AS_C23, "gnu::no_sanitize_address"},
-  {AttributeCommonInfo::AS_GNU, "no_sanitize_thread"},
-  {AttributeCommonInfo::AS_CXX11, "gnu::no_sanitize_thread"},
-  {AttributeCommonInfo::AS_C23, "gnu::no_sanitize_thread"},
-  {AttributeCommonInfo::AS_GNU, "no_sanitize_memory"},
-  {AttributeCommonInfo::AS_CXX11, "clang::no_sanitize_memory"},
-  {AttributeCommonInfo::AS_C23, "clang::no_sanitize_memory"},
 };
-struct ParsedAttrInfoNoSanitizeSpecific final : public ParsedAttrInfo {
-  constexpr ParsedAttrInfoNoSanitizeSpecific() : ParsedAttrInfo(
-    /*AttrKind=*/ParsedAttr::AT_NoSanitizeSpecific,
+struct ParsedAttrInfoNoSanitizeAddress final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoNoSanitizeAddress() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_NoSanitizeAddress,
     /*NumArgs=*/0,
     /*OptArgs=*/0,
     /*NumArgMembers=*/0,
@@ -11052,7 +12021,7 @@ struct ParsedAttrInfoNoSanitizeSpecific final : public ParsedAttrInfo {
     /*IsStmt=*/0,
     /*IsKnownToGCC=*/1,
     /*IsSupportedByPragmaAttribute=*/1,
-    /*Spellings=*/NoSanitizeSpecificSpellings,
+    /*Spellings=*/NoSanitizeAddressSpellings,
     /*ArgNames=*/{}) {}
 bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
   if (!isa<FunctionDecl>(D) && !isGlobalVar(D)) {
@@ -11078,9 +12047,101 @@ bool isParamExpr(size_t N) const override {
   return false;
 }
 
-static const ParsedAttrInfoNoSanitizeSpecific Instance;
+static const ParsedAttrInfoNoSanitizeAddress Instance;
 };
-const ParsedAttrInfoNoSanitizeSpecific ParsedAttrInfoNoSanitizeSpecific::Instance;
+const ParsedAttrInfoNoSanitizeAddress ParsedAttrInfoNoSanitizeAddress::Instance;
+static constexpr ParsedAttrInfo::Spelling NoSanitizeMemorySpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "no_sanitize_memory"},
+  {AttributeCommonInfo::AS_CXX11, "clang::no_sanitize_memory"},
+  {AttributeCommonInfo::AS_C23, "clang::no_sanitize_memory"},
+};
+struct ParsedAttrInfoNoSanitizeMemory final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoNoSanitizeMemory() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_NoSanitizeMemory,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/NoSanitizeMemorySpellings,
+    /*ArgNames=*/{}) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<FunctionDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::err_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "functions";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_function, /*IsSupported=*/true));
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoNoSanitizeMemory Instance;
+};
+const ParsedAttrInfoNoSanitizeMemory ParsedAttrInfoNoSanitizeMemory::Instance;
+static constexpr ParsedAttrInfo::Spelling NoSanitizeThreadSpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "no_sanitize_thread"},
+  {AttributeCommonInfo::AS_CXX11, "gnu::no_sanitize_thread"},
+  {AttributeCommonInfo::AS_C23, "gnu::no_sanitize_thread"},
+};
+struct ParsedAttrInfoNoSanitizeThread final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoNoSanitizeThread() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_NoSanitizeThread,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/1,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/NoSanitizeThreadSpellings,
+    /*ArgNames=*/{}) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<FunctionDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::err_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "functions";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_function, /*IsSupported=*/true));
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoNoSanitizeThread Instance;
+};
+const ParsedAttrInfoNoSanitizeThread ParsedAttrInfoNoSanitizeThread::Instance;
 static constexpr ParsedAttrInfo::Spelling NoSpecializationsSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "no_specializations"},
   {AttributeCommonInfo::AS_CXX11, "clang::no_specializations"},
@@ -11496,7 +12557,7 @@ bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const o
 bool spellingExistsInTarget(const TargetInfo &Target,
                             const unsigned SpellingListIndex) const override {
   const llvm::Triple &T = Target.getTriple(); (void)T;
-  return ((SpellingListIndex == 0) && true && ( Target.getCXXABI().isItaniumFamily() )) || ((SpellingListIndex == 1) && true && (T.getArch() == llvm::Triple::x86 || T.getArch() == llvm::Triple::x86_64 || T.getArch() == llvm::Triple::arm || T.getArch() == llvm::Triple::thumb || T.getArch() == llvm::Triple::aarch64) && ( Target.getCXXABI().isMicrosoft() ));
+  return ((SpellingListIndex == 0) && true && ( Target.getCXXABI().isItaniumFamily() )) || ((SpellingListIndex == 1) && true && (T.getArch() == llvm::Triple::x86 || T.getArch() == llvm::Triple::x86_64 || T.getArch() == llvm::Triple::arm || T.getArch() == llvm::Triple::thumb || T.getArch() == llvm::Triple::aarch64 || T.getArch() == llvm::Triple::amdgcn || T.getArch() == llvm::Triple::nvptx || T.getArch() == llvm::Triple::nvptx64 || T.getArch() == llvm::Triple::spirv || T.getArch() == llvm::Triple::spirv32 || T.getArch() == llvm::Triple::spirv64) && ( Target.hasMicrosoftRecordLayout() ));
 }
 
 bool isParamExpr(size_t N) const override {
@@ -11659,6 +12720,53 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoNonNull Instance;
 };
 const ParsedAttrInfoNonNull ParsedAttrInfoNonNull::Instance;
+static constexpr ParsedAttrInfo::Spelling NonStringSpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "nonstring"},
+  {AttributeCommonInfo::AS_CXX11, "gnu::nonstring"},
+  {AttributeCommonInfo::AS_C23, "gnu::nonstring"},
+};
+struct ParsedAttrInfoNonString final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoNonString() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_NonString,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/1,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/NonStringSpellings,
+    /*ArgNames=*/{}) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<VarDecl>(D) && !isa<FieldDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "variables and non-static data members";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_variable, /*IsSupported=*/true));
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_field, /*IsSupported=*/true));
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoNonString Instance;
+};
+const ParsedAttrInfoNonString ParsedAttrInfoNonString::Instance;
 static constexpr ParsedAttrInfo::Spelling NotTailCalledSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "not_tail_called"},
   {AttributeCommonInfo::AS_CXX11, "clang::not_tail_called"},
@@ -13661,52 +14769,6 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoOpenCLIntelReqdSubGroupSize Instance;
 };
 const ParsedAttrInfoOpenCLIntelReqdSubGroupSize ParsedAttrInfoOpenCLIntelReqdSubGroupSize::Instance;
-static constexpr ParsedAttrInfo::Spelling OpenCLKernelSpellings[] = {
-  {AttributeCommonInfo::AS_Keyword, "__kernel"},
-  {AttributeCommonInfo::AS_Keyword, "kernel"},
-};
-struct ParsedAttrInfoOpenCLKernel final : public ParsedAttrInfo {
-  constexpr ParsedAttrInfoOpenCLKernel() : ParsedAttrInfo(
-    /*AttrKind=*/ParsedAttr::AT_OpenCLKernel,
-    /*NumArgs=*/0,
-    /*OptArgs=*/0,
-    /*NumArgMembers=*/0,
-    /*HasCustomParsing=*/0,
-    /*AcceptsExprPack=*/0,
-    /*IsTargetSpecific=*/0,
-    /*IsType=*/0,
-    /*IsStmt=*/0,
-    /*IsKnownToGCC=*/0,
-    /*IsSupportedByPragmaAttribute=*/0,
-    /*Spellings=*/OpenCLKernelSpellings,
-    /*ArgNames=*/{}) {}
-bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<FunctionDecl>(D)) {
-    S.Diag(Attr.getLoc(), diag::err_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "functions";
-    return false;
-  }
-  return true;
-}
-
-bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
-  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
-    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
-  return false;
-}
-
-AttrHandling handleDeclAttribute(Sema &S, Decl *D,const ParsedAttr &Attr) const override {
-  D->addAttr(::new (S.Context) OpenCLKernelAttr(S.Context, Attr));
-  return AttributeApplied;
-}
-
-bool isParamExpr(size_t N) const override {
-  return false;
-}
-
-static const ParsedAttrInfoOpenCLKernel Instance;
-};
-const ParsedAttrInfoOpenCLKernel ParsedAttrInfoOpenCLKernel::Instance;
 static constexpr ParsedAttrInfo::Spelling OpenCLLocalAddressSpaceSpellings[] = {
   {AttributeCommonInfo::AS_Keyword, "__local"},
   {AttributeCommonInfo::AS_Keyword, "local"},
@@ -13944,6 +15006,56 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoOptimizeNone Instance;
 };
 const ParsedAttrInfoOptimizeNone ParsedAttrInfoOptimizeNone::Instance;
+static constexpr ParsedAttrInfo::Spelling OverflowBehaviorSpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "overflow_behavior"},
+  {AttributeCommonInfo::AS_CXX11, "clang::overflow_behavior"},
+  {AttributeCommonInfo::AS_C23, "clang::overflow_behavior"},
+};
+static constexpr const char *OverflowBehaviorArgNames[] = {
+"BehaviorKind",};
+struct ParsedAttrInfoOverflowBehavior final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoOverflowBehavior() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_OverflowBehavior,
+    /*NumArgs=*/1,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/1,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/1,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/OverflowBehaviorSpellings,
+    /*ArgNames=*/OverflowBehaviorArgNames) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<VarDecl>(D) && !isa<TypedefNameDecl>(D) && !isa<FieldDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "variables, typedefs, and data members";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_variable, /*IsSupported=*/true));
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_type_alias, /*IsSupported=*/true));
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_field, /*IsSupported=*/true));
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoOverflowBehavior Instance;
+};
+const ParsedAttrInfoOverflowBehavior ParsedAttrInfoOverflowBehavior::Instance;
 static constexpr ParsedAttrInfo::Spelling OverloadableSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "overloadable"},
   {AttributeCommonInfo::AS_CXX11, "clang::overloadable"},
@@ -14349,7 +15461,7 @@ bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const o
 
 bool existsInTarget(const TargetInfo &Target) const override {
   const llvm::Triple &T = Target.getTriple(); (void)T;
-  return true && (T.getArch() == llvm::Triple::aarch64 || T.getArch() == llvm::Triple::aarch64_be || T.getArch() == llvm::Triple::loongarch32 || T.getArch() == llvm::Triple::loongarch64 || T.getArch() == llvm::Triple::riscv32 || T.getArch() == llvm::Triple::riscv64 || T.getArch() == llvm::Triple::x86 || T.getArch() == llvm::Triple::x86_64 || T.getArch() == llvm::Triple::ppc || T.getArch() == llvm::Triple::ppc64);
+  return true && (T.getArch() == llvm::Triple::aarch64 || T.getArch() == llvm::Triple::aarch64_be || T.getArch() == llvm::Triple::loongarch32 || T.getArch() == llvm::Triple::loongarch64 || T.getArch() == llvm::Triple::riscv32 || T.getArch() == llvm::Triple::riscv64 || T.getArch() == llvm::Triple::x86 || T.getArch() == llvm::Triple::x86_64 || T.getArch() == llvm::Triple::ppc || T.getArch() == llvm::Triple::ppc64 || T.getArch() == llvm::Triple::ppc64le || T.getArch() == llvm::Triple::systemz);
 }
 
 void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
@@ -14393,6 +15505,54 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoPcs Instance;
 };
 const ParsedAttrInfoPcs ParsedAttrInfoPcs::Instance;
+static constexpr ParsedAttrInfo::Spelling PersonalitySpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "personality"},
+  {AttributeCommonInfo::AS_CXX11, "clang::personality"},
+  {AttributeCommonInfo::AS_C23, "clang::personality"},
+};
+static constexpr const char *PersonalityArgNames[] = {
+"Routine",};
+struct ParsedAttrInfoPersonality final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoPersonality() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_Personality,
+    /*NumArgs=*/1,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/1,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/PersonalitySpellings,
+    /*ArgNames=*/PersonalityArgNames) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<FunctionDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "functions";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_function, /*IsSupported=*/true));
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoPersonality Instance;
+};
+const ParsedAttrInfoPersonality ParsedAttrInfoPersonality::Instance;
 static constexpr ParsedAttrInfo::Spelling PointerSpellings[] = {
   {AttributeCommonInfo::AS_CXX11, "gsl::Pointer"},
 };
@@ -14477,6 +15637,57 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoPointerAuth Instance;
 };
 const ParsedAttrInfoPointerAuth ParsedAttrInfoPointerAuth::Instance;
+static constexpr ParsedAttrInfo::Spelling PointerFieldProtectionSpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "pointer_field_protection"},
+  {AttributeCommonInfo::AS_CXX11, "clang::pointer_field_protection"},
+  {AttributeCommonInfo::AS_C23, "clang::pointer_field_protection"},
+};
+struct ParsedAttrInfoPointerFieldProtection final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoPointerFieldProtection() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_PointerFieldProtection,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/1,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/PointerFieldProtectionSpellings,
+    /*ArgNames=*/{}) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<CXXRecordDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::err_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "classes";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_record, /*IsSupported=*/true));
+}
+
+AttrHandling handleDeclAttribute(Sema &S, Decl *D,const ParsedAttr &Attr) const override {
+  D->addAttr(::new (S.Context) PointerFieldProtectionAttr(S.Context, Attr));
+  return AttributeApplied;
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoPointerFieldProtection Instance;
+};
+const ParsedAttrInfoPointerFieldProtection ParsedAttrInfoPointerFieldProtection::Instance;
 static constexpr const char *PragmaClangBSSSectionArgNames[] = {
 "Name",};
 struct ParsedAttrInfoPragmaClangBSSSection final : public ParsedAttrInfo {
@@ -14868,12 +16079,12 @@ static constexpr ParsedAttrInfo::Spelling PtGuardedBySpellings[] = {
   {AttributeCommonInfo::AS_GNU, "pt_guarded_by"},
 };
 static constexpr const char *PtGuardedByArgNames[] = {
-"Arg",};
+"Args...",};
 struct ParsedAttrInfoPtGuardedBy final : public ParsedAttrInfo {
   constexpr ParsedAttrInfoPtGuardedBy() : ParsedAttrInfo(
     /*AttrKind=*/ParsedAttr::AT_PtGuardedBy,
-    /*NumArgs=*/1,
-    /*OptArgs=*/0,
+    /*NumArgs=*/0,
+    /*OptArgs=*/15,
     /*NumArgMembers=*/1,
     /*HasCustomParsing=*/0,
     /*AcceptsExprPack=*/0,
@@ -15097,7 +16308,7 @@ struct ParsedAttrInfoRISCVVLSCC final : public ParsedAttrInfo {
     /*ArgNames=*/RISCVVLSCCArgNames) {}
 bool existsInTarget(const TargetInfo &Target) const override {
   const llvm::Triple &T = Target.getTriple(); (void)T;
-  return true && (T.getArch() == llvm::Triple::riscv32 || T.getArch() == llvm::Triple::riscv64);
+  return true && (T.getArch() == llvm::Triple::riscv32 || T.getArch() == llvm::Triple::riscv64 || T.getArch() == llvm::Triple::riscv32be || T.getArch() == llvm::Triple::riscv64be);
 }
 
 unsigned spellingIndexToSemanticSpelling(const ParsedAttr &Attr) const override {
@@ -15153,7 +16364,7 @@ struct ParsedAttrInfoRISCVVectorCC final : public ParsedAttrInfo {
     /*ArgNames=*/{}) {}
 bool existsInTarget(const TargetInfo &Target) const override {
   const llvm::Triple &T = Target.getTriple(); (void)T;
-  return true && (T.getArch() == llvm::Triple::riscv32 || T.getArch() == llvm::Triple::riscv64);
+  return true && (T.getArch() == llvm::Triple::riscv32 || T.getArch() == llvm::Triple::riscv64 || T.getArch() == llvm::Triple::riscv32be || T.getArch() == llvm::Triple::riscv64be);
 }
 
 unsigned spellingIndexToSemanticSpelling(const ParsedAttr &Attr) const override {
@@ -15292,6 +16503,58 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoReadOnlyPlacement Instance;
 };
 const ParsedAttrInfoReadOnlyPlacement ParsedAttrInfoReadOnlyPlacement::Instance;
+static constexpr ParsedAttrInfo::Spelling ReentrantCapabilitySpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "reentrant_capability"},
+  {AttributeCommonInfo::AS_CXX11, "clang::reentrant_capability"},
+  {AttributeCommonInfo::AS_C23, "clang::reentrant_capability"},
+};
+struct ParsedAttrInfoReentrantCapability final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoReentrantCapability() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_ReentrantCapability,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/ReentrantCapabilitySpellings,
+    /*ArgNames=*/{}) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<RecordDecl>(D) && !isa<TypedefNameDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "structs, unions, classes, and typedefs";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_record, /*IsSupported=*/true));
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_type_alias, /*IsSupported=*/true));
+}
+
+AttrHandling handleDeclAttribute(Sema &S, Decl *D,const ParsedAttr &Attr) const override {
+  D->addAttr(::new (S.Context) ReentrantCapabilityAttr(S.Context, Attr));
+  return AttributeApplied;
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoReentrantCapability Instance;
+};
+const ParsedAttrInfoReentrantCapability ParsedAttrInfoReentrantCapability::Instance;
 static constexpr ParsedAttrInfo::Spelling RegCallSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "regcall"},
   {AttributeCommonInfo::AS_CXX11, "gnu::regcall"},
@@ -15414,7 +16677,7 @@ struct ParsedAttrInfoReleaseCapability final : public ParsedAttrInfo {
     /*OptArgs=*/15,
     /*NumArgMembers=*/1,
     /*HasCustomParsing=*/0,
-    /*AcceptsExprPack=*/0,
+    /*AcceptsExprPack=*/1,
     /*IsTargetSpecific=*/0,
     /*IsType=*/0,
     /*IsStmt=*/0,
@@ -15423,9 +16686,9 @@ struct ParsedAttrInfoReleaseCapability final : public ParsedAttrInfo {
     /*Spellings=*/ReleaseCapabilitySpellings,
     /*ArgNames=*/ReleaseCapabilityArgNames) {}
 bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<FunctionDecl>(D) && !isa<ParmVarDecl>(D)) {
+  if (!isa<FunctionDecl>(D) && !isa<VarDecl>(D) && !isa<FieldDecl>(D)) {
     S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "functions and parameters";
+      << Attr << Attr.isRegularKeywordAttribute() << "functions, variables, and non-static data members";
     return false;
   }
   return true;
@@ -15585,7 +16848,7 @@ struct ParsedAttrInfoRequiresCapability final : public ParsedAttrInfo {
     /*OptArgs=*/15,
     /*NumArgMembers=*/1,
     /*HasCustomParsing=*/0,
-    /*AcceptsExprPack=*/0,
+    /*AcceptsExprPack=*/1,
     /*IsTargetSpecific=*/0,
     /*IsType=*/0,
     /*IsStmt=*/0,
@@ -15594,9 +16857,9 @@ struct ParsedAttrInfoRequiresCapability final : public ParsedAttrInfo {
     /*Spellings=*/RequiresCapabilitySpellings,
     /*ArgNames=*/RequiresCapabilityArgNames) {}
 bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<FunctionDecl>(D) && !isa<ParmVarDecl>(D)) {
+  if (!isa<FunctionDecl>(D) && !isa<VarDecl>(D) && !isa<FieldDecl>(D)) {
     S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "functions and parameters";
+      << Attr << Attr.isRegularKeywordAttribute() << "functions, variables, and non-static data members";
     return false;
   }
   return true;
@@ -15905,6 +17168,52 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoReturnsTwice Instance;
 };
 const ParsedAttrInfoReturnsTwice ParsedAttrInfoReturnsTwice::Instance;
+static constexpr ParsedAttrInfo::Spelling RootSignatureSpellings[] = {
+  {AttributeCommonInfo::AS_Microsoft, "RootSignature"},
+};
+static constexpr const char *RootSignatureArgNames[] = {
+"SignatureIdent",};
+struct ParsedAttrInfoRootSignature final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoRootSignature() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_RootSignature,
+    /*NumArgs=*/1,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/1,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/RootSignatureSpellings,
+    /*ArgNames=*/RootSignatureArgNames) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<FunctionDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::err_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "'function'";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.HLSL;
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoRootSignature Instance;
+};
+const ParsedAttrInfoRootSignature ParsedAttrInfoRootSignature::Instance;
 static constexpr ParsedAttrInfo::Spelling SPtrSpellings[] = {
   {AttributeCommonInfo::AS_Keyword, "__sptr"},
 };
@@ -15930,6 +17239,54 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoSPtr Instance;
 };
 const ParsedAttrInfoSPtr ParsedAttrInfoSPtr::Instance;
+static constexpr ParsedAttrInfo::Spelling SYCLExternalSpellings[] = {
+  {AttributeCommonInfo::AS_CXX11, "clang::sycl_external"},
+};
+struct ParsedAttrInfoSYCLExternal final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoSYCLExternal() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_SYCLExternal,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/SYCLExternalSpellings,
+    /*ArgNames=*/{}) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isa<FunctionDecl>(D)) {
+    S.Diag(Attr.getLoc(), diag::err_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "functions";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.SYCLIsHost || LangOpts.SYCLIsDevice;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_function, /*IsSupported=*/true));
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoSYCLExternal Instance;
+};
+const ParsedAttrInfoSYCLExternal ParsedAttrInfoSYCLExternal::Instance;
 static constexpr ParsedAttrInfo::Spelling SYCLKernelSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "sycl_kernel"},
   {AttributeCommonInfo::AS_CXX11, "clang::sycl_kernel"},
@@ -15977,9 +17334,7 @@ static const ParsedAttrInfoSYCLKernel Instance;
 };
 const ParsedAttrInfoSYCLKernel ParsedAttrInfoSYCLKernel::Instance;
 static constexpr ParsedAttrInfo::Spelling SYCLKernelEntryPointSpellings[] = {
-  {AttributeCommonInfo::AS_GNU, "sycl_kernel_entry_point"},
   {AttributeCommonInfo::AS_CXX11, "clang::sycl_kernel_entry_point"},
-  {AttributeCommonInfo::AS_C23, "clang::sycl_kernel_entry_point"},
 };
 static constexpr const char *SYCLKernelEntryPointArgNames[] = {
 "KernelName",};
@@ -16468,6 +17823,57 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoSpeculativeLoadHardening Instance;
 };
 const ParsedAttrInfoSpeculativeLoadHardening ParsedAttrInfoSpeculativeLoadHardening::Instance;
+static constexpr ParsedAttrInfo::Spelling StackProtectorIgnoreSpellings[] = {
+  {AttributeCommonInfo::AS_GNU, "stack_protector_ignore"},
+  {AttributeCommonInfo::AS_CXX11, "clang::stack_protector_ignore"},
+  {AttributeCommonInfo::AS_C23, "clang::stack_protector_ignore"},
+};
+struct ParsedAttrInfoStackProtectorIgnore final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoStackProtectorIgnore() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_StackProtectorIgnore,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/0,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/1,
+    /*Spellings=*/StackProtectorIgnoreSpellings,
+    /*ArgNames=*/{}) {}
+bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
+  if (!isLocalVar(D)) {
+    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
+      << Attr << Attr.isRegularKeywordAttribute() << "local variables";
+    return false;
+  }
+  return true;
+}
+
+bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
+  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
+    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
+  return false;
+}
+
+void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
+  MatchRules.push_back(std::make_pair(attr::SubjectMatchRule_variable_is_local, /*IsSupported=*/true));
+}
+
+AttrHandling handleDeclAttribute(Sema &S, Decl *D,const ParsedAttr &Attr) const override {
+  D->addAttr(::new (S.Context) StackProtectorIgnoreAttr(S.Context, Attr));
+  return AttributeApplied;
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoStackProtectorIgnore Instance;
+};
+const ParsedAttrInfoStackProtectorIgnore ParsedAttrInfoStackProtectorIgnore::Instance;
 static constexpr ParsedAttrInfo::Spelling StandaloneDebugSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "standalone_debug"},
   {AttributeCommonInfo::AS_CXX11, "clang::standalone_debug"},
@@ -17686,7 +19092,7 @@ return false;
 
 bool existsInTarget(const TargetInfo &Target) const override {
   const llvm::Triple &T = Target.getTriple(); (void)T;
-  return true && (T.getArch() == llvm::Triple::aarch64 || T.getArch() == llvm::Triple::aarch64_be || T.getArch() == llvm::Triple::aarch64_32 || T.getArch() == llvm::Triple::riscv32 || T.getArch() == llvm::Triple::riscv64);
+  return true && (T.getArch() == llvm::Triple::aarch64 || T.getArch() == llvm::Triple::aarch64_be || T.getArch() == llvm::Triple::aarch64_32 || T.getArch() == llvm::Triple::riscv32 || T.getArch() == llvm::Triple::riscv64 || T.getArch() == llvm::Triple::riscv32be || T.getArch() == llvm::Triple::riscv64be);
 }
 
 void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
@@ -17922,7 +19328,7 @@ struct ParsedAttrInfoTryAcquireCapability final : public ParsedAttrInfo {
     /*OptArgs=*/15,
     /*NumArgMembers=*/2,
     /*HasCustomParsing=*/0,
-    /*AcceptsExprPack=*/0,
+    /*AcceptsExprPack=*/1,
     /*IsTargetSpecific=*/0,
     /*IsType=*/0,
     /*IsStmt=*/0,
@@ -17931,9 +19337,9 @@ struct ParsedAttrInfoTryAcquireCapability final : public ParsedAttrInfo {
     /*Spellings=*/TryAcquireCapabilitySpellings,
     /*ArgNames=*/TryAcquireCapabilityArgNames) {}
 bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<FunctionDecl>(D)) {
+  if (!isa<FunctionDecl>(D) && !isa<VarDecl>(D) && !isa<FieldDecl>(D)) {
     S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "functions";
+      << Attr << Attr.isRegularKeywordAttribute() << "functions, variables, and non-static data members";
     return false;
   }
   return true;
@@ -18773,7 +20179,7 @@ struct ParsedAttrInfoVisibility final : public ParsedAttrInfo {
     /*IsType=*/0,
     /*IsStmt=*/0,
     /*IsKnownToGCC=*/1,
-    /*IsSupportedByPragmaAttribute=*/0,
+    /*IsSupportedByPragmaAttribute=*/1,
     /*Spellings=*/VisibilitySpellings,
     /*ArgNames=*/VisibilityArgNames) {}
 bool isParamExpr(size_t N) const override {
@@ -19504,12 +20910,13 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoAArch64SVEPcs::Instance,
 &ParsedAttrInfoAArch64VectorPcs::Instance,
 &ParsedAttrInfoAMDGPUFlatWorkGroupSize::Instance,
-&ParsedAttrInfoAMDGPUKernelCall::Instance,
 &ParsedAttrInfoAMDGPUMaxNumWorkGroups::Instance,
 &ParsedAttrInfoAMDGPUNumSGPR::Instance,
 &ParsedAttrInfoAMDGPUNumVGPR::Instance,
 &ParsedAttrInfoAMDGPUWavesPerEU::Instance,
 &ParsedAttrInfoInterrupt::Instance,
+&ParsedAttrInfoARMInterruptSaveFP::Instance,
+&ParsedAttrInfoARMSaveFP::Instance,
 &ParsedAttrInfoAVRSignal::Instance,
 &ParsedAttrInfoAbiTag::Instance,
 &ParsedAttrInfoAcquireCapability::Instance,
@@ -19563,11 +20970,14 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoCFConsumed::Instance,
 &ParsedAttrInfoCFGuard::Instance,
 &ParsedAttrInfoCFICanonicalJumpTable::Instance,
+&ParsedAttrInfoCFISalt::Instance,
+&ParsedAttrInfoCFIUncheckedCallee::Instance,
 &ParsedAttrInfoCFReturnsNotRetained::Instance,
 &ParsedAttrInfoCFReturnsRetained::Instance,
 &ParsedAttrInfoCFUnknownTransfer::Instance,
 &ParsedAttrInfoCPUDispatch::Instance,
 &ParsedAttrInfoCPUSpecific::Instance,
+&ParsedAttrInfoCUDAClusterDims::Instance,
 &ParsedAttrInfoCUDAConstant::Instance,
 &ParsedAttrInfoCUDADevice::Instance,
 &ParsedAttrInfoCUDADeviceBuiltinSurfaceType::Instance,
@@ -19577,6 +20987,7 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoCUDAHost::Instance,
 &ParsedAttrInfoCUDAInvalidTarget::Instance,
 &ParsedAttrInfoCUDALaunchBounds::Instance,
+&ParsedAttrInfoCUDANoCluster::Instance,
 &ParsedAttrInfoCUDAShared::Instance,
 &ParsedAttrInfoCXX11NoReturn::Instance,
 &ParsedAttrInfoCXXAssume::Instance,
@@ -19611,11 +21022,13 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoCountedBy::Instance,
 &ParsedAttrInfoCountedByOrNull::Instance,
 &ParsedAttrInfoDLLExport::Instance,
+&ParsedAttrInfoDLLExportOnDecl::Instance,
 &ParsedAttrInfoDLLExportStaticLocal::Instance,
 &ParsedAttrInfoDLLImport::Instance,
 &ParsedAttrInfoDLLImportStaticLocal::Instance,
 &ParsedAttrInfoDeprecated::Instance,
 &ParsedAttrInfoDestructor::Instance,
+&ParsedAttrInfoDeviceKernel::Instance,
 &ParsedAttrInfoDiagnoseAsBuiltin::Instance,
 &ParsedAttrInfoDiagnoseIf::Instance,
 &ParsedAttrInfoDisableSanitizerInstrumentation::Instance,
@@ -19638,26 +21051,36 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoFormatArg::Instance,
 &ParsedAttrInfoFormatMatches::Instance,
 &ParsedAttrInfoFunctionReturnThunks::Instance,
+&ParsedAttrInfoGCCStruct::Instance,
 &ParsedAttrInfoGNUInline::Instance,
 &ParsedAttrInfoGuardedBy::Instance,
 &ParsedAttrInfoGuardedVar::Instance,
 &ParsedAttrInfoHIPManaged::Instance,
+&ParsedAttrInfoHLSLAppliedSemantic::Instance,
+&ParsedAttrInfoHLSLAssociatedResourceDecl::Instance,
 &ParsedAttrInfoHLSLContainedType::Instance,
 &ParsedAttrInfoHLSLControlFlowHint::Instance,
 &ParsedAttrInfoHLSLGroupSharedAddressSpace::Instance,
+&ParsedAttrInfoHLSLIsCounter::Instance,
 &ParsedAttrInfoHLSLLoopHint::Instance,
+&ParsedAttrInfoHLSLMatrixLayout::Instance,
 &ParsedAttrInfoHLSLNumThreads::Instance,
 &ParsedAttrInfoHLSLPackOffset::Instance,
 &ParsedAttrInfoHLSLParamModifier::Instance,
+&ParsedAttrInfoHLSLParsedSemantic::Instance,
 &ParsedAttrInfoHLSLROV::Instance,
 &ParsedAttrInfoHLSLRawBuffer::Instance,
 &ParsedAttrInfoHLSLResourceBinding::Instance,
 &ParsedAttrInfoHLSLResourceClass::Instance,
-&ParsedAttrInfoHLSLSV_DispatchThreadID::Instance,
-&ParsedAttrInfoHLSLSV_GroupID::Instance,
-&ParsedAttrInfoHLSLSV_GroupIndex::Instance,
-&ParsedAttrInfoHLSLSV_GroupThreadID::Instance,
+&ParsedAttrInfoHLSLResourceDimension::Instance,
 &ParsedAttrInfoHLSLShader::Instance,
+&ParsedAttrInfoHLSLUnparsedSemantic::Instance,
+&ParsedAttrInfoHLSLVkBinding::Instance,
+&ParsedAttrInfoHLSLVkConstantId::Instance,
+&ParsedAttrInfoHLSLVkExtBuiltinInput::Instance,
+&ParsedAttrInfoHLSLVkExtBuiltinOutput::Instance,
+&ParsedAttrInfoHLSLVkLocation::Instance,
+&ParsedAttrInfoHLSLVkPushConstant::Instance,
 &ParsedAttrInfoHLSLWaveSize::Instance,
 &ParsedAttrInfoHot::Instance,
 &ParsedAttrInfoHybridPatchable::Instance,
@@ -19687,6 +21110,7 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoMSInheritance::Instance,
 &ParsedAttrInfoMSNoVTable::Instance,
 &ParsedAttrInfoMSStruct::Instance,
+&ParsedAttrInfoMallocSpan::Instance,
 &ParsedAttrInfoMatrixType::Instance,
 &ParsedAttrInfoMayAlias::Instance,
 &ParsedAttrInfoMaybeUndef::Instance,
@@ -19697,6 +21121,7 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoMipsLongCall::Instance,
 &ParsedAttrInfoMipsShortCall::Instance,
 &ParsedAttrInfoMode::Instance,
+&ParsedAttrInfoModularFormat::Instance,
 &ParsedAttrInfoMustTail::Instance,
 &ParsedAttrInfoNSConsumed::Instance,
 &ParsedAttrInfoNSConsumesSelf::Instance,
@@ -19704,7 +21129,6 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoNSReturnsAutoreleased::Instance,
 &ParsedAttrInfoNSReturnsNotRetained::Instance,
 &ParsedAttrInfoNSReturnsRetained::Instance,
-&ParsedAttrInfoNVPTXKernel::Instance,
 &ParsedAttrInfoNaked::Instance,
 &ParsedAttrInfoNeonPolyVectorType::Instance,
 &ParsedAttrInfoNeonVectorType::Instance,
@@ -19717,16 +21141,20 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoNoDestroy::Instance,
 &ParsedAttrInfoNoDuplicate::Instance,
 &ParsedAttrInfoNoEscape::Instance,
+&ParsedAttrInfoNoFieldProtection::Instance,
 &ParsedAttrInfoNoInline::Instance,
 &ParsedAttrInfoNoInstrumentFunction::Instance,
 &ParsedAttrInfoNoMerge::Instance,
 &ParsedAttrInfoNoMicroMips::Instance,
 &ParsedAttrInfoNoMips16::Instance,
+&ParsedAttrInfoNoOutline::Instance,
 &ParsedAttrInfoNoProfileFunction::Instance,
 &ParsedAttrInfoNoRandomizeLayout::Instance,
 &ParsedAttrInfoNoReturn::Instance,
 &ParsedAttrInfoNoSanitize::Instance,
-&ParsedAttrInfoNoSanitizeSpecific::Instance,
+&ParsedAttrInfoNoSanitizeAddress::Instance,
+&ParsedAttrInfoNoSanitizeMemory::Instance,
+&ParsedAttrInfoNoSanitizeThread::Instance,
 &ParsedAttrInfoNoSpecializations::Instance,
 &ParsedAttrInfoNoSpeculativeLoadHardening::Instance,
 &ParsedAttrInfoNoSplitStack::Instance,
@@ -19739,6 +21167,7 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoNonAllocating::Instance,
 &ParsedAttrInfoNonBlocking::Instance,
 &ParsedAttrInfoNonNull::Instance,
+&ParsedAttrInfoNonString::Instance,
 &ParsedAttrInfoNotTailCalled::Instance,
 &ParsedAttrInfoOMPAssume::Instance,
 &ParsedAttrInfoOSConsumed::Instance,
@@ -19783,12 +21212,12 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoOpenCLGlobalDeviceAddressSpace::Instance,
 &ParsedAttrInfoOpenCLGlobalHostAddressSpace::Instance,
 &ParsedAttrInfoOpenCLIntelReqdSubGroupSize::Instance,
-&ParsedAttrInfoOpenCLKernel::Instance,
 &ParsedAttrInfoOpenCLLocalAddressSpace::Instance,
 &ParsedAttrInfoOpenCLNoSVM::Instance,
 &ParsedAttrInfoOpenCLPrivateAddressSpace::Instance,
 &ParsedAttrInfoOpenCLUnrollHint::Instance,
 &ParsedAttrInfoOptimizeNone::Instance,
+&ParsedAttrInfoOverflowBehavior::Instance,
 &ParsedAttrInfoOverloadable::Instance,
 &ParsedAttrInfoOwner::Instance,
 &ParsedAttrInfoOwnership::Instance,
@@ -19798,8 +21227,10 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoPassObjectSize::Instance,
 &ParsedAttrInfoPatchableFunctionEntry::Instance,
 &ParsedAttrInfoPcs::Instance,
+&ParsedAttrInfoPersonality::Instance,
 &ParsedAttrInfoPointer::Instance,
 &ParsedAttrInfoPointerAuth::Instance,
+&ParsedAttrInfoPointerFieldProtection::Instance,
 &ParsedAttrInfoPragmaClangBSSSection::Instance,
 &ParsedAttrInfoPragmaClangDataSection::Instance,
 &ParsedAttrInfoPragmaClangRelroSection::Instance,
@@ -19820,6 +21251,7 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoRISCVVectorCC::Instance,
 &ParsedAttrInfoRandomizeLayout::Instance,
 &ParsedAttrInfoReadOnlyPlacement::Instance,
+&ParsedAttrInfoReentrantCapability::Instance,
 &ParsedAttrInfoRegCall::Instance,
 &ParsedAttrInfoRegparm::Instance,
 &ParsedAttrInfoReinitializes::Instance,
@@ -19832,7 +21264,9 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoReturnTypestate::Instance,
 &ParsedAttrInfoReturnsNonNull::Instance,
 &ParsedAttrInfoReturnsTwice::Instance,
+&ParsedAttrInfoRootSignature::Instance,
 &ParsedAttrInfoSPtr::Instance,
+&ParsedAttrInfoSYCLExternal::Instance,
 &ParsedAttrInfoSYCLKernel::Instance,
 &ParsedAttrInfoSYCLKernelEntryPoint::Instance,
 &ParsedAttrInfoSYCLSpecialClass::Instance,
@@ -19844,6 +21278,7 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoSizedBy::Instance,
 &ParsedAttrInfoSizedByOrNull::Instance,
 &ParsedAttrInfoSpeculativeLoadHardening::Instance,
+&ParsedAttrInfoStackProtectorIgnore::Instance,
 &ParsedAttrInfoStandaloneDebug::Instance,
 &ParsedAttrInfoStdCall::Instance,
 &ParsedAttrInfoStrictFP::Instance,
@@ -19926,12 +21361,44 @@ static void handleAttrWithDelayedArgs(Sema &S, Decl *D, const ParsedAttr &Attr) 
   switch (Attr.getKind()) {
   default:
     llvm_unreachable("Attribute cannot hold delayed arguments.");
+  case ParsedAttr::AT_AcquireCapability: {
+    CreatedAttr = AcquireCapabilityAttr::CreateWithDelayedArgs(S.Context, ArgExprs.data(), ArgExprs.size(), Attr);
+    break;
+  }
+  case ParsedAttr::AT_AcquiredAfter: {
+    CreatedAttr = AcquiredAfterAttr::CreateWithDelayedArgs(S.Context, ArgExprs.data(), ArgExprs.size(), Attr);
+    break;
+  }
+  case ParsedAttr::AT_AcquiredBefore: {
+    CreatedAttr = AcquiredBeforeAttr::CreateWithDelayedArgs(S.Context, ArgExprs.data(), ArgExprs.size(), Attr);
+    break;
+  }
   case ParsedAttr::AT_Annotate: {
     CreatedAttr = AnnotateAttr::CreateWithDelayedArgs(S.Context, ArgExprs.data(), ArgExprs.size(), Attr);
     break;
   }
   case ParsedAttr::AT_AnnotateType: {
     CreatedAttr = AnnotateTypeAttr::CreateWithDelayedArgs(S.Context, ArgExprs.data(), ArgExprs.size(), Attr);
+    break;
+  }
+  case ParsedAttr::AT_AssertCapability: {
+    CreatedAttr = AssertCapabilityAttr::CreateWithDelayedArgs(S.Context, ArgExprs.data(), ArgExprs.size(), Attr);
+    break;
+  }
+  case ParsedAttr::AT_LocksExcluded: {
+    CreatedAttr = LocksExcludedAttr::CreateWithDelayedArgs(S.Context, ArgExprs.data(), ArgExprs.size(), Attr);
+    break;
+  }
+  case ParsedAttr::AT_ReleaseCapability: {
+    CreatedAttr = ReleaseCapabilityAttr::CreateWithDelayedArgs(S.Context, ArgExprs.data(), ArgExprs.size(), Attr);
+    break;
+  }
+  case ParsedAttr::AT_RequiresCapability: {
+    CreatedAttr = RequiresCapabilityAttr::CreateWithDelayedArgs(S.Context, ArgExprs.data(), ArgExprs.size(), Attr);
+    break;
+  }
+  case ParsedAttr::AT_TryAcquireCapability: {
+    CreatedAttr = TryAcquireCapabilityAttr::CreateWithDelayedArgs(S.Context, ArgExprs.data(), ArgExprs.size(), Attr);
     break;
   }
   }
@@ -20077,6 +21544,14 @@ static bool DiagnoseMutualExclusions(Sema &S, const NamedDecl *D, const Attr *A)
     }
     return true;
   }
+  if (const auto *Second = dyn_cast<CUDAClusterDimsAttr>(A)) {
+    if (const auto *First = D->getAttr<CUDANoClusterAttr>()) {
+      S.Diag(First->getLocation(), diag::err_attributes_are_not_compatible) << First << Second << (First->isRegularKeywordAttribute() || Second->isRegularKeywordAttribute());
+      S.Diag(Second->getLocation(), diag::note_conflicting_attribute);
+      return false;
+    }
+    return true;
+  }
   if (const auto *Second = dyn_cast<CUDAConstantAttr>(A)) {
     if (const auto *First = D->getAttr<CUDASharedAttr>()) {
       S.Diag(First->getLocation(), diag::err_attributes_are_not_compatible) << First << Second << (First->isRegularKeywordAttribute() || Second->isRegularKeywordAttribute());
@@ -20129,6 +21604,14 @@ static bool DiagnoseMutualExclusions(Sema &S, const NamedDecl *D, const Attr *A)
   }
   if (const auto *Second = dyn_cast<CUDAHostAttr>(A)) {
     if (const auto *First = D->getAttr<CUDAGlobalAttr>()) {
+      S.Diag(First->getLocation(), diag::err_attributes_are_not_compatible) << First << Second << (First->isRegularKeywordAttribute() || Second->isRegularKeywordAttribute());
+      S.Diag(Second->getLocation(), diag::note_conflicting_attribute);
+      return false;
+    }
+    return true;
+  }
+  if (const auto *Second = dyn_cast<CUDANoClusterAttr>(A)) {
+    if (const auto *First = D->getAttr<CUDAClusterDimsAttr>()) {
       S.Diag(First->getLocation(), diag::err_attributes_are_not_compatible) << First << Second << (First->isRegularKeywordAttribute() || Second->isRegularKeywordAttribute());
       S.Diag(Second->getLocation(), diag::note_conflicting_attribute);
       return false;

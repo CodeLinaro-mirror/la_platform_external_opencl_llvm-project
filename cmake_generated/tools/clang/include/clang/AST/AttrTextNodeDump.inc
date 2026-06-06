@@ -38,6 +38,29 @@
       break;
     }
   }
+  void VisitARMInterruptSaveFPAttr(const ARMInterruptSaveFPAttr *A) {
+    const auto *SA = cast<ARMInterruptSaveFPAttr>(A); (void)SA;
+    switch(SA->getInterrupt()) {
+    case ARMInterruptSaveFPAttr::InterruptType::IRQ:
+      OS << " IRQ";
+      break;
+    case ARMInterruptSaveFPAttr::InterruptType::FIQ:
+      OS << " FIQ";
+      break;
+    case ARMInterruptSaveFPAttr::InterruptType::SWI:
+      OS << " SWI";
+      break;
+    case ARMInterruptSaveFPAttr::InterruptType::ABORT:
+      OS << " ABORT";
+      break;
+    case ARMInterruptSaveFPAttr::InterruptType::UNDEF:
+      OS << " UNDEF";
+      break;
+    case ARMInterruptSaveFPAttr::InterruptType::Generic:
+      OS << " Generic";
+      break;
+    }
+  }
   void VisitAbiTagAttr(const AbiTagAttr *A) {
     const auto *SA = cast<AbiTagAttr>(A); (void)SA;
     for (const auto &Val : SA->tags())
@@ -133,7 +156,6 @@
   void VisitAsmLabelAttr(const AsmLabelAttr *A) {
     const auto *SA = cast<AsmLabelAttr>(A); (void)SA;
     OS << " \"" << SA->getLabel() << "\"";
-    if (SA->getIsLiteralLabel()) OS << " IsLiteralLabel";
   }
   void VisitAssertCapabilityAttr(const AssertCapabilityAttr *A) {
     const auto *SA = cast<AssertCapabilityAttr>(A); (void)SA;
@@ -213,6 +235,10 @@
       break;
     }
   }
+  void VisitCFISaltAttr(const CFISaltAttr *A) {
+    const auto *SA = cast<CFISaltAttr>(A); (void)SA;
+    OS << " \"" << SA->getSalt() << "\"";
+  }
   void VisitCPUDispatchAttr(const CPUDispatchAttr *A) {
     const auto *SA = cast<CPUDispatchAttr>(A); (void)SA;
     for (const auto &Val : SA->cpus())
@@ -280,10 +306,6 @@
   void VisitConstInitAttr(const ConstInitAttr *A) {
     OS << " " << A->getSpelling();
   }
-  void VisitConstructorAttr(const ConstructorAttr *A) {
-    const auto *SA = cast<ConstructorAttr>(A); (void)SA;
-    OS << " " << SA->getPriority();
-  }
   void VisitConsumableAttr(const ConsumableAttr *A) {
     const auto *SA = cast<ConsumableAttr>(A); (void)SA;
     switch(SA->getDefaultState()) {
@@ -311,9 +333,8 @@
     OS << " \"" << SA->getMessage() << "\"";
     OS << " \"" << SA->getReplacement() << "\"";
   }
-  void VisitDestructorAttr(const DestructorAttr *A) {
-    const auto *SA = cast<DestructorAttr>(A); (void)SA;
-    OS << " " << SA->getPriority();
+  void VisitDeviceKernelAttr(const DeviceKernelAttr *A) {
+    OS << " " << A->getSpelling();
   }
   void VisitDiagnoseAsBuiltinAttr(const DiagnoseAsBuiltinAttr *A) {
     const auto *SA = cast<DiagnoseAsBuiltinAttr>(A); (void)SA;
@@ -404,6 +425,16 @@
       break;
     }
   }
+  void VisitHLSLAppliedSemanticAttr(const HLSLAppliedSemanticAttr *A) {
+    const auto *SA = cast<HLSLAppliedSemanticAttr>(A); (void)SA;
+    OS << " \"" << SA->getSemanticName() << "\"";
+    OS << " " << SA->getSemanticIndex();
+  }
+  void VisitHLSLAssociatedResourceDeclAttr(const HLSLAssociatedResourceDeclAttr *A) {
+    const auto *SA = cast<HLSLAssociatedResourceDeclAttr>(A); (void)SA;
+    OS << " ";
+    dumpBareDeclRef(SA->getResDecl());
+  }
   void VisitHLSLContainedTypeAttr(const HLSLContainedTypeAttr *A) {
     const auto *SA = cast<HLSLContainedTypeAttr>(A); (void)SA;
     OS << " " << SA->getType().getAsString();
@@ -415,6 +446,9 @@
     const auto *SA = cast<HLSLLoopHintAttr>(A); (void)SA;
     OS << " " << A->getSpelling();
     OS << " " << SA->getDirective();
+  }
+  void VisitHLSLMatrixLayoutAttr(const HLSLMatrixLayoutAttr *A) {
+    OS << " " << A->getSpelling();
   }
   void VisitHLSLNumThreadsAttr(const HLSLNumThreadsAttr *A) {
     const auto *SA = cast<HLSLNumThreadsAttr>(A); (void)SA;
@@ -431,6 +465,11 @@
     const auto *SA = cast<HLSLParamModifierAttr>(A); (void)SA;
     OS << " " << A->getSpelling();
     if (SA->getMergedSpelling()) OS << " MergedSpelling";
+  }
+  void VisitHLSLParsedSemanticAttr(const HLSLParsedSemanticAttr *A) {
+    const auto *SA = cast<HLSLParsedSemanticAttr>(A); (void)SA;
+    OS << " \"" << SA->getSemanticName() << "\"";
+    OS << " " << SA->getSemanticIndex();
   }
   void VisitHLSLResourceBindingAttr(const HLSLResourceBindingAttr *A) {
     const auto *SA = cast<HLSLResourceBindingAttr>(A); (void)SA;
@@ -451,6 +490,26 @@
       break;
     case llvm::hlsl::ResourceClass::Sampler:
       OS << " Sampler";
+      break;
+    }
+  }
+  void VisitHLSLResourceDimensionAttr(const HLSLResourceDimensionAttr *A) {
+    const auto *SA = cast<HLSLResourceDimensionAttr>(A); (void)SA;
+    switch(SA->getDimension()) {
+    case llvm::hlsl::ResourceDimension::Unknown:
+      OS << " Unknown";
+      break;
+    case llvm::hlsl::ResourceDimension::Dim1D:
+      OS << " Dim1D";
+      break;
+    case llvm::hlsl::ResourceDimension::Dim2D:
+      OS << " Dim2D";
+      break;
+    case llvm::hlsl::ResourceDimension::Dim3D:
+      OS << " Dim3D";
+      break;
+    case llvm::hlsl::ResourceDimension::Cube:
+      OS << " Cube";
       break;
     }
   }
@@ -502,6 +561,32 @@
     default:
       llvm_unreachable("Invalid attribute value");
     }
+  }
+  void VisitHLSLUnparsedSemanticAttr(const HLSLUnparsedSemanticAttr *A) {
+    const auto *SA = cast<HLSLUnparsedSemanticAttr>(A); (void)SA;
+    OS << " " << SA->getIndex();
+    if (SA->getExplicitIndex()) OS << " ExplicitIndex";
+  }
+  void VisitHLSLVkBindingAttr(const HLSLVkBindingAttr *A) {
+    const auto *SA = cast<HLSLVkBindingAttr>(A); (void)SA;
+    OS << " " << SA->getBinding();
+    OS << " " << SA->getSet();
+  }
+  void VisitHLSLVkConstantIdAttr(const HLSLVkConstantIdAttr *A) {
+    const auto *SA = cast<HLSLVkConstantIdAttr>(A); (void)SA;
+    OS << " " << SA->getId();
+  }
+  void VisitHLSLVkExtBuiltinInputAttr(const HLSLVkExtBuiltinInputAttr *A) {
+    const auto *SA = cast<HLSLVkExtBuiltinInputAttr>(A); (void)SA;
+    OS << " " << SA->getBuiltIn();
+  }
+  void VisitHLSLVkExtBuiltinOutputAttr(const HLSLVkExtBuiltinOutputAttr *A) {
+    const auto *SA = cast<HLSLVkExtBuiltinOutputAttr>(A); (void)SA;
+    OS << " " << SA->getBuiltIn();
+  }
+  void VisitHLSLVkLocationAttr(const HLSLVkLocationAttr *A) {
+    const auto *SA = cast<HLSLVkLocationAttr>(A); (void)SA;
+    OS << " " << SA->getLocation();
   }
   void VisitHLSLWaveSizeAttr(const HLSLWaveSizeAttr *A) {
     const auto *SA = cast<HLSLWaveSizeAttr>(A); (void)SA;
@@ -573,6 +658,9 @@
       break;
     case LoopHintAttr::OptionType::VectorizePredicate:
       OS << " VectorizePredicate";
+      break;
+    case LoopHintAttr::OptionType::LICMDisabled:
+      OS << " LICMDisabled";
       break;
     }
     switch(SA->getState()) {
@@ -666,6 +754,14 @@
     const auto *SA = cast<ModeAttr>(A); (void)SA;
     if (SA->getMode())
       OS << " " << SA->getMode()->getName();
+  }
+  void VisitModularFormatAttr(const ModularFormatAttr *A) {
+    const auto *SA = cast<ModularFormatAttr>(A); (void)SA;
+    if (SA->getModularImplFn())
+      OS << " " << SA->getModularImplFn()->getName();
+    OS << " \"" << SA->getImplName() << "\"";
+    for (const auto &Val : SA->aspects())
+      OS << " " << Val;
   }
   void VisitNSErrorDomainAttr(const NSErrorDomainAttr *A) {
     const auto *SA = cast<NSErrorDomainAttr>(A); (void)SA;
@@ -764,6 +860,9 @@
       break;
     case OMPDeclareTargetDeclAttr::MapTypeTy::MT_Link:
       OS << " MT_Link";
+      break;
+    case OMPDeclareTargetDeclAttr::MapTypeTy::MT_Local:
+      OS << " MT_Local";
       break;
     }
     switch(SA->getDevType()) {
@@ -874,6 +973,11 @@
     const auto *SA = cast<OpenCLUnrollHintAttr>(A); (void)SA;
     OS << " " << SA->getUnrollHint();
   }
+  void VisitOverflowBehaviorAttr(const OverflowBehaviorAttr *A) {
+    const auto *SA = cast<OverflowBehaviorAttr>(A); (void)SA;
+    if (SA->getBehaviorKind())
+      OS << " " << SA->getBehaviorKind()->getName();
+  }
   void VisitOwnerAttr(const OwnerAttr *A) {
     const auto *SA = cast<OwnerAttr>(A); (void)SA;
     if (SA->getDerefTypeLoc())    OS << " " << SA->getDerefType().getAsString();
@@ -922,6 +1026,11 @@
       break;
     }
   }
+  void VisitPersonalityAttr(const PersonalityAttr *A) {
+    const auto *SA = cast<PersonalityAttr>(A); (void)SA;
+    OS << " ";
+    dumpBareDeclRef(SA->getRoutine());
+  }
   void VisitPointerAttr(const PointerAttr *A) {
     const auto *SA = cast<PointerAttr>(A); (void)SA;
     if (SA->getDerefTypeLoc())    OS << " " << SA->getDerefType().getAsString();
@@ -962,12 +1071,16 @@
   }
   void VisitRISCVInterruptAttr(const RISCVInterruptAttr *A) {
     const auto *SA = cast<RISCVInterruptAttr>(A); (void)SA;
-    switch(SA->getInterrupt()) {
+    for (RISCVInterruptAttr::interrupt_iterator I = SA->interrupt_begin(), E = SA->interrupt_end(); I != E; ++I) {
+      switch(*I) {
     case RISCVInterruptAttr::InterruptType::supervisor:
       OS << " supervisor";
       break;
     case RISCVInterruptAttr::InterruptType::machine:
       OS << " machine";
+      break;
+    case RISCVInterruptAttr::InterruptType::rnmi:
+      OS << " rnmi";
       break;
     case RISCVInterruptAttr::InterruptType::qcinest:
       OS << " qcinest";
@@ -975,6 +1088,13 @@
     case RISCVInterruptAttr::InterruptType::qcinonest:
       OS << " qcinonest";
       break;
+    case RISCVInterruptAttr::InterruptType::SiFiveCLICPreemptible:
+      OS << " SiFiveCLICPreemptible";
+      break;
+    case RISCVInterruptAttr::InterruptType::SiFiveCLICStackSwap:
+      OS << " SiFiveCLICStackSwap";
+      break;
+      }
     }
   }
   void VisitRISCVVLSCCAttr(const RISCVVLSCCAttr *A) {
@@ -1016,6 +1136,13 @@
       OS << " Unconsumed";
       break;
     }
+  }
+  void VisitRootSignatureAttr(const RootSignatureAttr *A) {
+    const auto *SA = cast<RootSignatureAttr>(A); (void)SA;
+    if (SA->getSignatureIdent())
+      OS << " " << SA->getSignatureIdent()->getName();
+    OS << " ";
+    dumpBareDeclRef(SA->getSignatureDecl());
   }
   void VisitSYCLKernelEntryPointAttr(const SYCLKernelEntryPointAttr *A) {
     const auto *SA = cast<SYCLKernelEntryPointAttr>(A); (void)SA;
@@ -1140,6 +1267,27 @@
       OS << " NK_Enum";
       break;
     }
+  }
+  void VisitSwiftNullabilityAttr(const SwiftNullabilityAttr *A) {
+    const auto *SA = cast<SwiftNullabilityAttr>(A); (void)SA;
+    switch(SA->getKind()) {
+    case SwiftNullabilityAttr::Kind::NonNull:
+      OS << " NonNull";
+      break;
+    case SwiftNullabilityAttr::Kind::Nullable:
+      OS << " Nullable";
+      break;
+    case SwiftNullabilityAttr::Kind::Unspecified:
+      OS << " Unspecified";
+      break;
+    case SwiftNullabilityAttr::Kind::NullableResult:
+      OS << " NullableResult";
+      break;
+    }
+  }
+  void VisitSwiftTypeAttr(const SwiftTypeAttr *A) {
+    const auto *SA = cast<SwiftTypeAttr>(A); (void)SA;
+    OS << " \"" << SA->getTypeString() << "\"";
   }
   void VisitSwiftVersionedAdditionAttr(const SwiftVersionedAdditionAttr *A) {
     const auto *SA = cast<SwiftVersionedAdditionAttr>(A); (void)SA;

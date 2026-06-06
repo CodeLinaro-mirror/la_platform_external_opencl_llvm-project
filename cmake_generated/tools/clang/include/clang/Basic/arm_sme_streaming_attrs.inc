@@ -224,7 +224,6 @@ case SME::BI__builtin_sme_svmla_single_za16_bf16_vg1x2:
 case SME::BI__builtin_sme_svmla_single_za16_bf16_vg1x4:
 case SME::BI__builtin_sme_svmla_single_za16_f16_vg1x2:
 case SME::BI__builtin_sme_svmla_single_za16_f16_vg1x4:
-case SME::BI__builtin_sme_svmla_single_za16_mf8_vg2x1_fpm:
 case SME::BI__builtin_sme_svmla_single_za16_mf8_vg2x2_fpm:
 case SME::BI__builtin_sme_svmla_single_za16_mf8_vg2x4_fpm:
 case SME::BI__builtin_sme_svmla_single_za32_bf16_vg2x2:
@@ -233,7 +232,6 @@ case SME::BI__builtin_sme_svmla_single_za32_f16_vg2x2:
 case SME::BI__builtin_sme_svmla_single_za32_f16_vg2x4:
 case SME::BI__builtin_sme_svmla_single_za32_f32_vg1x2:
 case SME::BI__builtin_sme_svmla_single_za32_f32_vg1x4:
-case SME::BI__builtin_sme_svmla_single_za32_mf8_vg4x1_fpm:
 case SME::BI__builtin_sme_svmla_single_za32_mf8_vg4x2_fpm:
 case SME::BI__builtin_sme_svmla_single_za32_mf8_vg4x4_fpm:
 case SME::BI__builtin_sme_svmla_single_za32_s16_vg2x2:
@@ -254,6 +252,7 @@ case SME::BI__builtin_sme_svmla_za16_bf16_vg1x2:
 case SME::BI__builtin_sme_svmla_za16_bf16_vg1x4:
 case SME::BI__builtin_sme_svmla_za16_f16_vg1x2:
 case SME::BI__builtin_sme_svmla_za16_f16_vg1x4:
+case SME::BI__builtin_sme_svmla_za16_mf8_vg2x1_fpm:
 case SME::BI__builtin_sme_svmla_za16_mf8_vg2x2_fpm:
 case SME::BI__builtin_sme_svmla_za16_mf8_vg2x4_fpm:
 case SME::BI__builtin_sme_svmla_za32_bf16_vg2x1:
@@ -264,6 +263,7 @@ case SME::BI__builtin_sme_svmla_za32_f16_vg2x2:
 case SME::BI__builtin_sme_svmla_za32_f16_vg2x4:
 case SME::BI__builtin_sme_svmla_za32_f32_vg1x2:
 case SME::BI__builtin_sme_svmla_za32_f32_vg1x4:
+case SME::BI__builtin_sme_svmla_za32_mf8_vg4x1_fpm:
 case SME::BI__builtin_sme_svmla_za32_mf8_vg4x2_fpm:
 case SME::BI__builtin_sme_svmla_za32_mf8_vg4x4_fpm:
 case SME::BI__builtin_sme_svmla_za32_s16_vg2x1:
@@ -376,9 +376,11 @@ case SME::BI__builtin_sme_svmls_za64_u16_vg4x2:
 case SME::BI__builtin_sme_svmls_za64_u16_vg4x4:
 case SME::BI__builtin_sme_svmop4a_1x1_za16_bf16_bf16:
 case SME::BI__builtin_sme_svmop4a_1x1_za16_f16_f16:
+case SME::BI__builtin_sme_svmop4a_1x1_za16_mf8_mf8_fpm:
 case SME::BI__builtin_sme_svmop4a_1x1_za32_bf16_bf16:
 case SME::BI__builtin_sme_svmop4a_1x1_za32_f16_f16:
 case SME::BI__builtin_sme_svmop4a_1x1_za32_f32_f32:
+case SME::BI__builtin_sme_svmop4a_1x1_za32_mf8_mf8_fpm:
 case SME::BI__builtin_sme_svmop4a_1x1_za32_s16_s16:
 case SME::BI__builtin_sme_svmop4a_1x1_za32_s8_s8:
 case SME::BI__builtin_sme_svmop4a_1x1_za32_s8_u8:
@@ -392,9 +394,11 @@ case SME::BI__builtin_sme_svmop4a_1x1_za64_u16_s16:
 case SME::BI__builtin_sme_svmop4a_1x1_za64_u16_u16:
 case SME::BI__builtin_sme_svmop4a_1x2_za16_bf16_bf16:
 case SME::BI__builtin_sme_svmop4a_1x2_za16_f16_f16:
+case SME::BI__builtin_sme_svmop4a_1x2_za16_mf8_mf8_fpm:
 case SME::BI__builtin_sme_svmop4a_1x2_za32_bf16_bf16:
 case SME::BI__builtin_sme_svmop4a_1x2_za32_f16_f16:
 case SME::BI__builtin_sme_svmop4a_1x2_za32_f32_f32:
+case SME::BI__builtin_sme_svmop4a_1x2_za32_mf8_mf8_fpm:
 case SME::BI__builtin_sme_svmop4a_1x2_za32_s16_s16:
 case SME::BI__builtin_sme_svmop4a_1x2_za32_s8_s8:
 case SME::BI__builtin_sme_svmop4a_1x2_za32_s8_u8:
@@ -408,9 +412,11 @@ case SME::BI__builtin_sme_svmop4a_1x2_za64_u16_s16:
 case SME::BI__builtin_sme_svmop4a_1x2_za64_u16_u16:
 case SME::BI__builtin_sme_svmop4a_2x1_za16_bf16_bf16:
 case SME::BI__builtin_sme_svmop4a_2x1_za16_f16_f16:
+case SME::BI__builtin_sme_svmop4a_2x1_za16_mf8_mf8_fpm:
 case SME::BI__builtin_sme_svmop4a_2x1_za32_bf16_bf16:
 case SME::BI__builtin_sme_svmop4a_2x1_za32_f16_f16:
 case SME::BI__builtin_sme_svmop4a_2x1_za32_f32_f32:
+case SME::BI__builtin_sme_svmop4a_2x1_za32_mf8_mf8_fpm:
 case SME::BI__builtin_sme_svmop4a_2x1_za32_s16_s16:
 case SME::BI__builtin_sme_svmop4a_2x1_za32_s8_s8:
 case SME::BI__builtin_sme_svmop4a_2x1_za32_s8_u8:
@@ -424,9 +430,11 @@ case SME::BI__builtin_sme_svmop4a_2x1_za64_u16_s16:
 case SME::BI__builtin_sme_svmop4a_2x1_za64_u16_u16:
 case SME::BI__builtin_sme_svmop4a_2x2_za16_bf16_bf16:
 case SME::BI__builtin_sme_svmop4a_2x2_za16_f16_f16:
+case SME::BI__builtin_sme_svmop4a_2x2_za16_mf8_mf8_fpm:
 case SME::BI__builtin_sme_svmop4a_2x2_za32_bf16_bf16:
 case SME::BI__builtin_sme_svmop4a_2x2_za32_f16_f16:
 case SME::BI__builtin_sme_svmop4a_2x2_za32_f32_f32:
+case SME::BI__builtin_sme_svmop4a_2x2_za32_mf8_mf8_fpm:
 case SME::BI__builtin_sme_svmop4a_2x2_za32_s16_s16:
 case SME::BI__builtin_sme_svmop4a_2x2_za32_s8_s8:
 case SME::BI__builtin_sme_svmop4a_2x2_za32_s8_u8:

@@ -129,6 +129,13 @@ struct ReadDispatcher<DeclarationName::NameKind> {
   }
 };
 template <>
+struct ReadDispatcher<DeducedKind> {
+  template <class BasicReader, class... Args>
+  static DeducedKind read(BasicReader &R, Args &&... args) {
+    return R.readDeducedKind(std::forward<Args>(args)...);
+  }
+};
+template <>
 struct ReadDispatcher<EffectConditionExpr> {
   template <class BasicReader, class... Args>
   static EffectConditionExpr read(BasicReader &R, Args &&... args) {
@@ -185,6 +192,13 @@ struct ReadDispatcher<FunctionEffect> {
   }
 };
 template <>
+struct ReadDispatcher<SpirvOperand> {
+  template <class BasicReader, class... Args>
+  static SpirvOperand read(BasicReader &R, Args &&... args) {
+    return R.readHLSLSpirvOperand(std::forward<Args>(args)...);
+  }
+};
+template <>
 struct ReadDispatcher<IdentifierInfo*> {
   template <class BasicReader, class... Args>
   static IdentifierInfo* read(BasicReader &R, Args &&... args) {
@@ -220,6 +234,13 @@ struct ReadDispatcher<NamespaceAliasDecl*> {
   }
 };
 template <>
+struct ReadDispatcher<NamespaceBaseDecl*> {
+  template <class BasicReader, class... Args>
+  static NamespaceBaseDecl* read(BasicReader &R, Args &&... args) {
+    return R.readNamespaceBaseDeclRef(std::forward<Args>(args)...);
+  }
+};
+template <>
 struct ReadDispatcher<NamespaceDecl*> {
   template <class BasicReader, class... Args>
   static NamespaceDecl* read(BasicReader &R, Args &&... args) {
@@ -227,16 +248,16 @@ struct ReadDispatcher<NamespaceDecl*> {
   }
 };
 template <>
-struct ReadDispatcher<NestedNameSpecifier *> {
+struct ReadDispatcher<NestedNameSpecifier> {
   template <class BasicReader, class... Args>
-  static NestedNameSpecifier * read(BasicReader &R, Args &&... args) {
+  static NestedNameSpecifier read(BasicReader &R, Args &&... args) {
     return R.readNestedNameSpecifier(std::forward<Args>(args)...);
   }
 };
 template <>
-struct ReadDispatcher<NestedNameSpecifier::SpecifierKind> {
+struct ReadDispatcher<NestedNameSpecifier::Kind> {
   template <class BasicReader, class... Args>
-  static NestedNameSpecifier::SpecifierKind read(BasicReader &R, Args &&... args) {
+  static NestedNameSpecifier::Kind read(BasicReader &R, Args &&... args) {
     return R.readNestedNameSpecifierKind(std::forward<Args>(args)...);
   }
 };
@@ -252,6 +273,13 @@ struct ReadDispatcher<ObjCTypeParamDecl*> {
   template <class BasicReader, class... Args>
   static ObjCTypeParamDecl* read(BasicReader &R, Args &&... args) {
     return R.readObjCTypeParamDeclRef(std::forward<Args>(args)...);
+  }
+};
+template <>
+struct ReadDispatcher<OverflowBehaviorType::OverflowBehaviorKind> {
+  template <class BasicReader, class... Args>
+  static OverflowBehaviorType::OverflowBehaviorKind read(BasicReader &R, Args &&... args) {
+    return R.readOverflowBehaviorKind(std::forward<Args>(args)...);
   }
 };
 template <>
@@ -488,6 +516,12 @@ struct UnpackOptionalValue<NamespaceAliasDecl*> {
   }
 };
 template <>
+struct UnpackOptionalValue<NamespaceBaseDecl*> {
+  static std::optional<NamespaceBaseDecl*> unpack(NamespaceBaseDecl* value) {
+    return value ? std::optional<NamespaceBaseDecl*>(value) : std::nullopt;
+  }
+};
+template <>
 struct UnpackOptionalValue<NamespaceDecl*> {
   static std::optional<NamespaceDecl*> unpack(NamespaceDecl* value) {
     return value ? std::optional<NamespaceDecl*>(value) : std::nullopt;
@@ -648,6 +682,21 @@ public:
   
     }
 
+    case APValue::Matrix: {
+    uint32_t numRows = subR.find("numRows").readUInt32();
+    uint32_t numCols = subR.find("numCols").readUInt32();
+    llvm::SmallVector<APValue, 8> elements_buffer_0;
+    llvm::ArrayRef<APValue> elements = subR.find("elements").template readArray<APValue>(elements_buffer_0);
+    
+    APValue result;
+    result.MakeMatrix();
+    (void)result.setMatrixUninit(numRows, numCols);
+    for (unsigned i = 0; i < elements.size(); i++)
+      result.getMatrixElt(i) = elements[i];
+    return result;
+  
+    }
+
     case APValue::Array: {
     uint32_t totalLength = subR.find("totalLength").readUInt32();
     bool hasFiller = subR.find("hasFiller").readBool();
@@ -685,7 +734,8 @@ public:
     Decl* fieldDecl = subR.find("fieldDecl").readDeclRef();
     APValue value = subR.find("value").readAPValue();
     
-    return APValue(cast<clang::FieldDecl>(fieldDecl), std::move(value));
+    // node.getUnionField() / fieldDecl can be null, thus, using `cast_if_present`
+    return APValue(cast_if_present<clang::FieldDecl>(fieldDecl), std::move(value));
   
     }
 
@@ -905,6 +955,9 @@ public:
   DeclarationName::NameKind readDeclarationNameKind() {
     return asImpl().template readEnum<DeclarationName::NameKind>();
   }
+  DeducedKind readDeducedKind() {
+    return asImpl().template readEnum<DeducedKind>();
+  }
   ElaboratedTypeKeyword readElaboratedTypeKeyword() {
     return asImpl().template readEnum<ElaboratedTypeKeyword>();
   }
@@ -920,17 +973,23 @@ public:
   NamespaceAliasDecl* readNamespaceAliasDeclRef() {
     return cast_or_null<NamespaceAliasDecl>(asImpl().readDeclRef());
   }
+  NamespaceBaseDecl* readNamespaceBaseDeclRef() {
+    return cast_or_null<NamespaceBaseDecl>(asImpl().readDeclRef());
+  }
   NamespaceDecl* readNamespaceDeclRef() {
     return cast_or_null<NamespaceDecl>(asImpl().readDeclRef());
   }
-  NestedNameSpecifier::SpecifierKind readNestedNameSpecifierKind() {
-    return asImpl().template readEnum<NestedNameSpecifier::SpecifierKind>();
+  NestedNameSpecifier::Kind readNestedNameSpecifierKind() {
+    return asImpl().template readEnum<NestedNameSpecifier::Kind>();
   }
   ObjCProtocolDecl* readObjCProtocolDeclRef() {
     return cast_or_null<ObjCProtocolDecl>(asImpl().readDeclRef());
   }
   ObjCTypeParamDecl* readObjCTypeParamDeclRef() {
     return cast_or_null<ObjCTypeParamDecl>(asImpl().readDeclRef());
+  }
+  OverflowBehaviorType::OverflowBehaviorKind readOverflowBehaviorKind() {
+    return asImpl().template readEnum<OverflowBehaviorType::OverflowBehaviorKind>();
   }
   OverloadedOperatorKind readOverloadedOperatorKind() {
     return asImpl().template readEnum<OverloadedOperatorKind>();
@@ -1029,7 +1088,7 @@ public:
     TemplateArgument *ctxElements = new (ctx) TemplateArgument[elements.size()];
     for (size_t i = 0, e = elements.size(); i != e; ++i)
       ctxElements[i] = elements[i];
-    return TemplateArgument(llvm::ArrayRef(ctxElements, elements.size()));
+    return TemplateArgument(ArrayRef(ctxElements, elements.size()));
   
     }
 
@@ -1084,7 +1143,7 @@ public:
     }
 
     case TemplateName::QualifiedTemplate: {
-    NestedNameSpecifier * qualifier = subR.find("qualifier").readNestedNameSpecifier();
+    NestedNameSpecifier qualifier = subR.find("qualifier").readNestedNameSpecifier();
     bool hasTemplateKeyword = subR.find("hasTemplateKeyword").readBool();
     TemplateName underlyingTemplateName = subR.find("underlyingTemplateName").readTemplateName();
     
@@ -1094,7 +1153,7 @@ public:
     }
 
     case TemplateName::DependentTemplate: {
-    NestedNameSpecifier * qualifier = subR.find("qualifier").readNestedNameSpecifier();
+    NestedNameSpecifier qualifier = subR.find("qualifier").readNestedNameSpecifier();
     std::optional<IdentifierInfo*> identifier = subR.find("identifier").template readOptional<IdentifierInfo*>();
     std::optional<OverloadedOperatorKind> operatorKind;
     if ( !identifier ) {

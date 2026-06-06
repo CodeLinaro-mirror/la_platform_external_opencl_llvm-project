@@ -5,13 +5,14 @@
 // *** DO NOT MODIFY MANUALLY ***
 // ******************************
 //
-// https://github.com/rjodinchr/ninja-to-soong
+// https://github.com/google/ninja-to-soong
 //
 
 package {
     default_visibility: [
         "//external/clspv",
         "//external/clvk",
+        "//external/opencl/llvm-project/libclc",
     ],
     default_applicable_licenses: ["llvm-project_license"],
 }
@@ -52,6 +53,7 @@ cc_library_static {
     ],
     shared_libs: ["libz"],
     local_include_dirs: [
+        "llvm/../third-party/siphash/include",
         "llvm/lib/Support",
         "llvm/lib/Support/BLAKE3",
     ],
@@ -185,6 +187,13 @@ cc_library_static {
 }
 
 cc_library_static {
+    name: "llvm-project_lib_libLLVMDebugInfoDWARFLowLevel_a",
+    srcs: ["llvm/lib/DebugInfo/DWARF/LowLevel/*.cpp"],
+    local_include_dirs: ["llvm/lib/DebugInfo/DWARF/LowLevel"],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
     name: "llvm-project_lib_libLLVMIRReader_a",
     srcs: ["llvm/lib/IRReader/IRReader.cpp"],
     local_include_dirs: ["llvm/lib/IRReader"],
@@ -237,6 +246,13 @@ cc_library_static {
 }
 
 cc_library_static {
+    name: "llvm-project_lib_libLLVMDebugInfoGSYM_a",
+    srcs: ["llvm/lib/DebugInfo/GSYM/*.cpp"],
+    local_include_dirs: ["llvm/lib/DebugInfo/GSYM"],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
     name: "llvm-project_lib_libLLVMDebugInfoDWARF_a",
     srcs: ["llvm/lib/DebugInfo/DWARF/*.cpp"],
     local_include_dirs: ["llvm/lib/DebugInfo/DWARF"],
@@ -254,6 +270,13 @@ cc_library_static {
     name: "llvm-project_lib_libLLVMProfileData_a",
     srcs: ["llvm/lib/ProfileData/*.cpp"],
     local_include_dirs: ["llvm/lib/ProfileData"],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libLLVMFrontendHLSL_a",
+    srcs: ["llvm/lib/Frontend/HLSL/*.cpp"],
+    local_include_dirs: ["llvm/lib/Frontend/HLSL"],
     defaults: ["llvm-project-defaults"],
 }
 
@@ -307,6 +330,13 @@ cc_library_static {
 }
 
 cc_library_static {
+    name: "llvm-project_lib_libLLVMFrontendDirective_a",
+    srcs: ["llvm/lib/Frontend/Directive/Spelling.cpp"],
+    local_include_dirs: ["llvm/lib/Frontend/Directive"],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
     name: "llvm-project_lib_libLLVMFrontendAtomic_a",
     srcs: ["llvm/lib/Frontend/Atomic/Atomic.cpp"],
     local_include_dirs: ["llvm/lib/Frontend/Atomic"],
@@ -335,6 +365,17 @@ cc_library_static {
         "clang/lib/AST",
         "cmake_generated/tools/clang/include",
         "cmake_generated/tools/clang/lib/AST",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangAnalysisLifetimeSafety_a",
+    srcs: ["clang/lib/Analysis/LifetimeSafety/*.cpp"],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/Analysis/LifetimeSafety",
+        "cmake_generated/tools/clang/include",
     ],
     defaults: ["llvm-project-defaults"],
 }
@@ -373,13 +414,6 @@ cc_library_static {
 }
 
 cc_library_static {
-    name: "llvm-project_lib_libLLVMFrontendHLSL_a",
-    srcs: ["llvm/lib/Frontend/HLSL/*.cpp"],
-    local_include_dirs: ["llvm/lib/Frontend/HLSL"],
-    defaults: ["llvm-project-defaults"],
-}
-
-cc_library_static {
     name: "llvm-project_lib_libclangParse_a",
     srcs: ["clang/lib/Parse/*.cpp"],
     local_include_dirs: [
@@ -387,6 +421,24 @@ cc_library_static {
         "clang/lib/Parse",
         "cmake_generated/tools/clang/include",
     ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangOptions_a",
+    srcs: ["clang/lib/Options/*.cpp"],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/Options",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libLLVMOption_a",
+    srcs: ["llvm/lib/Option/*.cpp"],
+    local_include_dirs: ["llvm/lib/Option"],
     defaults: ["llvm-project-defaults"],
 }
 
@@ -402,31 +454,9 @@ cc_library_static {
 }
 
 cc_library_static {
-    name: "llvm-project_lib_libclangDriver_a",
-    srcs: [
-        "clang/lib/Driver/*.cpp",
-        "clang/lib/Driver/ToolChains/*.cpp",
-        "clang/lib/Driver/ToolChains/Arch/*.cpp",
-    ],
-    local_include_dirs: [
-        "clang/include",
-        "clang/lib/Driver",
-        "cmake_generated/tools/clang/include",
-    ],
-    defaults: ["llvm-project-defaults"],
-}
-
-cc_library_static {
-    name: "llvm-project_lib_libLLVMWindowsDriver_a",
-    srcs: ["llvm/lib/WindowsDriver/MSVCPaths.cpp"],
-    local_include_dirs: ["llvm/lib/WindowsDriver"],
-    defaults: ["llvm-project-defaults"],
-}
-
-cc_library_static {
-    name: "llvm-project_lib_libLLVMOption_a",
-    srcs: ["llvm/lib/Option/*.cpp"],
-    local_include_dirs: ["llvm/lib/Option"],
+    name: "llvm-project_lib_libLLVMPlugins_a",
+    srcs: ["llvm/lib/Plugins/PassPlugin.cpp"],
+    local_include_dirs: ["llvm/lib/Plugins"],
     defaults: ["llvm-project-defaults"],
 }
 
@@ -499,9 +529,9 @@ cc_library_static {
 }
 
 cc_library_static {
-    name: "llvm-project_lib_libLLVMPasses_a",
-    srcs: ["llvm/lib/Passes/*.cpp"],
-    local_include_dirs: ["llvm/lib/Passes"],
+    name: "llvm-project_lib_libLLVMSelectionDAG_a",
+    srcs: ["llvm/lib/CodeGen/SelectionDAG/*.cpp"],
+    local_include_dirs: ["llvm/lib/CodeGen/SelectionDAG"],
     defaults: ["llvm-project-defaults"],
 }
 
@@ -509,27 +539,6 @@ cc_library_static {
     name: "llvm-project_lib_libLLVMObjCARCOpts_a",
     srcs: ["llvm/lib/Transforms/ObjCARC/*.cpp"],
     local_include_dirs: ["llvm/lib/Transforms/ObjCARC"],
-    defaults: ["llvm-project-defaults"],
-}
-
-cc_library_static {
-    name: "llvm-project_lib_libLLVMIRPrinter_a",
-    srcs: ["llvm/lib/IRPrinter/IRPrintingPasses.cpp"],
-    local_include_dirs: ["llvm/lib/IRPrinter"],
-    defaults: ["llvm-project-defaults"],
-}
-
-cc_library_static {
-    name: "llvm-project_lib_libLLVMHipStdPar_a",
-    srcs: ["llvm/lib/Transforms/HipStdPar/HipStdPar.cpp"],
-    local_include_dirs: ["llvm/lib/Transforms/HipStdPar"],
-    defaults: ["llvm-project-defaults"],
-}
-
-cc_library_static {
-    name: "llvm-project_lib_libLLVMCoroutines_a",
-    srcs: ["llvm/lib/Transforms/Coroutines/*.cpp"],
-    local_include_dirs: ["llvm/lib/Transforms/Coroutines"],
     defaults: ["llvm-project-defaults"],
 }
 
@@ -554,6 +563,41 @@ cc_library_static {
     name: "llvm-project_lib_libLLVMCGData_a",
     srcs: ["llvm/lib/CGData/*.cpp"],
     local_include_dirs: ["llvm/lib/CGData"],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libLLVMPasses_a",
+    srcs: ["llvm/lib/Passes/*.cpp"],
+    local_include_dirs: ["llvm/lib/Passes"],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libLLVMIRPrinter_a",
+    srcs: ["llvm/lib/IRPrinter/IRPrintingPasses.cpp"],
+    local_include_dirs: ["llvm/lib/IRPrinter"],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libLLVMHipStdPar_a",
+    srcs: ["llvm/lib/Transforms/HipStdPar/HipStdPar.cpp"],
+    local_include_dirs: ["llvm/lib/Transforms/HipStdPar"],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libLLVMGlobalISel_a",
+    srcs: ["llvm/lib/CodeGen/GlobalISel/*.cpp"],
+    local_include_dirs: ["llvm/lib/CodeGen/GlobalISel"],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libLLVMCoroutines_a",
+    srcs: ["llvm/lib/Transforms/Coroutines/*.cpp"],
+    local_include_dirs: ["llvm/lib/Transforms/Coroutines"],
     defaults: ["llvm-project-defaults"],
 }
 
@@ -592,6 +636,605 @@ cc_library_static {
     defaults: ["llvm-project-defaults"],
 }
 
+cc_binary {
+    name: "llvm-project_bin_opt",
+    srcs: ["llvm/tools/opt/opt.cpp"],
+    shared_libs: ["libz"],
+    static_libs: [
+        "llvm-project_lib_libLLVMAggressiveInstCombine_a",
+        "llvm-project_lib_libLLVMAnalysis_a",
+        "llvm-project_lib_libLLVMAsmParser_a",
+        "llvm-project_lib_libLLVMBinaryFormat_a",
+        "llvm-project_lib_libLLVMBitReader_a",
+        "llvm-project_lib_libLLVMBitWriter_a",
+        "llvm-project_lib_libLLVMBitstreamReader_a",
+        "llvm-project_lib_libLLVMCFGuard_a",
+        "llvm-project_lib_libLLVMCGData_a",
+        "llvm-project_lib_libLLVMCodeGenTypes_a",
+        "llvm-project_lib_libLLVMCodeGen_a",
+        "llvm-project_lib_libLLVMCore_a",
+        "llvm-project_lib_libLLVMCoroutines_a",
+        "llvm-project_lib_libLLVMDebugInfoBTF_a",
+        "llvm-project_lib_libLLVMDebugInfoCodeView_a",
+        "llvm-project_lib_libLLVMDebugInfoDWARFLowLevel_a",
+        "llvm-project_lib_libLLVMDebugInfoDWARF_a",
+        "llvm-project_lib_libLLVMDebugInfoGSYM_a",
+        "llvm-project_lib_libLLVMDebugInfoMSF_a",
+        "llvm-project_lib_libLLVMDebugInfoPDB_a",
+        "llvm-project_lib_libLLVMDemangle_a",
+        "llvm-project_lib_libLLVMExtensions_a",
+        "llvm-project_lib_libLLVMFrontendAtomic_a",
+        "llvm-project_lib_libLLVMFrontendDirective_a",
+        "llvm-project_lib_libLLVMFrontendHLSL_a",
+        "llvm-project_lib_libLLVMFrontendOffloading_a",
+        "llvm-project_lib_libLLVMFrontendOpenMP_a",
+        "llvm-project_lib_libLLVMGlobalISel_a",
+        "llvm-project_lib_libLLVMHipStdPar_a",
+        "llvm-project_lib_libLLVMIRPrinter_a",
+        "llvm-project_lib_libLLVMIRReader_a",
+        "llvm-project_lib_libLLVMInstCombine_a",
+        "llvm-project_lib_libLLVMInstrumentation_a",
+        "llvm-project_lib_libLLVMLinker_a",
+        "llvm-project_lib_libLLVMMCParser_a",
+        "llvm-project_lib_libLLVMMC_a",
+        "llvm-project_lib_libLLVMObjCARCOpts_a",
+        "llvm-project_lib_libLLVMObjectYAML_a",
+        "llvm-project_lib_libLLVMObject_a",
+        "llvm-project_lib_libLLVMOptDriver_a",
+        "llvm-project_lib_libLLVMPasses_a",
+        "llvm-project_lib_libLLVMPlugins_a",
+        "llvm-project_lib_libLLVMProfileData_a",
+        "llvm-project_lib_libLLVMRemarks_a",
+        "llvm-project_lib_libLLVMSandboxIR_a",
+        "llvm-project_lib_libLLVMScalarOpts_a",
+        "llvm-project_lib_libLLVMSelectionDAG_a",
+        "llvm-project_lib_libLLVMSupport_a",
+        "llvm-project_lib_libLLVMSymbolize_a",
+        "llvm-project_lib_libLLVMTargetParser_a",
+        "llvm-project_lib_libLLVMTarget_a",
+        "llvm-project_lib_libLLVMTextAPI_a",
+        "llvm-project_lib_libLLVMTransformUtils_a",
+        "llvm-project_lib_libLLVMVectorize_a",
+        "llvm-project_lib_libLLVMipo_a",
+    ],
+    local_include_dirs: ["llvm/tools/opt"],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libLLVMOptDriver_a",
+    srcs: [
+        "llvm/tools/opt/NewPMDriver.cpp",
+        "llvm/tools/opt/optdriver.cpp",
+    ],
+    local_include_dirs: ["llvm/tools/opt"],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_binary {
+    name: "llvm-project_bin_llvm-link",
+    srcs: ["llvm/tools/llvm-link/llvm-link.cpp"],
+    shared_libs: ["libz"],
+    static_libs: [
+        "llvm-project_lib_libLLVMAggressiveInstCombine_a",
+        "llvm-project_lib_libLLVMAnalysis_a",
+        "llvm-project_lib_libLLVMAsmParser_a",
+        "llvm-project_lib_libLLVMBinaryFormat_a",
+        "llvm-project_lib_libLLVMBitReader_a",
+        "llvm-project_lib_libLLVMBitWriter_a",
+        "llvm-project_lib_libLLVMBitstreamReader_a",
+        "llvm-project_lib_libLLVMCore_a",
+        "llvm-project_lib_libLLVMDebugInfoBTF_a",
+        "llvm-project_lib_libLLVMDebugInfoCodeView_a",
+        "llvm-project_lib_libLLVMDebugInfoDWARFLowLevel_a",
+        "llvm-project_lib_libLLVMDebugInfoDWARF_a",
+        "llvm-project_lib_libLLVMDebugInfoGSYM_a",
+        "llvm-project_lib_libLLVMDebugInfoMSF_a",
+        "llvm-project_lib_libLLVMDebugInfoPDB_a",
+        "llvm-project_lib_libLLVMDemangle_a",
+        "llvm-project_lib_libLLVMFrontendAtomic_a",
+        "llvm-project_lib_libLLVMFrontendDirective_a",
+        "llvm-project_lib_libLLVMFrontendHLSL_a",
+        "llvm-project_lib_libLLVMFrontendOffloading_a",
+        "llvm-project_lib_libLLVMFrontendOpenMP_a",
+        "llvm-project_lib_libLLVMIRReader_a",
+        "llvm-project_lib_libLLVMInstCombine_a",
+        "llvm-project_lib_libLLVMInstrumentation_a",
+        "llvm-project_lib_libLLVMLinker_a",
+        "llvm-project_lib_libLLVMMCParser_a",
+        "llvm-project_lib_libLLVMMC_a",
+        "llvm-project_lib_libLLVMObjectYAML_a",
+        "llvm-project_lib_libLLVMObject_a",
+        "llvm-project_lib_libLLVMProfileData_a",
+        "llvm-project_lib_libLLVMRemarks_a",
+        "llvm-project_lib_libLLVMSandboxIR_a",
+        "llvm-project_lib_libLLVMScalarOpts_a",
+        "llvm-project_lib_libLLVMSupport_a",
+        "llvm-project_lib_libLLVMSymbolize_a",
+        "llvm-project_lib_libLLVMTargetParser_a",
+        "llvm-project_lib_libLLVMTextAPI_a",
+        "llvm-project_lib_libLLVMTransformUtils_a",
+        "llvm-project_lib_libLLVMVectorize_a",
+        "llvm-project_lib_libLLVMipo_a",
+    ],
+    local_include_dirs: ["llvm/tools/llvm-link"],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_binary {
+    name: "llvm-project_bin_llvm-ar",
+    srcs: [
+        "cmake_generated/tools/llvm-ar/llvm-ar-driver.cpp",
+        "llvm/tools/llvm-ar/llvm-ar.cpp",
+    ],
+    shared_libs: ["libz"],
+    static_libs: [
+        "llvm-project_lib_libLLVMAsmParser_a",
+        "llvm-project_lib_libLLVMBinaryFormat_a",
+        "llvm-project_lib_libLLVMBitReader_a",
+        "llvm-project_lib_libLLVMBitstreamReader_a",
+        "llvm-project_lib_libLLVMCore_a",
+        "llvm-project_lib_libLLVMDebugInfoDWARFLowLevel_a",
+        "llvm-project_lib_libLLVMDemangle_a",
+        "llvm-project_lib_libLLVMDlltoolDriver_a",
+        "llvm-project_lib_libLLVMIRReader_a",
+        "llvm-project_lib_libLLVMLibDriver_a",
+        "llvm-project_lib_libLLVMMCParser_a",
+        "llvm-project_lib_libLLVMMC_a",
+        "llvm-project_lib_libLLVMObject_a",
+        "llvm-project_lib_libLLVMOption_a",
+        "llvm-project_lib_libLLVMRemarks_a",
+        "llvm-project_lib_libLLVMSupport_a",
+        "llvm-project_lib_libLLVMTargetParser_a",
+        "llvm-project_lib_libLLVMTextAPI_a",
+    ],
+    local_include_dirs: [
+        "cmake_generated/tools/llvm-ar",
+        "llvm/tools/llvm-ar",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libLLVMLibDriver_a",
+    srcs: ["llvm/lib/ToolDrivers/llvm-lib/LibDriver.cpp"],
+    local_include_dirs: [
+        "cmake_generated/lib/ToolDrivers/llvm-lib",
+        "llvm/lib/ToolDrivers/llvm-lib",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libLLVMTableGen_a",
+    srcs: ["llvm/lib/TableGen/*.cpp"],
+    local_include_dirs: ["llvm/lib/TableGen"],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_binary {
+    name: "llvm-project_bin_llvm-tblgen",
+    srcs: [
+        "llvm/utils/TableGen/AsmMatcherEmitter.cpp",
+        "llvm/utils/TableGen/AsmWriterEmitter.cpp",
+        "llvm/utils/TableGen/Basic/*.cpp",
+        "llvm/utils/TableGen/CTagsEmitter.cpp",
+        "llvm/utils/TableGen/CallingConvEmitter.cpp",
+        "llvm/utils/TableGen/CodeEmitterGen.cpp",
+        "llvm/utils/TableGen/CodeGenMapTable.cpp",
+        "llvm/utils/TableGen/Common/*.cpp",
+        "llvm/utils/TableGen/Common/GlobalISel/*.cpp",
+        "llvm/utils/TableGen/CompressInstEmitter.cpp",
+        "llvm/utils/TableGen/DAGISelEmitter.cpp",
+        "llvm/utils/TableGen/DAGISelMatcher.cpp",
+        "llvm/utils/TableGen/DAGISelMatcherEmitter.cpp",
+        "llvm/utils/TableGen/DAGISelMatcherGen.cpp",
+        "llvm/utils/TableGen/DAGISelMatcherOpt.cpp",
+        "llvm/utils/TableGen/DFAEmitter.cpp",
+        "llvm/utils/TableGen/DFAPacketizerEmitter.cpp",
+        "llvm/utils/TableGen/DXILEmitter.cpp",
+        "llvm/utils/TableGen/DecoderEmitter.cpp",
+        "llvm/utils/TableGen/DecoderTableEmitter.cpp",
+        "llvm/utils/TableGen/DecoderTree.cpp",
+        "llvm/utils/TableGen/DisassemblerEmitter.cpp",
+        "llvm/utils/TableGen/ExegesisEmitter.cpp",
+        "llvm/utils/TableGen/FastISelEmitter.cpp",
+        "llvm/utils/TableGen/GlobalISelCombinerEmitter.cpp",
+        "llvm/utils/TableGen/GlobalISelEmitter.cpp",
+        "llvm/utils/TableGen/InstrDocsEmitter.cpp",
+        "llvm/utils/TableGen/InstrInfoEmitter.cpp",
+        "llvm/utils/TableGen/MacroFusionPredicatorEmitter.cpp",
+        "llvm/utils/TableGen/OptionParserEmitter.cpp",
+        "llvm/utils/TableGen/OptionRSTEmitter.cpp",
+        "llvm/utils/TableGen/PseudoLoweringEmitter.cpp",
+        "llvm/utils/TableGen/RegisterBankEmitter.cpp",
+        "llvm/utils/TableGen/RegisterInfoEmitter.cpp",
+        "llvm/utils/TableGen/SDNodeInfoEmitter.cpp",
+        "llvm/utils/TableGen/SearchableTableEmitter.cpp",
+        "llvm/utils/TableGen/SubtargetEmitter.cpp",
+        "llvm/utils/TableGen/WebAssemblyDisassemblerEmitter.cpp",
+        "llvm/utils/TableGen/X86DisassemblerTables.cpp",
+        "llvm/utils/TableGen/X86FoldTablesEmitter.cpp",
+        "llvm/utils/TableGen/X86InstrMappingEmitter.cpp",
+        "llvm/utils/TableGen/X86MnemonicTables.cpp",
+        "llvm/utils/TableGen/X86ModRMFilters.cpp",
+        "llvm/utils/TableGen/X86RecognizableInstr.cpp",
+        "llvm/utils/TableGen/llvm-tblgen.cpp",
+    ],
+    shared_libs: ["libz"],
+    static_libs: [
+        "llvm-project_lib_libLLVMCodeGenTypes_a",
+        "llvm-project_lib_libLLVMDemangle_a",
+        "llvm-project_lib_libLLVMSupport_a",
+        "llvm-project_lib_libLLVMTableGen_a",
+    ],
+    local_include_dirs: [
+        "llvm/utils/TableGen",
+        "llvm/utils/TableGen/Basic",
+        "llvm/utils/TableGen/Basic/..",
+        "llvm/utils/TableGen/Common",
+        "llvm/utils/TableGen/Common/..",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_binary {
+    name: "llvm-project_bin_llvm-min-tblgen",
+    srcs: [
+        "llvm/utils/TableGen/Basic/*.cpp",
+        "llvm/utils/TableGen/llvm-min-tblgen.cpp",
+    ],
+    shared_libs: ["libz"],
+    static_libs: [
+        "llvm-project_lib_libLLVMDemangle_a",
+        "llvm-project_lib_libLLVMSupport_a",
+        "llvm-project_lib_libLLVMTableGen_a",
+    ],
+    local_include_dirs: [
+        "llvm/utils/TableGen",
+        "llvm/utils/TableGen/Basic",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libLLVMDlltoolDriver_a",
+    srcs: ["llvm/lib/ToolDrivers/llvm-dlltool/DlltoolDriver.cpp"],
+    local_include_dirs: [
+        "cmake_generated/lib/ToolDrivers/llvm-dlltool",
+        "llvm/lib/ToolDrivers/llvm-dlltool",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_binary {
+    name: "llvm-project_bin_clang-23",
+    srcs: [
+        "clang/tools/driver/*.cpp",
+        "cmake_generated/tools/clang/tools/driver/clang-driver.cpp",
+    ],
+    shared_libs: ["libz"],
+    static_libs: [
+        "llvm-project_lib_libLLVMAggressiveInstCombine_a",
+        "llvm-project_lib_libLLVMAnalysis_a",
+        "llvm-project_lib_libLLVMAsmParser_a",
+        "llvm-project_lib_libLLVMBinaryFormat_a",
+        "llvm-project_lib_libLLVMBitReader_a",
+        "llvm-project_lib_libLLVMBitWriter_a",
+        "llvm-project_lib_libLLVMBitstreamReader_a",
+        "llvm-project_lib_libLLVMCFGuard_a",
+        "llvm-project_lib_libLLVMCGData_a",
+        "llvm-project_lib_libLLVMCodeGenTypes_a",
+        "llvm-project_lib_libLLVMCodeGen_a",
+        "llvm-project_lib_libLLVMCore_a",
+        "llvm-project_lib_libLLVMCoroutines_a",
+        "llvm-project_lib_libLLVMCoverage_a",
+        "llvm-project_lib_libLLVMDebugInfoBTF_a",
+        "llvm-project_lib_libLLVMDebugInfoCodeView_a",
+        "llvm-project_lib_libLLVMDebugInfoDWARFLowLevel_a",
+        "llvm-project_lib_libLLVMDebugInfoDWARF_a",
+        "llvm-project_lib_libLLVMDebugInfoGSYM_a",
+        "llvm-project_lib_libLLVMDebugInfoMSF_a",
+        "llvm-project_lib_libLLVMDebugInfoPDB_a",
+        "llvm-project_lib_libLLVMDemangle_a",
+        "llvm-project_lib_libLLVMExtensions_a",
+        "llvm-project_lib_libLLVMFrontendAtomic_a",
+        "llvm-project_lib_libLLVMFrontendDirective_a",
+        "llvm-project_lib_libLLVMFrontendDriver_a",
+        "llvm-project_lib_libLLVMFrontendHLSL_a",
+        "llvm-project_lib_libLLVMFrontendOffloading_a",
+        "llvm-project_lib_libLLVMFrontendOpenMP_a",
+        "llvm-project_lib_libLLVMGlobalISel_a",
+        "llvm-project_lib_libLLVMHipStdPar_a",
+        "llvm-project_lib_libLLVMIRPrinter_a",
+        "llvm-project_lib_libLLVMIRReader_a",
+        "llvm-project_lib_libLLVMInstCombine_a",
+        "llvm-project_lib_libLLVMInstrumentation_a",
+        "llvm-project_lib_libLLVMLTO_a",
+        "llvm-project_lib_libLLVMLinker_a",
+        "llvm-project_lib_libLLVMMCParser_a",
+        "llvm-project_lib_libLLVMMC_a",
+        "llvm-project_lib_libLLVMObjCARCOpts_a",
+        "llvm-project_lib_libLLVMObjectYAML_a",
+        "llvm-project_lib_libLLVMObject_a",
+        "llvm-project_lib_libLLVMOption_a",
+        "llvm-project_lib_libLLVMPasses_a",
+        "llvm-project_lib_libLLVMPlugins_a",
+        "llvm-project_lib_libLLVMProfileData_a",
+        "llvm-project_lib_libLLVMRemarks_a",
+        "llvm-project_lib_libLLVMSandboxIR_a",
+        "llvm-project_lib_libLLVMScalarOpts_a",
+        "llvm-project_lib_libLLVMSelectionDAG_a",
+        "llvm-project_lib_libLLVMSupport_a",
+        "llvm-project_lib_libLLVMSymbolize_a",
+        "llvm-project_lib_libLLVMTargetParser_a",
+        "llvm-project_lib_libLLVMTarget_a",
+        "llvm-project_lib_libLLVMTextAPIBinaryReader_a",
+        "llvm-project_lib_libLLVMTextAPI_a",
+        "llvm-project_lib_libLLVMTransformUtils_a",
+        "llvm-project_lib_libLLVMVectorize_a",
+        "llvm-project_lib_libLLVMWindowsDriver_a",
+        "llvm-project_lib_libLLVMipo_a",
+        "llvm-project_lib_libclangAPINotes_a",
+        "llvm-project_lib_libclangASTMatchers_a",
+        "llvm-project_lib_libclangAST_a",
+        "llvm-project_lib_libclangAnalysisLifetimeSafety_a",
+        "llvm-project_lib_libclangAnalysis_a",
+        "llvm-project_lib_libclangBasic_a",
+        "llvm-project_lib_libclangCodeGen_a",
+        "llvm-project_lib_libclangCrossTU_a",
+        "llvm-project_lib_libclangDependencyScanning_a",
+        "llvm-project_lib_libclangDriver_a",
+        "llvm-project_lib_libclangEdit_a",
+        "llvm-project_lib_libclangExtractAPI_a",
+        "llvm-project_lib_libclangFrontendTool_a",
+        "llvm-project_lib_libclangFrontend_a",
+        "llvm-project_lib_libclangInstallAPI_a",
+        "llvm-project_lib_libclangLex_a",
+        "llvm-project_lib_libclangOptions_a",
+        "llvm-project_lib_libclangParse_a",
+        "llvm-project_lib_libclangRewriteFrontend_a",
+        "llvm-project_lib_libclangRewrite_a",
+        "llvm-project_lib_libclangScalableStaticAnalysisFrameworkAnalyses_a",
+        "llvm-project_lib_libclangScalableStaticAnalysisFrameworkCore_a",
+        "llvm-project_lib_libclangScalableStaticAnalysisFrameworkFrontend_a",
+        "llvm-project_lib_libclangSema_a",
+        "llvm-project_lib_libclangSerialization_a",
+        "llvm-project_lib_libclangStaticAnalyzerCheckers_a",
+        "llvm-project_lib_libclangStaticAnalyzerCore_a",
+        "llvm-project_lib_libclangStaticAnalyzerFrontend_a",
+        "llvm-project_lib_libclangSupport_a",
+        "llvm-project_lib_libclangToolingCore_a",
+        "llvm-project_lib_libclangUnifiedSymbolResolution_a",
+    ],
+    local_include_dirs: [
+        "clang/include",
+        "clang/tools/driver",
+        "cmake_generated/tools/clang/include",
+        "cmake_generated/tools/clang/tools/driver",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangUnifiedSymbolResolution_a",
+    srcs: ["clang/lib/UnifiedSymbolResolution/USRGeneration.cpp"],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/UnifiedSymbolResolution",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangToolingCore_a",
+    srcs: ["clang/lib/Tooling/Core/*.cpp"],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/Tooling/Core",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangRewrite_a",
+    srcs: ["clang/lib/Rewrite/*.cpp"],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/Rewrite",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangStaticAnalyzerFrontend_a",
+    srcs: ["clang/lib/StaticAnalyzer/Frontend/*.cpp"],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/StaticAnalyzer/Frontend",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangStaticAnalyzerCore_a",
+    srcs: ["clang/lib/StaticAnalyzer/Core/*.cpp"],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/StaticAnalyzer/Core",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangScalableStaticAnalysisFrameworkFrontend_a",
+    srcs: ["clang/lib/ScalableStaticAnalysisFramework/Frontend/TUSummaryExtractorFrontendAction.cpp"],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/ScalableStaticAnalysisFramework/Frontend",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangScalableStaticAnalysisFrameworkCore_a",
+    srcs: [
+        "clang/lib/ScalableStaticAnalysisFramework/Core/ASTEntityMapping.cpp",
+        "clang/lib/ScalableStaticAnalysisFramework/Core/EntityLinker/EntityLinker.cpp",
+        "clang/lib/ScalableStaticAnalysisFramework/Core/Model/*.cpp",
+        "clang/lib/ScalableStaticAnalysisFramework/Core/Serialization/JSONFormat/*.cpp",
+        "clang/lib/ScalableStaticAnalysisFramework/Core/Serialization/SerializationFormatRegistry.cpp",
+        "clang/lib/ScalableStaticAnalysisFramework/Core/SummaryData/*.cpp",
+        "clang/lib/ScalableStaticAnalysisFramework/Core/Support/ErrorBuilder.cpp",
+        "clang/lib/ScalableStaticAnalysisFramework/Core/TUSummary/*.cpp",
+        "clang/lib/ScalableStaticAnalysisFramework/Core/WholeProgramAnalysis/*.cpp",
+    ],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/ScalableStaticAnalysisFramework/Core",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangScalableStaticAnalysisFrameworkAnalyses_a",
+    srcs: [
+        "clang/lib/ScalableStaticAnalysisFramework/Analyses/CallGraph/*.cpp",
+        "clang/lib/ScalableStaticAnalysisFramework/Analyses/EntityPointerLevel/EntityPointerLevel.cpp",
+        "clang/lib/ScalableStaticAnalysisFramework/Analyses/SSAFAnalysesCommon.cpp",
+        "clang/lib/ScalableStaticAnalysisFramework/Analyses/UnsafeBufferUsage/*.cpp",
+    ],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/ScalableStaticAnalysisFramework/Analyses",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangDriver_a",
+    srcs: [
+        "clang/lib/Driver/*.cpp",
+        "clang/lib/Driver/ToolChains/*.cpp",
+        "clang/lib/Driver/ToolChains/Arch/*.cpp",
+    ],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/Driver",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangDependencyScanning_a",
+    srcs: ["clang/lib/DependencyScanning/*.cpp"],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/DependencyScanning",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libLLVMWindowsDriver_a",
+    srcs: ["llvm/lib/WindowsDriver/MSVCPaths.cpp"],
+    local_include_dirs: ["llvm/lib/WindowsDriver"],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangCrossTU_a",
+    srcs: ["clang/lib/CrossTU/CrossTranslationUnit.cpp"],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/CrossTU",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangStaticAnalyzerCheckers_a",
+    srcs: [
+        "clang/lib/StaticAnalyzer/Checkers/*.cpp",
+        "clang/lib/StaticAnalyzer/Checkers/MPI-Checker/*.cpp",
+        "clang/lib/StaticAnalyzer/Checkers/RetainCountChecker/*.cpp",
+        "clang/lib/StaticAnalyzer/Checkers/UninitializedObject/*.cpp",
+        "clang/lib/StaticAnalyzer/Checkers/WebKit/*.cpp",
+        "clang/lib/StaticAnalyzer/Checkers/cert/InvalidPtrChecker.cpp",
+    ],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/StaticAnalyzer/Checkers",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangRewriteFrontend_a",
+    srcs: ["clang/lib/Frontend/Rewrite/*.cpp"],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/Frontend/Rewrite",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangInstallAPI_a",
+    srcs: ["clang/lib/InstallAPI/*.cpp"],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/InstallAPI",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libLLVMTextAPIBinaryReader_a",
+    srcs: ["llvm/lib/TextAPI/BinaryReader/DylibReader.cpp"],
+    local_include_dirs: ["llvm/lib/TextAPI/BinaryReader"],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangFrontendTool_a",
+    srcs: ["clang/lib/FrontendTool/ExecuteCompilerInvocation.cpp"],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/FrontendTool",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
+cc_library_static {
+    name: "llvm-project_lib_libclangExtractAPI_a",
+    srcs: [
+        "clang/lib/ExtractAPI/*.cpp",
+        "clang/lib/ExtractAPI/Serialization/SymbolGraphSerializer.cpp",
+    ],
+    local_include_dirs: [
+        "clang/include",
+        "clang/lib/ExtractAPI",
+        "cmake_generated/tools/clang/include",
+    ],
+    defaults: ["llvm-project-defaults"],
+}
+
 cc_library_headers {
     name: "llvm-includes",
     export_include_dirs: [
@@ -599,6 +1242,7 @@ cc_library_headers {
         "llvm/include",
     ],
     vendor_available: true,
+    host_supported: true,
 }
 
 cc_library_headers {
@@ -608,6 +1252,7 @@ cc_library_headers {
         "cmake_generated/tools/clang/include",
     ],
     vendor_available: true,
+    host_supported: true,
 }
 
 cc_defaults {
@@ -624,20 +1269,12 @@ filegroup {
     srcs: ["clang/lib/Headers/opencl-c-base.h"],
 }
 
-filegroup {
-    name: "LibclcBins_tools_libclc_clspv--_bc",
-    srcs: ["cmake_generated/tools/libclc/clspv--.bc"],
-}
-
-filegroup {
-    name: "LibclcBins_tools_libclc_clspv64--_bc",
-    srcs: ["cmake_generated/tools/libclc/clspv64--.bc"],
-}
-
 cc_defaults {
     name: "llvm-project-raw-defaults",
     optimize_for_size: true,
     vendor_available: true,
+    host_supported: true,
+    cpp_std: "c++17",
     cflags: [
         "-Wno-error",
         "-Wno-unreachable-code-loop-increment",

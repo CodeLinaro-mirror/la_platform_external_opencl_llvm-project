@@ -1,4 +1,28 @@
 #ifdef GET_SVE_IMMEDIATE_CHECK
+case SVE::BI__builtin_sve_svaesd_lane_u8_x2:
+ImmChecks.emplace_back(2, 16, 0);
+  break;
+case SVE::BI__builtin_sve_svaesd_lane_u8_x4:
+ImmChecks.emplace_back(2, 16, 0);
+  break;
+case SVE::BI__builtin_sve_svaesdimc_lane_u8_x2:
+ImmChecks.emplace_back(2, 16, 0);
+  break;
+case SVE::BI__builtin_sve_svaesdimc_lane_u8_x4:
+ImmChecks.emplace_back(2, 16, 0);
+  break;
+case SVE::BI__builtin_sve_svaese_lane_u8_x2:
+ImmChecks.emplace_back(2, 16, 0);
+  break;
+case SVE::BI__builtin_sve_svaese_lane_u8_x4:
+ImmChecks.emplace_back(2, 16, 0);
+  break;
+case SVE::BI__builtin_sve_svaesemc_lane_u8_x2:
+ImmChecks.emplace_back(2, 16, 0);
+  break;
+case SVE::BI__builtin_sve_svaesemc_lane_u8_x4:
+ImmChecks.emplace_back(2, 16, 0);
+  break;
 case SVE::BI__builtin_sve_svasrd_n_s16_m:
 ImmChecks.emplace_back(2, 3, 16);
   break;
@@ -1352,6 +1376,9 @@ ImmChecks.emplace_back(1, 1, 0);
 case SVE::BI__builtin_sve_svqrshrn_n_s16_s64_x4:
 ImmChecks.emplace_back(1, 3, 64);
   break;
+case SVE::BI__builtin_sve_svqrshrn_n_s8_s16_x2:
+ImmChecks.emplace_back(1, 4, 16);
+  break;
 case SVE::BI__builtin_sve_svqrshrn_n_s8_s32_x4:
 ImmChecks.emplace_back(1, 3, 32);
   break;
@@ -1360,6 +1387,9 @@ ImmChecks.emplace_back(1, 1, 0);
   break;
 case SVE::BI__builtin_sve_svqrshrn_n_u16_u64_x4:
 ImmChecks.emplace_back(1, 3, 64);
+  break;
+case SVE::BI__builtin_sve_svqrshrn_n_u8_u16_x2:
+ImmChecks.emplace_back(1, 4, 16);
   break;
 case SVE::BI__builtin_sve_svqrshrn_n_u8_u32_x4:
 ImmChecks.emplace_back(1, 3, 32);
@@ -1414,6 +1444,9 @@ ImmChecks.emplace_back(1, 1, 0);
   break;
 case SVE::BI__builtin_sve_svqrshrun_n_u16_s64_x4:
 ImmChecks.emplace_back(1, 3, 64);
+  break;
+case SVE::BI__builtin_sve_svqrshrun_n_u8_s16_x2:
+ImmChecks.emplace_back(1, 4, 16);
   break;
 case SVE::BI__builtin_sve_svqrshrun_n_u8_s32_x4:
 ImmChecks.emplace_back(1, 3, 32);
@@ -1472,6 +1505,18 @@ ImmChecks.emplace_back(2, 5, 8);
 case SVE::BI__builtin_sve_svqshlu_n_s8_z:
 ImmChecks.emplace_back(2, 5, 8);
   break;
+case SVE::BI__builtin_sve_svqshrn_n_s16_s32_x2:
+ImmChecks.emplace_back(1, 4, 32);
+  break;
+case SVE::BI__builtin_sve_svqshrn_n_s8_s16_x2:
+ImmChecks.emplace_back(1, 4, 16);
+  break;
+case SVE::BI__builtin_sve_svqshrn_n_u16_u32_x2:
+ImmChecks.emplace_back(1, 4, 32);
+  break;
+case SVE::BI__builtin_sve_svqshrn_n_u8_u16_x2:
+ImmChecks.emplace_back(1, 4, 16);
+  break;
 case SVE::BI__builtin_sve_svqshrnb_n_s16:
 ImmChecks.emplace_back(1, 4, 16);
   break;
@@ -1507,6 +1552,12 @@ ImmChecks.emplace_back(2, 4, 32);
   break;
 case SVE::BI__builtin_sve_svqshrnt_n_u64:
 ImmChecks.emplace_back(2, 4, 64);
+  break;
+case SVE::BI__builtin_sve_svqshrun_n_u16_s32_x2:
+ImmChecks.emplace_back(1, 4, 32);
+  break;
+case SVE::BI__builtin_sve_svqshrun_n_u8_s16_x2:
+ImmChecks.emplace_back(1, 4, 16);
   break;
 case SVE::BI__builtin_sve_svqshrunb_n_s16:
 ImmChecks.emplace_back(1, 4, 16);

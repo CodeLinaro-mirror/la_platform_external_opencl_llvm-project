@@ -18,6 +18,7 @@ ATTRIBUTE_ENUM(CoroDestroyOnlyWhenComplete,coro_only_destroy_when_complete)
 ATTRIBUTE_ENUM(CoroElideSafe,coro_elide_safe)
 ATTRIBUTE_ENUM(DeadOnUnwind,dead_on_unwind)
 ATTRIBUTE_ENUM(DisableSanitizerInstrumentation,disable_sanitizer_instrumentation)
+ATTRIBUTE_ENUM(Flatten,flatten)
 ATTRIBUTE_ENUM(FnRetThunkExtern,fn_ret_thunk_extern)
 ATTRIBUTE_ENUM(Hot,hot)
 ATTRIBUTE_ENUM(HybridPatchable,hybrid_patchable)
@@ -33,6 +34,7 @@ ATTRIBUTE_ENUM(NoAlias,noalias)
 ATTRIBUTE_ENUM(NoBuiltin,nobuiltin)
 ATTRIBUTE_ENUM(NoCallback,nocallback)
 ATTRIBUTE_ENUM(NoCfCheck,nocf_check)
+ATTRIBUTE_ENUM(NoCreateUndefOrPoison,nocreateundeforpoison)
 ATTRIBUTE_ENUM(NoDivergenceSource,nodivergencesource)
 ATTRIBUTE_ENUM(NoDuplicate,noduplicate)
 ATTRIBUTE_ENUM(NoExt,noext)
@@ -40,6 +42,7 @@ ATTRIBUTE_ENUM(NoFree,nofree)
 ATTRIBUTE_ENUM(NoImplicitFloat,noimplicitfloat)
 ATTRIBUTE_ENUM(NoInline,noinline)
 ATTRIBUTE_ENUM(NoMerge,nomerge)
+ATTRIBUTE_ENUM(NoOutline,nooutline)
 ATTRIBUTE_ENUM(NoProfile,noprofile)
 ATTRIBUTE_ENUM(NoRecurse,norecurse)
 ATTRIBUTE_ENUM(NoRedZone,noredzone)
@@ -64,6 +67,7 @@ ATTRIBUTE_ENUM(ReturnsTwice,returns_twice)
 ATTRIBUTE_ENUM(SExt,signext)
 ATTRIBUTE_ENUM(SafeStack,safestack)
 ATTRIBUTE_ENUM(SanitizeAddress,sanitize_address)
+ATTRIBUTE_ENUM(SanitizeAllocToken,sanitize_alloc_token)
 ATTRIBUTE_ENUM(SanitizeHWAddress,sanitize_hwaddress)
 ATTRIBUTE_ENUM(SanitizeMemTag,sanitize_memtag)
 ATTRIBUTE_ENUM(SanitizeMemory,sanitize_memory)
@@ -97,6 +101,8 @@ ATTRIBUTE_ENUM(Alignment,align)
 ATTRIBUTE_ENUM(AllocKind,allockind)
 ATTRIBUTE_ENUM(AllocSize,allocsize)
 ATTRIBUTE_ENUM(Captures,captures)
+ATTRIBUTE_ENUM(DeadOnReturn,dead_on_return)
+ATTRIBUTE_ENUM(DenormalFPEnv,denormal_fpenv)
 ATTRIBUTE_ENUM(Dereferenceable,dereferenceable)
 ATTRIBUTE_ENUM(DereferenceableOrNull,dereferenceable_or_null)
 ATTRIBUTE_ENUM(Memory,memory)
@@ -112,15 +118,14 @@ ATTRIBUTE_ENUM(Initializes,initializes)
 #define ATTRIBUTE_STRBOOL(FIRST, SECOND) ATTRIBUTE_ALL(FIRST, SECOND)
 #endif
 
-ATTRIBUTE_STRBOOL(ApproxFuncFPMath,approx-func-fp-math)
+ATTRIBUTE_STRBOOL(AllowDirectAccessInHotPatchFunction,allow_direct_access_in_hot_patch_function)
 ATTRIBUTE_STRBOOL(LessPreciseFPMAD,less-precise-fpmad)
-ATTRIBUTE_STRBOOL(NoInfsFPMath,no-infs-fp-math)
+ATTRIBUTE_STRBOOL(LoaderReplaceable,loader-replaceable)
+ATTRIBUTE_STRBOOL(MarkedForWindowsSecureHotPatching,marked_for_windows_hot_patching)
 ATTRIBUTE_STRBOOL(NoInlineLineTables,no-inline-line-tables)
 ATTRIBUTE_STRBOOL(NoJumpTables,no-jump-tables)
-ATTRIBUTE_STRBOOL(NoNansFPMath,no-nans-fp-math)
 ATTRIBUTE_STRBOOL(NoSignedZerosFPMath,no-signed-zeros-fp-math)
 ATTRIBUTE_STRBOOL(ProfileSampleAccurate,profile-sample-accurate)
-ATTRIBUTE_STRBOOL(UnsafeFPMath,unsafe-fp-math)
 ATTRIBUTE_STRBOOL(UseSampleProfile,use-sample-profile)
 #undef ATTRIBUTE_STRBOOL
 
@@ -128,8 +133,6 @@ ATTRIBUTE_STRBOOL(UseSampleProfile,use-sample-profile)
 #define ATTRIBUTE_COMPLEXSTR(FIRST, SECOND) ATTRIBUTE_ALL(FIRST, SECOND)
 #endif
 
-ATTRIBUTE_COMPLEXSTR(DenormalFPMath,denormal-fp-math)
-ATTRIBUTE_COMPLEXSTR(DenormalFPMathF32,denormal-fp-math-f32)
 #undef ATTRIBUTE_COMPLEXSTR
 
 #undef ATTRIBUTE_ALL
@@ -148,103 +151,109 @@ CoroDestroyOnlyWhenComplete = 7,
 CoroElideSafe = 8,
 DeadOnUnwind = 9,
 DisableSanitizerInstrumentation = 10,
-FnRetThunkExtern = 11,
-Hot = 12,
-HybridPatchable = 13,
-ImmArg = 14,
-InReg = 15,
-InlineHint = 16,
-JumpTable = 17,
-MinSize = 18,
-MustProgress = 19,
-Naked = 20,
-Nest = 21,
-NoAlias = 22,
-NoBuiltin = 23,
-NoCallback = 24,
-NoCfCheck = 25,
-NoDivergenceSource = 26,
-NoDuplicate = 27,
-NoExt = 28,
-NoFree = 29,
-NoImplicitFloat = 30,
-NoInline = 31,
-NoMerge = 32,
-NoProfile = 33,
-NoRecurse = 34,
-NoRedZone = 35,
-NoReturn = 36,
-NoSanitizeBounds = 37,
-NoSanitizeCoverage = 38,
-NoSync = 39,
-NoUndef = 40,
-NoUnwind = 41,
-NonLazyBind = 42,
-NonNull = 43,
-NullPointerIsValid = 44,
-OptForFuzzing = 45,
-OptimizeForDebugging = 46,
-OptimizeForSize = 47,
-OptimizeNone = 48,
-PresplitCoroutine = 49,
-ReadNone = 50,
-ReadOnly = 51,
-Returned = 52,
-ReturnsTwice = 53,
-SExt = 54,
-SafeStack = 55,
-SanitizeAddress = 56,
-SanitizeHWAddress = 57,
-SanitizeMemTag = 58,
-SanitizeMemory = 59,
-SanitizeNumericalStability = 60,
-SanitizeRealtime = 61,
-SanitizeRealtimeBlocking = 62,
-SanitizeThread = 63,
-SanitizeType = 64,
-ShadowCallStack = 65,
-SkipProfile = 66,
-Speculatable = 67,
-SpeculativeLoadHardening = 68,
-StackProtect = 69,
-StackProtectReq = 70,
-StackProtectStrong = 71,
-StrictFP = 72,
-SwiftAsync = 73,
-SwiftError = 74,
-SwiftSelf = 75,
-WillReturn = 76,
-Writable = 77,
-WriteOnly = 78,
-ZExt = 79,
-LastEnumAttr = 79,
-FirstTypeAttr = 80,
-ByRef = 80,
-ByVal = 81,
-ElementType = 82,
-InAlloca = 83,
-Preallocated = 84,
-StructRet = 85,
-LastTypeAttr = 85,
-FirstIntAttr = 86,
-Alignment = 86,
-AllocKind = 87,
-AllocSize = 88,
-Captures = 89,
-Dereferenceable = 90,
-DereferenceableOrNull = 91,
-Memory = 92,
-NoFPClass = 93,
-StackAlignment = 94,
-UWTable = 95,
-VScaleRange = 96,
-LastIntAttr = 96,
-FirstConstantRangeAttr = 97,
-Range = 97,
-LastConstantRangeAttr = 97,
-FirstConstantRangeListAttr = 98,
-Initializes = 98,
-LastConstantRangeListAttr = 98,
+Flatten = 11,
+FnRetThunkExtern = 12,
+Hot = 13,
+HybridPatchable = 14,
+ImmArg = 15,
+InReg = 16,
+InlineHint = 17,
+JumpTable = 18,
+MinSize = 19,
+MustProgress = 20,
+Naked = 21,
+Nest = 22,
+NoAlias = 23,
+NoBuiltin = 24,
+NoCallback = 25,
+NoCfCheck = 26,
+NoCreateUndefOrPoison = 27,
+NoDivergenceSource = 28,
+NoDuplicate = 29,
+NoExt = 30,
+NoFree = 31,
+NoImplicitFloat = 32,
+NoInline = 33,
+NoMerge = 34,
+NoOutline = 35,
+NoProfile = 36,
+NoRecurse = 37,
+NoRedZone = 38,
+NoReturn = 39,
+NoSanitizeBounds = 40,
+NoSanitizeCoverage = 41,
+NoSync = 42,
+NoUndef = 43,
+NoUnwind = 44,
+NonLazyBind = 45,
+NonNull = 46,
+NullPointerIsValid = 47,
+OptForFuzzing = 48,
+OptimizeForDebugging = 49,
+OptimizeForSize = 50,
+OptimizeNone = 51,
+PresplitCoroutine = 52,
+ReadNone = 53,
+ReadOnly = 54,
+Returned = 55,
+ReturnsTwice = 56,
+SExt = 57,
+SafeStack = 58,
+SanitizeAddress = 59,
+SanitizeAllocToken = 60,
+SanitizeHWAddress = 61,
+SanitizeMemTag = 62,
+SanitizeMemory = 63,
+SanitizeNumericalStability = 64,
+SanitizeRealtime = 65,
+SanitizeRealtimeBlocking = 66,
+SanitizeThread = 67,
+SanitizeType = 68,
+ShadowCallStack = 69,
+SkipProfile = 70,
+Speculatable = 71,
+SpeculativeLoadHardening = 72,
+StackProtect = 73,
+StackProtectReq = 74,
+StackProtectStrong = 75,
+StrictFP = 76,
+SwiftAsync = 77,
+SwiftError = 78,
+SwiftSelf = 79,
+WillReturn = 80,
+Writable = 81,
+WriteOnly = 82,
+ZExt = 83,
+LastEnumAttr = 83,
+FirstTypeAttr = 84,
+ByRef = 84,
+ByVal = 85,
+ElementType = 86,
+InAlloca = 87,
+Preallocated = 88,
+StructRet = 89,
+LastTypeAttr = 89,
+FirstIntAttr = 90,
+Alignment = 90,
+AllocKind = 91,
+AllocSize = 92,
+Captures = 93,
+DeadOnReturn = 94,
+DenormalFPEnv = 95,
+Dereferenceable = 96,
+DereferenceableOrNull = 97,
+Memory = 98,
+NoFPClass = 99,
+StackAlignment = 100,
+UWTable = 101,
+VScaleRange = 102,
+LastIntAttr = 102,
+FirstConstantRangeAttr = 103,
+Range = 103,
+LastConstantRangeAttr = 103,
+FirstConstantRangeListAttr = 104,
+Initializes = 104,
+LastConstantRangeListAttr = 104,
 #endif
 
 #ifdef GET_ATTR_COMPAT_FUNC
@@ -278,11 +287,7 @@ static inline bool hasCompatibleFnAttrs(const Function &Caller,
 static inline void mergeFnAttrs(Function &Caller,
                                 const Function &Callee) {
   setAND<LessPreciseFPMADAttr>(Caller, Callee);
-  setAND<NoInfsFPMathAttr>(Caller, Callee);
-  setAND<NoNansFPMathAttr>(Caller, Callee);
-  setAND<ApproxFuncFPMathAttr>(Caller, Callee);
   setAND<NoSignedZerosFPMathAttr>(Caller, Callee);
-  setAND<UnsafeFPMathAttr>(Caller, Callee);
   setOR<NoImplicitFloatAttr>(Caller, Callee);
   setOR<NoJumpTablesAttr>(Caller, Callee);
   setOR<ProfileSampleAccurateAttr>(Caller, Callee);
@@ -310,6 +315,7 @@ static const uint8_t AttrPropTable[] = {
 0 | AttributeProperty::ParamAttr | AttributeProperty::IntersectAnd,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
+0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectAnd,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::ParamAttr | AttributeProperty::IntersectPreserve,
@@ -324,6 +330,7 @@ static const uint8_t AttrPropTable[] = {
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectAnd,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
+0 | AttributeProperty::FnAttr | AttributeProperty::IntersectAnd,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectAnd,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::ParamAttr | AttributeProperty::RetAttr | AttributeProperty::IntersectPreserve,
@@ -332,6 +339,7 @@ static const uint8_t AttrPropTable[] = {
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
+0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectAnd,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectAnd,
@@ -365,6 +373,7 @@ static const uint8_t AttrPropTable[] = {
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
+0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectAnd,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
@@ -380,7 +389,7 @@ static const uint8_t AttrPropTable[] = {
 0 | AttributeProperty::ParamAttr | AttributeProperty::RetAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::ParamAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::ParamAttr | AttributeProperty::IntersectPreserve,
-0 | AttributeProperty::ParamAttr | AttributeProperty::IntersectPreserve,
+0 | AttributeProperty::RetAttr | AttributeProperty::ParamAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::ParamAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::FnAttr | AttributeProperty::ParamAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::ParamAttr | AttributeProperty::IntersectPreserve,
@@ -388,6 +397,8 @@ static const uint8_t AttrPropTable[] = {
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::ParamAttr | AttributeProperty::IntersectCustom,
+0 | AttributeProperty::ParamAttr | AttributeProperty::IntersectMin,
+0 | AttributeProperty::FnAttr | AttributeProperty::IntersectPreserve,
 0 | AttributeProperty::ParamAttr | AttributeProperty::RetAttr | AttributeProperty::IntersectMin,
 0 | AttributeProperty::ParamAttr | AttributeProperty::RetAttr | AttributeProperty::IntersectMin,
 0 | AttributeProperty::FnAttr | AttributeProperty::IntersectCustom,

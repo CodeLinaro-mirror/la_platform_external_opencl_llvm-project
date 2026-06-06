@@ -60,6 +60,10 @@ enum class LangAS : unsigned {
   hlsl_groupshared,
   hlsl_constant,
   hlsl_private,
+  hlsl_device,
+  hlsl_input,
+  hlsl_output,
+  hlsl_push_constant,
 
   // Wasm specific address spaces.
   wasm_funcref,

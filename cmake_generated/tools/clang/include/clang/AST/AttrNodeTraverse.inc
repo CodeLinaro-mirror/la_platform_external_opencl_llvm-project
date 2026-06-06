@@ -27,15 +27,21 @@
     const auto *SA = cast<AcquireCapabilityAttr>(A); (void)SA;
     for (AcquireCapabilityAttr::args_iterator I = SA->args_begin(), E = SA->args_end(); I != E; ++I)
       Visit(*I);
+    for (AcquireCapabilityAttr::delayedArgs_iterator I = SA->delayedArgs_begin(), E = SA->delayedArgs_end(); I != E; ++I)
+      Visit(*I);
   }
   void VisitAcquiredAfterAttr(const AcquiredAfterAttr *A) {
     const auto *SA = cast<AcquiredAfterAttr>(A); (void)SA;
     for (AcquiredAfterAttr::args_iterator I = SA->args_begin(), E = SA->args_end(); I != E; ++I)
       Visit(*I);
+    for (AcquiredAfterAttr::delayedArgs_iterator I = SA->delayedArgs_begin(), E = SA->delayedArgs_end(); I != E; ++I)
+      Visit(*I);
   }
   void VisitAcquiredBeforeAttr(const AcquiredBeforeAttr *A) {
     const auto *SA = cast<AcquiredBeforeAttr>(A); (void)SA;
     for (AcquiredBeforeAttr::args_iterator I = SA->args_begin(), E = SA->args_end(); I != E; ++I)
+      Visit(*I);
+    for (AcquiredBeforeAttr::delayedArgs_iterator I = SA->delayedArgs_begin(), E = SA->delayedArgs_end(); I != E; ++I)
       Visit(*I);
   }
   void VisitAlignValueAttr(const AlignValueAttr *A) {
@@ -65,11 +71,24 @@
     const auto *SA = cast<AssertCapabilityAttr>(A); (void)SA;
     for (AssertCapabilityAttr::args_iterator I = SA->args_begin(), E = SA->args_end(); I != E; ++I)
       Visit(*I);
+    for (AssertCapabilityAttr::delayedArgs_iterator I = SA->delayedArgs_begin(), E = SA->delayedArgs_end(); I != E; ++I)
+      Visit(*I);
   }
   void VisitAssumeAlignedAttr(const AssumeAlignedAttr *A) {
     const auto *SA = cast<AssumeAlignedAttr>(A); (void)SA;
     Visit(SA->getAlignment());
     Visit(SA->getOffset());
+  }
+  void VisitAvailabilityAttr(const AvailabilityAttr *A) {
+    const auto *SA = cast<AvailabilityAttr>(A); (void)SA;
+    if (auto *W = SA->getInferredAttr())
+      Visit(W);
+  }
+  void VisitCUDAClusterDimsAttr(const CUDAClusterDimsAttr *A) {
+    const auto *SA = cast<CUDAClusterDimsAttr>(A); (void)SA;
+    Visit(SA->getX());
+    Visit(SA->getY());
+    Visit(SA->getZ());
   }
   void VisitCUDALaunchBoundsAttr(const CUDALaunchBoundsAttr *A) {
     const auto *SA = cast<CUDALaunchBoundsAttr>(A); (void)SA;
@@ -85,6 +104,10 @@
     const auto *SA = cast<CodeAlignAttr>(A); (void)SA;
     Visit(SA->getAlignment());
   }
+  void VisitConstructorAttr(const ConstructorAttr *A) {
+    const auto *SA = cast<ConstructorAttr>(A); (void)SA;
+    Visit(SA->getPriority());
+  }
   void VisitCountedByAttr(const CountedByAttr *A) {
     const auto *SA = cast<CountedByAttr>(A); (void)SA;
     Visit(SA->getCount());
@@ -92,6 +115,10 @@
   void VisitCountedByOrNullAttr(const CountedByOrNullAttr *A) {
     const auto *SA = cast<CountedByOrNullAttr>(A); (void)SA;
     Visit(SA->getCount());
+  }
+  void VisitDestructorAttr(const DestructorAttr *A) {
+    const auto *SA = cast<DestructorAttr>(A); (void)SA;
+    Visit(SA->getPriority());
   }
   void VisitDiagnoseIfAttr(const DiagnoseIfAttr *A) {
     const auto *SA = cast<DiagnoseIfAttr>(A); (void)SA;
@@ -111,7 +138,8 @@
   }
   void VisitGuardedByAttr(const GuardedByAttr *A) {
     const auto *SA = cast<GuardedByAttr>(A); (void)SA;
-    Visit(SA->getArg());
+    for (GuardedByAttr::args_iterator I = SA->args_begin(), E = SA->args_end(); I != E; ++I)
+      Visit(*I);
   }
   void VisitLockReturnedAttr(const LockReturnedAttr *A) {
     const auto *SA = cast<LockReturnedAttr>(A); (void)SA;
@@ -120,6 +148,8 @@
   void VisitLocksExcludedAttr(const LocksExcludedAttr *A) {
     const auto *SA = cast<LocksExcludedAttr>(A); (void)SA;
     for (LocksExcludedAttr::args_iterator I = SA->args_begin(), E = SA->args_end(); I != E; ++I)
+      Visit(*I);
+    for (LocksExcludedAttr::delayedArgs_iterator I = SA->delayedArgs_begin(), E = SA->delayedArgs_end(); I != E; ++I)
       Visit(*I);
   }
   void VisitLoopHintAttr(const LoopHintAttr *A) {
@@ -164,6 +194,8 @@
       Visit(*I);
     for (OMPDeclareVariantAttr::adjustArgsNeedDevicePtr_iterator I = SA->adjustArgsNeedDevicePtr_begin(), E = SA->adjustArgsNeedDevicePtr_end(); I != E; ++I)
       Visit(*I);
+    for (OMPDeclareVariantAttr::adjustArgsNeedDeviceAddr_iterator I = SA->adjustArgsNeedDeviceAddr_begin(), E = SA->adjustArgsNeedDeviceAddr_end(); I != E; ++I)
+      Visit(*I);
   }
   void VisitOMPReferencedVarAttr(const OMPReferencedVarAttr *A) {
     const auto *SA = cast<OMPReferencedVarAttr>(A); (void)SA;
@@ -171,11 +203,14 @@
   }
   void VisitPtGuardedByAttr(const PtGuardedByAttr *A) {
     const auto *SA = cast<PtGuardedByAttr>(A); (void)SA;
-    Visit(SA->getArg());
+    for (PtGuardedByAttr::args_iterator I = SA->args_begin(), E = SA->args_end(); I != E; ++I)
+      Visit(*I);
   }
   void VisitReleaseCapabilityAttr(const ReleaseCapabilityAttr *A) {
     const auto *SA = cast<ReleaseCapabilityAttr>(A); (void)SA;
     for (ReleaseCapabilityAttr::args_iterator I = SA->args_begin(), E = SA->args_end(); I != E; ++I)
+      Visit(*I);
+    for (ReleaseCapabilityAttr::delayedArgs_iterator I = SA->delayedArgs_begin(), E = SA->delayedArgs_end(); I != E; ++I)
       Visit(*I);
   }
   void VisitReqdWorkGroupSizeAttr(const ReqdWorkGroupSizeAttr *A) {
@@ -187,6 +222,8 @@
   void VisitRequiresCapabilityAttr(const RequiresCapabilityAttr *A) {
     const auto *SA = cast<RequiresCapabilityAttr>(A); (void)SA;
     for (RequiresCapabilityAttr::args_iterator I = SA->args_begin(), E = SA->args_end(); I != E; ++I)
+      Visit(*I);
+    for (RequiresCapabilityAttr::delayedArgs_iterator I = SA->delayedArgs_begin(), E = SA->delayedArgs_end(); I != E; ++I)
       Visit(*I);
   }
   void VisitRestrictAttr(const RestrictAttr *A) {
@@ -209,6 +246,8 @@
     const auto *SA = cast<TryAcquireCapabilityAttr>(A); (void)SA;
     Visit(SA->getSuccessValue());
     for (TryAcquireCapabilityAttr::args_iterator I = SA->args_begin(), E = SA->args_end(); I != E; ++I)
+      Visit(*I);
+    for (TryAcquireCapabilityAttr::delayedArgs_iterator I = SA->delayedArgs_begin(), E = SA->delayedArgs_end(); I != E; ++I)
       Visit(*I);
   }
   void VisitWorkGroupSizeHintAttr(const WorkGroupSizeHintAttr *A) {

@@ -150,6 +150,13 @@ struct WriteDispatcher<DeclarationName::NameKind> {
   }
 };
 template <>
+struct WriteDispatcher<DeducedKind> {
+  template <class BasicWriter, class... Args>
+  static void write(BasicWriter &W, Args &&... args) {
+    return W.writeDeducedKind(std::forward<Args>(args)...);
+  }
+};
+template <>
 struct WriteDispatcher<EffectConditionExpr> {
   template <class BasicWriter, class... Args>
   static void write(BasicWriter &W, Args &&... args) {
@@ -220,6 +227,13 @@ struct WriteDispatcher<FunctionEffect> {
   }
 };
 template <>
+struct WriteDispatcher<SpirvOperand> {
+  template <class BasicWriter, class... Args>
+  static void write(BasicWriter &W, Args &&... args) {
+    return W.writeHLSLSpirvOperand(std::forward<Args>(args)...);
+  }
+};
+template <>
 struct WriteDispatcher<IdentifierInfo*> {
   template <class BasicWriter, class... Args>
   static void write(BasicWriter &W, Args &&... args) {
@@ -276,6 +290,20 @@ struct WriteDispatcher<const NamespaceAliasDecl*> {
   }
 };
 template <>
+struct WriteDispatcher<NamespaceBaseDecl*> {
+  template <class BasicWriter, class... Args>
+  static void write(BasicWriter &W, Args &&... args) {
+    return W.writeNamespaceBaseDeclRef(std::forward<Args>(args)...);
+  }
+};
+template <>
+struct WriteDispatcher<const NamespaceBaseDecl*> {
+  template <class BasicWriter, class... Args>
+  static void write(BasicWriter &W, Args &&... args) {
+    return W.writeNamespaceBaseDeclRef(std::forward<Args>(args)...);
+  }
+};
+template <>
 struct WriteDispatcher<NamespaceDecl*> {
   template <class BasicWriter, class... Args>
   static void write(BasicWriter &W, Args &&... args) {
@@ -290,14 +318,14 @@ struct WriteDispatcher<const NamespaceDecl*> {
   }
 };
 template <>
-struct WriteDispatcher<NestedNameSpecifier *> {
+struct WriteDispatcher<NestedNameSpecifier> {
   template <class BasicWriter, class... Args>
   static void write(BasicWriter &W, Args &&... args) {
     return W.writeNestedNameSpecifier(std::forward<Args>(args)...);
   }
 };
 template <>
-struct WriteDispatcher<NestedNameSpecifier::SpecifierKind> {
+struct WriteDispatcher<NestedNameSpecifier::Kind> {
   template <class BasicWriter, class... Args>
   static void write(BasicWriter &W, Args &&... args) {
     return W.writeNestedNameSpecifierKind(std::forward<Args>(args)...);
@@ -329,6 +357,13 @@ struct WriteDispatcher<const ObjCTypeParamDecl*> {
   template <class BasicWriter, class... Args>
   static void write(BasicWriter &W, Args &&... args) {
     return W.writeObjCTypeParamDeclRef(std::forward<Args>(args)...);
+  }
+};
+template <>
+struct WriteDispatcher<OverflowBehaviorType::OverflowBehaviorKind> {
+  template <class BasicWriter, class... Args>
+  static void write(BasicWriter &W, Args &&... args) {
+    return W.writeOverflowBehaviorKind(std::forward<Args>(args)...);
   }
 };
 template <>
@@ -662,6 +697,18 @@ struct PackOptionalValue<const NamespaceAliasDecl*> {
   }
 };
 template <>
+struct PackOptionalValue<NamespaceBaseDecl*> {
+  static NamespaceBaseDecl* pack(std::optional<NamespaceBaseDecl*> value) {
+    return value.value_or(nullptr);
+  }
+};
+template <>
+struct PackOptionalValue<const NamespaceBaseDecl*> {
+  static const NamespaceBaseDecl* pack(std::optional<const NamespaceBaseDecl*> value) {
+    return value.value_or(nullptr);
+  }
+};
+template <>
 struct PackOptionalValue<NamespaceDecl*> {
   static NamespaceDecl* pack(std::optional<NamespaceDecl*> value) {
     return value.value_or(nullptr);
@@ -883,6 +930,22 @@ public:
     for (unsigned i = 0; i < len; ++i)
       buffer.push_back(node.getVectorElt(i));
   
+    llvm::ArrayRef<APValue> elements = ( buffer );
+    subW.find("elements").writeArray(elements);
+    return;
+    }
+
+    case APValue::Matrix: {
+    
+    SmallVector<APValue, 16> buffer;
+    unsigned numElts = node.getMatrixNumElements();
+    for (unsigned i = 0; i < numElts; ++i)
+      buffer.push_back(node.getMatrixElt(i));
+  
+    uint32_t numRows = ( node.getMatrixNumRows() );
+    subW.find("numRows").writeUInt32(numRows);
+    uint32_t numCols = ( node.getMatrixNumColumns() );
+    subW.find("numCols").writeUInt32(numCols);
     llvm::ArrayRef<APValue> elements = ( buffer );
     subW.find("elements").writeArray(elements);
     return;
@@ -1132,6 +1195,9 @@ public:
   void writeDeclarationNameKind(DeclarationName::NameKind value) {
     asImpl().writeEnum(value);
   }
+  void writeDeducedKind(DeducedKind value) {
+    asImpl().writeEnum(value);
+  }
   void writeElaboratedTypeKeyword(ElaboratedTypeKeyword value) {
     asImpl().writeEnum(value);
   }
@@ -1147,10 +1213,13 @@ public:
   void writeNamespaceAliasDeclRef(const NamespaceAliasDecl* value) {
     asImpl().writeDeclRef(value);
   }
+  void writeNamespaceBaseDeclRef(const NamespaceBaseDecl* value) {
+    asImpl().writeDeclRef(value);
+  }
   void writeNamespaceDeclRef(const NamespaceDecl* value) {
     asImpl().writeDeclRef(value);
   }
-  void writeNestedNameSpecifierKind(NestedNameSpecifier::SpecifierKind value) {
+  void writeNestedNameSpecifierKind(NestedNameSpecifier::Kind value) {
     asImpl().writeEnum(value);
   }
   void writeObjCProtocolDeclRef(const ObjCProtocolDecl* value) {
@@ -1158,6 +1227,9 @@ public:
   }
   void writeObjCTypeParamDeclRef(const ObjCTypeParamDecl* value) {
     asImpl().writeDeclRef(value);
+  }
+  void writeOverflowBehaviorKind(OverflowBehaviorType::OverflowBehaviorKind value) {
+    asImpl().writeEnum(value);
   }
   void writeOverloadedOperatorKind(OverloadedOperatorKind value) {
     asImpl().writeEnum(value);
@@ -1301,7 +1373,7 @@ public:
     
     auto qtn = node.getAsQualifiedTemplateName();
   
-    NestedNameSpecifier * qualifier = ( qtn->getQualifier() );
+    NestedNameSpecifier qualifier = ( qtn->getQualifier() );
     subW.find("qualifier").writeNestedNameSpecifier(qualifier);
     bool hasTemplateKeyword = ( qtn->hasTemplateKeyword() );
     subW.find("hasTemplateKeyword").writeBool(hasTemplateKeyword);
@@ -1315,7 +1387,7 @@ public:
     auto dtn = node.getAsDependentTemplateName();
     auto name = dtn->getName();
   
-    NestedNameSpecifier * qualifier = ( dtn->getQualifier() );
+    NestedNameSpecifier qualifier = ( dtn->getQualifier() );
     subW.find("qualifier").writeNestedNameSpecifier(qualifier);
     std::optional<const IdentifierInfo*> identifier = ( makeOptionalFromPointer(name.getIdentifier()) );
     subW.find("identifier").writeOptional(identifier);

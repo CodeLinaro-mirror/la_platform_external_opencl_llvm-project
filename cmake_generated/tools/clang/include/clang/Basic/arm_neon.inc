@@ -245,7 +245,9 @@
   BI__builtin_neon_vcvta_u16_f16,
   BI__builtin_neon_vcvta_u32_v,
   BI__builtin_neon_vcvta_u64_v,
+  BI__builtin_neon_vcvtad_s32_f64,
   BI__builtin_neon_vcvtad_s64_f64,
+  BI__builtin_neon_vcvtad_u32_f64,
   BI__builtin_neon_vcvtad_u64_f64,
   BI__builtin_neon_vcvtaq_s16_f16,
   BI__builtin_neon_vcvtaq_s32_v,
@@ -254,14 +256,18 @@
   BI__builtin_neon_vcvtaq_u32_v,
   BI__builtin_neon_vcvtaq_u64_v,
   BI__builtin_neon_vcvtas_s32_f32,
+  BI__builtin_neon_vcvtas_s64_f32,
   BI__builtin_neon_vcvtas_u32_f32,
+  BI__builtin_neon_vcvtas_u64_f32,
   BI__builtin_neon_vcvtd_f64_s64,
   BI__builtin_neon_vcvtd_f64_u64,
   BI__builtin_neon_vcvtd_n_f64_s64,
   BI__builtin_neon_vcvtd_n_f64_u64,
   BI__builtin_neon_vcvtd_n_s64_f64,
   BI__builtin_neon_vcvtd_n_u64_f64,
+  BI__builtin_neon_vcvtd_s32_f64,
   BI__builtin_neon_vcvtd_s64_f64,
+  BI__builtin_neon_vcvtd_u32_f64,
   BI__builtin_neon_vcvtd_u64_f64,
   BI__builtin_neon_vcvth_bf16_f32,
   BI__builtin_neon_vcvtm_s16_f16,
@@ -270,7 +276,9 @@
   BI__builtin_neon_vcvtm_u16_f16,
   BI__builtin_neon_vcvtm_u32_v,
   BI__builtin_neon_vcvtm_u64_v,
+  BI__builtin_neon_vcvtmd_s32_f64,
   BI__builtin_neon_vcvtmd_s64_f64,
+  BI__builtin_neon_vcvtmd_u32_f64,
   BI__builtin_neon_vcvtmd_u64_f64,
   BI__builtin_neon_vcvtmq_s16_f16,
   BI__builtin_neon_vcvtmq_s32_v,
@@ -279,14 +287,18 @@
   BI__builtin_neon_vcvtmq_u32_v,
   BI__builtin_neon_vcvtmq_u64_v,
   BI__builtin_neon_vcvtms_s32_f32,
+  BI__builtin_neon_vcvtms_s64_f32,
   BI__builtin_neon_vcvtms_u32_f32,
+  BI__builtin_neon_vcvtms_u64_f32,
   BI__builtin_neon_vcvtn_s16_f16,
   BI__builtin_neon_vcvtn_s32_v,
   BI__builtin_neon_vcvtn_s64_v,
   BI__builtin_neon_vcvtn_u16_f16,
   BI__builtin_neon_vcvtn_u32_v,
   BI__builtin_neon_vcvtn_u64_v,
+  BI__builtin_neon_vcvtnd_s32_f64,
   BI__builtin_neon_vcvtnd_s64_f64,
+  BI__builtin_neon_vcvtnd_u32_f64,
   BI__builtin_neon_vcvtnd_u64_f64,
   BI__builtin_neon_vcvtnq_s16_f16,
   BI__builtin_neon_vcvtnq_s32_v,
@@ -295,14 +307,18 @@
   BI__builtin_neon_vcvtnq_u32_v,
   BI__builtin_neon_vcvtnq_u64_v,
   BI__builtin_neon_vcvtns_s32_f32,
+  BI__builtin_neon_vcvtns_s64_f32,
   BI__builtin_neon_vcvtns_u32_f32,
+  BI__builtin_neon_vcvtns_u64_f32,
   BI__builtin_neon_vcvtp_s16_f16,
   BI__builtin_neon_vcvtp_s32_v,
   BI__builtin_neon_vcvtp_s64_v,
   BI__builtin_neon_vcvtp_u16_f16,
   BI__builtin_neon_vcvtp_u32_v,
   BI__builtin_neon_vcvtp_u64_v,
+  BI__builtin_neon_vcvtpd_s32_f64,
   BI__builtin_neon_vcvtpd_s64_f64,
+  BI__builtin_neon_vcvtpd_u32_f64,
   BI__builtin_neon_vcvtpd_u64_f64,
   BI__builtin_neon_vcvtpq_s16_f16,
   BI__builtin_neon_vcvtpq_s32_v,
@@ -311,7 +327,9 @@
   BI__builtin_neon_vcvtpq_u32_v,
   BI__builtin_neon_vcvtpq_u64_v,
   BI__builtin_neon_vcvtps_s32_f32,
+  BI__builtin_neon_vcvtps_s64_f32,
   BI__builtin_neon_vcvtps_u32_f32,
+  BI__builtin_neon_vcvtps_u64_f32,
   BI__builtin_neon_vcvtq_f16_s16,
   BI__builtin_neon_vcvtq_f16_u16,
   BI__builtin_neon_vcvtq_f32_v,
@@ -342,7 +360,9 @@
   BI__builtin_neon_vcvts_n_s32_f32,
   BI__builtin_neon_vcvts_n_u32_f32,
   BI__builtin_neon_vcvts_s32_f32,
+  BI__builtin_neon_vcvts_s64_f32,
   BI__builtin_neon_vcvts_u32_f32,
+  BI__builtin_neon_vcvts_u64_f32,
   BI__builtin_neon_vcvtx_f32_v,
   BI__builtin_neon_vcvtxd_f32_f64,
   BI__builtin_neon_vdot_f16_mf8_fpm,
@@ -362,7 +382,9 @@
   BI__builtin_neon_vdotq_s32,
   BI__builtin_neon_vdotq_u32,
   BI__builtin_neon_vdupb_lane_i8,
+  BI__builtin_neon_vdupb_lane_mf8,
   BI__builtin_neon_vdupb_laneq_i8,
+  BI__builtin_neon_vdupb_laneq_mf8,
   BI__builtin_neon_vdupd_lane_f64,
   BI__builtin_neon_vdupd_lane_i64,
   BI__builtin_neon_vdupd_laneq_f64,
@@ -420,6 +442,7 @@
   BI__builtin_neon_vget_lane_i32,
   BI__builtin_neon_vget_lane_i64,
   BI__builtin_neon_vget_lane_i8,
+  BI__builtin_neon_vget_lane_mf8,
   BI__builtin_neon_vgetq_lane_bf16,
   BI__builtin_neon_vgetq_lane_f32,
   BI__builtin_neon_vgetq_lane_f64,
@@ -427,6 +450,7 @@
   BI__builtin_neon_vgetq_lane_i32,
   BI__builtin_neon_vgetq_lane_i64,
   BI__builtin_neon_vgetq_lane_i8,
+  BI__builtin_neon_vgetq_lane_mf8,
   BI__builtin_neon_vhadd_v,
   BI__builtin_neon_vhaddq_v,
   BI__builtin_neon_vhsub_v,
@@ -502,6 +526,7 @@
   BI__builtin_neon_vldrq_p128,
   BI__builtin_neon_vluti2_lane_bf16,
   BI__builtin_neon_vluti2_lane_f16,
+  BI__builtin_neon_vluti2_lane_mf8,
   BI__builtin_neon_vluti2_lane_p16,
   BI__builtin_neon_vluti2_lane_p8,
   BI__builtin_neon_vluti2_lane_s16,
@@ -510,6 +535,7 @@
   BI__builtin_neon_vluti2_lane_u8,
   BI__builtin_neon_vluti2_laneq_bf16,
   BI__builtin_neon_vluti2_laneq_f16,
+  BI__builtin_neon_vluti2_laneq_mf8,
   BI__builtin_neon_vluti2_laneq_p16,
   BI__builtin_neon_vluti2_laneq_p8,
   BI__builtin_neon_vluti2_laneq_s16,
@@ -518,6 +544,7 @@
   BI__builtin_neon_vluti2_laneq_u8,
   BI__builtin_neon_vluti2q_lane_bf16,
   BI__builtin_neon_vluti2q_lane_f16,
+  BI__builtin_neon_vluti2q_lane_mf8,
   BI__builtin_neon_vluti2q_lane_p16,
   BI__builtin_neon_vluti2q_lane_p8,
   BI__builtin_neon_vluti2q_lane_s16,
@@ -526,6 +553,7 @@
   BI__builtin_neon_vluti2q_lane_u8,
   BI__builtin_neon_vluti2q_laneq_bf16,
   BI__builtin_neon_vluti2q_laneq_f16,
+  BI__builtin_neon_vluti2q_laneq_mf8,
   BI__builtin_neon_vluti2q_laneq_p16,
   BI__builtin_neon_vluti2q_laneq_p8,
   BI__builtin_neon_vluti2q_laneq_s16,
@@ -534,6 +562,7 @@
   BI__builtin_neon_vluti2q_laneq_u8,
   BI__builtin_neon_vluti4q_lane_bf16_x2,
   BI__builtin_neon_vluti4q_lane_f16_x2,
+  BI__builtin_neon_vluti4q_lane_mf8,
   BI__builtin_neon_vluti4q_lane_p16_x2,
   BI__builtin_neon_vluti4q_lane_p8,
   BI__builtin_neon_vluti4q_lane_s16_x2,
@@ -542,6 +571,7 @@
   BI__builtin_neon_vluti4q_lane_u8,
   BI__builtin_neon_vluti4q_laneq_bf16_x2,
   BI__builtin_neon_vluti4q_laneq_f16_x2,
+  BI__builtin_neon_vluti4q_laneq_mf8,
   BI__builtin_neon_vluti4q_laneq_p16_x2,
   BI__builtin_neon_vluti4q_laneq_p8,
   BI__builtin_neon_vluti4q_laneq_s16_x2,
@@ -626,6 +656,10 @@
   BI__builtin_neon_vmlaltq_f16_mf8_fpm,
   BI__builtin_neon_vmlaltq_lane_f16_mf8_fpm,
   BI__builtin_neon_vmlaltq_laneq_f16_mf8_fpm,
+  BI__builtin_neon_vmmlaq_f16_f16,
+  BI__builtin_neon_vmmlaq_f16_mf8_fpm,
+  BI__builtin_neon_vmmlaq_f32_f16,
+  BI__builtin_neon_vmmlaq_f32_mf8_fpm,
   BI__builtin_neon_vmmlaq_s32,
   BI__builtin_neon_vmmlaq_u32,
   BI__builtin_neon_vmovl_v,
@@ -947,6 +981,7 @@
   BI__builtin_neon_vset_lane_i32,
   BI__builtin_neon_vset_lane_i64,
   BI__builtin_neon_vset_lane_i8,
+  BI__builtin_neon_vset_lane_mf8,
   BI__builtin_neon_vsetq_lane_bf16,
   BI__builtin_neon_vsetq_lane_f32,
   BI__builtin_neon_vsetq_lane_f64,
@@ -954,6 +989,7 @@
   BI__builtin_neon_vsetq_lane_i32,
   BI__builtin_neon_vsetq_lane_i64,
   BI__builtin_neon_vsetq_lane_i8,
+  BI__builtin_neon_vsetq_lane_mf8,
   BI__builtin_neon_vsha1cq_u32,
   BI__builtin_neon_vsha1h_u32,
   BI__builtin_neon_vsha1mq_u32,
@@ -1105,7 +1141,7 @@
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Woverlength-strings"
 #endif
-static constexpr char BuiltinStringsStorage[] = 
+static constexpr char BuiltinStringsStorage[] =
   "\0"
   "n\0"
   "vqdmulhq_lane_v\0"
@@ -1473,38 +1509,62 @@ static constexpr char BuiltinStringsStorage[] =
   "vclts_f32\0"
   "vcltzd_f64\0"
   "vcltzs_f32\0"
-  "vcvtad_s64_f64\0"
-  "Wid\0"
+  "vcvtas_s64_f32\0"
+  "Wif\0"
   "vcvtas_s32_f32\0"
   "if\0"
-  "vcvtad_u64_f64\0"
+  "vcvtas_u64_f32\0"
+  "UWif\0"
   "vcvtas_u32_f32\0"
-  "vcvtmd_s64_f64\0"
+  "vcvtad_s64_f64\0"
+  "Wid\0"
+  "vcvtad_s32_f64\0"
+  "id\0"
+  "vcvtad_u64_f64\0"
+  "vcvtad_u32_f64\0"
+  "Uid\0"
+  "vcvtms_s64_f32\0"
   "vcvtms_s32_f32\0"
-  "vcvtmd_u64_f64\0"
+  "vcvtms_u64_f32\0"
   "vcvtms_u32_f32\0"
-  "vcvtnd_s64_f64\0"
+  "vcvtmd_s64_f64\0"
+  "vcvtmd_s32_f64\0"
+  "vcvtmd_u64_f64\0"
+  "vcvtmd_u32_f64\0"
+  "vcvtns_s64_f32\0"
   "vcvtns_s32_f32\0"
-  "vcvtnd_u64_f64\0"
+  "vcvtns_u64_f32\0"
   "vcvtns_u32_f32\0"
-  "vcvtpd_s64_f64\0"
+  "vcvtnd_s64_f64\0"
+  "vcvtnd_s32_f64\0"
+  "vcvtnd_u64_f64\0"
+  "vcvtnd_u32_f64\0"
+  "vcvtps_s64_f32\0"
   "vcvtps_s32_f32\0"
-  "vcvtpd_u64_f64\0"
+  "vcvtps_u64_f32\0"
   "vcvtps_u32_f32\0"
+  "vcvtpd_s64_f64\0"
+  "vcvtpd_s32_f64\0"
+  "vcvtpd_u64_f64\0"
+  "vcvtpd_u32_f64\0"
   "vcvtxd_f32_f64\0"
   "fd\0"
-  "vcvtd_s64_f64\0"
-  "vcvts_s32_f32\0"
   "vcvts_n_s32_f32\0"
   "ifIi\0"
   "vcvtd_n_s64_f64\0"
   "WidIi\0"
-  "vcvtd_u64_f64\0"
-  "vcvts_u32_f32\0"
   "vcvts_n_u32_f32\0"
   "UifIi\0"
   "vcvtd_n_u64_f64\0"
   "UWidIi\0"
+  "vcvts_s64_f32\0"
+  "vcvts_s32_f32\0"
+  "vcvts_u64_f32\0"
+  "vcvts_u32_f32\0"
+  "vcvtd_s64_f64\0"
+  "vcvtd_s32_f64\0"
+  "vcvtd_u64_f64\0"
+  "vcvtd_u32_f64\0"
   "vpmaxnmqd_f64\0"
   "vpmaxnms_f32\0"
   "vpmaxqd_f64\0"
@@ -1756,6 +1816,8 @@ static constexpr char BuiltinStringsStorage[] =
   "vdupd_lane_f64\0"
   "vdups_lane_f32\0"
   "fV2fIi\0"
+  "vdupb_lane_mf8\0"
+  "mV8mIi\0"
   "vduph_lane_f16\0"
   "hV4hIi\0"
   "vdupb_laneq_i8\0"
@@ -1768,6 +1830,8 @@ static constexpr char BuiltinStringsStorage[] =
   "vdupd_laneq_f64\0"
   "vdups_laneq_f32\0"
   "fV4fIi\0"
+  "vdupb_laneq_mf8\0"
+  "mV16mIi\0"
   "vduph_laneq_f16\0"
   "hV8hIi\0"
   "vduph_laneq_bf16\0"
@@ -2111,8 +2175,10 @@ static constexpr char BuiltinStringsStorage[] =
   "vgetq_lane_i16\0"
   "vgetq_lane_i32\0"
   "vgetq_lane_f32\0"
+  "vgetq_lane_mf8\0"
   "vget_lane_i32\0"
   "vget_lane_f32\0"
+  "vget_lane_mf8\0"
   "vgetq_lane_bf16\0"
   "vget_lane_bf16\0"
   "vhaddq_v\0"
@@ -2166,8 +2232,10 @@ static constexpr char BuiltinStringsStorage[] =
   "vluti2q_lane_p8\0"
   "vluti2q_lane_u8\0"
   "vluti2q_lane_s8\0"
+  "vluti2q_lane_mf8\0"
   "vluti2_lane_u8\0"
   "vluti2_lane_s8\0"
+  "vluti2_lane_mf8\0"
   "vluti2q_lane_bf16\0"
   "lut,bf16\0"
   "vluti2_lane_bf16\0"
@@ -2178,8 +2246,10 @@ static constexpr char BuiltinStringsStorage[] =
   "vluti2q_laneq_p8\0"
   "vluti2q_laneq_u8\0"
   "vluti2q_laneq_s8\0"
+  "vluti2q_laneq_mf8\0"
   "vluti2_laneq_u8\0"
   "vluti2_laneq_s8\0"
+  "vluti2_laneq_mf8\0"
   "vluti2_lane_p16\0"
   "vluti2q_lane_p16\0"
   "vluti2q_lane_u16\0"
@@ -2199,11 +2269,13 @@ static constexpr char BuiltinStringsStorage[] =
   "vluti4q_lane_p8\0"
   "vluti4q_lane_u8\0"
   "vluti4q_lane_s8\0"
+  "vluti4q_lane_mf8\0"
   "vluti4q_lane_bf16_x2\0"
   "vluti4q_laneq_bf16_x2\0"
   "vluti4q_laneq_p8\0"
   "vluti4q_laneq_u8\0"
   "vluti4q_laneq_s8\0"
+  "vluti4q_laneq_mf8\0"
   "vluti4q_lane_p16_x2\0"
   "vluti4q_lane_u16_x2\0"
   "vluti4q_lane_f16_x2\0"
@@ -2272,6 +2344,14 @@ static constexpr char BuiltinStringsStorage[] =
   "vmmlaq_u32\0"
   "i8mm,neon\0"
   "vmmlaq_s32\0"
+  "vmmlaq_f16_f16\0"
+  "f16mm,neon\0"
+  "vmmlaq_f16_mf8_fpm\0"
+  "f8f16mm,neon\0"
+  "vmmlaq_f32_f16\0"
+  "f16f32mm,neon\0"
+  "vmmlaq_f32_mf8_fpm\0"
+  "f8f32mm,neon\0"
   "vmovl_v\0"
   "vmovn_v\0"
   "vmull_v\0"
@@ -2387,10 +2467,14 @@ static constexpr char BuiltinStringsStorage[] =
   "V4iiV4iIi\0"
   "vsetq_lane_f32\0"
   "V4ffV4fIi\0"
+  "vsetq_lane_mf8\0"
+  "V16mmV16mIi\0"
   "vset_lane_i32\0"
   "V2iiV2iIi\0"
   "vset_lane_f32\0"
   "V2ffV2fIi\0"
+  "vset_lane_mf8\0"
+  "V8mmV8mIi\0"
   "vsetq_lane_bf16\0"
   "V8yyV8yIi\0"
   "vset_lane_bf16\0"
@@ -2480,66 +2564,66 @@ static constexpr char BuiltinStringsStorage[] =
 #pragma GCC diagnostic pop
 #endif
 
-static constexpr llvm::StringTable BuiltinStrings =
-    BuiltinStringsStorage;
+static constexpr llvm::StringTable
+BuiltinStrings = BuiltinStringsStorage;
 #endif // GET_NEON_BUILTIN_STR_TABLE
 
 #ifdef GET_NEON_BUILTIN_INFOS
-    Builtin::Info{Builtin::Info::StrOffsets{10120 /* __a32_vcvt_bf16_f32 */, 10095 /* V8ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8021 /* splat_lane_bf16 */, 661 /* V8ScV8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7887 /* splat_lane_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7987 /* splat_laneq_bf16 */, 7941 /* V8ScV16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7927 /* splat_laneq_v */, 7941 /* V8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8004 /* splatq_lane_bf16 */, 7914 /* V16ScV8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7900 /* splatq_lane_v */, 7914 /* V16ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7969 /* splatq_laneq_bf16 */, 634 /* V16ScV16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7954 /* splatq_laneq_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8603 /* vabd_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10478 /* __a32_vcvt_bf16_f32 */, 10453 /* V8ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8379 /* splat_lane_bf16 */, 661 /* V8ScV8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8245 /* splat_lane_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8345 /* splat_laneq_bf16 */, 8299 /* V8ScV16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8285 /* splat_laneq_v */, 8299 /* V8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8362 /* splatq_lane_bf16 */, 8272 /* V16ScV8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8258 /* splatq_lane_v */, 8272 /* V16ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8327 /* splatq_laneq_bf16 */, 634 /* V16ScV16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8312 /* splatq_laneq_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8961 /* vabd_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{131 /* vabd_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3235 /* vabdd_f64 */, 3245 /* ddd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8593 /* vabdq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8951 /* vabdq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{106 /* vabdq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3249 /* vabds_f32 */, 3259 /* fff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8622 /* vabs_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8980 /* vabs_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{172 /* vabs_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3263 /* vabsd_s64 */, 3273 /* WiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8612 /* vabsq_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8970 /* vabsq_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{152 /* vabsq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8870 /* vadd_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9228 /* vadd_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3298 /* vaddd_s64 */, 3308 /* WiWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3278 /* vaddd_u64 */, 3288 /* UWiUWiUWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8631 /* vaddhn_v */, 8640 /* V8ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8854 /* vaddlv_s16 */, 8865 /* iV4s */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8837 /* vaddlv_s32 */, 8848 /* WiV2i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8821 /* vaddlv_s8 */, 8831 /* sV8Sc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8803 /* vaddlv_u16 */, 8814 /* UiV4Us */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8784 /* vaddlv_u32 */, 8795 /* UWiV2Ui */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8767 /* vaddlv_u8 */, 8777 /* UsV8Uc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8750 /* vaddlvq_s16 */, 8762 /* iV8s */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8732 /* vaddlvq_s32 */, 8744 /* WiV4i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8714 /* vaddlvq_s8 */, 8725 /* sV16Sc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8695 /* vaddlvq_u16 */, 8707 /* UiV8Us */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8675 /* vaddlvq_u32 */, 8687 /* UWiV4Ui */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8656 /* vaddlvq_u8 */, 8667 /* UsV16Uc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8885 /* vaddq_p128 */, 8896 /* ULLLiULLLiULLLi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8877 /* vaddq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9126 /* vaddv_f32 */, 1569 /* fV2f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9151 /* vaddv_s16 */, 9161 /* sV4s */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9136 /* vaddv_s32 */, 9146 /* iV2i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9110 /* vaddv_s8 */, 9119 /* ScV8Sc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9093 /* vaddv_u16 */, 9103 /* UsV4Us */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9076 /* vaddv_u32 */, 9086 /* UiV2Ui */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9060 /* vaddv_u8 */, 9069 /* UcV8Uc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9006 /* vaddvq_f32 */, 1552 /* fV4f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8995 /* vaddvq_f64 */, 1534 /* dV2d */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9044 /* vaddvq_s16 */, 9055 /* sV8s */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9017 /* vaddvq_s32 */, 9028 /* iV4i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9033 /* vaddvq_s64 */, 3357 /* WiV2Wi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8977 /* vaddvq_s8 */, 8987 /* ScV16Sc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8959 /* vaddvq_u16 */, 8970 /* UsV8Us */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8930 /* vaddvq_u32 */, 8941 /* UiV4Ui */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8948 /* vaddvq_u64 */, 3326 /* UWiV2UWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8912 /* vaddvq_u8 */, 8922 /* UcV16Uc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8989 /* vaddhn_v */, 8998 /* V8ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9212 /* vaddlv_s16 */, 9223 /* iV4s */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9195 /* vaddlv_s32 */, 9206 /* WiV2i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9179 /* vaddlv_s8 */, 9189 /* sV8Sc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9161 /* vaddlv_u16 */, 9172 /* UiV4Us */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9142 /* vaddlv_u32 */, 9153 /* UWiV2Ui */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9125 /* vaddlv_u8 */, 9135 /* UsV8Uc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9108 /* vaddlvq_s16 */, 9120 /* iV8s */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9090 /* vaddlvq_s32 */, 9102 /* WiV4i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9072 /* vaddlvq_s8 */, 9083 /* sV16Sc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9053 /* vaddlvq_u16 */, 9065 /* UiV8Us */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9033 /* vaddlvq_u32 */, 9045 /* UWiV4Ui */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9014 /* vaddlvq_u8 */, 9025 /* UsV16Uc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9243 /* vaddq_p128 */, 9254 /* ULLLiULLLiULLLi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9235 /* vaddq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9484 /* vaddv_f32 */, 1569 /* fV2f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9509 /* vaddv_s16 */, 9519 /* sV4s */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9494 /* vaddv_s32 */, 9504 /* iV2i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9468 /* vaddv_s8 */, 9477 /* ScV8Sc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9451 /* vaddv_u16 */, 9461 /* UsV4Us */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9434 /* vaddv_u32 */, 9444 /* UiV2Ui */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9418 /* vaddv_u8 */, 9427 /* UcV8Uc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9364 /* vaddvq_f32 */, 1552 /* fV4f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9353 /* vaddvq_f64 */, 1534 /* dV2d */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9402 /* vaddvq_s16 */, 9413 /* sV8s */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9375 /* vaddvq_s32 */, 9386 /* iV4i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9391 /* vaddvq_s64 */, 3357 /* WiV2Wi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9335 /* vaddvq_s8 */, 9345 /* ScV16Sc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9317 /* vaddvq_u16 */, 9328 /* UsV8Us */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9288 /* vaddvq_u32 */, 9299 /* UiV4Ui */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9306 /* vaddvq_u64 */, 3326 /* UWiV2UWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9270 /* vaddvq_u8 */, 9280 /* UcV16Uc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{198 /* vaesdq_u8 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 208 /* aes,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{217 /* vaeseq_u8 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 208 /* aes,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{227 /* vaesimcq_u8 */, 160 /* V16ScV16Sci */, 1 /* n */, 208 /* aes,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
@@ -2562,45 +2646,45 @@ static constexpr llvm::StringTable BuiltinStrings =
     Builtin::Info{Builtin::Info::StrOffsets{292 /* vbcaxq_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{303 /* vbcaxq_u64 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{250 /* vbcaxq_u8 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10907 /* vbfdot_f32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10895 /* vbfdotq_f32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11582 /* vbfmlalbq_f32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11596 /* vbfmlaltq_f32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11751 /* vbfmmlaq_f32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11265 /* vbfdot_f32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11253 /* vbfdotq_f32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11940 /* vbfmlalbq_f32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11954 /* vbfmlaltq_f32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12109 /* vbfmmlaq_f32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{368 /* vbsl_v */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{393 /* vbslq_v */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9504 /* vcadd_rot270_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 9364 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9487 /* vcadd_rot270_f32 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9471 /* vcadd_rot90_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 9364 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9455 /* vcadd_rot90_f32 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9419 /* vcaddq_rot270_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 9364 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9401 /* vcaddq_rot270_f32 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9437 /* vcaddq_rot270_f64 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9347 /* vcaddq_rot90_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 9364 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9319 /* vcaddq_rot90_f32 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9384 /* vcaddq_rot90_f64 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9532 /* vcage_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9862 /* vcadd_rot270_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 9722 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9845 /* vcadd_rot270_f32 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9829 /* vcadd_rot90_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 9722 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9813 /* vcadd_rot90_f32 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9777 /* vcaddq_rot270_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 9722 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9759 /* vcaddq_rot270_f32 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9795 /* vcaddq_rot270_f64 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9705 /* vcaddq_rot90_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 9722 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9677 /* vcaddq_rot90_f32 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9742 /* vcaddq_rot90_f64 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9890 /* vcage_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{939 /* vcage_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3610 /* vcaged_f64 */, 3621 /* UWidd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9521 /* vcageq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9879 /* vcageq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{930 /* vcageq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3627 /* vcages_f32 */, 3638 /* Uiff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9553 /* vcagt_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9911 /* vcagt_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{956 /* vcagt_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3643 /* vcagtd_f64 */, 3621 /* UWidd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9542 /* vcagtq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9900 /* vcagtq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{947 /* vcagtq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3654 /* vcagts_f32 */, 3638 /* Uiff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9574 /* vcale_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9932 /* vcale_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{973 /* vcale_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3665 /* vcaled_f64 */, 3621 /* UWidd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9563 /* vcaleq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9921 /* vcaleq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{964 /* vcaleq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3676 /* vcales_f32 */, 3638 /* Uiff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9595 /* vcalt_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9953 /* vcalt_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{990 /* vcalt_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3687 /* vcaltd_f64 */, 3621 /* UWidd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9584 /* vcaltq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9942 /* vcaltq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{981 /* vcaltq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3698 /* vcalts_f32 */, 3638 /* Uiff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3709 /* vceqd_f64 */, 3621 /* UWidd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
@@ -2648,8 +2732,8 @@ static constexpr llvm::StringTable BuiltinStrings =
     Builtin::Info{Builtin::Info::StrOffsets{546 /* vclezq_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{529 /* vclezq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3875 /* vclezs_f32 */, 3756 /* Uif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9613 /* vcls_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9605 /* vclsq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9971 /* vcls_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9963 /* vclsq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3886 /* vcltd_f64 */, 3621 /* UWidd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3541 /* vcltd_s64 */, 3395 /* UWiWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3531 /* vcltd_u64 */, 3288 /* UWiUWiUWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
@@ -2661,208 +2745,230 @@ static constexpr llvm::StringTable BuiltinStrings =
     Builtin::Info{Builtin::Info::StrOffsets{584 /* vcltzq_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{567 /* vcltzq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3917 /* vcltzs_f32 */, 3756 /* Uif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9628 /* vclz_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9620 /* vclzq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16590 /* vcmla_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 9364 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16714 /* vcmla_f32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16651 /* vcmla_rot180_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 9364 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16775 /* vcmla_rot180_f32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16686 /* vcmla_rot270_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 9364 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16810 /* vcmla_rot270_f32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16617 /* vcmla_rot90_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 9364 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16741 /* vcmla_rot90_f32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16579 /* vcmlaq_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9364 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16703 /* vcmlaq_f32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9635 /* vcmlaq_f64 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16633 /* vcmlaq_rot180_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9364 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16757 /* vcmlaq_rot180_f32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9663 /* vcmlaq_rot180_f64 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16668 /* vcmlaq_rot270_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9364 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16792 /* vcmlaq_rot270_f32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9681 /* vcmlaq_rot270_f64 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16600 /* vcmlaq_rot90_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9364 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16724 /* vcmlaq_rot90_f32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9646 /* vcmlaq_rot90_f64 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9336 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9699 /* vcnt_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9706 /* vcntq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9201 /* vcvt1_bf16_mf8_fpm */, 9220 /* V8yV8mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11274 /* vcvt1_f16_mf8_fpm */, 11292 /* V8hV8mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9166 /* vcvt1_high_bf16_mf8_fpm */, 9190 /* V8yV16mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11240 /* vcvt1_high_f16_mf8_fpm */, 11263 /* V8hV16mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9230 /* vcvt1_low_bf16_mf8_fpm */, 9190 /* V8yV16mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11302 /* vcvt1_low_f16_mf8_fpm */, 11263 /* V8hV16mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9277 /* vcvt2_bf16_mf8_fpm */, 9220 /* V8yV8mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11347 /* vcvt2_f16_mf8_fpm */, 11292 /* V8hV8mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9253 /* vcvt2_high_bf16_mf8_fpm */, 9190 /* V8yV16mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11324 /* vcvt2_high_f16_mf8_fpm */, 11263 /* V8hV16mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9296 /* vcvt2_low_bf16_mf8_fpm */, 9190 /* V8yV16mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11365 /* vcvt2_low_f16_mf8_fpm */, 11263 /* V8hV16mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10106 /* vcvt_bf16_f32 */, 10095 /* V8ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10194 /* vcvt_f16_f32 */, 10095 /* V8ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10181 /* vcvt_f16_s16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10168 /* vcvt_f16_u16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10230 /* vcvt_f32_f16 */, 10243 /* V16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10254 /* vcvt_f32_f64 */, 10095 /* V8ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10219 /* vcvt_f32_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10290 /* vcvt_f64_f32 */, 10243 /* V16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10279 /* vcvt_f64_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9898 /* vcvt_high_mf8_f32_fpm */, 9920 /* V16mV8mV4fV4fUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9866 /* vcvt_mf8_f16_fpm */, 9883 /* V8mV8ScV8ScUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9937 /* vcvt_mf8_f32_fpm */, 9954 /* V8mV4fV4fUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10389 /* vcvt_n_f16_s16 */, 661 /* V8ScV8ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10374 /* vcvt_n_f16_u16 */, 661 /* V8ScV8ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10418 /* vcvt_n_f32_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9986 /* vclz_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9978 /* vclzq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17250 /* vcmla_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 9722 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17374 /* vcmla_f32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17311 /* vcmla_rot180_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 9722 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17435 /* vcmla_rot180_f32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17346 /* vcmla_rot270_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 9722 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17470 /* vcmla_rot270_f32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17277 /* vcmla_rot90_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 9722 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17401 /* vcmla_rot90_f32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17239 /* vcmlaq_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9722 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17363 /* vcmlaq_f32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9993 /* vcmlaq_f64 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17293 /* vcmlaq_rot180_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9722 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17417 /* vcmlaq_rot180_f32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10021 /* vcmlaq_rot180_f64 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17328 /* vcmlaq_rot270_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9722 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17452 /* vcmlaq_rot270_f32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10039 /* vcmlaq_rot270_f64 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17260 /* vcmlaq_rot90_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9722 /* v8.3a,fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17384 /* vcmlaq_rot90_f32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10004 /* vcmlaq_rot90_f64 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 9694 /* v8.3a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10057 /* vcnt_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10064 /* vcntq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9559 /* vcvt1_bf16_mf8_fpm */, 9578 /* V8yV8mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11632 /* vcvt1_f16_mf8_fpm */, 11650 /* V8hV8mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9524 /* vcvt1_high_bf16_mf8_fpm */, 9548 /* V8yV16mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11598 /* vcvt1_high_f16_mf8_fpm */, 11621 /* V8hV16mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9588 /* vcvt1_low_bf16_mf8_fpm */, 9548 /* V8yV16mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11660 /* vcvt1_low_f16_mf8_fpm */, 11621 /* V8hV16mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9635 /* vcvt2_bf16_mf8_fpm */, 9578 /* V8yV8mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11705 /* vcvt2_f16_mf8_fpm */, 11650 /* V8hV8mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9611 /* vcvt2_high_bf16_mf8_fpm */, 9548 /* V8yV16mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11682 /* vcvt2_high_f16_mf8_fpm */, 11621 /* V8hV16mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{9654 /* vcvt2_low_bf16_mf8_fpm */, 9548 /* V8yV16mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11723 /* vcvt2_low_f16_mf8_fpm */, 11621 /* V8hV16mUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10464 /* vcvt_bf16_f32 */, 10453 /* V8ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10552 /* vcvt_f16_f32 */, 10453 /* V8ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10539 /* vcvt_f16_s16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10526 /* vcvt_f16_u16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10588 /* vcvt_f32_f16 */, 10601 /* V16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10612 /* vcvt_f32_f64 */, 10453 /* V8ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10577 /* vcvt_f32_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10648 /* vcvt_f64_f32 */, 10601 /* V16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10637 /* vcvt_f64_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10256 /* vcvt_high_mf8_f32_fpm */, 10278 /* V16mV8mV4fV4fUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10224 /* vcvt_mf8_f16_fpm */, 10241 /* V8mV8ScV8ScUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10295 /* vcvt_mf8_f32_fpm */, 10312 /* V8mV4fV4fUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10747 /* vcvt_n_f16_s16 */, 661 /* V8ScV8ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10732 /* vcvt_n_f16_u16 */, 661 /* V8ScV8ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10776 /* vcvt_n_f32_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{648 /* vcvt_n_f64_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10447 /* vcvt_n_s16_f16 */, 661 /* V8ScV8ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10476 /* vcvt_n_s32_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10805 /* vcvt_n_s16_f16 */, 661 /* V8ScV8ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10834 /* vcvt_n_s32_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1412 /* vcvt_n_s64_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10505 /* vcvt_n_u16_f16 */, 661 /* V8ScV8ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10534 /* vcvt_n_u32_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10863 /* vcvt_n_u16_f16 */, 661 /* V8ScV8ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10892 /* vcvt_n_u32_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1439 /* vcvt_n_u64_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10561 /* vcvt_s16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10586 /* vcvt_s32_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10609 /* vcvt_s64_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10634 /* vcvt_u16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10659 /* vcvt_u32_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10682 /* vcvt_u64_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9729 /* vcvta_s16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10919 /* vcvt_s16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10944 /* vcvt_s32_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10967 /* vcvt_s64_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10992 /* vcvt_u16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11017 /* vcvt_u32_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11040 /* vcvt_u64_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10087 /* vcvta_s16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1011 /* vcvta_s32_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1036 /* vcvta_s64_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9758 /* vcvta_u16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10116 /* vcvta_u16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1061 /* vcvta_u32_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1086 /* vcvta_u64_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{3928 /* vcvtad_s64_f64 */, 3943 /* Wid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{3965 /* vcvtad_u64_f64 */, 3740 /* UWid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9714 /* vcvtaq_s16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4019 /* vcvtad_s32_f64 */, 4034 /* id */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4000 /* vcvtad_s64_f64 */, 4015 /* Wid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4052 /* vcvtad_u32_f64 */, 4067 /* Uid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4037 /* vcvtad_u64_f64 */, 3740 /* UWid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10072 /* vcvtaq_s16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{998 /* vcvtaq_s32_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1023 /* vcvtaq_s64_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9743 /* vcvtaq_u16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10101 /* vcvtaq_u16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1048 /* vcvtaq_u32_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1073 /* vcvtaq_u64_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3947 /* vcvtas_s32_f32 */, 3962 /* if */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{3980 /* vcvtas_u32_f32 */, 3756 /* Uif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5244 /* vcvtd_f64_s64 */, 5258 /* dWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6822 /* vcvtd_f64_u64 */, 6836 /* dUWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5345 /* vcvtd_n_f64_s64 */, 5361 /* dWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5322 /* vcvtd_n_f64_u64 */, 5338 /* dUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4242 /* vcvtd_n_s64_f64 */, 4258 /* WidIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4314 /* vcvtd_n_u64_f64 */, 4330 /* UWidIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4193 /* vcvtd_s64_f64 */, 3943 /* Wid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4264 /* vcvtd_u64_f64 */, 3740 /* UWid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{3928 /* vcvtas_s64_f32 */, 3943 /* Wif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{3985 /* vcvtas_u32_f32 */, 3756 /* Uif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{3965 /* vcvtas_u64_f32 */, 3980 /* UWif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5556 /* vcvtd_f64_s64 */, 5570 /* dWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7134 /* vcvtd_f64_u64 */, 7148 /* dUWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5657 /* vcvtd_n_f64_s64 */, 5673 /* dWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5634 /* vcvtd_n_f64_u64 */, 5650 /* dUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4470 /* vcvtd_n_s64_f64 */, 4486 /* WidIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4514 /* vcvtd_n_u64_f64 */, 4530 /* UWidIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4607 /* vcvtd_s32_f64 */, 4034 /* id */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4593 /* vcvtd_s64_f64 */, 4015 /* Wid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4635 /* vcvtd_u32_f64 */, 4067 /* Uid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4621 /* vcvtd_u64_f64 */, 3740 /* UWid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3582 /* vcvth_bf16_f32 */, 3597 /* yf */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9787 /* vcvtm_s16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10145 /* vcvtm_s16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1111 /* vcvtm_s32_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1136 /* vcvtm_s64_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9816 /* vcvtm_u16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10174 /* vcvtm_u16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1161 /* vcvtm_u32_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1186 /* vcvtm_u64_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{3995 /* vcvtmd_s64_f64 */, 3943 /* Wid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4025 /* vcvtmd_u64_f64 */, 3740 /* UWid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9772 /* vcvtmq_s16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4146 /* vcvtmd_s32_f64 */, 4034 /* id */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4131 /* vcvtmd_s64_f64 */, 4015 /* Wid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4176 /* vcvtmd_u32_f64 */, 4067 /* Uid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4161 /* vcvtmd_u64_f64 */, 3740 /* UWid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10130 /* vcvtmq_s16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1098 /* vcvtmq_s32_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1123 /* vcvtmq_s64_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9801 /* vcvtmq_u16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10159 /* vcvtmq_u16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1148 /* vcvtmq_u32_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1173 /* vcvtmq_u64_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4010 /* vcvtms_s32_f32 */, 3962 /* if */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4040 /* vcvtms_u32_f32 */, 3756 /* Uif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9982 /* vcvtn_s16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4086 /* vcvtms_s32_f32 */, 3962 /* if */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4071 /* vcvtms_s64_f32 */, 3943 /* Wif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4116 /* vcvtms_u32_f32 */, 3756 /* Uif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4101 /* vcvtms_u64_f32 */, 3980 /* UWif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10340 /* vcvtn_s16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1211 /* vcvtn_s32_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1236 /* vcvtn_s64_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10011 /* vcvtn_u16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10369 /* vcvtn_u16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1261 /* vcvtn_u32_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1286 /* vcvtn_u64_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4055 /* vcvtnd_s64_f64 */, 3943 /* Wid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4085 /* vcvtnd_u64_f64 */, 3740 /* UWid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9967 /* vcvtnq_s16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4266 /* vcvtnd_s32_f64 */, 4034 /* id */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4251 /* vcvtnd_s64_f64 */, 4015 /* Wid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4296 /* vcvtnd_u32_f64 */, 4067 /* Uid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4281 /* vcvtnd_u64_f64 */, 3740 /* UWid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10325 /* vcvtnq_s16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1198 /* vcvtnq_s32_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1223 /* vcvtnq_s64_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9996 /* vcvtnq_u16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10354 /* vcvtnq_u16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1248 /* vcvtnq_u32_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1273 /* vcvtnq_u64_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4070 /* vcvtns_s32_f32 */, 3962 /* if */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4100 /* vcvtns_u32_f32 */, 3756 /* Uif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10040 /* vcvtp_s16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4206 /* vcvtns_s32_f32 */, 3962 /* if */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4191 /* vcvtns_s64_f32 */, 3943 /* Wif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4236 /* vcvtns_u32_f32 */, 3756 /* Uif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4221 /* vcvtns_u64_f32 */, 3980 /* UWif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10398 /* vcvtp_s16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1311 /* vcvtp_s32_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1336 /* vcvtp_s64_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10069 /* vcvtp_u16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10427 /* vcvtp_u16_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1361 /* vcvtp_u32_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1386 /* vcvtp_u64_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4115 /* vcvtpd_s64_f64 */, 3943 /* Wid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4145 /* vcvtpd_u64_f64 */, 3740 /* UWid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10025 /* vcvtpq_s16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4386 /* vcvtpd_s32_f64 */, 4034 /* id */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4371 /* vcvtpd_s64_f64 */, 4015 /* Wid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4416 /* vcvtpd_u32_f64 */, 4067 /* Uid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4401 /* vcvtpd_u64_f64 */, 3740 /* UWid */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10383 /* vcvtpq_s16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1298 /* vcvtpq_s32_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1323 /* vcvtpq_s64_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10054 /* vcvtpq_u16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10412 /* vcvtpq_u16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1348 /* vcvtpq_u32_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1373 /* vcvtpq_u64_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4130 /* vcvtps_s32_f32 */, 3962 /* if */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4160 /* vcvtps_u32_f32 */, 3756 /* Uif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10154 /* vcvtq_f16_s16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10140 /* vcvtq_f16_u16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10207 /* vcvtq_f32_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10267 /* vcvtq_f64_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10303 /* vcvtq_high_bf16_f32 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10323 /* vcvtq_low_bf16_f32 */, 160 /* V16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{9830 /* vcvtq_mf8_f16_fpm */, 9848 /* V16mV16ScV16ScUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10358 /* vcvtq_n_f16_s16 */, 634 /* V16ScV16ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10342 /* vcvtq_n_f16_u16 */, 634 /* V16ScV16ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10404 /* vcvtq_n_f32_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4326 /* vcvtps_s32_f32 */, 3962 /* if */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4311 /* vcvtps_s64_f32 */, 3943 /* Wif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4356 /* vcvtps_u32_f32 */, 3756 /* Uif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4341 /* vcvtps_u64_f32 */, 3980 /* UWif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10512 /* vcvtq_f16_s16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10498 /* vcvtq_f16_u16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10565 /* vcvtq_f32_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10625 /* vcvtq_f64_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10661 /* vcvtq_high_bf16_f32 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10681 /* vcvtq_low_bf16_f32 */, 160 /* V16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10188 /* vcvtq_mf8_f16_fpm */, 10206 /* V16mV16ScV16ScUWi */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10716 /* vcvtq_n_f16_s16 */, 634 /* V16ScV16ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10700 /* vcvtq_n_f16_u16 */, 634 /* V16ScV16ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10762 /* vcvtq_n_f32_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{620 /* vcvtq_n_f64_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10431 /* vcvtq_n_s16_f16 */, 634 /* V16ScV16ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10462 /* vcvtq_n_s32_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10789 /* vcvtq_n_s16_f16 */, 634 /* V16ScV16ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10820 /* vcvtq_n_s32_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1398 /* vcvtq_n_s64_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10489 /* vcvtq_n_u16_f16 */, 634 /* V16ScV16ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10520 /* vcvtq_n_u32_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10847 /* vcvtq_n_u16_f16 */, 634 /* V16ScV16ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10878 /* vcvtq_n_u32_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1425 /* vcvtq_n_u64_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10547 /* vcvtq_s16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10574 /* vcvtq_s32_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10597 /* vcvtq_s64_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10620 /* vcvtq_u16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10647 /* vcvtq_u32_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10670 /* vcvtq_u64_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5262 /* vcvts_f32_s32 */, 5276 /* fi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6841 /* vcvts_f32_u32 */, 6855 /* fUi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5301 /* vcvts_n_f32_s32 */, 5317 /* fiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5279 /* vcvts_n_f32_u32 */, 5295 /* fUiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4221 /* vcvts_n_s32_f32 */, 4237 /* ifIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4292 /* vcvts_n_u32_f32 */, 4308 /* UifIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4207 /* vcvts_s32_f32 */, 3962 /* if */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4278 /* vcvts_u32_f32 */, 3756 /* Uif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10083 /* vcvtx_f32_v */, 10095 /* V8ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4175 /* vcvtxd_f32_f64 */, 4190 /* fd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10956 /* vdot_f16_mf8_fpm */, 10973 /* V4hV8ScV8mV8mUWi */, 1 /* n */, 10739 /* fp8dot2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11026 /* vdot_f32_mf8_fpm */, 11043 /* V2fV2fV8mV8mUWi */, 1 /* n */, 10796 /* fp8dot4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11144 /* vdot_lane_f16_mf8_fpm */, 11166 /* V4hV8ScV8mV8mIiUWi */, 1 /* n */, 10739 /* fp8dot2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11185 /* vdot_lane_f32_mf8_fpm */, 11207 /* V2fV2fV8mV8mIiUWi */, 1 /* n */, 10796 /* fp8dot4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11059 /* vdot_laneq_f16_mf8_fpm */, 11082 /* V4hV8ScV8mV16mIiUWi */, 1 /* n */, 10739 /* fp8dot2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11102 /* vdot_laneq_f32_mf8_fpm */, 11125 /* V2fV2fV8mV16mIiUWi */, 1 /* n */, 10796 /* fp8dot4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10905 /* vcvtq_s16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10932 /* vcvtq_s32_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10955 /* vcvtq_s64_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10978 /* vcvtq_u16_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11005 /* vcvtq_u32_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11028 /* vcvtq_u64_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5574 /* vcvts_f32_s32 */, 5588 /* fi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7153 /* vcvts_f32_u32 */, 7167 /* fUi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5613 /* vcvts_n_f32_s32 */, 5629 /* fiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5591 /* vcvts_n_f32_u32 */, 5607 /* fUiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4449 /* vcvts_n_s32_f32 */, 4465 /* ifIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4492 /* vcvts_n_u32_f32 */, 4508 /* UifIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4551 /* vcvts_s32_f32 */, 3962 /* if */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4537 /* vcvts_s64_f32 */, 3943 /* Wif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4579 /* vcvts_u32_f32 */, 3756 /* Uif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4565 /* vcvts_u64_f32 */, 3980 /* UWif */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{10441 /* vcvtx_f32_v */, 10453 /* V8ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4431 /* vcvtxd_f32_f64 */, 4446 /* fd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11314 /* vdot_f16_mf8_fpm */, 11331 /* V4hV8ScV8mV8mUWi */, 1 /* n */, 11097 /* fp8dot2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11384 /* vdot_f32_mf8_fpm */, 11401 /* V2fV2fV8mV8mUWi */, 1 /* n */, 11154 /* fp8dot4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11502 /* vdot_lane_f16_mf8_fpm */, 11524 /* V4hV8ScV8mV8mIiUWi */, 1 /* n */, 11097 /* fp8dot2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11543 /* vdot_lane_f32_mf8_fpm */, 11565 /* V2fV2fV8mV8mIiUWi */, 1 /* n */, 11154 /* fp8dot4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11417 /* vdot_laneq_f16_mf8_fpm */, 11440 /* V4hV8ScV8mV16mIiUWi */, 1 /* n */, 11097 /* fp8dot2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11460 /* vdot_laneq_f32_mf8_fpm */, 11483 /* V2fV2fV8mV16mIiUWi */, 1 /* n */, 11154 /* fp8dot4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{715 /* vdot_s32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 683 /* dotprod,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{706 /* vdot_u32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 683 /* dotprod,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10918 /* vdotq_f16_mf8_fpm */, 10936 /* V8hV16ScV16mV16mUWi */, 1 /* n */, 10739 /* fp8dot2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10990 /* vdotq_f32_mf8_fpm */, 11008 /* V4fV4fV16mV16mUWi */, 1 /* n */, 10796 /* fp8dot4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10809 /* vdotq_lane_f16_mf8_fpm */, 10832 /* V8hV16ScV16mV8mIiUWi */, 1 /* n */, 10739 /* fp8dot2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10853 /* vdotq_lane_f32_mf8_fpm */, 10876 /* V4fV4fV16mV8mIiUWi */, 1 /* n */, 10796 /* fp8dot4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10693 /* vdotq_laneq_f16_mf8_fpm */, 10717 /* V8hV16ScV16mV16mIiUWi */, 1 /* n */, 10739 /* fp8dot2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{10752 /* vdotq_laneq_f32_mf8_fpm */, 10776 /* V4fV4fV16mV16mIiUWi */, 1 /* n */, 10796 /* fp8dot4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11276 /* vdotq_f16_mf8_fpm */, 11294 /* V8hV16ScV16mV16mUWi */, 1 /* n */, 11097 /* fp8dot2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11348 /* vdotq_f32_mf8_fpm */, 11366 /* V4fV4fV16mV16mUWi */, 1 /* n */, 11154 /* fp8dot4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11167 /* vdotq_lane_f16_mf8_fpm */, 11190 /* V8hV16ScV16mV8mIiUWi */, 1 /* n */, 11097 /* fp8dot2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11211 /* vdotq_lane_f32_mf8_fpm */, 11234 /* V4fV4fV16mV8mIiUWi */, 1 /* n */, 11154 /* fp8dot4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11051 /* vdotq_laneq_f16_mf8_fpm */, 11075 /* V8hV16ScV16mV16mIiUWi */, 1 /* n */, 11097 /* fp8dot2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11110 /* vdotq_laneq_f32_mf8_fpm */, 11134 /* V4fV4fV16mV16mIiUWi */, 1 /* n */, 11154 /* fp8dot4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{696 /* vdotq_s32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 683 /* dotprod,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{673 /* vdotq_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 683 /* dotprod,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6958 /* vdupb_lane_i8 */, 6972 /* UcV8ScIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7101 /* vdupb_laneq_i8 */, 7116 /* UcV16ScIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7042 /* vdupd_lane_f64 */, 2565 /* dV1dIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7027 /* vdupd_lane_i64 */, 2494 /* UWiV1WiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7190 /* vdupd_laneq_f64 */, 2544 /* dV2dIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7174 /* vdupd_laneq_i64 */, 2519 /* UWiV2WiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7276 /* vduph_lane_bf16 */, 7292 /* yV4yIi */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7079 /* vduph_lane_f16 */, 7094 /* hV4hIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6981 /* vduph_lane_i16 */, 6996 /* UsV4sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7252 /* vduph_laneq_bf16 */, 7269 /* yV8yIi */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7229 /* vduph_laneq_f16 */, 7245 /* hV8hIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7126 /* vduph_laneq_i16 */, 7142 /* UsV8sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7057 /* vdups_lane_f32 */, 7072 /* fV2fIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7004 /* vdups_lane_i32 */, 7019 /* UiV2iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7206 /* vdups_laneq_f32 */, 7222 /* fV4fIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7150 /* vdups_laneq_i32 */, 7166 /* UiV4iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7270 /* vdupb_lane_i8 */, 7284 /* UcV8ScIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7391 /* vdupb_lane_mf8 */, 7406 /* mV8mIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7435 /* vdupb_laneq_i8 */, 7450 /* UcV16ScIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7563 /* vdupb_laneq_mf8 */, 7579 /* mV16mIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7354 /* vdupd_lane_f64 */, 2565 /* dV1dIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7339 /* vdupd_lane_i64 */, 2494 /* UWiV1WiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7524 /* vdupd_laneq_f64 */, 2544 /* dV2dIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7508 /* vdupd_laneq_i64 */, 2519 /* UWiV2WiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7634 /* vduph_lane_bf16 */, 7650 /* yV4yIi */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7413 /* vduph_lane_f16 */, 7428 /* hV4hIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7293 /* vduph_lane_i16 */, 7308 /* UsV4sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7610 /* vduph_laneq_bf16 */, 7627 /* yV8yIi */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7587 /* vduph_laneq_f16 */, 7603 /* hV8hIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7460 /* vduph_laneq_i16 */, 7476 /* UsV8sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7369 /* vdups_lane_f32 */, 7384 /* fV2fIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7316 /* vdups_lane_i32 */, 7331 /* UiV2iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7540 /* vdups_laneq_f32 */, 7556 /* fV4fIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7484 /* vdups_laneq_i32 */, 7500 /* UiV4iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{799 /* veor3q_s16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{777 /* veor3q_s32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{788 /* veor3q_s64 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
@@ -2871,170 +2977,178 @@ static constexpr llvm::StringTable BuiltinStrings =
     Builtin::Info{Builtin::Info::StrOffsets{734 /* veor3q_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{745 /* veor3q_u64 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{724 /* veor3q_u8 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11225 /* vext_v */, 57 /* V8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11232 /* vextq_v */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11397 /* vfma_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11489 /* vfma_lane_f16 */, 11454 /* V8ScV8ScV8ScV8ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11442 /* vfma_lane_v */, 11454 /* V8ScV8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11567 /* vfma_laneq_f16 */, 11530 /* V8ScV8ScV8ScV16ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11517 /* vfma_laneq_v */, 11530 /* V8ScV8ScV8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11583 /* vext_v */, 57 /* V8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11590 /* vextq_v */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11755 /* vfma_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11847 /* vfma_lane_f16 */, 11812 /* V8ScV8ScV8ScV8ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11800 /* vfma_lane_v */, 11812 /* V8ScV8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11925 /* vfma_laneq_f16 */, 11888 /* V8ScV8ScV8ScV16ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11875 /* vfma_laneq_v */, 11888 /* V8ScV8ScV8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1790 /* vfma_v */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4437 /* vfmad_lane_f64 */, 4452 /* dddV1dIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4509 /* vfmad_laneq_f64 */, 4525 /* dddV2dIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4485 /* vfmah_lane_f16 */, 4500 /* hhhV4hIi */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4559 /* vfmah_laneq_f16 */, 4575 /* hhhV8hIi */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11387 /* vfmaq_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11474 /* vfmaq_lane_f16 */, 11419 /* V16ScV16ScV16ScV8ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11406 /* vfmaq_lane_v */, 11419 /* V16ScV16ScV16ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11551 /* vfmaq_laneq_f16 */, 7796 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11503 /* vfmaq_laneq_v */, 7796 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4749 /* vfmad_lane_f64 */, 4764 /* dddV1dIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4821 /* vfmad_laneq_f64 */, 4837 /* dddV2dIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4797 /* vfmah_lane_f16 */, 4812 /* hhhV4hIi */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4871 /* vfmah_laneq_f16 */, 4887 /* hhhV8hIi */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11745 /* vfmaq_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11832 /* vfmaq_lane_f16 */, 11777 /* V16ScV16ScV16ScV8ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11764 /* vfmaq_lane_v */, 11777 /* V16ScV16ScV16ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11909 /* vfmaq_laneq_f16 */, 8154 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11861 /* vfmaq_laneq_v */, 8154 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1782 /* vfmaq_v */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4461 /* vfmas_lane_f32 */, 4476 /* fffV2fIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4534 /* vfmas_laneq_f32 */, 4550 /* fffV4fIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11640 /* vfmlal_high_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 11627 /* fp16fml,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11672 /* vfmlal_low_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 11627 /* fp16fml,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11610 /* vfmlalq_high_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 11627 /* fp16fml,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11656 /* vfmlalq_low_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 11627 /* fp16fml,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11704 /* vfmlsl_high_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 11627 /* fp16fml,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11736 /* vfmlsl_low_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 11627 /* fp16fml,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11687 /* vfmlslq_high_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 11627 /* fp16fml,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11720 /* vfmlslq_low_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 11627 /* fp16fml,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11894 /* vget_lane_bf16 */, 7292 /* yV4yIi */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11864 /* vget_lane_f32 */, 7072 /* fV2fIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4773 /* vfmas_lane_f32 */, 4788 /* fffV2fIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4846 /* vfmas_laneq_f32 */, 4862 /* fffV4fIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11998 /* vfmlal_high_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 11985 /* fp16fml,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12030 /* vfmlal_low_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 11985 /* fp16fml,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{11968 /* vfmlalq_high_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 11985 /* fp16fml,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12014 /* vfmlalq_low_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 11985 /* fp16fml,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12062 /* vfmlsl_high_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 11985 /* fp16fml,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12094 /* vfmlsl_low_f16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 11985 /* fp16fml,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12045 /* vfmlslq_high_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 11985 /* fp16fml,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12078 /* vfmlslq_low_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 11985 /* fp16fml,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12281 /* vget_lane_bf16 */, 7650 /* yV4yIi */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12237 /* vget_lane_f32 */, 7384 /* fV2fIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2551 /* vget_lane_f64 */, 2565 /* dV1dIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11777 /* vget_lane_i16 */, 6996 /* UsV4sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11850 /* vget_lane_i32 */, 7019 /* UiV2iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12135 /* vget_lane_i16 */, 7308 /* UsV4sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12223 /* vget_lane_i32 */, 7331 /* UiV2iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2480 /* vget_lane_i64 */, 2494 /* UWiV1WiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11764 /* vget_lane_i8 */, 6972 /* UcV8ScIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11878 /* vgetq_lane_bf16 */, 7269 /* yV8yIi */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11835 /* vgetq_lane_f32 */, 7222 /* fV4fIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12122 /* vget_lane_i8 */, 7284 /* UcV8ScIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12251 /* vget_lane_mf8 */, 7406 /* mV8mIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12265 /* vgetq_lane_bf16 */, 7627 /* yV8yIi */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12193 /* vgetq_lane_f32 */, 7556 /* fV4fIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2529 /* vgetq_lane_f64 */, 2544 /* dV2dIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11805 /* vgetq_lane_i16 */, 7142 /* UsV8sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11820 /* vgetq_lane_i32 */, 7166 /* UiV4iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12163 /* vgetq_lane_i16 */, 7476 /* UsV8sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12178 /* vgetq_lane_i32 */, 7500 /* UiV4iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2504 /* vgetq_lane_i64 */, 2519 /* UWiV2WiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11791 /* vgetq_lane_i8 */, 7116 /* UcV16ScIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11918 /* vhadd_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11909 /* vhaddq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11935 /* vhsub_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11926 /* vhsubq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11954 /* vld1_bf16 */, 2579 /* V8ScvC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12038 /* vld1_bf16_x2 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12065 /* vld1_bf16_x3 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12092 /* vld1_bf16_x4 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11979 /* vld1_dup_bf16 */, 2579 /* V8ScvC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12149 /* vgetq_lane_i8 */, 7450 /* UcV16ScIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12208 /* vgetq_lane_mf8 */, 7579 /* mV16mIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12305 /* vhadd_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12296 /* vhaddq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12322 /* vhsub_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12313 /* vhsubq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12341 /* vld1_bf16 */, 2579 /* V8ScvC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12425 /* vld1_bf16_x2 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12452 /* vld1_bf16_x3 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12479 /* vld1_bf16_x4 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12366 /* vld1_dup_bf16 */, 2579 /* V8ScvC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2606 /* vld1_dup_v */, 2579 /* V8ScvC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12009 /* vld1_lane_bf16 */, 2641 /* V8ScvC*V8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12396 /* vld1_lane_bf16 */, 2641 /* V8ScvC*V8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2629 /* vld1_lane_v */, 2641 /* V8ScvC*V8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2572 /* vld1_v */, 2579 /* V8ScvC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2686 /* vld1_x2_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2715 /* vld1_x3_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2736 /* vld1_x4_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11943 /* vld1q_bf16 */, 2596 /* V16ScvC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12024 /* vld1q_bf16_x2 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12051 /* vld1q_bf16_x3 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12078 /* vld1q_bf16_x4 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11964 /* vld1q_dup_bf16 */, 2596 /* V16ScvC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12330 /* vld1q_bf16 */, 2596 /* V16ScvC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12411 /* vld1q_bf16_x2 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12438 /* vld1q_bf16_x3 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12465 /* vld1q_bf16_x4 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12351 /* vld1q_dup_bf16 */, 2596 /* V16ScvC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2617 /* vld1q_dup_v */, 2596 /* V16ScvC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{11993 /* vld1q_lane_bf16 */, 2669 /* V16ScvC*V16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12380 /* vld1q_lane_bf16 */, 2669 /* V16ScvC*V16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2656 /* vld1q_lane_v */, 2669 /* V16ScvC*V16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2588 /* vld1q_v */, 2596 /* V16ScvC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2704 /* vld1q_x2_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2725 /* vld1q_x3_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2746 /* vld1q_x4_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12116 /* vld2_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12141 /* vld2_dup_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12503 /* vld2_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12528 /* vld2_dup_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2772 /* vld2_dup_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12171 /* vld2_lane_bf16 */, 2807 /* vv*vC*V8ScV8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12558 /* vld2_lane_bf16 */, 2807 /* vv*vC*V8ScV8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2795 /* vld2_lane_v */, 2807 /* vv*vC*V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2757 /* vld2_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12105 /* vld2q_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12126 /* vld2q_dup_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12492 /* vld2q_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12513 /* vld2q_dup_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2783 /* vld2q_dup_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12155 /* vld2q_lane_bf16 */, 2838 /* vv*vC*V16ScV16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12542 /* vld2q_lane_bf16 */, 2838 /* vv*vC*V16ScV16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2825 /* vld2q_lane_v */, 2838 /* vv*vC*V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2764 /* vld2q_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12197 /* vld3_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12222 /* vld3_dup_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12584 /* vld3_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12609 /* vld3_dup_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2873 /* vld3_dup_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12252 /* vld3_lane_bf16 */, 2908 /* vv*vC*V8ScV8ScV8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12639 /* vld3_lane_bf16 */, 2908 /* vv*vC*V8ScV8ScV8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2896 /* vld3_lane_v */, 2908 /* vv*vC*V8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2858 /* vld3_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12186 /* vld3q_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12207 /* vld3q_dup_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12573 /* vld3q_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12594 /* vld3q_dup_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2884 /* vld3q_dup_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12236 /* vld3q_lane_bf16 */, 2943 /* vv*vC*V16ScV16ScV16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12623 /* vld3q_lane_bf16 */, 2943 /* vv*vC*V16ScV16ScV16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2930 /* vld3q_lane_v */, 2943 /* vv*vC*V16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2865 /* vld3q_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12278 /* vld4_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12303 /* vld4_dup_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12665 /* vld4_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12690 /* vld4_dup_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2983 /* vld4_dup_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12333 /* vld4_lane_bf16 */, 3018 /* vv*vC*V8ScV8ScV8ScV8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12720 /* vld4_lane_bf16 */, 3018 /* vv*vC*V8ScV8ScV8ScV8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3006 /* vld4_lane_v */, 3018 /* vv*vC*V8ScV8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2968 /* vld4_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12267 /* vld4q_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12288 /* vld4q_dup_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12654 /* vld4q_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12675 /* vld4q_dup_bf16 */, 2696 /* vv*vC*i */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2994 /* vld4q_dup_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12317 /* vld4q_lane_bf16 */, 3057 /* vv*vC*V16ScV16ScV16ScV16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12704 /* vld4q_lane_bf16 */, 3057 /* vv*vC*V16ScV16ScV16ScV16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3044 /* vld4q_lane_v */, 3057 /* vv*vC*V16ScV16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2975 /* vld4q_v */, 2696 /* vv*vC*i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12459 /* vldap1_lane_f64 */, 2641 /* V8ScvC*V8ScIii */, 1 /* n */, 12364 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12348 /* vldap1_lane_p64 */, 2641 /* V8ScvC*V8ScIii */, 1 /* n */, 12364 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12475 /* vldap1_lane_s64 */, 2641 /* V8ScvC*V8ScIii */, 1 /* n */, 12364 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12443 /* vldap1_lane_u64 */, 2641 /* V8ScvC*V8ScIii */, 1 /* n */, 12364 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12409 /* vldap1q_lane_f64 */, 2669 /* V16ScvC*V16ScIii */, 1 /* n */, 12364 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12375 /* vldap1q_lane_p64 */, 2669 /* V16ScvC*V16ScIii */, 1 /* n */, 12364 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12426 /* vldap1q_lane_s64 */, 2669 /* V16ScvC*V16ScIii */, 1 /* n */, 12364 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12392 /* vldap1q_lane_u64 */, 2669 /* V16ScvC*V16ScIii */, 1 /* n */, 12364 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12491 /* vldrq_p128 */, 12502 /* ULLLivC* */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12652 /* vluti2_lane_bf16 */, 12526 /* V16ScV8ScV8ScIii */, 1 /* n */, 12643 /* lut,bf16 */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12923 /* vluti2_lane_f16 */, 12526 /* V16ScV8ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12823 /* vluti2_lane_p16 */, 12526 /* V16ScV8ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12511 /* vluti2_lane_p8 */, 12526 /* V16ScV8ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12939 /* vluti2_lane_s16 */, 12526 /* V16ScV8ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12610 /* vluti2_lane_s8 */, 12526 /* V16ScV8ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12907 /* vluti2_lane_u16 */, 12526 /* V16ScV8ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12595 /* vluti2_lane_u8 */, 12526 /* V16ScV8ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12688 /* vluti2_laneq_bf16 */, 12706 /* V16ScV8ScV16ScIii */, 1 /* n */, 12643 /* lut,bf16 */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13061 /* vluti2_laneq_f16 */, 12706 /* V16ScV8ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12955 /* vluti2_laneq_p16 */, 12706 /* V16ScV8ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12724 /* vluti2_laneq_p8 */, 12706 /* V16ScV8ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13078 /* vluti2_laneq_s16 */, 12706 /* V16ScV8ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12807 /* vluti2_laneq_s8 */, 12706 /* V16ScV8ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13044 /* vluti2_laneq_u16 */, 12706 /* V16ScV8ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12791 /* vluti2_laneq_u8 */, 12706 /* V16ScV8ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12625 /* vluti2q_lane_bf16 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12643 /* lut,bf16 */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12873 /* vluti2q_lane_f16 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12839 /* vluti2q_lane_p16 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12547 /* vluti2q_lane_p8 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12890 /* vluti2q_lane_s16 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12579 /* vluti2q_lane_s8 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12856 /* vluti2q_lane_u16 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12563 /* vluti2q_lane_u8 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12669 /* vluti2q_laneq_bf16 */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 12643 /* lut,bf16 */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13008 /* vluti2q_laneq_f16 */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12972 /* vluti2q_laneq_p16 */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12740 /* vluti2q_laneq_p8 */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13026 /* vluti2q_laneq_s16 */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12774 /* vluti2q_laneq_s8 */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12990 /* vluti2q_laneq_u16 */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{12757 /* vluti2q_laneq_u8 */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13143 /* vluti4q_lane_bf16_x2 */, 11419 /* V16ScV16ScV16ScV8ScIii */, 1 /* n */, 12643 /* lut,bf16 */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13277 /* vluti4q_lane_f16_x2 */, 11419 /* V16ScV16ScV16ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13237 /* vluti4q_lane_p16_x2 */, 11419 /* V16ScV16ScV16ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13095 /* vluti4q_lane_p8 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13297 /* vluti4q_lane_s16_x2 */, 11419 /* V16ScV16ScV16ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13127 /* vluti4q_lane_s8 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13257 /* vluti4q_lane_u16_x2 */, 11419 /* V16ScV16ScV16ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13111 /* vluti4q_lane_u8 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13164 /* vluti4q_laneq_bf16_x2 */, 7796 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 12643 /* lut,bf16 */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13359 /* vluti4q_laneq_f16_x2 */, 7796 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13317 /* vluti4q_laneq_p16_x2 */, 7796 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13186 /* vluti4q_laneq_p8 */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13380 /* vluti4q_laneq_s16_x2 */, 7796 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13220 /* vluti4q_laneq_s8 */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13338 /* vluti4q_laneq_u16_x2 */, 7796 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13203 /* vluti4q_laneq_u8 */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 12543 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13411 /* vmax_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12846 /* vldap1_lane_f64 */, 2641 /* V8ScvC*V8ScIii */, 1 /* n */, 12751 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12735 /* vldap1_lane_p64 */, 2641 /* V8ScvC*V8ScIii */, 1 /* n */, 12751 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12862 /* vldap1_lane_s64 */, 2641 /* V8ScvC*V8ScIii */, 1 /* n */, 12751 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12830 /* vldap1_lane_u64 */, 2641 /* V8ScvC*V8ScIii */, 1 /* n */, 12751 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12796 /* vldap1q_lane_f64 */, 2669 /* V16ScvC*V16ScIii */, 1 /* n */, 12751 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12762 /* vldap1q_lane_p64 */, 2669 /* V16ScvC*V16ScIii */, 1 /* n */, 12751 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12813 /* vldap1q_lane_s64 */, 2669 /* V16ScvC*V16ScIii */, 1 /* n */, 12751 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12779 /* vldap1q_lane_u64 */, 2669 /* V16ScvC*V16ScIii */, 1 /* n */, 12751 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12878 /* vldrq_p128 */, 12889 /* ULLLivC* */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13072 /* vluti2_lane_bf16 */, 12913 /* V16ScV8ScV8ScIii */, 1 /* n */, 13063 /* lut,bf16 */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13378 /* vluti2_lane_f16 */, 12913 /* V16ScV8ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13029 /* vluti2_lane_mf8 */, 12913 /* V16ScV8ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13278 /* vluti2_lane_p16 */, 12913 /* V16ScV8ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12898 /* vluti2_lane_p8 */, 12913 /* V16ScV8ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13394 /* vluti2_lane_s16 */, 12913 /* V16ScV8ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13014 /* vluti2_lane_s8 */, 12913 /* V16ScV8ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13362 /* vluti2_lane_u16 */, 12913 /* V16ScV8ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12999 /* vluti2_lane_u8 */, 12913 /* V16ScV8ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13108 /* vluti2_laneq_bf16 */, 13126 /* V16ScV8ScV16ScIii */, 1 /* n */, 13063 /* lut,bf16 */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13516 /* vluti2_laneq_f16 */, 13126 /* V16ScV8ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13261 /* vluti2_laneq_mf8 */, 13126 /* V16ScV8ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13410 /* vluti2_laneq_p16 */, 13126 /* V16ScV8ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13144 /* vluti2_laneq_p8 */, 13126 /* V16ScV8ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13533 /* vluti2_laneq_s16 */, 13126 /* V16ScV8ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13245 /* vluti2_laneq_s8 */, 13126 /* V16ScV8ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13499 /* vluti2_laneq_u16 */, 13126 /* V16ScV8ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13229 /* vluti2_laneq_u8 */, 13126 /* V16ScV8ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13045 /* vluti2q_lane_bf16 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 13063 /* lut,bf16 */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13328 /* vluti2q_lane_f16 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12982 /* vluti2q_lane_mf8 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13294 /* vluti2q_lane_p16 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12934 /* vluti2q_lane_p8 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13345 /* vluti2q_lane_s16 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12966 /* vluti2q_lane_s8 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13311 /* vluti2q_lane_u16 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{12950 /* vluti2q_lane_u8 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13089 /* vluti2q_laneq_bf16 */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 13063 /* lut,bf16 */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13463 /* vluti2q_laneq_f16 */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13211 /* vluti2q_laneq_mf8 */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13427 /* vluti2q_laneq_p16 */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13160 /* vluti2q_laneq_p8 */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13481 /* vluti2q_laneq_s16 */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13194 /* vluti2q_laneq_s8 */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13445 /* vluti2q_laneq_u16 */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13177 /* vluti2q_laneq_u8 */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13615 /* vluti4q_lane_bf16_x2 */, 11777 /* V16ScV16ScV16ScV8ScIii */, 1 /* n */, 13063 /* lut,bf16 */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13767 /* vluti4q_lane_f16_x2 */, 11777 /* V16ScV16ScV16ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13598 /* vluti4q_lane_mf8 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13727 /* vluti4q_lane_p16_x2 */, 11777 /* V16ScV16ScV16ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13550 /* vluti4q_lane_p8 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13787 /* vluti4q_lane_s16_x2 */, 11777 /* V16ScV16ScV16ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13582 /* vluti4q_lane_s8 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13747 /* vluti4q_lane_u16_x2 */, 11777 /* V16ScV16ScV16ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13566 /* vluti4q_lane_u8 */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13636 /* vluti4q_laneq_bf16_x2 */, 8154 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 13063 /* lut,bf16 */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13849 /* vluti4q_laneq_f16_x2 */, 8154 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13709 /* vluti4q_laneq_mf8 */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13807 /* vluti4q_laneq_p16_x2 */, 8154 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13658 /* vluti4q_laneq_p8 */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13870 /* vluti4q_laneq_s16_x2 */, 8154 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13692 /* vluti4q_laneq_s8 */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13828 /* vluti4q_laneq_u16_x2 */, 8154 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13675 /* vluti4q_laneq_u8 */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 12930 /* lut */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13901 /* vmax_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3095 /* vmax_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1464 /* vmaxnm_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1622 /* vmaxnm_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
@@ -3045,26 +3159,26 @@ static constexpr llvm::StringTable BuiltinStrings =
     Builtin::Info{Builtin::Info::StrOffsets{1574 /* vmaxnmvq_f16 */, 1587 /* hV16Sc */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1539 /* vmaxnmvq_f32 */, 1552 /* fV4f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1521 /* vmaxnmvq_f64 */, 1534 /* dV2d */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13401 /* vmaxq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13891 /* vmaxq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3087 /* vmaxq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13585 /* vmaxv_f16 */, 1606 /* hV8Sc */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13544 /* vmaxv_f32 */, 1569 /* fV2f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13564 /* vmaxv_s16 */, 9161 /* sV4s */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13554 /* vmaxv_s32 */, 9146 /* iV2i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13535 /* vmaxv_s8 */, 9119 /* ScV8Sc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13525 /* vmaxv_u16 */, 9103 /* UsV4Us */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13515 /* vmaxv_u32 */, 9086 /* UiV2Ui */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13506 /* vmaxv_u8 */, 9069 /* UcV8Uc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13574 /* vmaxvq_f16 */, 1587 /* hV16Sc */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13473 /* vmaxvq_f32 */, 1552 /* fV4f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13462 /* vmaxvq_f64 */, 1534 /* dV2d */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13495 /* vmaxvq_s16 */, 9055 /* sV8s */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13484 /* vmaxvq_s32 */, 9028 /* iV4i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13452 /* vmaxvq_s8 */, 8987 /* ScV16Sc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13441 /* vmaxvq_u16 */, 8970 /* UsV8Us */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13430 /* vmaxvq_u32 */, 8941 /* UiV4Ui */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13420 /* vmaxvq_u8 */, 8922 /* UcV16Uc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13605 /* vmin_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14075 /* vmaxv_f16 */, 1606 /* hV8Sc */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14034 /* vmaxv_f32 */, 1569 /* fV2f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14054 /* vmaxv_s16 */, 9519 /* sV4s */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14044 /* vmaxv_s32 */, 9504 /* iV2i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14025 /* vmaxv_s8 */, 9477 /* ScV8Sc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14015 /* vmaxv_u16 */, 9461 /* UsV4Us */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14005 /* vmaxv_u32 */, 9444 /* UiV2Ui */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13996 /* vmaxv_u8 */, 9427 /* UcV8Uc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14064 /* vmaxvq_f16 */, 1587 /* hV16Sc */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13963 /* vmaxvq_f32 */, 1552 /* fV4f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13952 /* vmaxvq_f64 */, 1534 /* dV2d */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13985 /* vmaxvq_s16 */, 9413 /* sV8s */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13974 /* vmaxvq_s32 */, 9386 /* iV4i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13942 /* vmaxvq_s8 */, 9345 /* ScV16Sc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13931 /* vmaxvq_u16 */, 9328 /* UsV8Us */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13920 /* vmaxvq_u32 */, 9299 /* UiV4Ui */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{13910 /* vmaxvq_u8 */, 9280 /* UcV16Uc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14095 /* vmin_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3119 /* vmin_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1643 /* vminnm_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1773 /* vminnm_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
@@ -3075,281 +3189,285 @@ static constexpr llvm::StringTable BuiltinStrings =
     Builtin::Info{Builtin::Info::StrOffsets{1738 /* vminnmvq_f16 */, 1587 /* hV16Sc */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1713 /* vminnmvq_f32 */, 1552 /* fV4f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1700 /* vminnmvq_f64 */, 1534 /* dV2d */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13595 /* vminq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14085 /* vminq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3111 /* vminq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13779 /* vminv_f16 */, 1606 /* hV8Sc */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13738 /* vminv_f32 */, 1569 /* fV2f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13758 /* vminv_s16 */, 9161 /* sV4s */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13748 /* vminv_s32 */, 9146 /* iV2i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13729 /* vminv_s8 */, 9119 /* ScV8Sc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13719 /* vminv_u16 */, 9103 /* UsV4Us */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13709 /* vminv_u32 */, 9086 /* UiV2Ui */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13700 /* vminv_u8 */, 9069 /* UcV8Uc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13768 /* vminvq_f16 */, 1587 /* hV16Sc */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13667 /* vminvq_f32 */, 1552 /* fV4f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13656 /* vminvq_f64 */, 1534 /* dV2d */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13689 /* vminvq_s16 */, 9055 /* sV8s */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13678 /* vminvq_s32 */, 9028 /* iV4i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13646 /* vminvq_s8 */, 8987 /* ScV16Sc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13635 /* vminvq_u16 */, 8970 /* UsV8Us */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13624 /* vminvq_u32 */, 8941 /* UiV4Ui */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13614 /* vminvq_u8 */, 8922 /* UcV16Uc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13789 /* vmlalbq_f16_mf8_fpm */, 10936 /* V8hV16ScV16mV16mUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13821 /* vmlalbq_lane_f16_mf8_fpm */, 10832 /* V8hV16ScV16mV8mIiUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13846 /* vmlalbq_laneq_f16_mf8_fpm */, 10717 /* V8hV16ScV16mV16mIiUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13872 /* vmlallbbq_f32_mf8_fpm */, 11008 /* V4fV4fV16mV16mUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13894 /* vmlallbbq_lane_f32_mf8_fpm */, 10876 /* V4fV4fV16mV8mIiUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13921 /* vmlallbbq_laneq_f32_mf8_fpm */, 10776 /* V4fV4fV16mV16mIiUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13949 /* vmlallbtq_f32_mf8_fpm */, 11008 /* V4fV4fV16mV16mUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13971 /* vmlallbtq_lane_f32_mf8_fpm */, 10876 /* V4fV4fV16mV8mIiUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{13998 /* vmlallbtq_laneq_f32_mf8_fpm */, 10776 /* V4fV4fV16mV16mIiUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14026 /* vmlalltbq_f32_mf8_fpm */, 11008 /* V4fV4fV16mV16mUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14048 /* vmlalltbq_lane_f32_mf8_fpm */, 10876 /* V4fV4fV16mV8mIiUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14075 /* vmlalltbq_laneq_f32_mf8_fpm */, 10776 /* V4fV4fV16mV16mIiUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14103 /* vmlallttq_f32_mf8_fpm */, 11008 /* V4fV4fV16mV16mUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14125 /* vmlallttq_lane_f32_mf8_fpm */, 10876 /* V4fV4fV16mV8mIiUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14152 /* vmlallttq_laneq_f32_mf8_fpm */, 10776 /* V4fV4fV16mV16mIiUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14180 /* vmlaltq_f16_mf8_fpm */, 10936 /* V8hV16ScV16mV16mUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14200 /* vmlaltq_lane_f16_mf8_fpm */, 10832 /* V8hV16ScV16mV8mIiUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14225 /* vmlaltq_laneq_f16_mf8_fpm */, 10717 /* V8hV16ScV16mV16mIiUWi */, 1 /* n */, 13809 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14272 /* vmmlaq_s32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 14262 /* i8mm,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14251 /* vmmlaq_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 14262 /* i8mm,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14283 /* vmovl_v */, 10243 /* V16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14291 /* vmovn_v */, 10095 /* V8ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7299 /* vmul_lane_v */, 57 /* V8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7311 /* vmul_laneq_v */, 7324 /* V8ScV8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7341 /* vmul_n_f64 */, 7352 /* V1dV1dd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14344 /* vmul_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14322 /* vmull_p64 */, 14332 /* ULLLiUWiUWi */, 1 /* n */, 208 /* aes,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14299 /* vmull_v */, 14307 /* V16ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14351 /* vmulq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14269 /* vminv_f16 */, 1606 /* hV8Sc */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14228 /* vminv_f32 */, 1569 /* fV2f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14248 /* vminv_s16 */, 9519 /* sV4s */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14238 /* vminv_s32 */, 9504 /* iV2i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14219 /* vminv_s8 */, 9477 /* ScV8Sc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14209 /* vminv_u16 */, 9461 /* UsV4Us */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14199 /* vminv_u32 */, 9444 /* UiV2Ui */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14190 /* vminv_u8 */, 9427 /* UcV8Uc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14258 /* vminvq_f16 */, 1587 /* hV16Sc */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14157 /* vminvq_f32 */, 1552 /* fV4f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14146 /* vminvq_f64 */, 1534 /* dV2d */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14179 /* vminvq_s16 */, 9413 /* sV8s */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14168 /* vminvq_s32 */, 9386 /* iV4i */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14136 /* vminvq_s8 */, 9345 /* ScV16Sc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14125 /* vminvq_u16 */, 9328 /* UsV8Us */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14114 /* vminvq_u32 */, 9299 /* UiV4Ui */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14104 /* vminvq_u8 */, 9280 /* UcV16Uc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14279 /* vmlalbq_f16_mf8_fpm */, 11294 /* V8hV16ScV16mV16mUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14311 /* vmlalbq_lane_f16_mf8_fpm */, 11190 /* V8hV16ScV16mV8mIiUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14336 /* vmlalbq_laneq_f16_mf8_fpm */, 11075 /* V8hV16ScV16mV16mIiUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14362 /* vmlallbbq_f32_mf8_fpm */, 11366 /* V4fV4fV16mV16mUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14384 /* vmlallbbq_lane_f32_mf8_fpm */, 11234 /* V4fV4fV16mV8mIiUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14411 /* vmlallbbq_laneq_f32_mf8_fpm */, 11134 /* V4fV4fV16mV16mIiUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14439 /* vmlallbtq_f32_mf8_fpm */, 11366 /* V4fV4fV16mV16mUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14461 /* vmlallbtq_lane_f32_mf8_fpm */, 11234 /* V4fV4fV16mV8mIiUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14488 /* vmlallbtq_laneq_f32_mf8_fpm */, 11134 /* V4fV4fV16mV16mIiUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14516 /* vmlalltbq_f32_mf8_fpm */, 11366 /* V4fV4fV16mV16mUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14538 /* vmlalltbq_lane_f32_mf8_fpm */, 11234 /* V4fV4fV16mV8mIiUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14565 /* vmlalltbq_laneq_f32_mf8_fpm */, 11134 /* V4fV4fV16mV16mIiUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14593 /* vmlallttq_f32_mf8_fpm */, 11366 /* V4fV4fV16mV16mUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14615 /* vmlallttq_lane_f32_mf8_fpm */, 11234 /* V4fV4fV16mV8mIiUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14642 /* vmlallttq_laneq_f32_mf8_fpm */, 11134 /* V4fV4fV16mV16mIiUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14670 /* vmlaltq_f16_mf8_fpm */, 11294 /* V8hV16ScV16mV16mUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14690 /* vmlaltq_lane_f16_mf8_fpm */, 11190 /* V8hV16ScV16mV8mIiUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14715 /* vmlaltq_laneq_f16_mf8_fpm */, 11075 /* V8hV16ScV16mV16mIiUWi */, 1 /* n */, 14299 /* fp8fma,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14773 /* vmmlaq_f16_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 14788 /* f16mm,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14799 /* vmmlaq_f16_mf8_fpm */, 11294 /* V8hV16ScV16mV16mUWi */, 1 /* n */, 14818 /* f8f16mm,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14831 /* vmmlaq_f32_f16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 14846 /* f16f32mm,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14860 /* vmmlaq_f32_mf8_fpm */, 11366 /* V4fV4fV16mV16mUWi */, 1 /* n */, 14879 /* f8f32mm,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14762 /* vmmlaq_s32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 14752 /* i8mm,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14741 /* vmmlaq_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 14752 /* i8mm,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14892 /* vmovl_v */, 10601 /* V16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14900 /* vmovn_v */, 10453 /* V8ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7657 /* vmul_lane_v */, 57 /* V8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7669 /* vmul_laneq_v */, 7682 /* V8ScV8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7699 /* vmul_n_f64 */, 7710 /* V1dV1dd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14953 /* vmul_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14931 /* vmull_p64 */, 14941 /* ULLLiUWiUWi */, 1 /* n */, 208 /* aes,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14908 /* vmull_v */, 14916 /* V16ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14960 /* vmulq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3163 /* vmulx_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3144 /* vmulx_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4584 /* vmulxd_f64 */, 3245 /* ddd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4606 /* vmulxh_lane_f16 */, 4622 /* hhV4hIi */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4630 /* vmulxh_laneq_f16 */, 4647 /* hhV8hIi */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4896 /* vmulxd_f64 */, 3245 /* ddd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4918 /* vmulxh_lane_f16 */, 4934 /* hhV4hIi */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4942 /* vmulxh_laneq_f16 */, 4959 /* hhV8hIi */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3152 /* vmulxq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3135 /* vmulxq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4595 /* vmulxs_f32 */, 3259 /* fff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4796 /* vnegd_s64 */, 3273 /* WiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14369 /* vpadal_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14359 /* vpadalq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14386 /* vpadd_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14378 /* vpadd_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4907 /* vmulxs_f32 */, 3259 /* fff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5108 /* vnegd_s64 */, 3273 /* WiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14978 /* vpadal_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14968 /* vpadalq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14995 /* vpadd_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{14987 /* vpadd_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3335 /* vpaddd_f64 */, 1534 /* dV2d */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3346 /* vpaddd_s64 */, 3357 /* WiV2Wi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3315 /* vpaddd_u64 */, 3326 /* UWiV2UWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14417 /* vpaddl_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14407 /* vpaddlq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14396 /* vpaddq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15026 /* vpaddl_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15016 /* vpaddlq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15005 /* vpaddq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{189 /* vpaddq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3364 /* vpadds_f32 */, 1569 /* fV2f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14434 /* vpmax_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14426 /* vpmax_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15043 /* vpmax_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15035 /* vpmax_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1509 /* vpmaxnm_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1486 /* vpmaxnm_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1496 /* vpmaxnmq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1475 /* vpmaxnmq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4337 /* vpmaxnmqd_f64 */, 1534 /* dV2d */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4351 /* vpmaxnms_f32 */, 1569 /* fV2f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14444 /* vpmaxq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4649 /* vpmaxnmqd_f64 */, 1534 /* dV2d */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4663 /* vpmaxnms_f32 */, 1569 /* fV2f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15053 /* vpmaxq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3102 /* vpmaxq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4364 /* vpmaxqd_f64 */, 1534 /* dV2d */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4376 /* vpmaxs_f32 */, 1569 /* fV2f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14463 /* vpmin_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14455 /* vpmin_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4676 /* vpmaxqd_f64 */, 1534 /* dV2d */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4688 /* vpmaxs_f32 */, 1569 /* fV2f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15072 /* vpmin_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15064 /* vpmin_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1688 /* vpminnm_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1665 /* vpminnm_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1675 /* vpminnmq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1654 /* vpminnmq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4387 /* vpminnmqd_f64 */, 1534 /* dV2d */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4401 /* vpminnms_f32 */, 1569 /* fV2f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14473 /* vpminq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4699 /* vpminnmqd_f64 */, 1534 /* dV2d */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4713 /* vpminnms_f32 */, 1569 /* fV2f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15082 /* vpminq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3126 /* vpminq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4414 /* vpminqd_f64 */, 1534 /* dV2d */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4426 /* vpmins_f32 */, 1569 /* fV2f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4726 /* vpminqd_f64 */, 1534 /* dV2d */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4738 /* vpmins_f32 */, 1569 /* fV2f */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3182 /* vqabs_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5472 /* vqabsb_s8 */, 5482 /* ScSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5501 /* vqabsd_s64 */, 3273 /* WiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5512 /* vqabsh_s16 */, 5523 /* ss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5784 /* vqabsb_s8 */, 5794 /* ScSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5813 /* vqabsd_s64 */, 3273 /* WiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5824 /* vqabsh_s16 */, 5835 /* ss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3173 /* vqabsq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5487 /* vqabss_s32 */, 5498 /* ii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14493 /* vqadd_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4870 /* vqaddb_s8 */, 4880 /* ScScSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4806 /* vqaddb_u8 */, 4816 /* UcUcUc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4902 /* vqaddd_s64 */, 3308 /* WiWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4841 /* vqaddd_u64 */, 3288 /* UWiUWiUWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4913 /* vqaddh_s16 */, 4924 /* sss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4852 /* vqaddh_u16 */, 4863 /* UsUsUs */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14484 /* vqaddq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4887 /* vqadds_s32 */, 4898 /* iii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4823 /* vqadds_u32 */, 4834 /* UiUiUi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14501 /* vqdmlal_v */, 14511 /* V16ScV16ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5593 /* vqdmlalh_lane_s16 */, 5611 /* iisV4sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5650 /* vqdmlalh_laneq_s16 */, 5669 /* iisV8sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5546 /* vqdmlalh_s16 */, 5559 /* iiss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5564 /* vqdmlals_lane_s32 */, 5582 /* WiWiiV2iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5620 /* vqdmlals_laneq_s32 */, 5639 /* WiWiiV4iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5526 /* vqdmlals_s32 */, 5539 /* WiWiii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14531 /* vqdmlsl_v */, 14511 /* V16ScV16ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5722 /* vqdmlslh_lane_s16 */, 5611 /* iisV4sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5759 /* vqdmlslh_laneq_s16 */, 5669 /* iisV8sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5691 /* vqdmlslh_s16 */, 5559 /* iiss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5704 /* vqdmlsls_lane_s32 */, 5582 /* WiWiiV2iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5740 /* vqdmlsls_laneq_s32 */, 5639 /* WiWiiV4iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5678 /* vqdmlsls_s32 */, 5539 /* WiWiii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5799 /* vqabss_s32 */, 5810 /* ii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15102 /* vqadd_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5182 /* vqaddb_s8 */, 5192 /* ScScSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5118 /* vqaddb_u8 */, 5128 /* UcUcUc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5214 /* vqaddd_s64 */, 3308 /* WiWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5153 /* vqaddd_u64 */, 3288 /* UWiUWiUWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5225 /* vqaddh_s16 */, 5236 /* sss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5164 /* vqaddh_u16 */, 5175 /* UsUsUs */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15093 /* vqaddq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5199 /* vqadds_s32 */, 5210 /* iii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5135 /* vqadds_u32 */, 5146 /* UiUiUi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15110 /* vqdmlal_v */, 15120 /* V16ScV16ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5905 /* vqdmlalh_lane_s16 */, 5923 /* iisV4sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5962 /* vqdmlalh_laneq_s16 */, 5981 /* iisV8sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5858 /* vqdmlalh_s16 */, 5871 /* iiss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5876 /* vqdmlals_lane_s32 */, 5894 /* WiWiiV2iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5932 /* vqdmlals_laneq_s32 */, 5951 /* WiWiiV4iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5838 /* vqdmlals_s32 */, 5851 /* WiWiii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15140 /* vqdmlsl_v */, 15120 /* V16ScV16ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6034 /* vqdmlslh_lane_s16 */, 5923 /* iisV4sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6071 /* vqdmlslh_laneq_s16 */, 5981 /* iisV8sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6003 /* vqdmlslh_s16 */, 5871 /* iiss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6016 /* vqdmlsls_lane_s32 */, 5894 /* WiWiiV2iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6052 /* vqdmlsls_laneq_s32 */, 5951 /* WiWiiV4iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5990 /* vqdmlsls_s32 */, 5851 /* WiWiii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{42 /* vqdmulh_lane_v */, 57 /* V8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14579 /* vqdmulh_laneq_v */, 7324 /* V8ScV8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14552 /* vqdmulh_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5791 /* vqdmulhh_s16 */, 4924 /* sss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15188 /* vqdmulh_laneq_v */, 7682 /* V8ScV8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15161 /* vqdmulh_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6103 /* vqdmulhh_s16 */, 5236 /* sss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3 /* vqdmulhq_lane_v */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14562 /* vqdmulhq_laneq_v */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14541 /* vqdmulhq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5778 /* vqdmulhs_s32 */, 4898 /* iii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14595 /* vqdmull_v */, 14307 /* V16ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5822 /* vqdmullh_s16 */, 5835 /* iss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5804 /* vqdmulls_s32 */, 5817 /* Wiii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14605 /* vqmovn_v */, 10095 /* V8ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6522 /* vqmovnd_s64 */, 6534 /* iWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6876 /* vqmovnd_u64 */, 6888 /* UiUWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6538 /* vqmovnh_s16 */, 6550 /* Scs */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6894 /* vqmovnh_u16 */, 6906 /* UcUs */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6507 /* vqmovns_s32 */, 6519 /* si */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6859 /* vqmovns_u32 */, 6871 /* UsUi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14614 /* vqmovun_v */, 10095 /* V8ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6571 /* vqmovund_s64 */, 6584 /* UiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6589 /* vqmovunh_s16 */, 6602 /* Ucs */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6554 /* vqmovuns_s32 */, 6567 /* Usi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15171 /* vqdmulhq_laneq_v */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15150 /* vqdmulhq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6090 /* vqdmulhs_s32 */, 5210 /* iii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15204 /* vqdmull_v */, 14916 /* V16ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6134 /* vqdmullh_s16 */, 6147 /* iss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6116 /* vqdmulls_s32 */, 6129 /* Wiii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15214 /* vqmovn_v */, 10453 /* V8ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6834 /* vqmovnd_s64 */, 6846 /* iWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7188 /* vqmovnd_u64 */, 7200 /* UiUWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6850 /* vqmovnh_s16 */, 6862 /* Scs */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7206 /* vqmovnh_u16 */, 7218 /* UcUs */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6819 /* vqmovns_s32 */, 6831 /* si */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7171 /* vqmovns_u32 */, 7183 /* UsUi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15223 /* vqmovun_v */, 10453 /* V8ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6883 /* vqmovund_s64 */, 6896 /* UiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6901 /* vqmovunh_s16 */, 6914 /* Ucs */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6866 /* vqmovuns_s32 */, 6879 /* Usi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3199 /* vqneg_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5839 /* vqnegb_s8 */, 5482 /* ScSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5860 /* vqnegd_s64 */, 3273 /* WiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5871 /* vqnegh_s16 */, 5523 /* ss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6151 /* vqnegb_s8 */, 5794 /* ScSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6172 /* vqnegd_s64 */, 3273 /* WiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6183 /* vqnegh_s16 */, 5835 /* ss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3190 /* vqnegq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5849 /* vqnegs_s32 */, 5498 /* ii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14665 /* vqrdmlah_s16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 5901 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14652 /* vqrdmlah_s32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 5901 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5912 /* vqrdmlahh_s16 */, 5926 /* ssss */, 1 /* n */, 5901 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14638 /* vqrdmlahq_s16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 5901 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14624 /* vqrdmlahq_s32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 5901 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5882 /* vqrdmlahs_s32 */, 5896 /* iiii */, 1 /* n */, 5901 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14719 /* vqrdmlsh_s16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 5901 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14706 /* vqrdmlsh_s32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 5901 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5945 /* vqrdmlshh_s16 */, 5926 /* ssss */, 1 /* n */, 5901 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14692 /* vqrdmlshq_s16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 5901 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14678 /* vqrdmlshq_s32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 5901 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5931 /* vqrdmlshs_s32 */, 5896 /* iiii */, 1 /* n */, 5901 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6161 /* vqnegs_s32 */, 5810 /* ii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15274 /* vqrdmlah_s16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 6213 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15261 /* vqrdmlah_s32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 6213 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6224 /* vqrdmlahh_s16 */, 6238 /* ssss */, 1 /* n */, 6213 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15247 /* vqrdmlahq_s16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 6213 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15233 /* vqrdmlahq_s32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 6213 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6194 /* vqrdmlahs_s32 */, 6208 /* iiii */, 1 /* n */, 6213 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15328 /* vqrdmlsh_s16 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 6213 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15315 /* vqrdmlsh_s32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 6213 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6257 /* vqrdmlshh_s16 */, 6238 /* ssss */, 1 /* n */, 6213 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15301 /* vqrdmlshq_s16 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 6213 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15287 /* vqrdmlshq_s32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 6213 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6243 /* vqrdmlshs_s32 */, 6208 /* iiii */, 1 /* n */, 6213 /* v8.1a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{90 /* vqrdmulh_lane_v */, 57 /* V8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14773 /* vqrdmulh_laneq_v */, 7324 /* V8ScV8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14744 /* vqrdmulh_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5973 /* vqrdmulhh_s16 */, 4924 /* sss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15382 /* vqrdmulh_laneq_v */, 7682 /* V8ScV8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15353 /* vqrdmulh_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6285 /* vqrdmulhh_s16 */, 5236 /* sss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{73 /* vqrdmulhq_lane_v */, 19 /* V16ScV16ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14755 /* vqrdmulhq_laneq_v */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14732 /* vqrdmulhq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5959 /* vqrdmulhs_s32 */, 4898 /* iii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14800 /* vqrshl_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5003 /* vqrshlb_s8 */, 4880 /* ScScSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4928 /* vqrshlb_u8 */, 4939 /* UcUcSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5026 /* vqrshld_s64 */, 3308 /* WiWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4964 /* vqrshld_u64 */, 4976 /* UWiUWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5038 /* vqrshlh_s16 */, 4924 /* sss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4985 /* vqrshlh_u16 */, 4997 /* UsUss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14790 /* vqrshlq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5014 /* vqrshls_s32 */, 4898 /* iii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4946 /* vqrshls_u32 */, 4958 /* UiUii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14809 /* vqrshrn_n_v */, 7941 /* V8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6074 /* vqrshrnd_n_s64 */, 6089 /* iWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6009 /* vqrshrnd_n_u64 */, 6024 /* UiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6095 /* vqrshrnh_n_s16 */, 6110 /* ScsIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6032 /* vqrshrnh_n_u16 */, 6047 /* UcUsIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6054 /* vqrshrns_n_s32 */, 6069 /* siIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5987 /* vqrshrns_n_u32 */, 6002 /* UsUiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14821 /* vqrshrun_n_v */, 7941 /* V8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6138 /* vqrshrund_n_s64 */, 6154 /* UiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6161 /* vqrshrunh_n_s16 */, 6177 /* UcsIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6116 /* vqrshruns_n_s32 */, 6132 /* UsiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14885 /* vqshl_n_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14843 /* vqshl_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6327 /* vqshlb_n_s8 */, 6196 /* ScScIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6255 /* vqshlb_n_u8 */, 6267 /* UcUcIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5093 /* vqshlb_s8 */, 4880 /* ScScSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5050 /* vqshlb_u8 */, 4939 /* UcUcSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6352 /* vqshld_n_s64 */, 5420 /* WiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6294 /* vqshld_n_u64 */, 5399 /* UWiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5114 /* vqshld_s64 */, 3308 /* WiWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5071 /* vqshld_u64 */, 4976 /* UWiUWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6365 /* vqshlh_n_s16 */, 6250 /* ssIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6307 /* vqshlh_n_u16 */, 6320 /* UsUsIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5125 /* vqshlh_s16 */, 4924 /* sss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5082 /* vqshlh_u16 */, 4997 /* UsUss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14874 /* vqshlq_n_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14834 /* vqshlq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6339 /* vqshls_n_s32 */, 6217 /* iiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6274 /* vqshls_n_u32 */, 6287 /* UiUiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5103 /* vqshls_s32 */, 4898 /* iii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5060 /* vqshls_u32 */, 4958 /* UiUii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14863 /* vqshlu_n_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6183 /* vqshlub_n_s8 */, 6196 /* ScScIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6222 /* vqshlud_n_s64 */, 5420 /* WiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6236 /* vqshluh_n_s16 */, 6250 /* ssIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14851 /* vqshluq_n_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6203 /* vqshlus_n_s32 */, 6217 /* iiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14895 /* vqshrn_n_v */, 7941 /* V8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6434 /* vqshrnd_n_s64 */, 6089 /* iWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6392 /* vqshrnd_n_u64 */, 6024 /* UiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6448 /* vqshrnh_n_s16 */, 6110 /* ScsIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6406 /* vqshrnh_n_u16 */, 6047 /* UcUsIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6420 /* vqshrns_n_s32 */, 6069 /* siIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6378 /* vqshrns_n_u32 */, 6002 /* UsUiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14906 /* vqshrun_n_v */, 7941 /* V8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6477 /* vqshrund_n_s64 */, 6154 /* UiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6492 /* vqshrunh_n_s16 */, 6177 /* UcsIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6462 /* vqshruns_n_s32 */, 6132 /* UsiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14927 /* vqsub_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5179 /* vqsubb_s8 */, 4880 /* ScScSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5136 /* vqsubb_u8 */, 4816 /* UcUcUc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5200 /* vqsubd_s64 */, 3308 /* WiWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5157 /* vqsubd_u64 */, 3288 /* UWiUWiUWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5211 /* vqsubh_s16 */, 4924 /* sss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5168 /* vqsubh_u16 */, 4863 /* UsUsUs */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14918 /* vqsubq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5189 /* vqsubs_s32 */, 4898 /* iii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5146 /* vqsubs_u32 */, 4834 /* UiUiUi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14935 /* vqtbl1_v */, 14944 /* V8ScV16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14959 /* vqtbl1q_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14969 /* vqtbl2_v */, 14978 /* V8ScV16ScV16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{14998 /* vqtbl2q_v */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15008 /* vqtbl3_v */, 15017 /* V8ScV16ScV16ScV16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15042 /* vqtbl3q_v */, 15052 /* V16ScV16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15079 /* vqtbl4_v */, 15088 /* V8ScV16ScV16ScV16ScV16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15118 /* vqtbl4q_v */, 15128 /* V16ScV16ScV16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15160 /* vqtbx1_v */, 15169 /* V8ScV8ScV16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15188 /* vqtbx1q_v */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15198 /* vqtbx2_v */, 15207 /* V8ScV8ScV16ScV16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15231 /* vqtbx2q_v */, 15052 /* V16ScV16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15241 /* vqtbx3_v */, 15250 /* V8ScV8ScV16ScV16ScV16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15279 /* vqtbx3q_v */, 15128 /* V16ScV16ScV16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15289 /* vqtbx4_v */, 15298 /* V8ScV8ScV16ScV16ScV16ScV16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15332 /* vqtbx4q_v */, 15342 /* V16ScV16ScV16ScV16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15379 /* vraddhn_v */, 8640 /* V8ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15364 /* vqrdmulhq_laneq_v */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15341 /* vqrdmulhq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6271 /* vqrdmulhs_s32 */, 5210 /* iii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15409 /* vqrshl_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5315 /* vqrshlb_s8 */, 5192 /* ScScSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5240 /* vqrshlb_u8 */, 5251 /* UcUcSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5338 /* vqrshld_s64 */, 3308 /* WiWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5276 /* vqrshld_u64 */, 5288 /* UWiUWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5350 /* vqrshlh_s16 */, 5236 /* sss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5297 /* vqrshlh_u16 */, 5309 /* UsUss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15399 /* vqrshlq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5326 /* vqrshls_s32 */, 5210 /* iii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5258 /* vqrshls_u32 */, 5270 /* UiUii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15418 /* vqrshrn_n_v */, 8299 /* V8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6386 /* vqrshrnd_n_s64 */, 6401 /* iWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6321 /* vqrshrnd_n_u64 */, 6336 /* UiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6407 /* vqrshrnh_n_s16 */, 6422 /* ScsIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6344 /* vqrshrnh_n_u16 */, 6359 /* UcUsIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6366 /* vqrshrns_n_s32 */, 6381 /* siIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6299 /* vqrshrns_n_u32 */, 6314 /* UsUiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15430 /* vqrshrun_n_v */, 8299 /* V8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6450 /* vqrshrund_n_s64 */, 6466 /* UiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6473 /* vqrshrunh_n_s16 */, 6489 /* UcsIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6428 /* vqrshruns_n_s32 */, 6444 /* UsiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15494 /* vqshl_n_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15452 /* vqshl_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6639 /* vqshlb_n_s8 */, 6508 /* ScScIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6567 /* vqshlb_n_u8 */, 6579 /* UcUcIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5405 /* vqshlb_s8 */, 5192 /* ScScSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5362 /* vqshlb_u8 */, 5251 /* UcUcSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6664 /* vqshld_n_s64 */, 5732 /* WiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6606 /* vqshld_n_u64 */, 5711 /* UWiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5426 /* vqshld_s64 */, 3308 /* WiWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5383 /* vqshld_u64 */, 5288 /* UWiUWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6677 /* vqshlh_n_s16 */, 6562 /* ssIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6619 /* vqshlh_n_u16 */, 6632 /* UsUsIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5437 /* vqshlh_s16 */, 5236 /* sss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5394 /* vqshlh_u16 */, 5309 /* UsUss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15483 /* vqshlq_n_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15443 /* vqshlq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6651 /* vqshls_n_s32 */, 6529 /* iiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6586 /* vqshls_n_u32 */, 6599 /* UiUiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5415 /* vqshls_s32 */, 5210 /* iii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5372 /* vqshls_u32 */, 5270 /* UiUii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15472 /* vqshlu_n_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6495 /* vqshlub_n_s8 */, 6508 /* ScScIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6534 /* vqshlud_n_s64 */, 5732 /* WiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6548 /* vqshluh_n_s16 */, 6562 /* ssIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15460 /* vqshluq_n_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6515 /* vqshlus_n_s32 */, 6529 /* iiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15504 /* vqshrn_n_v */, 8299 /* V8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6746 /* vqshrnd_n_s64 */, 6401 /* iWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6704 /* vqshrnd_n_u64 */, 6336 /* UiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6760 /* vqshrnh_n_s16 */, 6422 /* ScsIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6718 /* vqshrnh_n_u16 */, 6359 /* UcUsIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6732 /* vqshrns_n_s32 */, 6381 /* siIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6690 /* vqshrns_n_u32 */, 6314 /* UsUiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15515 /* vqshrun_n_v */, 8299 /* V8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6789 /* vqshrund_n_s64 */, 6466 /* UiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6804 /* vqshrunh_n_s16 */, 6489 /* UcsIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6774 /* vqshruns_n_s32 */, 6444 /* UsiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15536 /* vqsub_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5491 /* vqsubb_s8 */, 5192 /* ScScSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5448 /* vqsubb_u8 */, 5128 /* UcUcUc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5512 /* vqsubd_s64 */, 3308 /* WiWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5469 /* vqsubd_u64 */, 3288 /* UWiUWiUWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5523 /* vqsubh_s16 */, 5236 /* sss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5480 /* vqsubh_u16 */, 5175 /* UsUsUs */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15527 /* vqsubq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5501 /* vqsubs_s32 */, 5210 /* iii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5458 /* vqsubs_u32 */, 5146 /* UiUiUi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15544 /* vqtbl1_v */, 15553 /* V8ScV16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15568 /* vqtbl1q_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15578 /* vqtbl2_v */, 15587 /* V8ScV16ScV16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15607 /* vqtbl2q_v */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15617 /* vqtbl3_v */, 15626 /* V8ScV16ScV16ScV16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15651 /* vqtbl3q_v */, 15661 /* V16ScV16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15688 /* vqtbl4_v */, 15697 /* V8ScV16ScV16ScV16ScV16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15727 /* vqtbl4q_v */, 15737 /* V16ScV16ScV16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15769 /* vqtbx1_v */, 15778 /* V8ScV8ScV16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15797 /* vqtbx1q_v */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15807 /* vqtbx2_v */, 15816 /* V8ScV8ScV16ScV16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15840 /* vqtbx2q_v */, 15661 /* V16ScV16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15850 /* vqtbx3_v */, 15859 /* V8ScV8ScV16ScV16ScV16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15888 /* vqtbx3q_v */, 15737 /* V16ScV16ScV16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15898 /* vqtbx4_v */, 15907 /* V8ScV8ScV16ScV16ScV16ScV16ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15941 /* vqtbx4q_v */, 15951 /* V16ScV16ScV16ScV16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15988 /* vraddhn_v */, 8998 /* V8ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3207 /* vrax1q_u64 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3218 /* vrbit_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3226 /* vrbitq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15401 /* vrecpe_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16010 /* vrecpe_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1807 /* vrecpe_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4655 /* vrecped_f64 */, 4667 /* dd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15389 /* vrecpeq_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4967 /* vrecped_f64 */, 4979 /* dd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{15998 /* vrecpeq_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1797 /* vrecpeq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4670 /* vrecpes_f32 */, 4682 /* ff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15424 /* vrecps_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4982 /* vrecpes_f32 */, 4994 /* ff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16033 /* vrecps_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1826 /* vrecps_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4685 /* vrecpsd_f64 */, 3245 /* ddd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15412 /* vrecpsq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{4997 /* vrecpsd_f64 */, 3245 /* ddd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16021 /* vrecpsq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1816 /* vrecpsq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4697 /* vrecpss_f32 */, 3259 /* fff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4709 /* vrecpxd_f64 */, 4667 /* dd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4721 /* vrecpxs_f32 */, 4682 /* ff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15445 /* vrhadd_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15435 /* vrhaddq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5009 /* vrecpss_f32 */, 3259 /* fff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5021 /* vrecpxd_f64 */, 4979 /* dd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5033 /* vrecpxs_f32 */, 4994 /* ff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16054 /* vrhadd_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16044 /* vrhaddq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1859 /* vrnd32x_f32 */, 179 /* V8ScV8Sci */, 1 /* n */, 1848 /* v8.5a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1884 /* vrnd32x_f64 */, 179 /* V8ScV8Sci */, 1 /* n */, 1848 /* v8.5a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1835 /* vrnd32xq_f32 */, 160 /* V16ScV16Sci */, 1 /* n */, 1848 /* v8.5a,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
@@ -3384,7 +3502,7 @@ static constexpr llvm::StringTable BuiltinStrings =
     Builtin::Info{Builtin::Info::StrOffsets{2190 /* vrndn_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2160 /* vrndnq_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2181 /* vrndnq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4733 /* vrndns_f32 */, 4682 /* ff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5045 /* vrndns_f32 */, 4994 /* ff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2209 /* vrndp_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2228 /* vrndp_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2198 /* vrndpq_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
@@ -3395,206 +3513,208 @@ static constexpr llvm::StringTable BuiltinStrings =
     Builtin::Info{Builtin::Info::StrOffsets{2266 /* vrndx_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2236 /* vrndxq_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2257 /* vrndxq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15463 /* vrshl_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5233 /* vrshld_s64 */, 3308 /* WiWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5222 /* vrshld_u64 */, 4976 /* UWiUWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15454 /* vrshlq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15493 /* vrshr_n_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6643 /* vrshrd_n_s64 */, 5420 /* WiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6630 /* vrshrd_n_u64 */, 5399 /* UWiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15471 /* vrshrn_n_v */, 7941 /* V8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15482 /* vrshrq_n_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16072 /* vrshl_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5545 /* vrshld_s64 */, 3308 /* WiWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5534 /* vrshld_u64 */, 5288 /* UWiUWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16063 /* vrshlq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16102 /* vrshr_n_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6955 /* vrshrd_n_s64 */, 5732 /* WiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6942 /* vrshrd_n_u64 */, 5711 /* UWiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16080 /* vrshrn_n_v */, 8299 /* V8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16091 /* vrshrq_n_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2342 /* vrsqrte_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2319 /* vrsqrte_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4744 /* vrsqrted_f64 */, 4667 /* dd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5056 /* vrsqrted_f64 */, 4979 /* dd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2329 /* vrsqrteq_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2308 /* vrsqrteq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4757 /* vrsqrtes_f32 */, 4682 /* ff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15516 /* vrsqrts_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5069 /* vrsqrtes_f32 */, 4994 /* ff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16125 /* vrsqrts_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2365 /* vrsqrts_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4770 /* vrsqrtsd_f64 */, 3245 /* ddd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15503 /* vrsqrtsq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5082 /* vrsqrtsd_f64 */, 3245 /* ddd */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16112 /* vrsqrtsq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2354 /* vrsqrtsq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{4783 /* vrsqrtss_f32 */, 3259 /* fff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15539 /* vrsra_n_v */, 57 /* V8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6669 /* vrsrad_n_s64 */, 5463 /* WiWiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6656 /* vrsrad_n_u64 */, 5439 /* UWiUWiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15528 /* vrsraq_n_v */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15549 /* vrsubhn_v */, 8640 /* V8ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5095 /* vrsqrtss_f32 */, 3259 /* fff */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16148 /* vrsra_n_v */, 57 /* V8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6981 /* vrsrad_n_s64 */, 5775 /* WiWiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6968 /* vrsrad_n_u64 */, 5751 /* UWiUWiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16137 /* vrsraq_n_v */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16158 /* vrsubhn_v */, 8998 /* V8ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2395 /* vscale_f16 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2375 /* vscale_f32 */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2430 /* vscaleq_f16 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2418 /* vscaleq_f32 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2406 /* vscaleq_f64 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 2386 /* fp8,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15787 /* vset_lane_bf16 */, 15802 /* V4yyV4yIi */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15737 /* vset_lane_f32 */, 15751 /* V2ffV2fIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7440 /* vset_lane_f64 */, 7454 /* V1ddV1dIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15585 /* vset_lane_i16 */, 15599 /* V4ssV4sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15713 /* vset_lane_i32 */, 15727 /* V2iiV2iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7360 /* vset_lane_i64 */, 7374 /* V1WiWiV1WiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15559 /* vset_lane_i8 */, 15572 /* V8ScScV8ScIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15761 /* vsetq_lane_bf16 */, 15777 /* V8yyV8yIi */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15688 /* vsetq_lane_f32 */, 15703 /* V4ffV4fIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7415 /* vsetq_lane_f64 */, 7430 /* V2ddV2dIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15638 /* vsetq_lane_i16 */, 15653 /* V8ssV8sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15663 /* vsetq_lane_i32 */, 15678 /* V4iiV4iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7387 /* vsetq_lane_i64 */, 7402 /* V2WiWiV2WiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15609 /* vsetq_lane_i8 */, 15623 /* V16ScScV16ScIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7464 /* vsha1cq_u32 */, 7476 /* V4iV4UiUiV4Ui */, 1 /* n */, 7490 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7500 /* vsha1h_u32 */, 7511 /* UiUi */, 1 /* n */, 7490 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7516 /* vsha1mq_u32 */, 7476 /* V4iV4UiUiV4Ui */, 1 /* n */, 7490 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7528 /* vsha1pq_u32 */, 7476 /* V4iV4UiUiV4Ui */, 1 /* n */, 7490 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7540 /* vsha1su0q_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 7490 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7554 /* vsha1su1q_u32 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 7490 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7582 /* vsha256h2q_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 7490 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7568 /* vsha256hq_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 7490 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7597 /* vsha256su0q_u32 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 7490 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7613 /* vsha256su1q_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 7490 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7643 /* vsha512h2q_u64 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7629 /* vsha512hq_u64 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7658 /* vsha512su0q_u64 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7674 /* vsha512su1q_u64 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15847 /* vshl_n_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15820 /* vshl_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5408 /* vshld_n_s64 */, 5420 /* WiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5387 /* vshld_n_u64 */, 5399 /* UWiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5377 /* vshld_s64 */, 3308 /* WiWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5367 /* vshld_u64 */, 4976 /* UWiUWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15827 /* vshll_n_v */, 7914 /* V16ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15837 /* vshlq_n_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15812 /* vshlq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15876 /* vshr_n_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6694 /* vshrd_n_s64 */, 5420 /* WiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6682 /* vshrd_n_u64 */, 5399 /* UWiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15856 /* vshrn_n_v */, 7941 /* V8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15866 /* vshrq_n_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7690 /* vsli_n_v */, 57 /* V8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5451 /* vslid_n_s64 */, 5463 /* WiWiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{5427 /* vslid_n_u64 */, 5439 /* UWiUWiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7699 /* vsliq_n_v */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7728 /* vsm3partw1q_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 7744 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7753 /* vsm3partw2q_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 7744 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7769 /* vsm3ss1q_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 7744 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7782 /* vsm3tt1aq_u32 */, 7796 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 7744 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7820 /* vsm3tt1bq_u32 */, 7796 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 7744 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7834 /* vsm3tt2aq_u32 */, 7796 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 7744 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7848 /* vsm3tt2bq_u32 */, 7796 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 7744 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7873 /* vsm4ekeyq_u32 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 7744 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{7862 /* vsm4eq_u32 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 7744 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8584 /* vsqadd_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6911 /* vsqaddb_u8 */, 4939 /* UcUcSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6934 /* vsqaddd_u64 */, 4976 /* UWiUWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6946 /* vsqaddh_u16 */, 4997 /* UsUss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8574 /* vsqaddq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6922 /* vsqadds_u32 */, 4958 /* UiUii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16447 /* vset_lane_bf16 */, 16462 /* V4yyV4yIi */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16373 /* vset_lane_f32 */, 16387 /* V2ffV2fIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7798 /* vset_lane_f64 */, 7812 /* V1ddV1dIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16194 /* vset_lane_i16 */, 16208 /* V4ssV4sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16349 /* vset_lane_i32 */, 16363 /* V2iiV2iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7718 /* vset_lane_i64 */, 7732 /* V1WiWiV1WiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16168 /* vset_lane_i8 */, 16181 /* V8ScScV8ScIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16397 /* vset_lane_mf8 */, 16411 /* V8mmV8mIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16421 /* vsetq_lane_bf16 */, 16437 /* V8yyV8yIi */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16297 /* vsetq_lane_f32 */, 16312 /* V4ffV4fIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7773 /* vsetq_lane_f64 */, 7788 /* V2ddV2dIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16247 /* vsetq_lane_i16 */, 16262 /* V8ssV8sIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16272 /* vsetq_lane_i32 */, 16287 /* V4iiV4iIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7745 /* vsetq_lane_i64 */, 7760 /* V2WiWiV2WiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16218 /* vsetq_lane_i8 */, 16232 /* V16ScScV16ScIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16322 /* vsetq_lane_mf8 */, 16337 /* V16mmV16mIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7822 /* vsha1cq_u32 */, 7834 /* V4iV4UiUiV4Ui */, 1 /* n */, 7848 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7858 /* vsha1h_u32 */, 7869 /* UiUi */, 1 /* n */, 7848 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7874 /* vsha1mq_u32 */, 7834 /* V4iV4UiUiV4Ui */, 1 /* n */, 7848 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7886 /* vsha1pq_u32 */, 7834 /* V4iV4UiUiV4Ui */, 1 /* n */, 7848 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7898 /* vsha1su0q_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 7848 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7912 /* vsha1su1q_u32 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 7848 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7940 /* vsha256h2q_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 7848 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7926 /* vsha256hq_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 7848 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7955 /* vsha256su0q_u32 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 7848 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7971 /* vsha256su1q_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 7848 /* sha2,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8001 /* vsha512h2q_u64 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7987 /* vsha512hq_u64 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8016 /* vsha512su0q_u64 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8032 /* vsha512su1q_u64 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16507 /* vshl_n_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16480 /* vshl_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5720 /* vshld_n_s64 */, 5732 /* WiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5699 /* vshld_n_u64 */, 5711 /* UWiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5689 /* vshld_s64 */, 3308 /* WiWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5679 /* vshld_u64 */, 5288 /* UWiUWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16487 /* vshll_n_v */, 8272 /* V16ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16497 /* vshlq_n_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16472 /* vshlq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16536 /* vshr_n_v */, 661 /* V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7006 /* vshrd_n_s64 */, 5732 /* WiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6994 /* vshrd_n_u64 */, 5711 /* UWiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16516 /* vshrn_n_v */, 8299 /* V8ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16526 /* vshrq_n_v */, 634 /* V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8048 /* vsli_n_v */, 57 /* V8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5763 /* vslid_n_s64 */, 5775 /* WiWiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{5739 /* vslid_n_u64 */, 5751 /* UWiUWiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8057 /* vsliq_n_v */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8086 /* vsm3partw1q_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 8102 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8111 /* vsm3partw2q_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 8102 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8127 /* vsm3ss1q_u32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 8102 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8140 /* vsm3tt1aq_u32 */, 8154 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 8102 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8178 /* vsm3tt1bq_u32 */, 8154 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 8102 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8192 /* vsm3tt2aq_u32 */, 8154 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 8102 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8206 /* vsm3tt2bq_u32 */, 8154 /* V16ScV16ScV16ScV16ScIii */, 1 /* n */, 8102 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8231 /* vsm4ekeyq_u32 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 8102 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8220 /* vsm4eq_u32 */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 8102 /* sm4,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8942 /* vsqadd_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7223 /* vsqaddb_u8 */, 5251 /* UcUcSc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7246 /* vsqaddd_u64 */, 5288 /* UWiUWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7258 /* vsqaddh_u16 */, 5309 /* UsUss */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8932 /* vsqaddq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7234 /* vsqadds_u32 */, 5270 /* UiUii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2470 /* vsqrt_f16 */, 179 /* V8ScV8Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2451 /* vsqrt_v */, 179 /* V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2459 /* vsqrtq_f16 */, 160 /* V16ScV16Sci */, 1 /* n */, 429 /* fullfp16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{2442 /* vsqrtq_v */, 160 /* V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15895 /* vsra_n_v */, 57 /* V8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6718 /* vsrad_n_s64 */, 5463 /* WiWiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6706 /* vsrad_n_u64 */, 5439 /* UWiUWiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15885 /* vsraq_n_v */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8037 /* vsri_n_v */, 57 /* V8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6618 /* vsrid_n_s64 */, 5463 /* WiWiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6606 /* vsrid_n_u64 */, 5439 /* UWiUWiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8046 /* vsriq_n_v */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15915 /* vst1_bf16 */, 8063 /* vv*V8Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15970 /* vst1_bf16_x2 */, 8148 /* vv*V8ScV8Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15997 /* vst1_bf16_x3 */, 8197 /* vv*V8ScV8ScV8Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16024 /* vst1_bf16_x4 */, 8255 /* vv*V8ScV8ScV8ScV8Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15941 /* vst1_lane_bf16 */, 8102 /* vv*V8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8090 /* vst1_lane_v */, 8102 /* vv*V8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8056 /* vst1_v */, 8063 /* vv*V8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8138 /* vst1_x2_v */, 8148 /* vv*V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8187 /* vst1_x3_v */, 8197 /* vv*V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8245 /* vst1_x4_v */, 8255 /* vv*V8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15904 /* vst1q_bf16 */, 8080 /* vv*V16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15956 /* vst1q_bf16_x2 */, 8172 /* vv*V16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15983 /* vst1q_bf16_x3 */, 8225 /* vv*V16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16010 /* vst1q_bf16_x4 */, 8287 /* vv*V16ScV16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{15925 /* vst1q_lane_bf16 */, 8126 /* vv*V16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8113 /* vst1q_lane_v */, 8126 /* vv*V16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8072 /* vst1q_v */, 8080 /* vv*V16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8161 /* vst1q_x2_v */, 8172 /* vv*V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8214 /* vst1q_x3_v */, 8225 /* vv*V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8276 /* vst1q_x4_v */, 8287 /* vv*V16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16048 /* vst2_bf16 */, 8148 /* vv*V8ScV8Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16074 /* vst2_lane_bf16 */, 8339 /* vv*V8ScV8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8327 /* vst2_lane_v */, 8339 /* vv*V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8312 /* vst2_v */, 8148 /* vv*V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16037 /* vst2q_bf16 */, 8172 /* vv*V16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16058 /* vst2q_lane_bf16 */, 8367 /* vv*V16ScV16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8354 /* vst2q_lane_v */, 8367 /* vv*V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8319 /* vst2q_v */, 8172 /* vv*V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16100 /* vst3_bf16 */, 8197 /* vv*V8ScV8ScV8Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16126 /* vst3_lane_bf16 */, 8411 /* vv*V8ScV8ScV8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8399 /* vst3_lane_v */, 8411 /* vv*V8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8384 /* vst3_v */, 8197 /* vv*V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16089 /* vst3q_bf16 */, 8225 /* vv*V16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16110 /* vst3q_lane_bf16 */, 8443 /* vv*V16ScV16ScV16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8430 /* vst3q_lane_v */, 8443 /* vv*V16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8391 /* vst3q_v */, 8225 /* vv*V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16152 /* vst4_bf16 */, 8255 /* vv*V8ScV8ScV8ScV8Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16178 /* vst4_lane_bf16 */, 8492 /* vv*V8ScV8ScV8ScV8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8480 /* vst4_lane_v */, 8492 /* vv*V8ScV8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8465 /* vst4_v */, 8255 /* vv*V8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16141 /* vst4q_bf16 */, 8287 /* vv*V16ScV16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16162 /* vst4q_lane_bf16 */, 8528 /* vv*V16ScV16ScV16ScV16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8515 /* vst4q_lane_v */, 8528 /* vv*V16ScV16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8472 /* vst4q_v */, 8287 /* vv*V16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16287 /* vstl1_lane_f64 */, 8102 /* vv*V8ScIii */, 1 /* n */, 12364 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16193 /* vstl1_lane_p64 */, 8102 /* vv*V8ScIii */, 1 /* n */, 12364 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16302 /* vstl1_lane_s64 */, 8102 /* vv*V8ScIii */, 1 /* n */, 12364 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16272 /* vstl1_lane_u64 */, 8102 /* vv*V8ScIii */, 1 /* n */, 12364 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16240 /* vstl1q_lane_f64 */, 8126 /* vv*V16ScIii */, 1 /* n */, 12364 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16208 /* vstl1q_lane_p64 */, 8126 /* vv*V16ScIii */, 1 /* n */, 12364 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16256 /* vstl1q_lane_s64 */, 8126 /* vv*V16ScIii */, 1 /* n */, 12364 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16224 /* vstl1q_lane_u64 */, 8126 /* vv*V16ScIii */, 1 /* n */, 12364 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16317 /* vstrq_p128 */, 16328 /* vv*ULLLi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6740 /* vsubd_s64 */, 3308 /* WiWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6730 /* vsubd_u64 */, 3288 /* UWiUWiUWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16337 /* vsubhn_v */, 8640 /* V8ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16346 /* vtbl1_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16354 /* vtbl2_v */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16362 /* vtbl3_v */, 16370 /* V8ScV8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16392 /* vtbl4_v */, 16400 /* V8ScV8ScV8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16426 /* vtbx1_v */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16434 /* vtbx2_v */, 16370 /* V8ScV8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16442 /* vtbx3_v */, 16400 /* V8ScV8ScV8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16450 /* vtbx4_v */, 16458 /* V8ScV8ScV8ScV8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16488 /* vtrn_v */, 8148 /* vv*V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16495 /* vtrnq_v */, 8172 /* vv*V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16555 /* vsra_n_v */, 57 /* V8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7030 /* vsrad_n_s64 */, 5775 /* WiWiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7018 /* vsrad_n_u64 */, 5751 /* UWiUWiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16545 /* vsraq_n_v */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8395 /* vsri_n_v */, 57 /* V8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6930 /* vsrid_n_s64 */, 5775 /* WiWiWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{6918 /* vsrid_n_u64 */, 5751 /* UWiUWiUWiIi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8404 /* vsriq_n_v */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16575 /* vst1_bf16 */, 8421 /* vv*V8Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16630 /* vst1_bf16_x2 */, 8506 /* vv*V8ScV8Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16657 /* vst1_bf16_x3 */, 8555 /* vv*V8ScV8ScV8Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16684 /* vst1_bf16_x4 */, 8613 /* vv*V8ScV8ScV8ScV8Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16601 /* vst1_lane_bf16 */, 8460 /* vv*V8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8448 /* vst1_lane_v */, 8460 /* vv*V8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8414 /* vst1_v */, 8421 /* vv*V8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8496 /* vst1_x2_v */, 8506 /* vv*V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8545 /* vst1_x3_v */, 8555 /* vv*V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8603 /* vst1_x4_v */, 8613 /* vv*V8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16564 /* vst1q_bf16 */, 8438 /* vv*V16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16616 /* vst1q_bf16_x2 */, 8530 /* vv*V16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16643 /* vst1q_bf16_x3 */, 8583 /* vv*V16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16670 /* vst1q_bf16_x4 */, 8645 /* vv*V16ScV16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16585 /* vst1q_lane_bf16 */, 8484 /* vv*V16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8471 /* vst1q_lane_v */, 8484 /* vv*V16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8430 /* vst1q_v */, 8438 /* vv*V16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8519 /* vst1q_x2_v */, 8530 /* vv*V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8572 /* vst1q_x3_v */, 8583 /* vv*V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8634 /* vst1q_x4_v */, 8645 /* vv*V16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16708 /* vst2_bf16 */, 8506 /* vv*V8ScV8Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16734 /* vst2_lane_bf16 */, 8697 /* vv*V8ScV8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8685 /* vst2_lane_v */, 8697 /* vv*V8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8670 /* vst2_v */, 8506 /* vv*V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16697 /* vst2q_bf16 */, 8530 /* vv*V16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16718 /* vst2q_lane_bf16 */, 8725 /* vv*V16ScV16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8712 /* vst2q_lane_v */, 8725 /* vv*V16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8677 /* vst2q_v */, 8530 /* vv*V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16760 /* vst3_bf16 */, 8555 /* vv*V8ScV8ScV8Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16786 /* vst3_lane_bf16 */, 8769 /* vv*V8ScV8ScV8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8757 /* vst3_lane_v */, 8769 /* vv*V8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8742 /* vst3_v */, 8555 /* vv*V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16749 /* vst3q_bf16 */, 8583 /* vv*V16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16770 /* vst3q_lane_bf16 */, 8801 /* vv*V16ScV16ScV16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8788 /* vst3q_lane_v */, 8801 /* vv*V16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8749 /* vst3q_v */, 8583 /* vv*V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16812 /* vst4_bf16 */, 8613 /* vv*V8ScV8ScV8ScV8Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16838 /* vst4_lane_bf16 */, 8850 /* vv*V8ScV8ScV8ScV8ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8838 /* vst4_lane_v */, 8850 /* vv*V8ScV8ScV8ScV8ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8823 /* vst4_v */, 8613 /* vv*V8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16801 /* vst4q_bf16 */, 8645 /* vv*V16ScV16ScV16ScV16Sci */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16822 /* vst4q_lane_bf16 */, 8886 /* vv*V16ScV16ScV16ScV16ScIii */, 1 /* n */, 3600 /* bf16,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8873 /* vst4q_lane_v */, 8886 /* vv*V16ScV16ScV16ScV16ScIii */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8830 /* vst4q_v */, 8645 /* vv*V16ScV16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16947 /* vstl1_lane_f64 */, 8460 /* vv*V8ScIii */, 1 /* n */, 12751 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16853 /* vstl1_lane_p64 */, 8460 /* vv*V8ScIii */, 1 /* n */, 12751 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16962 /* vstl1_lane_s64 */, 8460 /* vv*V8ScIii */, 1 /* n */, 12751 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16932 /* vstl1_lane_u64 */, 8460 /* vv*V8ScIii */, 1 /* n */, 12751 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16900 /* vstl1q_lane_f64 */, 8484 /* vv*V16ScIii */, 1 /* n */, 12751 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16868 /* vstl1q_lane_p64 */, 8484 /* vv*V16ScIii */, 1 /* n */, 12751 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16916 /* vstl1q_lane_s64 */, 8484 /* vv*V16ScIii */, 1 /* n */, 12751 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16884 /* vstl1q_lane_u64 */, 8484 /* vv*V16ScIii */, 1 /* n */, 12751 /* rcpc3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16977 /* vstrq_p128 */, 16988 /* vv*ULLLi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7052 /* vsubd_s64 */, 3308 /* WiWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7042 /* vsubd_u64 */, 3288 /* UWiUWiUWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{16997 /* vsubhn_v */, 8998 /* V8ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17006 /* vtbl1_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17014 /* vtbl2_v */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17022 /* vtbl3_v */, 17030 /* V8ScV8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17052 /* vtbl4_v */, 17060 /* V8ScV8ScV8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17086 /* vtbx1_v */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17094 /* vtbx2_v */, 17030 /* V8ScV8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17102 /* vtbx3_v */, 17060 /* V8ScV8ScV8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17110 /* vtbx4_v */, 17118 /* V8ScV8ScV8ScV8ScV8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17148 /* vtrn_v */, 8506 /* vv*V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17155 /* vtrnq_v */, 8530 /* vv*V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{605 /* vtst_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3572 /* vtstd_s64 */, 3395 /* UWiWiWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{3562 /* vtstd_u64 */, 3288 /* UWiUWiUWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{612 /* vtstq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8565 /* vuqadd_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6750 /* vuqaddb_s8 */, 6761 /* ScScUc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6785 /* vuqaddd_s64 */, 6797 /* WiWiUWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6805 /* vuqaddh_s16 */, 6817 /* ssUs */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{8555 /* vuqaddq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{6768 /* vuqadds_s32 */, 6780 /* iiUi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16515 /* vusdot_s32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 14262 /* i8mm,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16503 /* vusdotq_s32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 14262 /* i8mm,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16526 /* vusmmlaq_s32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 14262 /* i8mm,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16539 /* vuzp_v */, 8148 /* vv*V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16546 /* vuzpq_v */, 8172 /* vv*V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16569 /* vxarq_u64 */, 7709 /* V16ScV16ScV16ScIii */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16554 /* vzip_v */, 8148 /* vv*V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{16561 /* vzipq_v */, 8172 /* vv*V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8923 /* vuqadd_v */, 138 /* V8ScV8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7062 /* vuqaddb_s8 */, 7073 /* ScScUc */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7097 /* vuqaddd_s64 */, 7109 /* WiWiUWi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7117 /* vuqaddh_s16 */, 7129 /* ssUs */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{8913 /* vuqaddq_v */, 114 /* V16ScV16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{7080 /* vuqadds_s32 */, 7092 /* iiUi */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17175 /* vusdot_s32 */, 375 /* V8ScV8ScV8ScV8Sci */, 1 /* n */, 14752 /* i8mm,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17163 /* vusdotq_s32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 14752 /* i8mm,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17186 /* vusmmlaq_s32 */, 260 /* V16ScV16ScV16ScV16Sci */, 1 /* n */, 14752 /* i8mm,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17199 /* vuzp_v */, 8506 /* vv*V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17206 /* vuzpq_v */, 8530 /* vv*V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17229 /* vxarq_u64 */, 8067 /* V16ScV16ScV16ScIii */, 1 /* n */, 282 /* sha3,neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17214 /* vzip_v */, 8506 /* vv*V8ScV8Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{17221 /* vzipq_v */, 8530 /* vv*V16ScV16Sci */, 1 /* n */, 37 /* neon */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
 #endif // GET_NEON_BUILTIN_INFOS
 
 #ifdef GET_NEON_OVERLOAD_CHECK
 case NEON::BI__builtin_neon___a32_vcvt_bf16_f32: mask = 0x800ULL; break;
 case NEON::BI__builtin_neon_splat_lane_bf16: mask = 0x800ULL; break;
-case NEON::BI__builtin_neon_splat_lane_v: mask = 0xf077fULL; break;
+case NEON::BI__builtin_neon_splat_lane_v: mask = 0xf177fULL; break;
 case NEON::BI__builtin_neon_splat_laneq_bf16: mask = 0x80000000000ULL; break;
-case NEON::BI__builtin_neon_splat_laneq_v: mask = 0xf077f00000000ULL; break;
+case NEON::BI__builtin_neon_splat_laneq_v: mask = 0xf177f00000000ULL; break;
 case NEON::BI__builtin_neon_splatq_lane_bf16: mask = 0x800ULL; break;
-case NEON::BI__builtin_neon_splatq_lane_v: mask = 0xf077fULL; break;
+case NEON::BI__builtin_neon_splatq_lane_v: mask = 0xf177fULL; break;
 case NEON::BI__builtin_neon_splatq_laneq_bf16: mask = 0x80000000000ULL; break;
-case NEON::BI__builtin_neon_splatq_laneq_v: mask = 0xf077f00000000ULL; break;
+case NEON::BI__builtin_neon_splatq_laneq_v: mask = 0xf177f00000000ULL; break;
 case NEON::BI__builtin_neon_vabd_f16: mask = 0x100ULL; break;
 case NEON::BI__builtin_neon_vabd_v: mask = 0x70607ULL; break;
 case NEON::BI__builtin_neon_vabdq_f16: mask = 0x10000000000ULL; break;
@@ -3633,8 +3753,8 @@ case NEON::BI__builtin_neon_vbfdotq_f32: mask = 0x20000000000ULL; break;
 case NEON::BI__builtin_neon_vbfmlalbq_f32: mask = 0x20000000000ULL; break;
 case NEON::BI__builtin_neon_vbfmlaltq_f32: mask = 0x20000000000ULL; break;
 case NEON::BI__builtin_neon_vbfmmlaq_f32: mask = 0x20000000000ULL; break;
-case NEON::BI__builtin_neon_vbsl_v: mask = 0xf077fULL; break;
-case NEON::BI__builtin_neon_vbslq_v: mask = 0xf077f00000000ULL; break;
+case NEON::BI__builtin_neon_vbsl_v: mask = 0xf177fULL; break;
+case NEON::BI__builtin_neon_vbslq_v: mask = 0xf177f00000000ULL; break;
 case NEON::BI__builtin_neon_vcadd_rot270_f16: mask = 0x100ULL; break;
 case NEON::BI__builtin_neon_vcadd_rot270_f32: mask = 0x200ULL; break;
 case NEON::BI__builtin_neon_vcadd_rot90_f16: mask = 0x100ULL; break;
@@ -3815,8 +3935,8 @@ case NEON::BI__builtin_neon_veor3q_u16: mask = 0x2000000000000ULL; break;
 case NEON::BI__builtin_neon_veor3q_u32: mask = 0x4000000000000ULL; break;
 case NEON::BI__builtin_neon_veor3q_u64: mask = 0x8000000000000ULL; break;
 case NEON::BI__builtin_neon_veor3q_u8: mask = 0x1000000000000ULL; break;
-case NEON::BI__builtin_neon_vext_v: mask = 0xf077fULL; break;
-case NEON::BI__builtin_neon_vextq_v: mask = 0xf077f00000000ULL; break;
+case NEON::BI__builtin_neon_vext_v: mask = 0xf177fULL; break;
+case NEON::BI__builtin_neon_vextq_v: mask = 0xf177f00000000ULL; break;
 case NEON::BI__builtin_neon_vfma_f16: mask = 0x100ULL; break;
 case NEON::BI__builtin_neon_vfma_lane_f16: mask = 0x100ULL; break;
 case NEON::BI__builtin_neon_vfma_lane_v: mask = 0x600ULL; break;
@@ -3846,61 +3966,61 @@ case NEON::BI__builtin_neon_vld1_bf16_x2: mask = 0x800ULL; PtrArgNum = 1; HasCon
 case NEON::BI__builtin_neon_vld1_bf16_x3: mask = 0x800ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld1_bf16_x4: mask = 0x800ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld1_dup_bf16: mask = 0x800ULL; break;
-case NEON::BI__builtin_neon_vld1_dup_v: mask = 0xf077fULL; break;
+case NEON::BI__builtin_neon_vld1_dup_v: mask = 0xf177fULL; break;
 case NEON::BI__builtin_neon_vld1_lane_bf16: mask = 0x800ULL; break;
-case NEON::BI__builtin_neon_vld1_lane_v: mask = 0xf077fULL; break;
-case NEON::BI__builtin_neon_vld1_v: mask = 0xf077fULL; PtrArgNum = 0; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld1_x2_v: mask = 0xf077fULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld1_x3_v: mask = 0xf077fULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld1_x4_v: mask = 0xf077fULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld1_lane_v: mask = 0xf177fULL; break;
+case NEON::BI__builtin_neon_vld1_v: mask = 0xf177fULL; PtrArgNum = 0; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld1_x2_v: mask = 0xf177fULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld1_x3_v: mask = 0xf177fULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld1_x4_v: mask = 0xf177fULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld1q_bf16: mask = 0x80000000000ULL; PtrArgNum = 0; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld1q_bf16_x2: mask = 0x80000000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld1q_bf16_x3: mask = 0x80000000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld1q_bf16_x4: mask = 0x80000000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld1q_dup_bf16: mask = 0x80000000000ULL; break;
-case NEON::BI__builtin_neon_vld1q_dup_v: mask = 0xf077f00000000ULL; break;
+case NEON::BI__builtin_neon_vld1q_dup_v: mask = 0xf177f00000000ULL; break;
 case NEON::BI__builtin_neon_vld1q_lane_bf16: mask = 0x80000000000ULL; break;
-case NEON::BI__builtin_neon_vld1q_lane_v: mask = 0xf077f00000000ULL; break;
-case NEON::BI__builtin_neon_vld1q_v: mask = 0xf077f00000000ULL; PtrArgNum = 0; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld1q_x2_v: mask = 0xf077f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld1q_x3_v: mask = 0xf077f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld1q_x4_v: mask = 0xf077f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld1q_lane_v: mask = 0xf177f00000000ULL; break;
+case NEON::BI__builtin_neon_vld1q_v: mask = 0xf177f00000000ULL; PtrArgNum = 0; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld1q_x2_v: mask = 0xf177f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld1q_x3_v: mask = 0xf177f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld1q_x4_v: mask = 0xf177f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld2_bf16: mask = 0x800ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld2_dup_bf16: mask = 0x800ULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld2_dup_v: mask = 0xf077fULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld2_dup_v: mask = 0xf177fULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld2_lane_bf16: mask = 0x800ULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld2_lane_v: mask = 0xf077fULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld2_v: mask = 0xf077fULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld2_lane_v: mask = 0xf177fULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld2_v: mask = 0xf177fULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld2q_bf16: mask = 0x80000000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld2q_dup_bf16: mask = 0x80000000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld2q_dup_v: mask = 0xf077f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld2q_dup_v: mask = 0xf177f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld2q_lane_bf16: mask = 0x80000000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld2q_lane_v: mask = 0xf077f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld2q_v: mask = 0xf077f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld2q_lane_v: mask = 0xf177f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld2q_v: mask = 0xf177f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld3_bf16: mask = 0x800ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld3_dup_bf16: mask = 0x800ULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld3_dup_v: mask = 0xf077fULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld3_dup_v: mask = 0xf177fULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld3_lane_bf16: mask = 0x800ULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld3_lane_v: mask = 0xf077fULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld3_v: mask = 0xf077fULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld3_lane_v: mask = 0xf177fULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld3_v: mask = 0xf177fULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld3q_bf16: mask = 0x80000000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld3q_dup_bf16: mask = 0x80000000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld3q_dup_v: mask = 0xf077f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld3q_dup_v: mask = 0xf177f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld3q_lane_bf16: mask = 0x80000000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld3q_lane_v: mask = 0xf077f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld3q_v: mask = 0xf077f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld3q_lane_v: mask = 0xf177f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld3q_v: mask = 0xf177f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld4_bf16: mask = 0x800ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld4_dup_bf16: mask = 0x800ULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld4_dup_v: mask = 0xf077fULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld4_dup_v: mask = 0xf177fULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld4_lane_bf16: mask = 0x800ULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld4_lane_v: mask = 0xf077fULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld4_v: mask = 0xf077fULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld4_lane_v: mask = 0xf177fULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld4_v: mask = 0xf177fULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld4q_bf16: mask = 0x80000000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld4q_dup_bf16: mask = 0x80000000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld4q_dup_v: mask = 0xf077f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld4q_dup_v: mask = 0xf177f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vld4q_lane_bf16: mask = 0x80000000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld4q_lane_v: mask = 0xf077f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
-case NEON::BI__builtin_neon_vld4q_v: mask = 0xf077f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld4q_lane_v: mask = 0xf177f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
+case NEON::BI__builtin_neon_vld4q_v: mask = 0xf177f00000000ULL; PtrArgNum = 1; HasConstPtr = true; break;
 case NEON::BI__builtin_neon_vldap1_lane_f64: mask = 0x400ULL; break;
 case NEON::BI__builtin_neon_vldap1_lane_p64: mask = 0x40ULL; break;
 case NEON::BI__builtin_neon_vldap1_lane_s64: mask = 0x8ULL; break;
@@ -3911,6 +4031,7 @@ case NEON::BI__builtin_neon_vldap1q_lane_s64: mask = 0x800000000ULL; break;
 case NEON::BI__builtin_neon_vldap1q_lane_u64: mask = 0x8000000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2_lane_bf16: mask = 0x80000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2_lane_f16: mask = 0x10000000000ULL; break;
+case NEON::BI__builtin_neon_vluti2_lane_mf8: mask = 0x100000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2_lane_p16: mask = 0x2000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2_lane_p8: mask = 0x1000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2_lane_s16: mask = 0x200000000ULL; break;
@@ -3919,6 +4040,7 @@ case NEON::BI__builtin_neon_vluti2_lane_u16: mask = 0x2000000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2_lane_u8: mask = 0x1000000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2_laneq_bf16: mask = 0x80000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2_laneq_f16: mask = 0x10000000000ULL; break;
+case NEON::BI__builtin_neon_vluti2_laneq_mf8: mask = 0x100000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2_laneq_p16: mask = 0x2000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2_laneq_p8: mask = 0x1000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2_laneq_s16: mask = 0x200000000ULL; break;
@@ -3927,6 +4049,7 @@ case NEON::BI__builtin_neon_vluti2_laneq_u16: mask = 0x2000000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2_laneq_u8: mask = 0x1000000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2q_lane_bf16: mask = 0x80000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2q_lane_f16: mask = 0x10000000000ULL; break;
+case NEON::BI__builtin_neon_vluti2q_lane_mf8: mask = 0x100000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2q_lane_p16: mask = 0x2000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2q_lane_p8: mask = 0x1000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2q_lane_s16: mask = 0x200000000ULL; break;
@@ -3935,6 +4058,7 @@ case NEON::BI__builtin_neon_vluti2q_lane_u16: mask = 0x2000000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2q_lane_u8: mask = 0x1000000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2q_laneq_bf16: mask = 0x80000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2q_laneq_f16: mask = 0x10000000000ULL; break;
+case NEON::BI__builtin_neon_vluti2q_laneq_mf8: mask = 0x100000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2q_laneq_p16: mask = 0x2000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2q_laneq_p8: mask = 0x1000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2q_laneq_s16: mask = 0x200000000ULL; break;
@@ -3943,6 +4067,7 @@ case NEON::BI__builtin_neon_vluti2q_laneq_u16: mask = 0x2000000000000ULL; break;
 case NEON::BI__builtin_neon_vluti2q_laneq_u8: mask = 0x1000000000000ULL; break;
 case NEON::BI__builtin_neon_vluti4q_lane_bf16_x2: mask = 0x80000000000ULL; break;
 case NEON::BI__builtin_neon_vluti4q_lane_f16_x2: mask = 0x10000000000ULL; break;
+case NEON::BI__builtin_neon_vluti4q_lane_mf8: mask = 0x100000000000ULL; break;
 case NEON::BI__builtin_neon_vluti4q_lane_p16_x2: mask = 0x2000000000ULL; break;
 case NEON::BI__builtin_neon_vluti4q_lane_p8: mask = 0x1000000000ULL; break;
 case NEON::BI__builtin_neon_vluti4q_lane_s16_x2: mask = 0x200000000ULL; break;
@@ -3951,6 +4076,7 @@ case NEON::BI__builtin_neon_vluti4q_lane_u16_x2: mask = 0x2000000000000ULL; brea
 case NEON::BI__builtin_neon_vluti4q_lane_u8: mask = 0x1000000000000ULL; break;
 case NEON::BI__builtin_neon_vluti4q_laneq_bf16_x2: mask = 0x80000000000ULL; break;
 case NEON::BI__builtin_neon_vluti4q_laneq_f16_x2: mask = 0x10000000000ULL; break;
+case NEON::BI__builtin_neon_vluti4q_laneq_mf8: mask = 0x100000000000ULL; break;
 case NEON::BI__builtin_neon_vluti4q_laneq_p16_x2: mask = 0x2000000000ULL; break;
 case NEON::BI__builtin_neon_vluti4q_laneq_p8: mask = 0x1000000000ULL; break;
 case NEON::BI__builtin_neon_vluti4q_laneq_s16_x2: mask = 0x200000000ULL; break;
@@ -3973,6 +4099,8 @@ case NEON::BI__builtin_neon_vminnmq_f16: mask = 0x10000000000ULL; break;
 case NEON::BI__builtin_neon_vminnmq_v: mask = 0x60000000000ULL; break;
 case NEON::BI__builtin_neon_vminq_f16: mask = 0x10000000000ULL; break;
 case NEON::BI__builtin_neon_vminq_v: mask = 0x7060700000000ULL; break;
+case NEON::BI__builtin_neon_vmmlaq_f16_f16: mask = 0x10000000000ULL; break;
+case NEON::BI__builtin_neon_vmmlaq_f32_f16: mask = 0x20000000000ULL; break;
 case NEON::BI__builtin_neon_vmmlaq_s32: mask = 0x400000000ULL; break;
 case NEON::BI__builtin_neon_vmmlaq_u32: mask = 0x4000000000000ULL; break;
 case NEON::BI__builtin_neon_vmovl_v: mask = 0xe000e00000000ULL; break;
@@ -4055,22 +4183,22 @@ case NEON::BI__builtin_neon_vqshrn_n_v: mask = 0x70007ULL; break;
 case NEON::BI__builtin_neon_vqshrun_n_v: mask = 0x70000ULL; break;
 case NEON::BI__builtin_neon_vqsub_v: mask = 0xf000fULL; break;
 case NEON::BI__builtin_neon_vqsubq_v: mask = 0xf000f00000000ULL; break;
-case NEON::BI__builtin_neon_vqtbl1_v: mask = 0x10011ULL; break;
-case NEON::BI__builtin_neon_vqtbl1q_v: mask = 0x1001100000000ULL; break;
-case NEON::BI__builtin_neon_vqtbl2_v: mask = 0x10011ULL; break;
-case NEON::BI__builtin_neon_vqtbl2q_v: mask = 0x1001100000000ULL; break;
-case NEON::BI__builtin_neon_vqtbl3_v: mask = 0x10011ULL; break;
-case NEON::BI__builtin_neon_vqtbl3q_v: mask = 0x1001100000000ULL; break;
-case NEON::BI__builtin_neon_vqtbl4_v: mask = 0x10011ULL; break;
-case NEON::BI__builtin_neon_vqtbl4q_v: mask = 0x1001100000000ULL; break;
-case NEON::BI__builtin_neon_vqtbx1_v: mask = 0x10011ULL; break;
-case NEON::BI__builtin_neon_vqtbx1q_v: mask = 0x1001100000000ULL; break;
-case NEON::BI__builtin_neon_vqtbx2_v: mask = 0x10011ULL; break;
-case NEON::BI__builtin_neon_vqtbx2q_v: mask = 0x1001100000000ULL; break;
-case NEON::BI__builtin_neon_vqtbx3_v: mask = 0x10011ULL; break;
-case NEON::BI__builtin_neon_vqtbx3q_v: mask = 0x1001100000000ULL; break;
-case NEON::BI__builtin_neon_vqtbx4_v: mask = 0x10011ULL; break;
-case NEON::BI__builtin_neon_vqtbx4q_v: mask = 0x1001100000000ULL; break;
+case NEON::BI__builtin_neon_vqtbl1_v: mask = 0x11011ULL; break;
+case NEON::BI__builtin_neon_vqtbl1q_v: mask = 0x1101100000000ULL; break;
+case NEON::BI__builtin_neon_vqtbl2_v: mask = 0x11011ULL; break;
+case NEON::BI__builtin_neon_vqtbl2q_v: mask = 0x1101100000000ULL; break;
+case NEON::BI__builtin_neon_vqtbl3_v: mask = 0x11011ULL; break;
+case NEON::BI__builtin_neon_vqtbl3q_v: mask = 0x1101100000000ULL; break;
+case NEON::BI__builtin_neon_vqtbl4_v: mask = 0x11011ULL; break;
+case NEON::BI__builtin_neon_vqtbl4q_v: mask = 0x1101100000000ULL; break;
+case NEON::BI__builtin_neon_vqtbx1_v: mask = 0x11011ULL; break;
+case NEON::BI__builtin_neon_vqtbx1q_v: mask = 0x1101100000000ULL; break;
+case NEON::BI__builtin_neon_vqtbx2_v: mask = 0x11011ULL; break;
+case NEON::BI__builtin_neon_vqtbx2q_v: mask = 0x1101100000000ULL; break;
+case NEON::BI__builtin_neon_vqtbx3_v: mask = 0x11011ULL; break;
+case NEON::BI__builtin_neon_vqtbx3q_v: mask = 0x1101100000000ULL; break;
+case NEON::BI__builtin_neon_vqtbx4_v: mask = 0x11011ULL; break;
+case NEON::BI__builtin_neon_vqtbx4q_v: mask = 0x1101100000000ULL; break;
 case NEON::BI__builtin_neon_vraddhn_v: mask = 0x70007ULL; break;
 case NEON::BI__builtin_neon_vrax1q_u64: mask = 0x8000000000000ULL; break;
 case NEON::BI__builtin_neon_vrbit_v: mask = 0x10011ULL; break;
@@ -4194,45 +4322,45 @@ case NEON::BI__builtin_neon_vst1_bf16_x2: mask = 0x800ULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst1_bf16_x3: mask = 0x800ULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst1_bf16_x4: mask = 0x800ULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst1_lane_bf16: mask = 0x800ULL; break;
-case NEON::BI__builtin_neon_vst1_lane_v: mask = 0xf077fULL; break;
-case NEON::BI__builtin_neon_vst1_v: mask = 0xf077fULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst1_x2_v: mask = 0xf077fULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst1_x3_v: mask = 0xf077fULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst1_x4_v: mask = 0xf077fULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst1_lane_v: mask = 0xf177fULL; break;
+case NEON::BI__builtin_neon_vst1_v: mask = 0xf177fULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst1_x2_v: mask = 0xf177fULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst1_x3_v: mask = 0xf177fULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst1_x4_v: mask = 0xf177fULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst1q_bf16: mask = 0x80000000000ULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst1q_bf16_x2: mask = 0x80000000000ULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst1q_bf16_x3: mask = 0x80000000000ULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst1q_bf16_x4: mask = 0x80000000000ULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst1q_lane_bf16: mask = 0x80000000000ULL; break;
-case NEON::BI__builtin_neon_vst1q_lane_v: mask = 0xf077f00000000ULL; break;
-case NEON::BI__builtin_neon_vst1q_v: mask = 0xf077f00000000ULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst1q_x2_v: mask = 0xf077f00000000ULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst1q_x3_v: mask = 0xf077f00000000ULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst1q_x4_v: mask = 0xf077f00000000ULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst1q_lane_v: mask = 0xf177f00000000ULL; break;
+case NEON::BI__builtin_neon_vst1q_v: mask = 0xf177f00000000ULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst1q_x2_v: mask = 0xf177f00000000ULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst1q_x3_v: mask = 0xf177f00000000ULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst1q_x4_v: mask = 0xf177f00000000ULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst2_bf16: mask = 0x800ULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst2_lane_bf16: mask = 0x800ULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst2_lane_v: mask = 0xf077fULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst2_v: mask = 0xf077fULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst2_lane_v: mask = 0xf177fULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst2_v: mask = 0xf177fULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst2q_bf16: mask = 0x80000000000ULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst2q_lane_bf16: mask = 0x80000000000ULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst2q_lane_v: mask = 0xf077f00000000ULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst2q_v: mask = 0xf077f00000000ULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst2q_lane_v: mask = 0xf177f00000000ULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst2q_v: mask = 0xf177f00000000ULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst3_bf16: mask = 0x800ULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst3_lane_bf16: mask = 0x800ULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst3_lane_v: mask = 0xf077fULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst3_v: mask = 0xf077fULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst3_lane_v: mask = 0xf177fULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst3_v: mask = 0xf177fULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst3q_bf16: mask = 0x80000000000ULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst3q_lane_bf16: mask = 0x80000000000ULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst3q_lane_v: mask = 0xf077f00000000ULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst3q_v: mask = 0xf077f00000000ULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst3q_lane_v: mask = 0xf177f00000000ULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst3q_v: mask = 0xf177f00000000ULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst4_bf16: mask = 0x800ULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst4_lane_bf16: mask = 0x800ULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst4_lane_v: mask = 0xf077fULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst4_v: mask = 0xf077fULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst4_lane_v: mask = 0xf177fULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst4_v: mask = 0xf177fULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst4q_bf16: mask = 0x80000000000ULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vst4q_lane_bf16: mask = 0x80000000000ULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst4q_lane_v: mask = 0xf077f00000000ULL; PtrArgNum = 0; break;
-case NEON::BI__builtin_neon_vst4q_v: mask = 0xf077f00000000ULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst4q_lane_v: mask = 0xf177f00000000ULL; PtrArgNum = 0; break;
+case NEON::BI__builtin_neon_vst4q_v: mask = 0xf177f00000000ULL; PtrArgNum = 0; break;
 case NEON::BI__builtin_neon_vstl1_lane_f64: mask = 0x400ULL; break;
 case NEON::BI__builtin_neon_vstl1_lane_p64: mask = 0x40ULL; break;
 case NEON::BI__builtin_neon_vstl1_lane_s64: mask = 0x8ULL; break;
@@ -4242,16 +4370,16 @@ case NEON::BI__builtin_neon_vstl1q_lane_p64: mask = 0x4000000000ULL; break;
 case NEON::BI__builtin_neon_vstl1q_lane_s64: mask = 0x800000000ULL; break;
 case NEON::BI__builtin_neon_vstl1q_lane_u64: mask = 0x8000000000000ULL; break;
 case NEON::BI__builtin_neon_vsubhn_v: mask = 0x70007ULL; break;
-case NEON::BI__builtin_neon_vtbl1_v: mask = 0x10011ULL; break;
-case NEON::BI__builtin_neon_vtbl2_v: mask = 0x10011ULL; break;
-case NEON::BI__builtin_neon_vtbl3_v: mask = 0x10011ULL; break;
-case NEON::BI__builtin_neon_vtbl4_v: mask = 0x10011ULL; break;
-case NEON::BI__builtin_neon_vtbx1_v: mask = 0x10011ULL; break;
-case NEON::BI__builtin_neon_vtbx2_v: mask = 0x10011ULL; break;
-case NEON::BI__builtin_neon_vtbx3_v: mask = 0x10011ULL; break;
-case NEON::BI__builtin_neon_vtbx4_v: mask = 0x10011ULL; break;
-case NEON::BI__builtin_neon_vtrn_v: mask = 0x70337ULL; break;
-case NEON::BI__builtin_neon_vtrnq_v: mask = 0x7033700000000ULL; break;
+case NEON::BI__builtin_neon_vtbl1_v: mask = 0x11011ULL; break;
+case NEON::BI__builtin_neon_vtbl2_v: mask = 0x11011ULL; break;
+case NEON::BI__builtin_neon_vtbl3_v: mask = 0x11011ULL; break;
+case NEON::BI__builtin_neon_vtbl4_v: mask = 0x11011ULL; break;
+case NEON::BI__builtin_neon_vtbx1_v: mask = 0x11011ULL; break;
+case NEON::BI__builtin_neon_vtbx2_v: mask = 0x11011ULL; break;
+case NEON::BI__builtin_neon_vtbx3_v: mask = 0x11011ULL; break;
+case NEON::BI__builtin_neon_vtbx4_v: mask = 0x11011ULL; break;
+case NEON::BI__builtin_neon_vtrn_v: mask = 0x71337ULL; break;
+case NEON::BI__builtin_neon_vtrnq_v: mask = 0x7133700000000ULL; break;
 case NEON::BI__builtin_neon_vtst_v: mask = 0xf0000ULL; break;
 case NEON::BI__builtin_neon_vtstq_v: mask = 0xf000000000000ULL; break;
 case NEON::BI__builtin_neon_vuqadd_v: mask = 0xfULL; break;
@@ -4259,11 +4387,11 @@ case NEON::BI__builtin_neon_vuqaddq_v: mask = 0xf00000000ULL; break;
 case NEON::BI__builtin_neon_vusdot_s32: mask = 0x4ULL; break;
 case NEON::BI__builtin_neon_vusdotq_s32: mask = 0x400000000ULL; break;
 case NEON::BI__builtin_neon_vusmmlaq_s32: mask = 0x400000000ULL; break;
-case NEON::BI__builtin_neon_vuzp_v: mask = 0x70337ULL; break;
-case NEON::BI__builtin_neon_vuzpq_v: mask = 0x7033700000000ULL; break;
+case NEON::BI__builtin_neon_vuzp_v: mask = 0x71337ULL; break;
+case NEON::BI__builtin_neon_vuzpq_v: mask = 0x7133700000000ULL; break;
 case NEON::BI__builtin_neon_vxarq_u64: mask = 0x8000000000000ULL; break;
-case NEON::BI__builtin_neon_vzip_v: mask = 0x70337ULL; break;
-case NEON::BI__builtin_neon_vzipq_v: mask = 0x7033700000000ULL; break;
+case NEON::BI__builtin_neon_vzip_v: mask = 0x71337ULL; break;
+case NEON::BI__builtin_neon_vzipq_v: mask = 0x7133700000000ULL; break;
 #endif
 
 #ifdef GET_NEON_STREAMING_COMPAT_FLAG
@@ -4578,31 +4706,51 @@ case NEON::BI__builtin_neon_vcltd_f64: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vclts_f32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vcltzd_f64: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vcltzs_f32: BuiltinType = ArmNonStreaming; break;
-case NEON::BI__builtin_neon_vcvtad_s64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtas_s64_f32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vcvtas_s32_f32: BuiltinType = ArmNonStreaming; break;
-case NEON::BI__builtin_neon_vcvtad_u64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtas_u64_f32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vcvtas_u32_f32: BuiltinType = ArmNonStreaming; break;
-case NEON::BI__builtin_neon_vcvtmd_s64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtad_s64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtad_s32_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtad_u64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtad_u32_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtms_s64_f32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vcvtms_s32_f32: BuiltinType = ArmNonStreaming; break;
-case NEON::BI__builtin_neon_vcvtmd_u64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtms_u64_f32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vcvtms_u32_f32: BuiltinType = ArmNonStreaming; break;
-case NEON::BI__builtin_neon_vcvtnd_s64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtmd_s64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtmd_s32_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtmd_u64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtmd_u32_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtns_s64_f32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vcvtns_s32_f32: BuiltinType = ArmNonStreaming; break;
-case NEON::BI__builtin_neon_vcvtnd_u64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtns_u64_f32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vcvtns_u32_f32: BuiltinType = ArmNonStreaming; break;
-case NEON::BI__builtin_neon_vcvtpd_s64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtnd_s64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtnd_s32_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtnd_u64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtnd_u32_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtps_s64_f32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vcvtps_s32_f32: BuiltinType = ArmNonStreaming; break;
-case NEON::BI__builtin_neon_vcvtpd_u64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtps_u64_f32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vcvtps_u32_f32: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtpd_s64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtpd_s32_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtpd_u64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtpd_u32_f64: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vcvtxd_f32_f64: BuiltinType = ArmNonStreaming; break;
-case NEON::BI__builtin_neon_vcvtd_s64_f64: BuiltinType = ArmNonStreaming; break;
-case NEON::BI__builtin_neon_vcvts_s32_f32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vcvts_n_s32_f32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vcvtd_n_s64_f64: BuiltinType = ArmNonStreaming; break;
-case NEON::BI__builtin_neon_vcvtd_u64_f64: BuiltinType = ArmNonStreaming; break;
-case NEON::BI__builtin_neon_vcvts_u32_f32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vcvts_n_u32_f32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vcvtd_n_u64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvts_s64_f32: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvts_s32_f32: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvts_u64_f32: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvts_u32_f32: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtd_s64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtd_s32_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtd_u64_f64: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vcvtd_u32_f64: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vpmaxnmqd_f64: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vpmaxnms_f32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vpmaxqd_f64: BuiltinType = ArmNonStreaming; break;
@@ -4776,6 +4924,7 @@ case NEON::BI__builtin_neon_vdups_lane_i32: BuiltinType = ArmNonStreaming; break
 case NEON::BI__builtin_neon_vdupd_lane_i64: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vdupd_lane_f64: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vdups_lane_f32: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vdupb_lane_mf8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vduph_lane_f16: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vdupb_laneq_i8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vduph_laneq_i16: BuiltinType = ArmNonStreaming; break;
@@ -4783,6 +4932,7 @@ case NEON::BI__builtin_neon_vdups_laneq_i32: BuiltinType = ArmNonStreaming; brea
 case NEON::BI__builtin_neon_vdupd_laneq_i64: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vdupd_laneq_f64: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vdups_laneq_f32: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vdupb_laneq_mf8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vduph_laneq_f16: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vduph_laneq_bf16: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vduph_lane_bf16: BuiltinType = ArmNonStreaming; break;
@@ -5037,8 +5187,10 @@ case NEON::BI__builtin_neon_vgetq_lane_i8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vgetq_lane_i16: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vgetq_lane_i32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vgetq_lane_f32: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vgetq_lane_mf8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vget_lane_i32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vget_lane_f32: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vget_lane_mf8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vgetq_lane_bf16: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vget_lane_bf16: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vhaddq_v: BuiltinType = ArmNonStreaming; break;
@@ -5088,8 +5240,10 @@ case NEON::BI__builtin_neon_vluti2_lane_p8: BuiltinType = ArmNonStreaming; break
 case NEON::BI__builtin_neon_vluti2q_lane_p8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti2q_lane_u8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti2q_lane_s8: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vluti2q_lane_mf8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti2_lane_u8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti2_lane_s8: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vluti2_lane_mf8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti2q_lane_bf16: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti2_lane_bf16: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti2q_laneq_bf16: BuiltinType = ArmNonStreaming; break;
@@ -5098,8 +5252,10 @@ case NEON::BI__builtin_neon_vluti2_laneq_p8: BuiltinType = ArmNonStreaming; brea
 case NEON::BI__builtin_neon_vluti2q_laneq_p8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti2q_laneq_u8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti2q_laneq_s8: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vluti2q_laneq_mf8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti2_laneq_u8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti2_laneq_s8: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vluti2_laneq_mf8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti2_lane_p16: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti2q_lane_p16: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti2q_lane_u16: BuiltinType = ArmNonStreaming; break;
@@ -5119,11 +5275,13 @@ case NEON::BI__builtin_neon_vluti2_laneq_s16: BuiltinType = ArmNonStreaming; bre
 case NEON::BI__builtin_neon_vluti4q_lane_p8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti4q_lane_u8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti4q_lane_s8: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vluti4q_lane_mf8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti4q_lane_bf16_x2: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti4q_laneq_bf16_x2: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti4q_laneq_p8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti4q_laneq_u8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti4q_laneq_s8: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vluti4q_laneq_mf8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti4q_lane_p16_x2: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti4q_lane_u16_x2: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vluti4q_lane_f16_x2: BuiltinType = ArmNonStreaming; break;
@@ -5190,6 +5348,10 @@ case NEON::BI__builtin_neon_vmlaltq_lane_f16_mf8_fpm: BuiltinType = ArmNonStream
 case NEON::BI__builtin_neon_vmlaltq_laneq_f16_mf8_fpm: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vmmlaq_u32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vmmlaq_s32: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vmmlaq_f16_f16: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vmmlaq_f16_mf8_fpm: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vmmlaq_f32_f16: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vmmlaq_f32_mf8_fpm: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vmovl_v: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vmovn_v: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vmull_v: BuiltinType = ArmNonStreaming; break;
@@ -5285,8 +5447,10 @@ case NEON::BI__builtin_neon_vsetq_lane_i8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vsetq_lane_i16: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vsetq_lane_i32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vsetq_lane_f32: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vsetq_lane_mf8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vset_lane_i32: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vset_lane_f32: BuiltinType = ArmNonStreaming; break;
+case NEON::BI__builtin_neon_vset_lane_mf8: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vsetq_lane_bf16: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vset_lane_bf16: BuiltinType = ArmNonStreaming; break;
 case NEON::BI__builtin_neon_vshlq_v: BuiltinType = ArmNonStreaming; break;
@@ -5656,6 +5820,9 @@ case NEON::BI__builtin_neon_vdupd_lane_f64:
 case NEON::BI__builtin_neon_vdups_lane_f32:
  ImmChecks.emplace_back(1, 7, 32, 64);
  break;
+case NEON::BI__builtin_neon_vdupb_lane_mf8:
+ ImmChecks.emplace_back(1, 7, 8, 64);
+ break;
 case NEON::BI__builtin_neon_vduph_lane_f16:
  ImmChecks.emplace_back(1, 7, 16, 64);
  break;
@@ -5676,6 +5843,9 @@ case NEON::BI__builtin_neon_vdupd_laneq_f64:
  break;
 case NEON::BI__builtin_neon_vdups_laneq_f32:
  ImmChecks.emplace_back(1, 7, 32, 128);
+ break;
+case NEON::BI__builtin_neon_vdupb_laneq_mf8:
+ ImmChecks.emplace_back(1, 7, 8, 128);
  break;
 case NEON::BI__builtin_neon_vduph_laneq_f16:
  ImmChecks.emplace_back(1, 7, 16, 128);
@@ -5890,11 +6060,17 @@ case NEON::BI__builtin_neon_vgetq_lane_i32:
 case NEON::BI__builtin_neon_vgetq_lane_f32:
  ImmChecks.emplace_back(1, 7, 32, 128);
  break;
+case NEON::BI__builtin_neon_vgetq_lane_mf8:
+ ImmChecks.emplace_back(1, 7, 8, 128);
+ break;
 case NEON::BI__builtin_neon_vget_lane_i32:
  ImmChecks.emplace_back(1, 7, 32, 64);
  break;
 case NEON::BI__builtin_neon_vget_lane_f32:
  ImmChecks.emplace_back(1, 7, 32, 64);
+ break;
+case NEON::BI__builtin_neon_vget_lane_mf8:
+ ImmChecks.emplace_back(1, 7, 8, 64);
  break;
 case NEON::BI__builtin_neon_vgetq_lane_bf16:
  ImmChecks.emplace_back(1, 7, 16, 128);
@@ -5962,10 +6138,16 @@ case NEON::BI__builtin_neon_vluti2q_lane_u8:
 case NEON::BI__builtin_neon_vluti2q_lane_s8:
  ImmChecks.emplace_back(2, 14, 0, 0);
  break;
+case NEON::BI__builtin_neon_vluti2q_lane_mf8:
+ ImmChecks.emplace_back(2, 14, 0, 0);
+ break;
 case NEON::BI__builtin_neon_vluti2_lane_u8:
  ImmChecks.emplace_back(2, 14, 0, 0);
  break;
 case NEON::BI__builtin_neon_vluti2_lane_s8:
+ ImmChecks.emplace_back(2, 14, 0, 0);
+ break;
+case NEON::BI__builtin_neon_vluti2_lane_mf8:
  ImmChecks.emplace_back(2, 14, 0, 0);
  break;
 case NEON::BI__builtin_neon_vluti2q_lane_bf16:
@@ -5992,10 +6174,16 @@ case NEON::BI__builtin_neon_vluti2q_laneq_u8:
 case NEON::BI__builtin_neon_vluti2q_laneq_s8:
  ImmChecks.emplace_back(2, 16, 0, 0);
  break;
+case NEON::BI__builtin_neon_vluti2q_laneq_mf8:
+ ImmChecks.emplace_back(2, 16, 0, 0);
+ break;
 case NEON::BI__builtin_neon_vluti2_laneq_u8:
  ImmChecks.emplace_back(2, 16, 0, 0);
  break;
 case NEON::BI__builtin_neon_vluti2_laneq_s8:
+ ImmChecks.emplace_back(2, 16, 0, 0);
+ break;
+case NEON::BI__builtin_neon_vluti2_laneq_mf8:
  ImmChecks.emplace_back(2, 16, 0, 0);
  break;
 case NEON::BI__builtin_neon_vluti2_lane_p16:
@@ -6055,6 +6243,9 @@ case NEON::BI__builtin_neon_vluti4q_lane_u8:
 case NEON::BI__builtin_neon_vluti4q_lane_s8:
  ImmChecks.emplace_back(2, 17, 0, 0);
  break;
+case NEON::BI__builtin_neon_vluti4q_lane_mf8:
+ ImmChecks.emplace_back(2, 17, 0, 0);
+ break;
 case NEON::BI__builtin_neon_vluti4q_lane_bf16_x2:
  ImmChecks.emplace_back(3, 14, 0, 0);
  break;
@@ -6068,6 +6259,9 @@ case NEON::BI__builtin_neon_vluti4q_laneq_u8:
  ImmChecks.emplace_back(2, 14, 0, 0);
  break;
 case NEON::BI__builtin_neon_vluti4q_laneq_s8:
+ ImmChecks.emplace_back(2, 14, 0, 0);
+ break;
+case NEON::BI__builtin_neon_vluti4q_laneq_mf8:
  ImmChecks.emplace_back(2, 14, 0, 0);
  break;
 case NEON::BI__builtin_neon_vluti4q_lane_p16_x2:
@@ -6199,11 +6393,17 @@ case NEON::BI__builtin_neon_vsetq_lane_i32:
 case NEON::BI__builtin_neon_vsetq_lane_f32:
  ImmChecks.emplace_back(2, 7, 32, 128);
  break;
+case NEON::BI__builtin_neon_vsetq_lane_mf8:
+ ImmChecks.emplace_back(2, 7, 8, 128);
+ break;
 case NEON::BI__builtin_neon_vset_lane_i32:
  ImmChecks.emplace_back(2, 7, 32, 64);
  break;
 case NEON::BI__builtin_neon_vset_lane_f32:
  ImmChecks.emplace_back(2, 7, 32, 64);
+ break;
+case NEON::BI__builtin_neon_vset_lane_mf8:
+ ImmChecks.emplace_back(2, 7, 8, 64);
  break;
 case NEON::BI__builtin_neon_vsetq_lane_bf16:
  ImmChecks.emplace_back(2, 7, 16, 128);
