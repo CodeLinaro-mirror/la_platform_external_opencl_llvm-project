@@ -11,14 +11,14 @@ third_party {
   }
   last_upgrade_date {
     year: 2026
-    month: 5
+    month: 7
     day: 7
   }
   homepage: "https://llvm.org/"
   identifier {
     type: "Git"
     value: "https://github.com/llvm/llvm-project"
-    version: "665984f5b3271b54d4e97797fa7f8ad598b2106a"
+    version: "140fc5aa2a0a754db87c68b2e3861c70dd94360b"
     primary_source: true
   }
 }
