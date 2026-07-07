@@ -741,6 +741,10 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<HLSLAssociatedResourceDeclAttr>(At);
       return A->clone(C);
     }
+    case attr::HLSLColumnMajor: {
+      const auto *A = cast<HLSLColumnMajorAttr>(At);
+      return A->clone(C);
+    }
     case attr::HLSLContainedType: {
       const auto *A = cast<HLSLContainedTypeAttr>(At);
       return A->clone(C);
@@ -753,16 +757,16 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<HLSLGroupSharedAddressSpaceAttr>(At);
       return A->clone(C);
     }
+    case attr::HLSLIsArray: {
+      const auto *A = cast<HLSLIsArrayAttr>(At);
+      return A->clone(C);
+    }
     case attr::HLSLIsCounter: {
       const auto *A = cast<HLSLIsCounterAttr>(At);
       return A->clone(C);
     }
     case attr::HLSLLoopHint: {
       const auto *A = cast<HLSLLoopHintAttr>(At);
-      return A->clone(C);
-    }
-    case attr::HLSLMatrixLayout: {
-      const auto *A = cast<HLSLMatrixLayoutAttr>(At);
       return A->clone(C);
     }
     case attr::HLSLNumThreads: {
@@ -799,6 +803,10 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
     }
     case attr::HLSLResourceDimension: {
       const auto *A = cast<HLSLResourceDimensionAttr>(At);
+      return A->clone(C);
+    }
+    case attr::HLSLRowMajor: {
+      const auto *A = cast<HLSLRowMajorAttr>(At);
       return A->clone(C);
     }
     case attr::HLSLShader: {
@@ -2534,6 +2542,9 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::HLSLAssociatedResourceDecl: {
       return nullptr;
     }
+    case attr::HLSLColumnMajor: {
+      return nullptr;
+    }
     case attr::HLSLContainedType: {
       return nullptr;
     }
@@ -2543,13 +2554,13 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::HLSLGroupSharedAddressSpace: {
       return nullptr;
     }
+    case attr::HLSLIsArray: {
+      return nullptr;
+    }
     case attr::HLSLIsCounter: {
       return nullptr;
     }
     case attr::HLSLLoopHint: {
-      return nullptr;
-    }
-    case attr::HLSLMatrixLayout: {
       return nullptr;
     }
     case attr::HLSLNumThreads: {
@@ -2577,6 +2588,9 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
       return nullptr;
     }
     case attr::HLSLResourceDimension: {
+      return nullptr;
+    }
+    case attr::HLSLRowMajor: {
       return nullptr;
     }
     case attr::HLSLShader: {

@@ -53,6 +53,7 @@ cc_library_static {
     ],
     shared_libs: ["libz"],
     local_include_dirs: [
+        "llvm/../libc",
         "llvm/../third-party/siphash/include",
         "llvm/lib/Support",
         "llvm/lib/Support/BLAKE3",
@@ -636,6 +637,16 @@ cc_library_static {
     defaults: ["llvm-project-defaults"],
 }
 
+cc_library_static {
+    name: "llvm-project_lib_libLLVMABI_a",
+    srcs: [
+        "llvm/lib/ABI/*.cpp",
+        "llvm/lib/ABI/Targets/BPF.cpp",
+    ],
+    local_include_dirs: ["llvm/lib/ABI"],
+    defaults: ["llvm-project-defaults"],
+}
+
 cc_binary {
     name: "llvm-project_bin_opt",
     srcs: ["llvm/tools/opt/opt.cpp"],
@@ -824,6 +835,7 @@ cc_binary {
         "llvm/utils/TableGen/CodeGenMapTable.cpp",
         "llvm/utils/TableGen/Common/*.cpp",
         "llvm/utils/TableGen/Common/GlobalISel/*.cpp",
+        "llvm/utils/TableGen/Common/GlobalISel/MatchTable/*.cpp",
         "llvm/utils/TableGen/CompressInstEmitter.cpp",
         "llvm/utils/TableGen/DAGISelEmitter.cpp",
         "llvm/utils/TableGen/DAGISelMatcher.cpp",
@@ -915,6 +927,7 @@ cc_binary {
     ],
     shared_libs: ["libz"],
     static_libs: [
+        "llvm-project_lib_libLLVMABI_a",
         "llvm-project_lib_libLLVMAggressiveInstCombine_a",
         "llvm-project_lib_libLLVMAnalysis_a",
         "llvm-project_lib_libLLVMAsmParser_a",
@@ -1107,7 +1120,8 @@ cc_library_static {
     name: "llvm-project_lib_libclangScalableStaticAnalysisFrameworkAnalyses_a",
     srcs: [
         "clang/lib/ScalableStaticAnalysisFramework/Analyses/CallGraph/*.cpp",
-        "clang/lib/ScalableStaticAnalysisFramework/Analyses/EntityPointerLevel/EntityPointerLevel.cpp",
+        "clang/lib/ScalableStaticAnalysisFramework/Analyses/EntityPointerLevel/*.cpp",
+        "clang/lib/ScalableStaticAnalysisFramework/Analyses/PointerFlow/*.cpp",
         "clang/lib/ScalableStaticAnalysisFramework/Analyses/SSAFAnalysesCommon.cpp",
         "clang/lib/ScalableStaticAnalysisFramework/Analyses/UnsafeBufferUsage/*.cpp",
     ],

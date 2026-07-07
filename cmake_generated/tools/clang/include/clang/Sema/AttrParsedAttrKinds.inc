@@ -3137,7 +3137,7 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
       return AttributeCommonInfo::AT_RISCVVLSCC;	 // "riscv::vls_cc"
     }
     break;
-  case 14:	 // 16 strings to match.
+  case 14:	 // 17 strings to match.
     switch (Name[0]) {
     default: break;
     case 'c':	 // 5 strings to match.
@@ -3238,6 +3238,10 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
         return AttributeCommonInfo::AT_TLSModel;	 // "gnu::tls_model"
       }
       break;
+    case 'h':	 // 1 string to match.
+      if (memcmp(Name.data()+1, "lsl::is_array", 13) != 0)
+        break;
+      return AttributeCommonInfo::AT_HLSLIsArray;	 // "hlsl::is_array"
     case 'm':	 // 1 string to match.
       if (memcmp(Name.data()+1, "svc::noinline", 13) != 0)
         break;
@@ -6203,10 +6207,10 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
       break;
     }
     break;
-  case 20:	 // 15 strings to match.
+  case 20:	 // 16 strings to match.
     switch (Name[0]) {
     default: break;
-    case 'c':	 // 13 strings to match.
+    case 'c':	 // 14 strings to match.
       if (memcmp(Name.data()+1, "lang::", 6) != 0)
         break;
       switch (Name[7]) {
@@ -6244,6 +6248,10 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
         if (memcmp(Name.data()+8, "mport_module", 12) != 0)
           break;
         return AttributeCommonInfo::AT_WebAssemblyImportModule;	 // "clang::import_module"
+      case 'l':	 // 1 string to match.
+        if (memcmp(Name.data()+8, "ifetimebound", 12) != 0)
+          break;
+        return AttributeCommonInfo::AT_LifetimeBound;	 // "clang::lifetimebound"
       case 'n':	 // 1 string to match.
         if (memcmp(Name.data()+8, "onallocating", 12) != 0)
           break;
@@ -6680,7 +6688,7 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
       break;
     }
     break;
-  case 26:	 // 14 strings to match.
+  case 26:	 // 15 strings to match.
     if (memcmp(Name.data()+0, "clang::", 7) != 0)
       break;
     switch (Name[7]) {
@@ -6717,6 +6725,10 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
       if (memcmp(Name.data()+8, "iagnose_as_builtin", 18) != 0)
         break;
       return AttributeCommonInfo::AT_DiagnoseAsBuiltin;	 // "clang::diagnose_as_builtin"
+    case 'l':	 // 1 string to match.
+      if (memcmp(Name.data()+8, "ifetime_capture_by", 18) != 0)
+        break;
+      return AttributeCommonInfo::AT_LifetimeCaptureBy;	 // "clang::lifetime_capture_by"
     case 'n':	 // 2 strings to match.
       switch (Name[8]) {
       default: break;
@@ -7408,7 +7420,7 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
       case 'o':	 // 1 string to match.
         if (memcmp(Name.data()+2, "w_major", 7) != 0)
           break;
-        return AttributeCommonInfo::AT_HLSLMatrixLayout;	 // "row_major"
+        return AttributeCommonInfo::AT_HLSLRowMajor;	 // "row_major"
       }
       break;
     }
@@ -7505,7 +7517,7 @@ static AttributeCommonInfo::Kind getAttrKind(StringRef Name, AttributeCommonInfo
     case 'c':	 // 1 string to match.
       if (memcmp(Name.data()+1, "olumn_major", 11) != 0)
         break;
-      return AttributeCommonInfo::AT_HLSLMatrixLayout;	 // "column_major"
+      return AttributeCommonInfo::AT_HLSLColumnMajor;	 // "column_major"
     }
     break;
   case 13:	 // 1 string to match.

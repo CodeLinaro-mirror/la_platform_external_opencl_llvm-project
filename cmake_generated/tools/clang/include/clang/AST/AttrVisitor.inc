@@ -645,6 +645,10 @@
   bool VisitHLSLAssociatedResourceDeclAttr(HLSLAssociatedResourceDeclAttr *A) {
     return true; 
   }
+  bool TraverseHLSLColumnMajorAttr(HLSLColumnMajorAttr *A);
+  bool VisitHLSLColumnMajorAttr(HLSLColumnMajorAttr *A) {
+    return true; 
+  }
   bool TraverseHLSLContainedTypeAttr(HLSLContainedTypeAttr *A);
   bool VisitHLSLContainedTypeAttr(HLSLContainedTypeAttr *A) {
     return true; 
@@ -657,16 +661,16 @@
   bool VisitHLSLGroupSharedAddressSpaceAttr(HLSLGroupSharedAddressSpaceAttr *A) {
     return true; 
   }
+  bool TraverseHLSLIsArrayAttr(HLSLIsArrayAttr *A);
+  bool VisitHLSLIsArrayAttr(HLSLIsArrayAttr *A) {
+    return true; 
+  }
   bool TraverseHLSLIsCounterAttr(HLSLIsCounterAttr *A);
   bool VisitHLSLIsCounterAttr(HLSLIsCounterAttr *A) {
     return true; 
   }
   bool TraverseHLSLLoopHintAttr(HLSLLoopHintAttr *A);
   bool VisitHLSLLoopHintAttr(HLSLLoopHintAttr *A) {
-    return true; 
-  }
-  bool TraverseHLSLMatrixLayoutAttr(HLSLMatrixLayoutAttr *A);
-  bool VisitHLSLMatrixLayoutAttr(HLSLMatrixLayoutAttr *A) {
     return true; 
   }
   bool TraverseHLSLNumThreadsAttr(HLSLNumThreadsAttr *A);
@@ -703,6 +707,10 @@
   }
   bool TraverseHLSLResourceDimensionAttr(HLSLResourceDimensionAttr *A);
   bool VisitHLSLResourceDimensionAttr(HLSLResourceDimensionAttr *A) {
+    return true; 
+  }
+  bool TraverseHLSLRowMajorAttr(HLSLRowMajorAttr *A);
+  bool VisitHLSLRowMajorAttr(HLSLRowMajorAttr *A) {
     return true; 
   }
   bool TraverseHLSLShaderAttr(HLSLShaderAttr *A);
@@ -3463,6 +3471,15 @@ bool VISITORCLASS<Derived>::TraverseHLSLAssociatedResourceDeclAttr(HLSLAssociate
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseHLSLColumnMajorAttr(HLSLColumnMajorAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitHLSLColumnMajorAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseHLSLContainedTypeAttr(HLSLContainedTypeAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -3493,6 +3510,15 @@ bool VISITORCLASS<Derived>::TraverseHLSLGroupSharedAddressSpaceAttr(HLSLGroupSha
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseHLSLIsArrayAttr(HLSLIsArrayAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitHLSLIsArrayAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseHLSLIsCounterAttr(HLSLIsCounterAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -3506,15 +3532,6 @@ bool VISITORCLASS<Derived>::TraverseHLSLLoopHintAttr(HLSLLoopHintAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitHLSLLoopHintAttr(A))
-    return false;
-  return true;
-}
-
-template <typename Derived>
-bool VISITORCLASS<Derived>::TraverseHLSLMatrixLayoutAttr(HLSLMatrixLayoutAttr *A) {
-  if (!getDerived().VisitAttr(A))
-    return false;
-  if (!getDerived().VisitHLSLMatrixLayoutAttr(A))
     return false;
   return true;
 }
@@ -3596,6 +3613,15 @@ bool VISITORCLASS<Derived>::TraverseHLSLResourceDimensionAttr(HLSLResourceDimens
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitHLSLResourceDimensionAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseHLSLRowMajorAttr(HLSLRowMajorAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitHLSLRowMajorAttr(A))
     return false;
   return true;
 }
@@ -6734,18 +6760,20 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseHLSLAppliedSemanticAttr(cast<HLSLAppliedSemanticAttr>(A));
     case attr::HLSLAssociatedResourceDecl:
       return getDerived().TraverseHLSLAssociatedResourceDeclAttr(cast<HLSLAssociatedResourceDeclAttr>(A));
+    case attr::HLSLColumnMajor:
+      return getDerived().TraverseHLSLColumnMajorAttr(cast<HLSLColumnMajorAttr>(A));
     case attr::HLSLContainedType:
       return getDerived().TraverseHLSLContainedTypeAttr(cast<HLSLContainedTypeAttr>(A));
     case attr::HLSLControlFlowHint:
       return getDerived().TraverseHLSLControlFlowHintAttr(cast<HLSLControlFlowHintAttr>(A));
     case attr::HLSLGroupSharedAddressSpace:
       return getDerived().TraverseHLSLGroupSharedAddressSpaceAttr(cast<HLSLGroupSharedAddressSpaceAttr>(A));
+    case attr::HLSLIsArray:
+      return getDerived().TraverseHLSLIsArrayAttr(cast<HLSLIsArrayAttr>(A));
     case attr::HLSLIsCounter:
       return getDerived().TraverseHLSLIsCounterAttr(cast<HLSLIsCounterAttr>(A));
     case attr::HLSLLoopHint:
       return getDerived().TraverseHLSLLoopHintAttr(cast<HLSLLoopHintAttr>(A));
-    case attr::HLSLMatrixLayout:
-      return getDerived().TraverseHLSLMatrixLayoutAttr(cast<HLSLMatrixLayoutAttr>(A));
     case attr::HLSLNumThreads:
       return getDerived().TraverseHLSLNumThreadsAttr(cast<HLSLNumThreadsAttr>(A));
     case attr::HLSLPackOffset:
@@ -6764,6 +6792,8 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseHLSLResourceClassAttr(cast<HLSLResourceClassAttr>(A));
     case attr::HLSLResourceDimension:
       return getDerived().TraverseHLSLResourceDimensionAttr(cast<HLSLResourceDimensionAttr>(A));
+    case attr::HLSLRowMajor:
+      return getDerived().TraverseHLSLRowMajorAttr(cast<HLSLRowMajorAttr>(A));
     case attr::HLSLShader:
       return getDerived().TraverseHLSLShaderAttr(cast<HLSLShaderAttr>(A));
     case attr::HLSLUnparsedSemantic:

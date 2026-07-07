@@ -13,7 +13,7 @@ namespace llvm::Intrinsic {
 
 enum HEXAGONIntrinsics : unsigned {
 // Enum values for intrinsics.
-    hexagon_A2_abs = 4336,                            // llvm.hexagon.A2.abs (IntrinsicsHexagonDep.td:1063)
+    hexagon_A2_abs = 4365,                            // llvm.hexagon.A2.abs (IntrinsicsHexagonDep.td:1063)
     hexagon_A2_absp,                           // llvm.hexagon.A2.absp (IntrinsicsHexagonDep.td:1066)
     hexagon_A2_abssat,                         // llvm.hexagon.A2.abssat (IntrinsicsHexagonDep.td:1069)
     hexagon_A2_add,                            // llvm.hexagon.A2.add (IntrinsicsHexagonDep.td:1072)

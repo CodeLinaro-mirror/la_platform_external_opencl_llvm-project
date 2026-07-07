@@ -7,8 +7,7 @@ OP_Activate,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_Activate(InterpState &S, CodePtr &PC) {
-  if (!Activate(S, PC))
-    return false;
+  Activate(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48,8 +47,7 @@ static bool Interp_ActivateThisField(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ActivateThisField(S, OpPC, V0))
-      return false;
+    if (!ActivateThisField(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -110,8 +108,7 @@ OP_AddFixedPoint,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_AddSint8(InterpState &S, CodePtr &PC) {
-  if (!Add<PT_Sint8>(S, PC))
-    return false;
+  if (!Add<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -120,8 +117,7 @@ static bool Interp_AddSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddUint8(InterpState &S, CodePtr &PC) {
-  if (!Add<PT_Uint8>(S, PC))
-    return false;
+  if (!Add<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -130,8 +126,7 @@ static bool Interp_AddUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddSint16(InterpState &S, CodePtr &PC) {
-  if (!Add<PT_Sint16>(S, PC))
-    return false;
+  if (!Add<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -140,8 +135,7 @@ static bool Interp_AddSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddUint16(InterpState &S, CodePtr &PC) {
-  if (!Add<PT_Uint16>(S, PC))
-    return false;
+  if (!Add<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -150,8 +144,7 @@ static bool Interp_AddUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddSint32(InterpState &S, CodePtr &PC) {
-  if (!Add<PT_Sint32>(S, PC))
-    return false;
+  if (!Add<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -160,8 +153,7 @@ static bool Interp_AddSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddUint32(InterpState &S, CodePtr &PC) {
-  if (!Add<PT_Uint32>(S, PC))
-    return false;
+  if (!Add<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -170,8 +162,7 @@ static bool Interp_AddUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddSint64(InterpState &S, CodePtr &PC) {
-  if (!Add<PT_Sint64>(S, PC))
-    return false;
+  if (!Add<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -180,8 +171,7 @@ static bool Interp_AddSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddUint64(InterpState &S, CodePtr &PC) {
-  if (!Add<PT_Uint64>(S, PC))
-    return false;
+  if (!Add<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -190,8 +180,7 @@ static bool Interp_AddUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddIntAP(InterpState &S, CodePtr &PC) {
-  if (!Add<PT_IntAP>(S, PC))
-    return false;
+  if (!Add<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -200,8 +189,7 @@ static bool Interp_AddIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Add<PT_IntAPS>(S, PC))
-    return false;
+  if (!Add<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -210,8 +198,7 @@ static bool Interp_AddIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddBool(InterpState &S, CodePtr &PC) {
-  if (!Add<PT_Bool>(S, PC))
-    return false;
+  if (!Add<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -220,8 +207,7 @@ static bool Interp_AddBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Add<PT_FixedPoint>(S, PC))
-    return false;
+  if (!Add<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -451,8 +437,7 @@ OP_AddOffsetBool,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_AddOffsetSint8(InterpState &S, CodePtr &PC) {
-  if (!AddOffset<PT_Sint8>(S, PC))
-    return false;
+  if (!AddOffset<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -461,8 +446,7 @@ static bool Interp_AddOffsetSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddOffsetUint8(InterpState &S, CodePtr &PC) {
-  if (!AddOffset<PT_Uint8>(S, PC))
-    return false;
+  if (!AddOffset<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -471,8 +455,7 @@ static bool Interp_AddOffsetUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddOffsetSint16(InterpState &S, CodePtr &PC) {
-  if (!AddOffset<PT_Sint16>(S, PC))
-    return false;
+  if (!AddOffset<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -481,8 +464,7 @@ static bool Interp_AddOffsetSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddOffsetUint16(InterpState &S, CodePtr &PC) {
-  if (!AddOffset<PT_Uint16>(S, PC))
-    return false;
+  if (!AddOffset<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -491,8 +473,7 @@ static bool Interp_AddOffsetUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddOffsetSint32(InterpState &S, CodePtr &PC) {
-  if (!AddOffset<PT_Sint32>(S, PC))
-    return false;
+  if (!AddOffset<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -501,8 +482,7 @@ static bool Interp_AddOffsetSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddOffsetUint32(InterpState &S, CodePtr &PC) {
-  if (!AddOffset<PT_Uint32>(S, PC))
-    return false;
+  if (!AddOffset<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -511,8 +491,7 @@ static bool Interp_AddOffsetUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddOffsetSint64(InterpState &S, CodePtr &PC) {
-  if (!AddOffset<PT_Sint64>(S, PC))
-    return false;
+  if (!AddOffset<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -521,8 +500,7 @@ static bool Interp_AddOffsetSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddOffsetUint64(InterpState &S, CodePtr &PC) {
-  if (!AddOffset<PT_Uint64>(S, PC))
-    return false;
+  if (!AddOffset<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -531,8 +509,7 @@ static bool Interp_AddOffsetUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddOffsetIntAP(InterpState &S, CodePtr &PC) {
-  if (!AddOffset<PT_IntAP>(S, PC))
-    return false;
+  if (!AddOffset<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -541,8 +518,7 @@ static bool Interp_AddOffsetIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddOffsetIntAPS(InterpState &S, CodePtr &PC) {
-  if (!AddOffset<PT_IntAPS>(S, PC))
-    return false;
+  if (!AddOffset<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -551,8 +527,7 @@ static bool Interp_AddOffsetIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_AddOffsetBool(InterpState &S, CodePtr &PC) {
-  if (!AddOffset<PT_Bool>(S, PC))
-    return false;
+  if (!AddOffset<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -751,8 +726,7 @@ static bool Interp_Addf(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!Addf(S, OpPC, V0))
-      return false;
+    if (!Addf(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -794,8 +768,7 @@ static bool Interp_Alloc(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Descriptor *>(S, PC);
-    if (!Alloc(S, OpPC, V0))
-      return false;
+    if (!Alloc(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -858,8 +831,7 @@ static bool Interp_AllocCNSint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Descriptor *>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
-    if (!AllocCN<PT_Sint8>(S, OpPC, V0, V1))
-      return false;
+    if (!AllocCN<PT_Sint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -873,8 +845,7 @@ static bool Interp_AllocCNUint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Descriptor *>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
-    if (!AllocCN<PT_Uint8>(S, OpPC, V0, V1))
-      return false;
+    if (!AllocCN<PT_Uint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -888,8 +859,7 @@ static bool Interp_AllocCNSint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Descriptor *>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
-    if (!AllocCN<PT_Sint16>(S, OpPC, V0, V1))
-      return false;
+    if (!AllocCN<PT_Sint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -903,8 +873,7 @@ static bool Interp_AllocCNUint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Descriptor *>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
-    if (!AllocCN<PT_Uint16>(S, OpPC, V0, V1))
-      return false;
+    if (!AllocCN<PT_Uint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -918,8 +887,7 @@ static bool Interp_AllocCNSint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Descriptor *>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
-    if (!AllocCN<PT_Sint32>(S, OpPC, V0, V1))
-      return false;
+    if (!AllocCN<PT_Sint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -933,8 +901,7 @@ static bool Interp_AllocCNUint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Descriptor *>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
-    if (!AllocCN<PT_Uint32>(S, OpPC, V0, V1))
-      return false;
+    if (!AllocCN<PT_Uint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -948,8 +915,7 @@ static bool Interp_AllocCNSint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Descriptor *>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
-    if (!AllocCN<PT_Sint64>(S, OpPC, V0, V1))
-      return false;
+    if (!AllocCN<PT_Sint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -963,8 +929,7 @@ static bool Interp_AllocCNUint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Descriptor *>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
-    if (!AllocCN<PT_Uint64>(S, OpPC, V0, V1))
-      return false;
+    if (!AllocCN<PT_Uint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -978,8 +943,7 @@ static bool Interp_AllocCNIntAP(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Descriptor *>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
-    if (!AllocCN<PT_IntAP>(S, OpPC, V0, V1))
-      return false;
+    if (!AllocCN<PT_IntAP>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -993,8 +957,7 @@ static bool Interp_AllocCNIntAPS(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Descriptor *>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
-    if (!AllocCN<PT_IntAPS>(S, OpPC, V0, V1))
-      return false;
+    if (!AllocCN<PT_IntAPS>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1008,8 +971,7 @@ static bool Interp_AllocCNBool(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Descriptor *>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
-    if (!AllocCN<PT_Bool>(S, OpPC, V0, V1))
-      return false;
+    if (!AllocCN<PT_Bool>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1253,8 +1215,7 @@ static bool Interp_AllocNSint8(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<PrimType>(S, PC);
     const auto V1 = ReadArg<const Expr *>(S, PC);
     const auto V2 = ReadArg<bool>(S, PC);
-    if (!AllocN<PT_Sint8>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!AllocN<PT_Sint8>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1269,8 +1230,7 @@ static bool Interp_AllocNUint8(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<PrimType>(S, PC);
     const auto V1 = ReadArg<const Expr *>(S, PC);
     const auto V2 = ReadArg<bool>(S, PC);
-    if (!AllocN<PT_Uint8>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!AllocN<PT_Uint8>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1285,8 +1245,7 @@ static bool Interp_AllocNSint16(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<PrimType>(S, PC);
     const auto V1 = ReadArg<const Expr *>(S, PC);
     const auto V2 = ReadArg<bool>(S, PC);
-    if (!AllocN<PT_Sint16>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!AllocN<PT_Sint16>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1301,8 +1260,7 @@ static bool Interp_AllocNUint16(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<PrimType>(S, PC);
     const auto V1 = ReadArg<const Expr *>(S, PC);
     const auto V2 = ReadArg<bool>(S, PC);
-    if (!AllocN<PT_Uint16>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!AllocN<PT_Uint16>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1317,8 +1275,7 @@ static bool Interp_AllocNSint32(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<PrimType>(S, PC);
     const auto V1 = ReadArg<const Expr *>(S, PC);
     const auto V2 = ReadArg<bool>(S, PC);
-    if (!AllocN<PT_Sint32>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!AllocN<PT_Sint32>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1333,8 +1290,7 @@ static bool Interp_AllocNUint32(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<PrimType>(S, PC);
     const auto V1 = ReadArg<const Expr *>(S, PC);
     const auto V2 = ReadArg<bool>(S, PC);
-    if (!AllocN<PT_Uint32>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!AllocN<PT_Uint32>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1349,8 +1305,7 @@ static bool Interp_AllocNSint64(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<PrimType>(S, PC);
     const auto V1 = ReadArg<const Expr *>(S, PC);
     const auto V2 = ReadArg<bool>(S, PC);
-    if (!AllocN<PT_Sint64>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!AllocN<PT_Sint64>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1365,8 +1320,7 @@ static bool Interp_AllocNUint64(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<PrimType>(S, PC);
     const auto V1 = ReadArg<const Expr *>(S, PC);
     const auto V2 = ReadArg<bool>(S, PC);
-    if (!AllocN<PT_Uint64>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!AllocN<PT_Uint64>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1381,8 +1335,7 @@ static bool Interp_AllocNIntAP(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<PrimType>(S, PC);
     const auto V1 = ReadArg<const Expr *>(S, PC);
     const auto V2 = ReadArg<bool>(S, PC);
-    if (!AllocN<PT_IntAP>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!AllocN<PT_IntAP>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1397,8 +1350,7 @@ static bool Interp_AllocNIntAPS(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<PrimType>(S, PC);
     const auto V1 = ReadArg<const Expr *>(S, PC);
     const auto V2 = ReadArg<bool>(S, PC);
-    if (!AllocN<PT_IntAPS>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!AllocN<PT_IntAPS>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1413,8 +1365,7 @@ static bool Interp_AllocNBool(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<PrimType>(S, PC);
     const auto V1 = ReadArg<const Expr *>(S, PC);
     const auto V2 = ReadArg<bool>(S, PC);
-    if (!AllocN<PT_Bool>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!AllocN<PT_Bool>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1644,8 +1595,7 @@ OP_ArrayDecay,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_ArrayDecay(InterpState &S, CodePtr &PC) {
-  if (!ArrayDecay(S, PC))
-    return false;
+  if (!ArrayDecay(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -1713,8 +1663,7 @@ static bool Interp_ArrayElemSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElem<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!ArrayElem<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1727,8 +1676,7 @@ static bool Interp_ArrayElemUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElem<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!ArrayElem<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1741,8 +1689,7 @@ static bool Interp_ArrayElemSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElem<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!ArrayElem<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1755,8 +1702,7 @@ static bool Interp_ArrayElemUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElem<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!ArrayElem<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1769,8 +1715,7 @@ static bool Interp_ArrayElemSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElem<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!ArrayElem<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1783,8 +1728,7 @@ static bool Interp_ArrayElemUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElem<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!ArrayElem<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1797,8 +1741,7 @@ static bool Interp_ArrayElemSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElem<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!ArrayElem<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1811,8 +1754,7 @@ static bool Interp_ArrayElemUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElem<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!ArrayElem<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1825,8 +1767,7 @@ static bool Interp_ArrayElemIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElem<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!ArrayElem<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1839,8 +1780,7 @@ static bool Interp_ArrayElemIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElem<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!ArrayElem<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1853,8 +1793,7 @@ static bool Interp_ArrayElemBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElem<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!ArrayElem<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1867,8 +1806,7 @@ static bool Interp_ArrayElemFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElem<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!ArrayElem<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1881,8 +1819,7 @@ static bool Interp_ArrayElemPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElem<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!ArrayElem<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1895,8 +1832,7 @@ static bool Interp_ArrayElemMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElem<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!ArrayElem<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -1909,8 +1845,7 @@ static bool Interp_ArrayElemFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElem<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!ArrayElem<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -2208,8 +2143,7 @@ static bool Interp_ArrayElemPopSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElemPop<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!ArrayElemPop<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -2222,8 +2156,7 @@ static bool Interp_ArrayElemPopUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElemPop<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!ArrayElemPop<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -2236,8 +2169,7 @@ static bool Interp_ArrayElemPopSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElemPop<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!ArrayElemPop<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -2250,8 +2182,7 @@ static bool Interp_ArrayElemPopUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElemPop<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!ArrayElemPop<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -2264,8 +2195,7 @@ static bool Interp_ArrayElemPopSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElemPop<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!ArrayElemPop<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -2278,8 +2208,7 @@ static bool Interp_ArrayElemPopUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElemPop<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!ArrayElemPop<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -2292,8 +2221,7 @@ static bool Interp_ArrayElemPopSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElemPop<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!ArrayElemPop<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -2306,8 +2234,7 @@ static bool Interp_ArrayElemPopUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElemPop<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!ArrayElemPop<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -2320,8 +2247,7 @@ static bool Interp_ArrayElemPopIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElemPop<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!ArrayElemPop<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -2334,8 +2260,7 @@ static bool Interp_ArrayElemPopIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElemPop<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!ArrayElemPop<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -2348,8 +2273,7 @@ static bool Interp_ArrayElemPopBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElemPop<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!ArrayElemPop<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -2362,8 +2286,7 @@ static bool Interp_ArrayElemPopFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElemPop<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!ArrayElemPop<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -2376,8 +2299,7 @@ static bool Interp_ArrayElemPopPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElemPop<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!ArrayElemPop<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -2390,8 +2312,7 @@ static bool Interp_ArrayElemPopMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElemPop<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!ArrayElemPop<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -2404,8 +2325,7 @@ static bool Interp_ArrayElemPopFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ArrayElemPop<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!ArrayElemPop<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -2692,8 +2612,7 @@ OP_ArrayElemPtrBool,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrSint8(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtr<PT_Sint8>(S, PC))
-    return false;
+  if (!ArrayElemPtr<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -2702,8 +2621,7 @@ static bool Interp_ArrayElemPtrSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrUint8(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtr<PT_Uint8>(S, PC))
-    return false;
+  if (!ArrayElemPtr<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -2712,8 +2630,7 @@ static bool Interp_ArrayElemPtrUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrSint16(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtr<PT_Sint16>(S, PC))
-    return false;
+  if (!ArrayElemPtr<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -2722,8 +2639,7 @@ static bool Interp_ArrayElemPtrSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrUint16(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtr<PT_Uint16>(S, PC))
-    return false;
+  if (!ArrayElemPtr<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -2732,8 +2648,7 @@ static bool Interp_ArrayElemPtrUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrSint32(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtr<PT_Sint32>(S, PC))
-    return false;
+  if (!ArrayElemPtr<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -2742,8 +2657,7 @@ static bool Interp_ArrayElemPtrSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrUint32(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtr<PT_Uint32>(S, PC))
-    return false;
+  if (!ArrayElemPtr<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -2752,8 +2666,7 @@ static bool Interp_ArrayElemPtrUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrSint64(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtr<PT_Sint64>(S, PC))
-    return false;
+  if (!ArrayElemPtr<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -2762,8 +2675,7 @@ static bool Interp_ArrayElemPtrSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrUint64(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtr<PT_Uint64>(S, PC))
-    return false;
+  if (!ArrayElemPtr<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -2772,8 +2684,7 @@ static bool Interp_ArrayElemPtrUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrIntAP(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtr<PT_IntAP>(S, PC))
-    return false;
+  if (!ArrayElemPtr<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -2782,8 +2693,7 @@ static bool Interp_ArrayElemPtrIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrIntAPS(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtr<PT_IntAPS>(S, PC))
-    return false;
+  if (!ArrayElemPtr<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -2792,8 +2702,7 @@ static bool Interp_ArrayElemPtrIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrBool(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtr<PT_Bool>(S, PC))
-    return false;
+  if (!ArrayElemPtr<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3009,8 +2918,7 @@ OP_ArrayElemPtrPopBool,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrPopSint8(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtrPop<PT_Sint8>(S, PC))
-    return false;
+  if (!ArrayElemPtrPop<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3019,8 +2927,7 @@ static bool Interp_ArrayElemPtrPopSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrPopUint8(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtrPop<PT_Uint8>(S, PC))
-    return false;
+  if (!ArrayElemPtrPop<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3029,8 +2936,7 @@ static bool Interp_ArrayElemPtrPopUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrPopSint16(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtrPop<PT_Sint16>(S, PC))
-    return false;
+  if (!ArrayElemPtrPop<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3039,8 +2945,7 @@ static bool Interp_ArrayElemPtrPopSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrPopUint16(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtrPop<PT_Uint16>(S, PC))
-    return false;
+  if (!ArrayElemPtrPop<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3049,8 +2954,7 @@ static bool Interp_ArrayElemPtrPopUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrPopSint32(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtrPop<PT_Sint32>(S, PC))
-    return false;
+  if (!ArrayElemPtrPop<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3059,8 +2963,7 @@ static bool Interp_ArrayElemPtrPopSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrPopUint32(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtrPop<PT_Uint32>(S, PC))
-    return false;
+  if (!ArrayElemPtrPop<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3069,8 +2972,7 @@ static bool Interp_ArrayElemPtrPopUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrPopSint64(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtrPop<PT_Sint64>(S, PC))
-    return false;
+  if (!ArrayElemPtrPop<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3079,8 +2981,7 @@ static bool Interp_ArrayElemPtrPopSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrPopUint64(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtrPop<PT_Uint64>(S, PC))
-    return false;
+  if (!ArrayElemPtrPop<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3089,8 +2990,7 @@ static bool Interp_ArrayElemPtrPopUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrPopIntAP(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtrPop<PT_IntAP>(S, PC))
-    return false;
+  if (!ArrayElemPtrPop<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3099,8 +2999,7 @@ static bool Interp_ArrayElemPtrPopIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrPopIntAPS(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtrPop<PT_IntAPS>(S, PC))
-    return false;
+  if (!ArrayElemPtrPop<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3109,8 +3008,7 @@ static bool Interp_ArrayElemPtrPopIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ArrayElemPtrPopBool(InterpState &S, CodePtr &PC) {
-  if (!ArrayElemPtrPop<PT_Bool>(S, PC))
-    return false;
+  if (!ArrayElemPtrPop<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3306,8 +3204,7 @@ OP_Assume,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_Assume(InterpState &S, CodePtr &PC) {
-  if (!Assume(S, PC))
-    return false;
+  if (!Assume(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3347,8 +3244,7 @@ static bool Interp_BCP(InterpState &S, CodePtr &PC) {
   {
     const auto V0 = ReadArg<int32_t>(S, PC);
     const auto V1 = ReadArg<PrimType>(S, PC);
-    if (!BCP(S, PC, V0, V1))
-      return false;
+    if (!BCP(S, PC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -3401,8 +3297,7 @@ OP_BitAndFixedPoint,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_BitAndSint8(InterpState &S, CodePtr &PC) {
-  if (!BitAnd<PT_Sint8>(S, PC))
-    return false;
+  if (!BitAnd<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3411,8 +3306,7 @@ static bool Interp_BitAndSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitAndUint8(InterpState &S, CodePtr &PC) {
-  if (!BitAnd<PT_Uint8>(S, PC))
-    return false;
+  if (!BitAnd<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3421,8 +3315,7 @@ static bool Interp_BitAndUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitAndSint16(InterpState &S, CodePtr &PC) {
-  if (!BitAnd<PT_Sint16>(S, PC))
-    return false;
+  if (!BitAnd<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3431,8 +3324,7 @@ static bool Interp_BitAndSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitAndUint16(InterpState &S, CodePtr &PC) {
-  if (!BitAnd<PT_Uint16>(S, PC))
-    return false;
+  if (!BitAnd<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3441,8 +3333,7 @@ static bool Interp_BitAndUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitAndSint32(InterpState &S, CodePtr &PC) {
-  if (!BitAnd<PT_Sint32>(S, PC))
-    return false;
+  if (!BitAnd<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3451,8 +3342,7 @@ static bool Interp_BitAndSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitAndUint32(InterpState &S, CodePtr &PC) {
-  if (!BitAnd<PT_Uint32>(S, PC))
-    return false;
+  if (!BitAnd<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3461,8 +3351,7 @@ static bool Interp_BitAndUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitAndSint64(InterpState &S, CodePtr &PC) {
-  if (!BitAnd<PT_Sint64>(S, PC))
-    return false;
+  if (!BitAnd<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3471,8 +3360,7 @@ static bool Interp_BitAndSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitAndUint64(InterpState &S, CodePtr &PC) {
-  if (!BitAnd<PT_Uint64>(S, PC))
-    return false;
+  if (!BitAnd<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3481,8 +3369,7 @@ static bool Interp_BitAndUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitAndIntAP(InterpState &S, CodePtr &PC) {
-  if (!BitAnd<PT_IntAP>(S, PC))
-    return false;
+  if (!BitAnd<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3491,8 +3378,7 @@ static bool Interp_BitAndIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitAndIntAPS(InterpState &S, CodePtr &PC) {
-  if (!BitAnd<PT_IntAPS>(S, PC))
-    return false;
+  if (!BitAnd<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3501,8 +3387,7 @@ static bool Interp_BitAndIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitAndFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!BitAnd<PT_FixedPoint>(S, PC))
-    return false;
+  if (!BitAnd<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3698,8 +3583,7 @@ OP_BitCast,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_BitCast(InterpState &S, CodePtr &PC) {
-  if (!BitCast(S, PC))
-    return false;
+  if (!BitCast(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -3768,8 +3652,7 @@ static bool Interp_BitCastPrimUint8(InterpState &S, CodePtr &PC) {
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V3 = ReadArg<const Type *>(S, PC);
-    if (!BitCastPrim<PT_Uint8>(S, OpPC, V0, V1, V2, V3))
-      return false;
+    if (!BitCastPrim<PT_Uint8>(S, OpPC, V0, V1, V2, V3)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -3785,8 +3668,7 @@ static bool Interp_BitCastPrimSint8(InterpState &S, CodePtr &PC) {
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V3 = ReadArg<const Type *>(S, PC);
-    if (!BitCastPrim<PT_Sint8>(S, OpPC, V0, V1, V2, V3))
-      return false;
+    if (!BitCastPrim<PT_Sint8>(S, OpPC, V0, V1, V2, V3)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -3802,8 +3684,7 @@ static bool Interp_BitCastPrimUint16(InterpState &S, CodePtr &PC) {
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V3 = ReadArg<const Type *>(S, PC);
-    if (!BitCastPrim<PT_Uint16>(S, OpPC, V0, V1, V2, V3))
-      return false;
+    if (!BitCastPrim<PT_Uint16>(S, OpPC, V0, V1, V2, V3)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -3819,8 +3700,7 @@ static bool Interp_BitCastPrimSint16(InterpState &S, CodePtr &PC) {
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V3 = ReadArg<const Type *>(S, PC);
-    if (!BitCastPrim<PT_Sint16>(S, OpPC, V0, V1, V2, V3))
-      return false;
+    if (!BitCastPrim<PT_Sint16>(S, OpPC, V0, V1, V2, V3)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -3836,8 +3716,7 @@ static bool Interp_BitCastPrimUint32(InterpState &S, CodePtr &PC) {
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V3 = ReadArg<const Type *>(S, PC);
-    if (!BitCastPrim<PT_Uint32>(S, OpPC, V0, V1, V2, V3))
-      return false;
+    if (!BitCastPrim<PT_Uint32>(S, OpPC, V0, V1, V2, V3)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -3853,8 +3732,7 @@ static bool Interp_BitCastPrimSint32(InterpState &S, CodePtr &PC) {
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V3 = ReadArg<const Type *>(S, PC);
-    if (!BitCastPrim<PT_Sint32>(S, OpPC, V0, V1, V2, V3))
-      return false;
+    if (!BitCastPrim<PT_Sint32>(S, OpPC, V0, V1, V2, V3)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -3870,8 +3748,7 @@ static bool Interp_BitCastPrimUint64(InterpState &S, CodePtr &PC) {
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V3 = ReadArg<const Type *>(S, PC);
-    if (!BitCastPrim<PT_Uint64>(S, OpPC, V0, V1, V2, V3))
-      return false;
+    if (!BitCastPrim<PT_Uint64>(S, OpPC, V0, V1, V2, V3)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -3887,8 +3764,7 @@ static bool Interp_BitCastPrimSint64(InterpState &S, CodePtr &PC) {
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V3 = ReadArg<const Type *>(S, PC);
-    if (!BitCastPrim<PT_Sint64>(S, OpPC, V0, V1, V2, V3))
-      return false;
+    if (!BitCastPrim<PT_Sint64>(S, OpPC, V0, V1, V2, V3)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -3904,8 +3780,7 @@ static bool Interp_BitCastPrimIntAP(InterpState &S, CodePtr &PC) {
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V3 = ReadArg<const Type *>(S, PC);
-    if (!BitCastPrim<PT_IntAP>(S, OpPC, V0, V1, V2, V3))
-      return false;
+    if (!BitCastPrim<PT_IntAP>(S, OpPC, V0, V1, V2, V3)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -3921,8 +3796,7 @@ static bool Interp_BitCastPrimIntAPS(InterpState &S, CodePtr &PC) {
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V3 = ReadArg<const Type *>(S, PC);
-    if (!BitCastPrim<PT_IntAPS>(S, OpPC, V0, V1, V2, V3))
-      return false;
+    if (!BitCastPrim<PT_IntAPS>(S, OpPC, V0, V1, V2, V3)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -3938,8 +3812,7 @@ static bool Interp_BitCastPrimBool(InterpState &S, CodePtr &PC) {
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V3 = ReadArg<const Type *>(S, PC);
-    if (!BitCastPrim<PT_Bool>(S, OpPC, V0, V1, V2, V3))
-      return false;
+    if (!BitCastPrim<PT_Bool>(S, OpPC, V0, V1, V2, V3)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -3955,8 +3828,7 @@ static bool Interp_BitCastPrimFloat(InterpState &S, CodePtr &PC) {
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V3 = ReadArg<const Type *>(S, PC);
-    if (!BitCastPrim<PT_Float>(S, OpPC, V0, V1, V2, V3))
-      return false;
+    if (!BitCastPrim<PT_Float>(S, OpPC, V0, V1, V2, V3)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -3972,8 +3844,7 @@ static bool Interp_BitCastPrimPtr(InterpState &S, CodePtr &PC) {
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V3 = ReadArg<const Type *>(S, PC);
-    if (!BitCastPrim<PT_Ptr>(S, OpPC, V0, V1, V2, V3))
-      return false;
+    if (!BitCastPrim<PT_Ptr>(S, OpPC, V0, V1, V2, V3)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -3989,8 +3860,7 @@ static bool Interp_BitCastPrimMemberPtr(InterpState &S, CodePtr &PC) {
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V3 = ReadArg<const Type *>(S, PC);
-    if (!BitCastPrim<PT_MemberPtr>(S, OpPC, V0, V1, V2, V3))
-      return false;
+    if (!BitCastPrim<PT_MemberPtr>(S, OpPC, V0, V1, V2, V3)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -4305,8 +4175,7 @@ OP_BitOrFixedPoint,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_BitOrSint8(InterpState &S, CodePtr &PC) {
-  if (!BitOr<PT_Sint8>(S, PC))
-    return false;
+  if (!BitOr<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4315,8 +4184,7 @@ static bool Interp_BitOrSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitOrUint8(InterpState &S, CodePtr &PC) {
-  if (!BitOr<PT_Uint8>(S, PC))
-    return false;
+  if (!BitOr<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4325,8 +4193,7 @@ static bool Interp_BitOrUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitOrSint16(InterpState &S, CodePtr &PC) {
-  if (!BitOr<PT_Sint16>(S, PC))
-    return false;
+  if (!BitOr<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4335,8 +4202,7 @@ static bool Interp_BitOrSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitOrUint16(InterpState &S, CodePtr &PC) {
-  if (!BitOr<PT_Uint16>(S, PC))
-    return false;
+  if (!BitOr<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4345,8 +4211,7 @@ static bool Interp_BitOrUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitOrSint32(InterpState &S, CodePtr &PC) {
-  if (!BitOr<PT_Sint32>(S, PC))
-    return false;
+  if (!BitOr<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4355,8 +4220,7 @@ static bool Interp_BitOrSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitOrUint32(InterpState &S, CodePtr &PC) {
-  if (!BitOr<PT_Uint32>(S, PC))
-    return false;
+  if (!BitOr<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4365,8 +4229,7 @@ static bool Interp_BitOrUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitOrSint64(InterpState &S, CodePtr &PC) {
-  if (!BitOr<PT_Sint64>(S, PC))
-    return false;
+  if (!BitOr<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4375,8 +4238,7 @@ static bool Interp_BitOrSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitOrUint64(InterpState &S, CodePtr &PC) {
-  if (!BitOr<PT_Uint64>(S, PC))
-    return false;
+  if (!BitOr<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4385,8 +4247,7 @@ static bool Interp_BitOrUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitOrIntAP(InterpState &S, CodePtr &PC) {
-  if (!BitOr<PT_IntAP>(S, PC))
-    return false;
+  if (!BitOr<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4395,8 +4256,7 @@ static bool Interp_BitOrIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitOrIntAPS(InterpState &S, CodePtr &PC) {
-  if (!BitOr<PT_IntAPS>(S, PC))
-    return false;
+  if (!BitOr<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4405,8 +4265,7 @@ static bool Interp_BitOrIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitOrFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!BitOr<PT_FixedPoint>(S, PC))
-    return false;
+  if (!BitOr<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4622,8 +4481,7 @@ OP_BitXorFixedPoint,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_BitXorSint8(InterpState &S, CodePtr &PC) {
-  if (!BitXor<PT_Sint8>(S, PC))
-    return false;
+  if (!BitXor<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4632,8 +4490,7 @@ static bool Interp_BitXorSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitXorUint8(InterpState &S, CodePtr &PC) {
-  if (!BitXor<PT_Uint8>(S, PC))
-    return false;
+  if (!BitXor<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4642,8 +4499,7 @@ static bool Interp_BitXorUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitXorSint16(InterpState &S, CodePtr &PC) {
-  if (!BitXor<PT_Sint16>(S, PC))
-    return false;
+  if (!BitXor<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4652,8 +4508,7 @@ static bool Interp_BitXorSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitXorUint16(InterpState &S, CodePtr &PC) {
-  if (!BitXor<PT_Uint16>(S, PC))
-    return false;
+  if (!BitXor<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4662,8 +4517,7 @@ static bool Interp_BitXorUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitXorSint32(InterpState &S, CodePtr &PC) {
-  if (!BitXor<PT_Sint32>(S, PC))
-    return false;
+  if (!BitXor<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4672,8 +4526,7 @@ static bool Interp_BitXorSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitXorUint32(InterpState &S, CodePtr &PC) {
-  if (!BitXor<PT_Uint32>(S, PC))
-    return false;
+  if (!BitXor<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4682,8 +4535,7 @@ static bool Interp_BitXorUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitXorSint64(InterpState &S, CodePtr &PC) {
-  if (!BitXor<PT_Sint64>(S, PC))
-    return false;
+  if (!BitXor<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4692,8 +4544,7 @@ static bool Interp_BitXorSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitXorUint64(InterpState &S, CodePtr &PC) {
-  if (!BitXor<PT_Uint64>(S, PC))
-    return false;
+  if (!BitXor<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4702,8 +4553,7 @@ static bool Interp_BitXorUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitXorIntAP(InterpState &S, CodePtr &PC) {
-  if (!BitXor<PT_IntAP>(S, PC))
-    return false;
+  if (!BitXor<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4712,8 +4562,7 @@ static bool Interp_BitXorIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitXorIntAPS(InterpState &S, CodePtr &PC) {
-  if (!BitXor<PT_IntAPS>(S, PC))
-    return false;
+  if (!BitXor<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4722,8 +4571,7 @@ static bool Interp_BitXorIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_BitXorFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!BitXor<PT_FixedPoint>(S, PC))
-    return false;
+  if (!BitXor<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -4948,8 +4796,7 @@ static bool Interp_CMP3Sint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const ComparisonCategoryInfo *>(S, PC);
-    if (!CMP3<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!CMP3<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -4962,8 +4809,7 @@ static bool Interp_CMP3Uint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const ComparisonCategoryInfo *>(S, PC);
-    if (!CMP3<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!CMP3<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -4976,8 +4822,7 @@ static bool Interp_CMP3Sint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const ComparisonCategoryInfo *>(S, PC);
-    if (!CMP3<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!CMP3<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -4990,8 +4835,7 @@ static bool Interp_CMP3Uint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const ComparisonCategoryInfo *>(S, PC);
-    if (!CMP3<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!CMP3<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -5004,8 +4848,7 @@ static bool Interp_CMP3Sint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const ComparisonCategoryInfo *>(S, PC);
-    if (!CMP3<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!CMP3<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -5018,8 +4861,7 @@ static bool Interp_CMP3Uint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const ComparisonCategoryInfo *>(S, PC);
-    if (!CMP3<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!CMP3<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -5032,8 +4874,7 @@ static bool Interp_CMP3Sint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const ComparisonCategoryInfo *>(S, PC);
-    if (!CMP3<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!CMP3<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -5046,8 +4887,7 @@ static bool Interp_CMP3Uint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const ComparisonCategoryInfo *>(S, PC);
-    if (!CMP3<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!CMP3<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -5060,8 +4900,7 @@ static bool Interp_CMP3IntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const ComparisonCategoryInfo *>(S, PC);
-    if (!CMP3<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!CMP3<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -5074,8 +4913,7 @@ static bool Interp_CMP3IntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const ComparisonCategoryInfo *>(S, PC);
-    if (!CMP3<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!CMP3<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -5088,8 +4926,7 @@ static bool Interp_CMP3Bool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const ComparisonCategoryInfo *>(S, PC);
-    if (!CMP3<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!CMP3<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -5102,8 +4939,7 @@ static bool Interp_CMP3FixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const ComparisonCategoryInfo *>(S, PC);
-    if (!CMP3<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!CMP3<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -5116,8 +4952,7 @@ static bool Interp_CMP3Ptr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const ComparisonCategoryInfo *>(S, PC);
-    if (!CMP3<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!CMP3<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -5130,8 +4965,7 @@ static bool Interp_CMP3Float(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const ComparisonCategoryInfo *>(S, PC);
-    if (!CMP3<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!CMP3<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -5388,8 +5222,7 @@ static bool Interp_Call(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Function *>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!Call(S, OpPC, V0, V1))
-      return false;
+    if (!Call(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -5433,8 +5266,7 @@ static bool Interp_CallBI(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const CallExpr *>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!CallBI(S, OpPC, V0, V1))
-      return false;
+    if (!CallBI(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -5478,8 +5310,7 @@ static bool Interp_CallPtr(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<const CallExpr *>(S, PC);
-    if (!CallPtr(S, OpPC, V0, V1))
-      return false;
+    if (!CallPtr(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -5523,8 +5354,7 @@ static bool Interp_CallVar(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Function *>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!CallVar(S, OpPC, V0, V1))
-      return false;
+    if (!CallVar(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -5568,8 +5398,7 @@ static bool Interp_CallVirt(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Function *>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!CallVirt(S, OpPC, V0, V1))
-      return false;
+    if (!CallVirt(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -5823,8 +5652,7 @@ OP_CastFixedPointBool,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_CastUint8Uint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint8, PT_Uint8>(S, PC))
-    return false;
+  if (!Cast<PT_Uint8, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -5833,8 +5661,7 @@ static bool Interp_CastUint8Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint8Sint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint8, PT_Sint8>(S, PC))
-    return false;
+  if (!Cast<PT_Uint8, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -5843,8 +5670,7 @@ static bool Interp_CastUint8Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint8Uint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint8, PT_Uint16>(S, PC))
-    return false;
+  if (!Cast<PT_Uint8, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -5853,8 +5679,7 @@ static bool Interp_CastUint8Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint8Sint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint8, PT_Sint16>(S, PC))
-    return false;
+  if (!Cast<PT_Uint8, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -5863,8 +5688,7 @@ static bool Interp_CastUint8Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint8Uint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint8, PT_Uint32>(S, PC))
-    return false;
+  if (!Cast<PT_Uint8, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -5873,8 +5697,7 @@ static bool Interp_CastUint8Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint8Sint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint8, PT_Sint32>(S, PC))
-    return false;
+  if (!Cast<PT_Uint8, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -5883,8 +5706,7 @@ static bool Interp_CastUint8Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint8Uint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint8, PT_Uint64>(S, PC))
-    return false;
+  if (!Cast<PT_Uint8, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -5893,8 +5715,7 @@ static bool Interp_CastUint8Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint8Sint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint8, PT_Sint64>(S, PC))
-    return false;
+  if (!Cast<PT_Uint8, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -5903,8 +5724,7 @@ static bool Interp_CastUint8Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint8Bool(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint8, PT_Bool>(S, PC))
-    return false;
+  if (!Cast<PT_Uint8, PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -5913,8 +5733,7 @@ static bool Interp_CastUint8Bool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint8Uint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint8, PT_Uint8>(S, PC))
-    return false;
+  if (!Cast<PT_Sint8, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -5923,8 +5742,7 @@ static bool Interp_CastSint8Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint8Sint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint8, PT_Sint8>(S, PC))
-    return false;
+  if (!Cast<PT_Sint8, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -5933,8 +5751,7 @@ static bool Interp_CastSint8Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint8Uint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint8, PT_Uint16>(S, PC))
-    return false;
+  if (!Cast<PT_Sint8, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -5943,8 +5760,7 @@ static bool Interp_CastSint8Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint8Sint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint8, PT_Sint16>(S, PC))
-    return false;
+  if (!Cast<PT_Sint8, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -5953,8 +5769,7 @@ static bool Interp_CastSint8Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint8Uint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint8, PT_Uint32>(S, PC))
-    return false;
+  if (!Cast<PT_Sint8, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -5963,8 +5778,7 @@ static bool Interp_CastSint8Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint8Sint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint8, PT_Sint32>(S, PC))
-    return false;
+  if (!Cast<PT_Sint8, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -5973,8 +5787,7 @@ static bool Interp_CastSint8Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint8Uint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint8, PT_Uint64>(S, PC))
-    return false;
+  if (!Cast<PT_Sint8, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -5983,8 +5796,7 @@ static bool Interp_CastSint8Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint8Sint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint8, PT_Sint64>(S, PC))
-    return false;
+  if (!Cast<PT_Sint8, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -5993,8 +5805,7 @@ static bool Interp_CastSint8Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint8Bool(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint8, PT_Bool>(S, PC))
-    return false;
+  if (!Cast<PT_Sint8, PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6003,8 +5814,7 @@ static bool Interp_CastSint8Bool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint16Uint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint16, PT_Uint8>(S, PC))
-    return false;
+  if (!Cast<PT_Uint16, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6013,8 +5823,7 @@ static bool Interp_CastUint16Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint16Sint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint16, PT_Sint8>(S, PC))
-    return false;
+  if (!Cast<PT_Uint16, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6023,8 +5832,7 @@ static bool Interp_CastUint16Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint16Uint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint16, PT_Uint16>(S, PC))
-    return false;
+  if (!Cast<PT_Uint16, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6033,8 +5841,7 @@ static bool Interp_CastUint16Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint16Sint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint16, PT_Sint16>(S, PC))
-    return false;
+  if (!Cast<PT_Uint16, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6043,8 +5850,7 @@ static bool Interp_CastUint16Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint16Uint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint16, PT_Uint32>(S, PC))
-    return false;
+  if (!Cast<PT_Uint16, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6053,8 +5859,7 @@ static bool Interp_CastUint16Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint16Sint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint16, PT_Sint32>(S, PC))
-    return false;
+  if (!Cast<PT_Uint16, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6063,8 +5868,7 @@ static bool Interp_CastUint16Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint16Uint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint16, PT_Uint64>(S, PC))
-    return false;
+  if (!Cast<PT_Uint16, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6073,8 +5877,7 @@ static bool Interp_CastUint16Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint16Sint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint16, PT_Sint64>(S, PC))
-    return false;
+  if (!Cast<PT_Uint16, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6083,8 +5886,7 @@ static bool Interp_CastUint16Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint16Bool(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint16, PT_Bool>(S, PC))
-    return false;
+  if (!Cast<PT_Uint16, PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6093,8 +5895,7 @@ static bool Interp_CastUint16Bool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint16Uint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint16, PT_Uint8>(S, PC))
-    return false;
+  if (!Cast<PT_Sint16, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6103,8 +5904,7 @@ static bool Interp_CastSint16Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint16Sint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint16, PT_Sint8>(S, PC))
-    return false;
+  if (!Cast<PT_Sint16, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6113,8 +5913,7 @@ static bool Interp_CastSint16Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint16Uint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint16, PT_Uint16>(S, PC))
-    return false;
+  if (!Cast<PT_Sint16, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6123,8 +5922,7 @@ static bool Interp_CastSint16Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint16Sint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint16, PT_Sint16>(S, PC))
-    return false;
+  if (!Cast<PT_Sint16, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6133,8 +5931,7 @@ static bool Interp_CastSint16Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint16Uint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint16, PT_Uint32>(S, PC))
-    return false;
+  if (!Cast<PT_Sint16, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6143,8 +5940,7 @@ static bool Interp_CastSint16Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint16Sint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint16, PT_Sint32>(S, PC))
-    return false;
+  if (!Cast<PT_Sint16, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6153,8 +5949,7 @@ static bool Interp_CastSint16Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint16Uint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint16, PT_Uint64>(S, PC))
-    return false;
+  if (!Cast<PT_Sint16, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6163,8 +5958,7 @@ static bool Interp_CastSint16Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint16Sint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint16, PT_Sint64>(S, PC))
-    return false;
+  if (!Cast<PT_Sint16, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6173,8 +5967,7 @@ static bool Interp_CastSint16Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint16Bool(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint16, PT_Bool>(S, PC))
-    return false;
+  if (!Cast<PT_Sint16, PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6183,8 +5976,7 @@ static bool Interp_CastSint16Bool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint32Uint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint32, PT_Uint8>(S, PC))
-    return false;
+  if (!Cast<PT_Uint32, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6193,8 +5985,7 @@ static bool Interp_CastUint32Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint32Sint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint32, PT_Sint8>(S, PC))
-    return false;
+  if (!Cast<PT_Uint32, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6203,8 +5994,7 @@ static bool Interp_CastUint32Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint32Uint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint32, PT_Uint16>(S, PC))
-    return false;
+  if (!Cast<PT_Uint32, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6213,8 +6003,7 @@ static bool Interp_CastUint32Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint32Sint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint32, PT_Sint16>(S, PC))
-    return false;
+  if (!Cast<PT_Uint32, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6223,8 +6012,7 @@ static bool Interp_CastUint32Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint32Uint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint32, PT_Uint32>(S, PC))
-    return false;
+  if (!Cast<PT_Uint32, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6233,8 +6021,7 @@ static bool Interp_CastUint32Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint32Sint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint32, PT_Sint32>(S, PC))
-    return false;
+  if (!Cast<PT_Uint32, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6243,8 +6030,7 @@ static bool Interp_CastUint32Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint32Uint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint32, PT_Uint64>(S, PC))
-    return false;
+  if (!Cast<PT_Uint32, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6253,8 +6039,7 @@ static bool Interp_CastUint32Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint32Sint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint32, PT_Sint64>(S, PC))
-    return false;
+  if (!Cast<PT_Uint32, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6263,8 +6048,7 @@ static bool Interp_CastUint32Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint32Bool(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint32, PT_Bool>(S, PC))
-    return false;
+  if (!Cast<PT_Uint32, PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6273,8 +6057,7 @@ static bool Interp_CastUint32Bool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint32Uint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint32, PT_Uint8>(S, PC))
-    return false;
+  if (!Cast<PT_Sint32, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6283,8 +6066,7 @@ static bool Interp_CastSint32Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint32Sint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint32, PT_Sint8>(S, PC))
-    return false;
+  if (!Cast<PT_Sint32, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6293,8 +6075,7 @@ static bool Interp_CastSint32Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint32Uint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint32, PT_Uint16>(S, PC))
-    return false;
+  if (!Cast<PT_Sint32, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6303,8 +6084,7 @@ static bool Interp_CastSint32Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint32Sint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint32, PT_Sint16>(S, PC))
-    return false;
+  if (!Cast<PT_Sint32, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6313,8 +6093,7 @@ static bool Interp_CastSint32Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint32Uint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint32, PT_Uint32>(S, PC))
-    return false;
+  if (!Cast<PT_Sint32, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6323,8 +6102,7 @@ static bool Interp_CastSint32Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint32Sint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint32, PT_Sint32>(S, PC))
-    return false;
+  if (!Cast<PT_Sint32, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6333,8 +6111,7 @@ static bool Interp_CastSint32Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint32Uint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint32, PT_Uint64>(S, PC))
-    return false;
+  if (!Cast<PT_Sint32, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6343,8 +6120,7 @@ static bool Interp_CastSint32Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint32Sint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint32, PT_Sint64>(S, PC))
-    return false;
+  if (!Cast<PT_Sint32, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6353,8 +6129,7 @@ static bool Interp_CastSint32Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint32Bool(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint32, PT_Bool>(S, PC))
-    return false;
+  if (!Cast<PT_Sint32, PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6363,8 +6138,7 @@ static bool Interp_CastSint32Bool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint64Uint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint64, PT_Uint8>(S, PC))
-    return false;
+  if (!Cast<PT_Uint64, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6373,8 +6147,7 @@ static bool Interp_CastUint64Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint64Sint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint64, PT_Sint8>(S, PC))
-    return false;
+  if (!Cast<PT_Uint64, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6383,8 +6156,7 @@ static bool Interp_CastUint64Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint64Uint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint64, PT_Uint16>(S, PC))
-    return false;
+  if (!Cast<PT_Uint64, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6393,8 +6165,7 @@ static bool Interp_CastUint64Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint64Sint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint64, PT_Sint16>(S, PC))
-    return false;
+  if (!Cast<PT_Uint64, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6403,8 +6174,7 @@ static bool Interp_CastUint64Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint64Uint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint64, PT_Uint32>(S, PC))
-    return false;
+  if (!Cast<PT_Uint64, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6413,8 +6183,7 @@ static bool Interp_CastUint64Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint64Sint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint64, PT_Sint32>(S, PC))
-    return false;
+  if (!Cast<PT_Uint64, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6423,8 +6192,7 @@ static bool Interp_CastUint64Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint64Uint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint64, PT_Uint64>(S, PC))
-    return false;
+  if (!Cast<PT_Uint64, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6433,8 +6201,7 @@ static bool Interp_CastUint64Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint64Sint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint64, PT_Sint64>(S, PC))
-    return false;
+  if (!Cast<PT_Uint64, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6443,8 +6210,7 @@ static bool Interp_CastUint64Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastUint64Bool(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Uint64, PT_Bool>(S, PC))
-    return false;
+  if (!Cast<PT_Uint64, PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6453,8 +6219,7 @@ static bool Interp_CastUint64Bool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint64Uint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint64, PT_Uint8>(S, PC))
-    return false;
+  if (!Cast<PT_Sint64, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6463,8 +6228,7 @@ static bool Interp_CastSint64Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint64Sint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint64, PT_Sint8>(S, PC))
-    return false;
+  if (!Cast<PT_Sint64, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6473,8 +6237,7 @@ static bool Interp_CastSint64Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint64Uint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint64, PT_Uint16>(S, PC))
-    return false;
+  if (!Cast<PT_Sint64, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6483,8 +6246,7 @@ static bool Interp_CastSint64Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint64Sint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint64, PT_Sint16>(S, PC))
-    return false;
+  if (!Cast<PT_Sint64, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6493,8 +6255,7 @@ static bool Interp_CastSint64Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint64Uint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint64, PT_Uint32>(S, PC))
-    return false;
+  if (!Cast<PT_Sint64, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6503,8 +6264,7 @@ static bool Interp_CastSint64Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint64Sint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint64, PT_Sint32>(S, PC))
-    return false;
+  if (!Cast<PT_Sint64, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6513,8 +6273,7 @@ static bool Interp_CastSint64Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint64Uint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint64, PT_Uint64>(S, PC))
-    return false;
+  if (!Cast<PT_Sint64, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6523,8 +6282,7 @@ static bool Interp_CastSint64Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint64Sint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint64, PT_Sint64>(S, PC))
-    return false;
+  if (!Cast<PT_Sint64, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6533,8 +6291,7 @@ static bool Interp_CastSint64Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastSint64Bool(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Sint64, PT_Bool>(S, PC))
-    return false;
+  if (!Cast<PT_Sint64, PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6543,8 +6300,7 @@ static bool Interp_CastSint64Bool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastBoolUint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Bool, PT_Uint8>(S, PC))
-    return false;
+  if (!Cast<PT_Bool, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6553,8 +6309,7 @@ static bool Interp_CastBoolUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastBoolSint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Bool, PT_Sint8>(S, PC))
-    return false;
+  if (!Cast<PT_Bool, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6563,8 +6318,7 @@ static bool Interp_CastBoolSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastBoolUint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Bool, PT_Uint16>(S, PC))
-    return false;
+  if (!Cast<PT_Bool, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6573,8 +6327,7 @@ static bool Interp_CastBoolUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastBoolSint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Bool, PT_Sint16>(S, PC))
-    return false;
+  if (!Cast<PT_Bool, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6583,8 +6336,7 @@ static bool Interp_CastBoolSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastBoolUint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Bool, PT_Uint32>(S, PC))
-    return false;
+  if (!Cast<PT_Bool, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6593,8 +6345,7 @@ static bool Interp_CastBoolUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastBoolSint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Bool, PT_Sint32>(S, PC))
-    return false;
+  if (!Cast<PT_Bool, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6603,8 +6354,7 @@ static bool Interp_CastBoolSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastBoolUint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Bool, PT_Uint64>(S, PC))
-    return false;
+  if (!Cast<PT_Bool, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6613,8 +6363,7 @@ static bool Interp_CastBoolUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastBoolSint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Bool, PT_Sint64>(S, PC))
-    return false;
+  if (!Cast<PT_Bool, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6623,8 +6372,7 @@ static bool Interp_CastBoolSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastBoolBool(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_Bool, PT_Bool>(S, PC))
-    return false;
+  if (!Cast<PT_Bool, PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6633,8 +6381,7 @@ static bool Interp_CastBoolBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPUint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAP, PT_Uint8>(S, PC))
-    return false;
+  if (!Cast<PT_IntAP, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6643,8 +6390,7 @@ static bool Interp_CastIntAPUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPSint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAP, PT_Sint8>(S, PC))
-    return false;
+  if (!Cast<PT_IntAP, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6653,8 +6399,7 @@ static bool Interp_CastIntAPSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPUint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAP, PT_Uint16>(S, PC))
-    return false;
+  if (!Cast<PT_IntAP, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6663,8 +6408,7 @@ static bool Interp_CastIntAPUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPSint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAP, PT_Sint16>(S, PC))
-    return false;
+  if (!Cast<PT_IntAP, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6673,8 +6417,7 @@ static bool Interp_CastIntAPSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPUint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAP, PT_Uint32>(S, PC))
-    return false;
+  if (!Cast<PT_IntAP, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6683,8 +6426,7 @@ static bool Interp_CastIntAPUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPSint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAP, PT_Sint32>(S, PC))
-    return false;
+  if (!Cast<PT_IntAP, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6693,8 +6435,7 @@ static bool Interp_CastIntAPSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPUint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAP, PT_Uint64>(S, PC))
-    return false;
+  if (!Cast<PT_IntAP, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6703,8 +6444,7 @@ static bool Interp_CastIntAPUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPSint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAP, PT_Sint64>(S, PC))
-    return false;
+  if (!Cast<PT_IntAP, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6713,8 +6453,7 @@ static bool Interp_CastIntAPSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPBool(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAP, PT_Bool>(S, PC))
-    return false;
+  if (!Cast<PT_IntAP, PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6723,8 +6462,7 @@ static bool Interp_CastIntAPBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPSUint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAPS, PT_Uint8>(S, PC))
-    return false;
+  if (!Cast<PT_IntAPS, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6733,8 +6471,7 @@ static bool Interp_CastIntAPSUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPSSint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAPS, PT_Sint8>(S, PC))
-    return false;
+  if (!Cast<PT_IntAPS, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6743,8 +6480,7 @@ static bool Interp_CastIntAPSSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPSUint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAPS, PT_Uint16>(S, PC))
-    return false;
+  if (!Cast<PT_IntAPS, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6753,8 +6489,7 @@ static bool Interp_CastIntAPSUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPSSint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAPS, PT_Sint16>(S, PC))
-    return false;
+  if (!Cast<PT_IntAPS, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6763,8 +6498,7 @@ static bool Interp_CastIntAPSSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPSUint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAPS, PT_Uint32>(S, PC))
-    return false;
+  if (!Cast<PT_IntAPS, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6773,8 +6507,7 @@ static bool Interp_CastIntAPSUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPSSint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAPS, PT_Sint32>(S, PC))
-    return false;
+  if (!Cast<PT_IntAPS, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6783,8 +6516,7 @@ static bool Interp_CastIntAPSSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPSUint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAPS, PT_Uint64>(S, PC))
-    return false;
+  if (!Cast<PT_IntAPS, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6793,8 +6525,7 @@ static bool Interp_CastIntAPSUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPSSint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAPS, PT_Sint64>(S, PC))
-    return false;
+  if (!Cast<PT_IntAPS, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6803,8 +6534,7 @@ static bool Interp_CastIntAPSSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastIntAPSBool(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_IntAPS, PT_Bool>(S, PC))
-    return false;
+  if (!Cast<PT_IntAPS, PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6813,8 +6543,7 @@ static bool Interp_CastIntAPSBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastFixedPointUint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_FixedPoint, PT_Uint8>(S, PC))
-    return false;
+  if (!Cast<PT_FixedPoint, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6823,8 +6552,7 @@ static bool Interp_CastFixedPointUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastFixedPointSint8(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_FixedPoint, PT_Sint8>(S, PC))
-    return false;
+  if (!Cast<PT_FixedPoint, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6833,8 +6561,7 @@ static bool Interp_CastFixedPointSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastFixedPointUint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_FixedPoint, PT_Uint16>(S, PC))
-    return false;
+  if (!Cast<PT_FixedPoint, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6843,8 +6570,7 @@ static bool Interp_CastFixedPointUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastFixedPointSint16(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_FixedPoint, PT_Sint16>(S, PC))
-    return false;
+  if (!Cast<PT_FixedPoint, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6853,8 +6579,7 @@ static bool Interp_CastFixedPointSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastFixedPointUint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_FixedPoint, PT_Uint32>(S, PC))
-    return false;
+  if (!Cast<PT_FixedPoint, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6863,8 +6588,7 @@ static bool Interp_CastFixedPointUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastFixedPointSint32(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_FixedPoint, PT_Sint32>(S, PC))
-    return false;
+  if (!Cast<PT_FixedPoint, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6873,8 +6597,7 @@ static bool Interp_CastFixedPointSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastFixedPointUint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_FixedPoint, PT_Uint64>(S, PC))
-    return false;
+  if (!Cast<PT_FixedPoint, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6883,8 +6606,7 @@ static bool Interp_CastFixedPointUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastFixedPointSint64(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_FixedPoint, PT_Sint64>(S, PC))
-    return false;
+  if (!Cast<PT_FixedPoint, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -6893,8 +6615,7 @@ static bool Interp_CastFixedPointSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastFixedPointBool(InterpState &S, CodePtr &PC) {
-  if (!Cast<PT_FixedPoint, PT_Bool>(S, PC))
-    return false;
+  if (!Cast<PT_FixedPoint, PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -8533,8 +8254,7 @@ static bool Interp_CastAPSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAP<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!CastAP<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -8547,8 +8267,7 @@ static bool Interp_CastAPUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAP<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!CastAP<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -8561,8 +8280,7 @@ static bool Interp_CastAPSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAP<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!CastAP<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -8575,8 +8293,7 @@ static bool Interp_CastAPUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAP<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!CastAP<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -8589,8 +8306,7 @@ static bool Interp_CastAPSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAP<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!CastAP<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -8603,8 +8319,7 @@ static bool Interp_CastAPUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAP<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!CastAP<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -8617,8 +8332,7 @@ static bool Interp_CastAPSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAP<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!CastAP<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -8631,8 +8345,7 @@ static bool Interp_CastAPUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAP<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!CastAP<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -8645,8 +8358,7 @@ static bool Interp_CastAPIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAP<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!CastAP<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -8659,8 +8371,7 @@ static bool Interp_CastAPIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAP<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!CastAP<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -8673,8 +8384,7 @@ static bool Interp_CastAPBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAP<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!CastAP<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -8687,8 +8397,7 @@ static bool Interp_CastAPFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAP<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!CastAP<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -8936,8 +8645,7 @@ static bool Interp_CastAPSSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAPS<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!CastAPS<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -8950,8 +8658,7 @@ static bool Interp_CastAPSUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAPS<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!CastAPS<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -8964,8 +8671,7 @@ static bool Interp_CastAPSSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAPS<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!CastAPS<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -8978,8 +8684,7 @@ static bool Interp_CastAPSUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAPS<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!CastAPS<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -8992,8 +8697,7 @@ static bool Interp_CastAPSSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAPS<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!CastAPS<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9006,8 +8710,7 @@ static bool Interp_CastAPSUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAPS<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!CastAPS<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9020,8 +8723,7 @@ static bool Interp_CastAPSSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAPS<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!CastAPS<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9034,8 +8736,7 @@ static bool Interp_CastAPSUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAPS<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!CastAPS<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9048,8 +8749,7 @@ static bool Interp_CastAPSIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAPS<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!CastAPS<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9062,8 +8762,7 @@ static bool Interp_CastAPSIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAPS<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!CastAPS<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9076,8 +8775,7 @@ static bool Interp_CastAPSBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAPS<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!CastAPS<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9090,8 +8788,7 @@ static bool Interp_CastAPSFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastAPS<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!CastAPS<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9318,8 +9015,7 @@ static bool Interp_CastFP(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V1 = ReadArg<llvm::RoundingMode>(S, PC);
-    if (!CastFP(S, OpPC, V0, V1))
-      return false;
+    if (!CastFP(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9362,8 +9058,7 @@ static bool Interp_CastFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastFixedPoint(S, OpPC, V0))
-      return false;
+    if (!CastFixedPoint(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9405,8 +9100,7 @@ static bool Interp_CastFixedPointFloating(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const llvm::fltSemantics *>(S, PC);
-    if (!CastFixedPointFloating(S, OpPC, V0))
-      return false;
+    if (!CastFixedPointFloating(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9459,8 +9153,7 @@ OP_CastFixedPointIntegralUint64,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_CastFixedPointIntegralSint8(InterpState &S, CodePtr &PC) {
-  if (!CastFixedPointIntegral<PT_Sint8>(S, PC))
-    return false;
+  if (!CastFixedPointIntegral<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -9469,8 +9162,7 @@ static bool Interp_CastFixedPointIntegralSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastFixedPointIntegralUint8(InterpState &S, CodePtr &PC) {
-  if (!CastFixedPointIntegral<PT_Uint8>(S, PC))
-    return false;
+  if (!CastFixedPointIntegral<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -9479,8 +9171,7 @@ static bool Interp_CastFixedPointIntegralUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastFixedPointIntegralSint16(InterpState &S, CodePtr &PC) {
-  if (!CastFixedPointIntegral<PT_Sint16>(S, PC))
-    return false;
+  if (!CastFixedPointIntegral<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -9489,8 +9180,7 @@ static bool Interp_CastFixedPointIntegralSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastFixedPointIntegralUint16(InterpState &S, CodePtr &PC) {
-  if (!CastFixedPointIntegral<PT_Uint16>(S, PC))
-    return false;
+  if (!CastFixedPointIntegral<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -9499,8 +9189,7 @@ static bool Interp_CastFixedPointIntegralUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastFixedPointIntegralSint32(InterpState &S, CodePtr &PC) {
-  if (!CastFixedPointIntegral<PT_Sint32>(S, PC))
-    return false;
+  if (!CastFixedPointIntegral<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -9509,8 +9198,7 @@ static bool Interp_CastFixedPointIntegralSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastFixedPointIntegralUint32(InterpState &S, CodePtr &PC) {
-  if (!CastFixedPointIntegral<PT_Uint32>(S, PC))
-    return false;
+  if (!CastFixedPointIntegral<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -9519,8 +9207,7 @@ static bool Interp_CastFixedPointIntegralUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastFixedPointIntegralSint64(InterpState &S, CodePtr &PC) {
-  if (!CastFixedPointIntegral<PT_Sint64>(S, PC))
-    return false;
+  if (!CastFixedPointIntegral<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -9529,8 +9216,7 @@ static bool Interp_CastFixedPointIntegralSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastFixedPointIntegralUint64(InterpState &S, CodePtr &PC) {
-  if (!CastFixedPointIntegral<PT_Uint64>(S, PC))
-    return false;
+  if (!CastFixedPointIntegral<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -9687,8 +9373,7 @@ static bool Interp_CastFloatingFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastFloatingFixedPoint(S, OpPC, V0))
-      return false;
+    if (!CastFloatingFixedPoint(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9746,8 +9431,7 @@ static bool Interp_CastFloatingIntegralSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastFloatingIntegral<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!CastFloatingIntegral<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9760,8 +9444,7 @@ static bool Interp_CastFloatingIntegralUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastFloatingIntegral<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!CastFloatingIntegral<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9774,8 +9457,7 @@ static bool Interp_CastFloatingIntegralSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastFloatingIntegral<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!CastFloatingIntegral<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9788,8 +9470,7 @@ static bool Interp_CastFloatingIntegralUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastFloatingIntegral<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!CastFloatingIntegral<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9802,8 +9483,7 @@ static bool Interp_CastFloatingIntegralSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastFloatingIntegral<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!CastFloatingIntegral<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9816,8 +9496,7 @@ static bool Interp_CastFloatingIntegralUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastFloatingIntegral<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!CastFloatingIntegral<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9830,8 +9509,7 @@ static bool Interp_CastFloatingIntegralSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastFloatingIntegral<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!CastFloatingIntegral<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9844,8 +9522,7 @@ static bool Interp_CastFloatingIntegralUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastFloatingIntegral<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!CastFloatingIntegral<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -9858,8 +9535,7 @@ static bool Interp_CastFloatingIntegralBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastFloatingIntegral<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!CastFloatingIntegral<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10041,8 +9717,7 @@ static bool Interp_CastFloatingIntegralAP(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!CastFloatingIntegralAP(S, OpPC, V0, V1))
-      return false;
+    if (!CastFloatingIntegralAP(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10086,8 +9761,7 @@ static bool Interp_CastFloatingIntegralAPS(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!CastFloatingIntegralAPS(S, OpPC, V0, V1))
-      return false;
+    if (!CastFloatingIntegralAPS(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10127,6 +9801,8 @@ OP_CastIntegralFixedPointSint32,
 OP_CastIntegralFixedPointUint32,
 OP_CastIntegralFixedPointSint64,
 OP_CastIntegralFixedPointUint64,
+OP_CastIntegralFixedPointIntAP,
+OP_CastIntegralFixedPointIntAPS,
 OP_CastIntegralFixedPointBool,
 #endif
 #ifdef GET_INTERPFN_LIST
@@ -10138,6 +9814,8 @@ OP_CastIntegralFixedPointBool,
 &Interp_CastIntegralFixedPointUint32,
 &Interp_CastIntegralFixedPointSint64,
 &Interp_CastIntegralFixedPointUint64,
+&Interp_CastIntegralFixedPointIntAP,
+&Interp_CastIntegralFixedPointIntAPS,
 &Interp_CastIntegralFixedPointBool,
 #endif
 #ifdef GET_INTERPFN_DISPATCHERS
@@ -10146,8 +9824,7 @@ static bool Interp_CastIntegralFixedPointSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFixedPoint<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!CastIntegralFixedPoint<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10160,8 +9837,7 @@ static bool Interp_CastIntegralFixedPointUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFixedPoint<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!CastIntegralFixedPoint<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10174,8 +9850,7 @@ static bool Interp_CastIntegralFixedPointSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFixedPoint<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!CastIntegralFixedPoint<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10188,8 +9863,7 @@ static bool Interp_CastIntegralFixedPointUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFixedPoint<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!CastIntegralFixedPoint<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10202,8 +9876,7 @@ static bool Interp_CastIntegralFixedPointSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFixedPoint<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!CastIntegralFixedPoint<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10216,8 +9889,7 @@ static bool Interp_CastIntegralFixedPointUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFixedPoint<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!CastIntegralFixedPoint<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10230,8 +9902,7 @@ static bool Interp_CastIntegralFixedPointSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFixedPoint<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!CastIntegralFixedPoint<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10244,8 +9915,33 @@ static bool Interp_CastIntegralFixedPointUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFixedPoint<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!CastIntegralFixedPoint<PT_Uint64>(S, OpPC, V0)) return false;
+  }
+#if USE_TAILCALLS
+  MUSTTAIL return InterpNext(S, PC);
+#else
+  return true;
+#endif
+}
+PRESERVE_NONE
+static bool Interp_CastIntegralFixedPointIntAP(InterpState &S, CodePtr &PC) {
+  {
+    CodePtr OpPC = PC;
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    if (!CastIntegralFixedPoint<PT_IntAP>(S, OpPC, V0)) return false;
+  }
+#if USE_TAILCALLS
+  MUSTTAIL return InterpNext(S, PC);
+#else
+  return true;
+#endif
+}
+PRESERVE_NONE
+static bool Interp_CastIntegralFixedPointIntAPS(InterpState &S, CodePtr &PC) {
+  {
+    CodePtr OpPC = PC;
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    if (!CastIntegralFixedPoint<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10258,8 +9954,7 @@ static bool Interp_CastIntegralFixedPointBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFixedPoint<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!CastIntegralFixedPoint<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10301,6 +9996,14 @@ case OP_CastIntegralFixedPointUint64:
   Text.Op = PrintName("CastIntegralFixedPointUint64");
   Text.Args.push_back(printArg<uint32_t>(P, PC));
   break;
+case OP_CastIntegralFixedPointIntAP:
+  Text.Op = PrintName("CastIntegralFixedPointIntAP");
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  break;
+case OP_CastIntegralFixedPointIntAPS:
+  Text.Op = PrintName("CastIntegralFixedPointIntAPS");
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  break;
 case OP_CastIntegralFixedPointBool:
   Text.Op = PrintName("CastIntegralFixedPointBool");
   Text.Args.push_back(printArg<uint32_t>(P, PC));
@@ -10315,6 +10018,8 @@ bool emitCastIntegralFixedPointSint32( uint32_t , SourceInfo);
 bool emitCastIntegralFixedPointUint32( uint32_t , SourceInfo);
 bool emitCastIntegralFixedPointSint64( uint32_t , SourceInfo);
 bool emitCastIntegralFixedPointUint64( uint32_t , SourceInfo);
+bool emitCastIntegralFixedPointIntAP( uint32_t , SourceInfo);
+bool emitCastIntegralFixedPointIntAPS( uint32_t , SourceInfo);
 bool emitCastIntegralFixedPointBool( uint32_t , SourceInfo);
 #endif
 #if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
@@ -10345,6 +10050,10 @@ ByteCodeEmitter
     return emitCastIntegralFixedPointSint64(A0, I);
   case PT_Uint64:
     return emitCastIntegralFixedPointUint64(A0, I);
+  case PT_IntAP:
+    return emitCastIntegralFixedPointIntAP(A0, I);
+  case PT_IntAPS:
+    return emitCastIntegralFixedPointIntAPS(A0, I);
   case PT_Bool:
     return emitCastIntegralFixedPointBool(A0, I);
   default: llvm_unreachable("invalid type: emitCastIntegralFixedPoint");
@@ -10376,6 +10085,12 @@ bool ByteCodeEmitter::emitCastIntegralFixedPointSint64( uint32_t A0, SourceInfo 
 }
 bool ByteCodeEmitter::emitCastIntegralFixedPointUint64( uint32_t A0, SourceInfo L) {
   return emitOp<uint32_t>(OP_CastIntegralFixedPointUint64, A0, L);
+}
+bool ByteCodeEmitter::emitCastIntegralFixedPointIntAP( uint32_t A0, SourceInfo L) {
+  return emitOp<uint32_t>(OP_CastIntegralFixedPointIntAP, A0, L);
+}
+bool ByteCodeEmitter::emitCastIntegralFixedPointIntAPS( uint32_t A0, SourceInfo L) {
+  return emitOp<uint32_t>(OP_CastIntegralFixedPointIntAPS, A0, L);
 }
 bool ByteCodeEmitter::emitCastIntegralFixedPointBool( uint32_t A0, SourceInfo L) {
   return emitOp<uint32_t>(OP_CastIntegralFixedPointBool, A0, L);
@@ -10422,6 +10137,16 @@ bool EvalEmitter::emitCastIntegralFixedPointUint64( uint32_t A0, SourceInfo L) {
   CurrentSource = L;
   return CastIntegralFixedPoint<PT_Uint64>(S, OpPC, A0);
 }
+bool EvalEmitter::emitCastIntegralFixedPointIntAP( uint32_t A0, SourceInfo L) {
+  if (!isActive()) return true;
+  CurrentSource = L;
+  return CastIntegralFixedPoint<PT_IntAP>(S, OpPC, A0);
+}
+bool EvalEmitter::emitCastIntegralFixedPointIntAPS( uint32_t A0, SourceInfo L) {
+  if (!isActive()) return true;
+  CurrentSource = L;
+  return CastIntegralFixedPoint<PT_IntAPS>(S, OpPC, A0);
+}
 bool EvalEmitter::emitCastIntegralFixedPointBool( uint32_t A0, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
@@ -10463,8 +10188,7 @@ static bool Interp_CastIntegralFloatingSint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFloating<PT_Sint8>(S, OpPC, V0, V1))
-      return false;
+    if (!CastIntegralFloating<PT_Sint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10478,8 +10202,7 @@ static bool Interp_CastIntegralFloatingUint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFloating<PT_Uint8>(S, OpPC, V0, V1))
-      return false;
+    if (!CastIntegralFloating<PT_Uint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10493,8 +10216,7 @@ static bool Interp_CastIntegralFloatingSint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFloating<PT_Sint16>(S, OpPC, V0, V1))
-      return false;
+    if (!CastIntegralFloating<PT_Sint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10508,8 +10230,7 @@ static bool Interp_CastIntegralFloatingUint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFloating<PT_Uint16>(S, OpPC, V0, V1))
-      return false;
+    if (!CastIntegralFloating<PT_Uint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10523,8 +10244,7 @@ static bool Interp_CastIntegralFloatingSint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFloating<PT_Sint32>(S, OpPC, V0, V1))
-      return false;
+    if (!CastIntegralFloating<PT_Sint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10538,8 +10258,7 @@ static bool Interp_CastIntegralFloatingUint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFloating<PT_Uint32>(S, OpPC, V0, V1))
-      return false;
+    if (!CastIntegralFloating<PT_Uint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10553,8 +10272,7 @@ static bool Interp_CastIntegralFloatingSint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFloating<PT_Sint64>(S, OpPC, V0, V1))
-      return false;
+    if (!CastIntegralFloating<PT_Sint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10568,8 +10286,7 @@ static bool Interp_CastIntegralFloatingUint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFloating<PT_Uint64>(S, OpPC, V0, V1))
-      return false;
+    if (!CastIntegralFloating<PT_Uint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10583,8 +10300,7 @@ static bool Interp_CastIntegralFloatingIntAP(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFloating<PT_IntAP>(S, OpPC, V0, V1))
-      return false;
+    if (!CastIntegralFloating<PT_IntAP>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10598,8 +10314,7 @@ static bool Interp_CastIntegralFloatingIntAPS(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFloating<PT_IntAPS>(S, OpPC, V0, V1))
-      return false;
+    if (!CastIntegralFloating<PT_IntAPS>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10613,8 +10328,7 @@ static bool Interp_CastIntegralFloatingBool(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFloating<PT_Bool>(S, OpPC, V0, V1))
-      return false;
+    if (!CastIntegralFloating<PT_Bool>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10628,8 +10342,7 @@ static bool Interp_CastIntegralFloatingFixedPoint(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const llvm::fltSemantics *>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!CastIntegralFloating<PT_FixedPoint>(S, OpPC, V0, V1))
-      return false;
+    if (!CastIntegralFloating<PT_FixedPoint>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10868,8 +10581,7 @@ static bool Interp_CastMemberPtrBasePop(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<int32_t>(S, PC);
     const auto V1 = ReadArg<const RecordDecl *>(S, PC);
-    if (!CastMemberPtrBasePop(S, OpPC, V0, V1))
-      return false;
+    if (!CastMemberPtrBasePop(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10913,8 +10625,7 @@ static bool Interp_CastMemberPtrDerivedPop(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<int32_t>(S, PC);
     const auto V1 = ReadArg<const RecordDecl *>(S, PC);
-    if (!CastMemberPtrDerivedPop(S, OpPC, V0, V1))
-      return false;
+    if (!CastMemberPtrDerivedPop(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -10954,8 +10665,7 @@ OP_CastMemberPtrPtr,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_CastMemberPtrPtr(InterpState &S, CodePtr &PC) {
-  if (!CastMemberPtrPtr(S, PC))
-    return false;
+  if (!CastMemberPtrPtr(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -11008,8 +10718,7 @@ OP_CastPointerIntegralBool,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_CastPointerIntegralSint8(InterpState &S, CodePtr &PC) {
-  if (!CastPointerIntegral<PT_Sint8>(S, PC))
-    return false;
+  if (!CastPointerIntegral<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -11018,8 +10727,7 @@ static bool Interp_CastPointerIntegralSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastPointerIntegralUint8(InterpState &S, CodePtr &PC) {
-  if (!CastPointerIntegral<PT_Uint8>(S, PC))
-    return false;
+  if (!CastPointerIntegral<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -11028,8 +10736,7 @@ static bool Interp_CastPointerIntegralUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastPointerIntegralSint16(InterpState &S, CodePtr &PC) {
-  if (!CastPointerIntegral<PT_Sint16>(S, PC))
-    return false;
+  if (!CastPointerIntegral<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -11038,8 +10745,7 @@ static bool Interp_CastPointerIntegralSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastPointerIntegralUint16(InterpState &S, CodePtr &PC) {
-  if (!CastPointerIntegral<PT_Uint16>(S, PC))
-    return false;
+  if (!CastPointerIntegral<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -11048,8 +10754,7 @@ static bool Interp_CastPointerIntegralUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastPointerIntegralSint32(InterpState &S, CodePtr &PC) {
-  if (!CastPointerIntegral<PT_Sint32>(S, PC))
-    return false;
+  if (!CastPointerIntegral<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -11058,8 +10763,7 @@ static bool Interp_CastPointerIntegralSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastPointerIntegralUint32(InterpState &S, CodePtr &PC) {
-  if (!CastPointerIntegral<PT_Uint32>(S, PC))
-    return false;
+  if (!CastPointerIntegral<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -11068,8 +10772,7 @@ static bool Interp_CastPointerIntegralUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastPointerIntegralSint64(InterpState &S, CodePtr &PC) {
-  if (!CastPointerIntegral<PT_Sint64>(S, PC))
-    return false;
+  if (!CastPointerIntegral<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -11078,8 +10781,7 @@ static bool Interp_CastPointerIntegralSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastPointerIntegralUint64(InterpState &S, CodePtr &PC) {
-  if (!CastPointerIntegral<PT_Uint64>(S, PC))
-    return false;
+  if (!CastPointerIntegral<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -11088,8 +10790,7 @@ static bool Interp_CastPointerIntegralUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CastPointerIntegralBool(InterpState &S, CodePtr &PC) {
-  if (!CastPointerIntegral<PT_Bool>(S, PC))
-    return false;
+  if (!CastPointerIntegral<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -11260,8 +10961,7 @@ static bool Interp_CastPointerIntegralAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastPointerIntegralAP(S, OpPC, V0))
-      return false;
+    if (!CastPointerIntegralAP(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -11303,8 +11003,7 @@ static bool Interp_CastPointerIntegralAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!CastPointerIntegralAPS(S, OpPC, V0))
-      return false;
+    if (!CastPointerIntegralAPS(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -11343,8 +11042,7 @@ OP_CheckAllocations,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_CheckAllocations(InterpState &S, CodePtr &PC) {
-  if (!CheckAllocations(S, PC))
-    return false;
+  if (!CheckAllocations(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -11373,6 +11071,48 @@ bool EvalEmitter::emitCheckAllocations(SourceInfo L) {
 }
 #endif
 #ifdef GET_OPCODE_NAMES
+OP_CheckArrayDestSize,
+#endif
+#ifdef GET_INTERPFN_LIST
+&Interp_CheckArrayDestSize,
+#endif
+#ifdef GET_INTERPFN_DISPATCHERS
+PRESERVE_NONE
+static bool Interp_CheckArrayDestSize(InterpState &S, CodePtr &PC) {
+  {
+    CodePtr OpPC = PC;
+    const auto V0 = ReadArg<uint64_t>(S, PC);
+    if (!CheckArrayDestSize(S, OpPC, V0)) return false;
+  }
+#if USE_TAILCALLS
+  MUSTTAIL return InterpNext(S, PC);
+#else
+  return true;
+#endif
+}
+#endif
+#ifdef GET_DISASM
+case OP_CheckArrayDestSize:
+  Text.Op = PrintName("CheckArrayDestSize");
+  Text.Args.push_back(printArg<uint64_t>(P, PC));
+  break;
+#endif
+#if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
+bool emitCheckArrayDestSize( uint64_t , SourceInfo);
+#endif
+#ifdef GET_LINK_IMPL
+bool ByteCodeEmitter::emitCheckArrayDestSize( uint64_t A0, SourceInfo L) {
+  return emitOp<uint64_t>(OP_CheckArrayDestSize, A0, L);
+}
+#endif
+#ifdef GET_EVAL_IMPL
+bool EvalEmitter::emitCheckArrayDestSize( uint64_t A0, SourceInfo L) {
+  if (!isActive()) return true;
+  CurrentSource = L;
+  return CheckArrayDestSize(S, OpPC, A0);
+}
+#endif
+#ifdef GET_OPCODE_NAMES
 OP_CheckArraySize,
 #endif
 #ifdef GET_INTERPFN_LIST
@@ -11384,8 +11124,7 @@ static bool Interp_CheckArraySize(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint64_t>(S, PC);
-    if (!CheckArraySize(S, OpPC, V0))
-      return false;
+    if (!CheckArraySize(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -11428,8 +11167,7 @@ static bool Interp_CheckBitCast(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Type *>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
-    if (!CheckBitCast(S, OpPC, V0, V1))
-      return false;
+    if (!CheckBitCast(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -11472,8 +11210,7 @@ static bool Interp_CheckDecl(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const VarDecl*>(S, PC);
-    if (!CheckDecl(S, OpPC, V0))
-      return false;
+    if (!CheckDecl(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -11512,8 +11249,7 @@ OP_CheckDestruction,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_CheckDestruction(InterpState &S, CodePtr &PC) {
-  if (!CheckDestruction(S, PC))
-    return false;
+  if (!CheckDestruction(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -11573,8 +11309,7 @@ static bool Interp_CheckEnumValueSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const EnumDecl *>(S, PC);
-    if (!CheckEnumValue<PT_Sint8>(S, OpPC, V0))
-      return false;
+    CheckEnumValue<PT_Sint8>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -11587,8 +11322,7 @@ static bool Interp_CheckEnumValueUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const EnumDecl *>(S, PC);
-    if (!CheckEnumValue<PT_Uint8>(S, OpPC, V0))
-      return false;
+    CheckEnumValue<PT_Uint8>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -11601,8 +11335,7 @@ static bool Interp_CheckEnumValueSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const EnumDecl *>(S, PC);
-    if (!CheckEnumValue<PT_Sint16>(S, OpPC, V0))
-      return false;
+    CheckEnumValue<PT_Sint16>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -11615,8 +11348,7 @@ static bool Interp_CheckEnumValueUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const EnumDecl *>(S, PC);
-    if (!CheckEnumValue<PT_Uint16>(S, OpPC, V0))
-      return false;
+    CheckEnumValue<PT_Uint16>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -11629,8 +11361,7 @@ static bool Interp_CheckEnumValueSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const EnumDecl *>(S, PC);
-    if (!CheckEnumValue<PT_Sint32>(S, OpPC, V0))
-      return false;
+    CheckEnumValue<PT_Sint32>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -11643,8 +11374,7 @@ static bool Interp_CheckEnumValueUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const EnumDecl *>(S, PC);
-    if (!CheckEnumValue<PT_Uint32>(S, OpPC, V0))
-      return false;
+    CheckEnumValue<PT_Uint32>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -11657,8 +11387,7 @@ static bool Interp_CheckEnumValueSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const EnumDecl *>(S, PC);
-    if (!CheckEnumValue<PT_Sint64>(S, OpPC, V0))
-      return false;
+    CheckEnumValue<PT_Sint64>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -11671,8 +11400,7 @@ static bool Interp_CheckEnumValueUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const EnumDecl *>(S, PC);
-    if (!CheckEnumValue<PT_Uint64>(S, OpPC, V0))
-      return false;
+    CheckEnumValue<PT_Uint64>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -11685,8 +11413,7 @@ static bool Interp_CheckEnumValueIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const EnumDecl *>(S, PC);
-    if (!CheckEnumValue<PT_IntAP>(S, OpPC, V0))
-      return false;
+    CheckEnumValue<PT_IntAP>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -11699,8 +11426,7 @@ static bool Interp_CheckEnumValueIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const EnumDecl *>(S, PC);
-    if (!CheckEnumValue<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    CheckEnumValue<PT_IntAPS>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -11713,8 +11439,7 @@ static bool Interp_CheckEnumValueBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const EnumDecl *>(S, PC);
-    if (!CheckEnumValue<PT_Bool>(S, OpPC, V0))
-      return false;
+    CheckEnumValue<PT_Bool>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -11925,8 +11650,7 @@ static bool Interp_CheckFunctionDecl(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const FunctionDecl *>(S, PC);
-    if (!CheckFunctionDecl(S, OpPC, V0))
-      return false;
+    if (!CheckFunctionDecl(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -11968,8 +11692,7 @@ static bool Interp_CheckLiteralType(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Type *>(S, PC);
-    if (!CheckLiteralType(S, OpPC, V0))
-      return false;
+    if (!CheckLiteralType(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -12011,8 +11734,7 @@ static bool Interp_CheckNewTypeMismatch(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Expr *>(S, PC);
-    if (!CheckNewTypeMismatch(S, OpPC, V0))
-      return false;
+    if (!CheckNewTypeMismatch(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -12072,8 +11794,7 @@ static bool Interp_CheckNewTypeMismatchArraySint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Expr *>(S, PC);
-    if (!CheckNewTypeMismatchArray<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!CheckNewTypeMismatchArray<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -12086,8 +11807,7 @@ static bool Interp_CheckNewTypeMismatchArrayUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Expr *>(S, PC);
-    if (!CheckNewTypeMismatchArray<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!CheckNewTypeMismatchArray<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -12100,8 +11820,7 @@ static bool Interp_CheckNewTypeMismatchArraySint16(InterpState &S, CodePtr &PC) 
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Expr *>(S, PC);
-    if (!CheckNewTypeMismatchArray<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!CheckNewTypeMismatchArray<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -12114,8 +11833,7 @@ static bool Interp_CheckNewTypeMismatchArrayUint16(InterpState &S, CodePtr &PC) 
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Expr *>(S, PC);
-    if (!CheckNewTypeMismatchArray<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!CheckNewTypeMismatchArray<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -12128,8 +11846,7 @@ static bool Interp_CheckNewTypeMismatchArraySint32(InterpState &S, CodePtr &PC) 
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Expr *>(S, PC);
-    if (!CheckNewTypeMismatchArray<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!CheckNewTypeMismatchArray<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -12142,8 +11859,7 @@ static bool Interp_CheckNewTypeMismatchArrayUint32(InterpState &S, CodePtr &PC) 
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Expr *>(S, PC);
-    if (!CheckNewTypeMismatchArray<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!CheckNewTypeMismatchArray<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -12156,8 +11872,7 @@ static bool Interp_CheckNewTypeMismatchArraySint64(InterpState &S, CodePtr &PC) 
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Expr *>(S, PC);
-    if (!CheckNewTypeMismatchArray<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!CheckNewTypeMismatchArray<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -12170,8 +11885,7 @@ static bool Interp_CheckNewTypeMismatchArrayUint64(InterpState &S, CodePtr &PC) 
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Expr *>(S, PC);
-    if (!CheckNewTypeMismatchArray<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!CheckNewTypeMismatchArray<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -12184,8 +11898,7 @@ static bool Interp_CheckNewTypeMismatchArrayIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Expr *>(S, PC);
-    if (!CheckNewTypeMismatchArray<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!CheckNewTypeMismatchArray<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -12198,8 +11911,7 @@ static bool Interp_CheckNewTypeMismatchArrayIntAPS(InterpState &S, CodePtr &PC) 
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Expr *>(S, PC);
-    if (!CheckNewTypeMismatchArray<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!CheckNewTypeMismatchArray<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -12394,8 +12106,7 @@ OP_CheckNonNullArgMemberPtr,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_CheckNonNullArgPtr(InterpState &S, CodePtr &PC) {
-  if (!CheckNonNullArg<PT_Ptr>(S, PC))
-    return false;
+  if (!CheckNonNullArg<PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -12404,8 +12115,7 @@ static bool Interp_CheckNonNullArgPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CheckNonNullArgMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!CheckNonNullArg<PT_MemberPtr>(S, PC))
-    return false;
+  if (!CheckNonNullArg<PT_MemberPtr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -12475,8 +12185,7 @@ OP_CheckNull,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_CheckNull(InterpState &S, CodePtr &PC) {
-  if (!CheckNull(S, PC))
-    return false;
+  if (!CheckNull(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -12513,8 +12222,7 @@ OP_CheckPseudoDtor,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_CheckPseudoDtor(InterpState &S, CodePtr &PC) {
-  if (!CheckPseudoDtor(S, PC))
-    return false;
+  CheckPseudoDtor(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -12551,8 +12259,7 @@ OP_CheckRefInit,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_CheckRefInit(InterpState &S, CodePtr &PC) {
-  if (!CheckRefInit(S, PC))
-    return false;
+  if (!CheckRefInit(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -12607,8 +12314,7 @@ OP_CompIntAPS,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_CompSint8(InterpState &S, CodePtr &PC) {
-  if (!Comp<PT_Sint8>(S, PC))
-    return false;
+  if (!Comp<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -12617,8 +12323,7 @@ static bool Interp_CompSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CompUint8(InterpState &S, CodePtr &PC) {
-  if (!Comp<PT_Uint8>(S, PC))
-    return false;
+  if (!Comp<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -12627,8 +12332,7 @@ static bool Interp_CompUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CompSint16(InterpState &S, CodePtr &PC) {
-  if (!Comp<PT_Sint16>(S, PC))
-    return false;
+  if (!Comp<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -12637,8 +12341,7 @@ static bool Interp_CompSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CompUint16(InterpState &S, CodePtr &PC) {
-  if (!Comp<PT_Uint16>(S, PC))
-    return false;
+  if (!Comp<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -12647,8 +12350,7 @@ static bool Interp_CompUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CompSint32(InterpState &S, CodePtr &PC) {
-  if (!Comp<PT_Sint32>(S, PC))
-    return false;
+  if (!Comp<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -12657,8 +12359,7 @@ static bool Interp_CompSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CompUint32(InterpState &S, CodePtr &PC) {
-  if (!Comp<PT_Uint32>(S, PC))
-    return false;
+  if (!Comp<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -12667,8 +12368,7 @@ static bool Interp_CompUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CompSint64(InterpState &S, CodePtr &PC) {
-  if (!Comp<PT_Sint64>(S, PC))
-    return false;
+  if (!Comp<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -12677,8 +12377,7 @@ static bool Interp_CompSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CompUint64(InterpState &S, CodePtr &PC) {
-  if (!Comp<PT_Uint64>(S, PC))
-    return false;
+  if (!Comp<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -12687,8 +12386,7 @@ static bool Interp_CompUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CompIntAP(InterpState &S, CodePtr &PC) {
-  if (!Comp<PT_IntAP>(S, PC))
-    return false;
+  if (!Comp<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -12697,8 +12395,7 @@ static bool Interp_CompIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_CompIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Comp<PT_IntAPS>(S, PC))
-    return false;
+  if (!Comp<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -12883,8 +12580,7 @@ static bool Interp_ConstBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Const<PT_Bool>(S, OpPC, V0))
-      return false;
+    Const<PT_Bool>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -12926,8 +12622,7 @@ static bool Interp_ConstFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto &V0 = ReadArg<FixedPoint>(S, PC);
-    if (!Const<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    Const<PT_FixedPoint>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -12969,8 +12664,7 @@ static bool Interp_ConstFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto &V0 = ReadArg<Floating>(S, PC);
-    if (!ConstFloat(S, OpPC, V0))
-      return false;
+    ConstFloat(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13012,8 +12706,7 @@ static bool Interp_ConstIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto &V0 = ReadArg<IntegralAP<false>>(S, PC);
-    if (!Const<PT_IntAP>(S, OpPC, V0))
-      return false;
+    Const<PT_IntAP>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13055,8 +12748,7 @@ static bool Interp_ConstIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto &V0 = ReadArg<IntegralAP<true>>(S, PC);
-    if (!Const<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    Const<PT_IntAPS>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13098,8 +12790,7 @@ static bool Interp_ConstSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<int8_t>(S, PC);
-    if (!Const<PT_Sint8>(S, OpPC, V0))
-      return false;
+    Const<PT_Sint8>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13141,8 +12832,7 @@ static bool Interp_ConstSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<int16_t>(S, PC);
-    if (!Const<PT_Sint16>(S, OpPC, V0))
-      return false;
+    Const<PT_Sint16>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13184,8 +12874,7 @@ static bool Interp_ConstSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<int32_t>(S, PC);
-    if (!Const<PT_Sint32>(S, OpPC, V0))
-      return false;
+    Const<PT_Sint32>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13227,8 +12916,7 @@ static bool Interp_ConstSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<int64_t>(S, PC);
-    if (!Const<PT_Sint64>(S, OpPC, V0))
-      return false;
+    Const<PT_Sint64>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13270,8 +12958,7 @@ static bool Interp_ConstUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint8_t>(S, PC);
-    if (!Const<PT_Uint8>(S, OpPC, V0))
-      return false;
+    Const<PT_Uint8>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13313,8 +13000,7 @@ static bool Interp_ConstUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint16_t>(S, PC);
-    if (!Const<PT_Uint16>(S, OpPC, V0))
-      return false;
+    Const<PT_Uint16>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13356,8 +13042,7 @@ static bool Interp_ConstUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!Const<PT_Uint32>(S, OpPC, V0))
-      return false;
+    Const<PT_Uint32>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13399,8 +13084,7 @@ static bool Interp_ConstUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint64_t>(S, PC);
-    if (!Const<PT_Uint64>(S, OpPC, V0))
-      return false;
+    Const<PT_Uint64>(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13472,8 +13156,7 @@ static bool Interp_CopyArraySint8(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<uint32_t>(S, PC);
-    if (!CopyArray<PT_Sint8>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!CopyArray<PT_Sint8>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13488,8 +13171,7 @@ static bool Interp_CopyArrayUint8(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<uint32_t>(S, PC);
-    if (!CopyArray<PT_Uint8>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!CopyArray<PT_Uint8>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13504,8 +13186,7 @@ static bool Interp_CopyArraySint16(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<uint32_t>(S, PC);
-    if (!CopyArray<PT_Sint16>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!CopyArray<PT_Sint16>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13520,8 +13201,7 @@ static bool Interp_CopyArrayUint16(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<uint32_t>(S, PC);
-    if (!CopyArray<PT_Uint16>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!CopyArray<PT_Uint16>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13536,8 +13216,7 @@ static bool Interp_CopyArraySint32(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<uint32_t>(S, PC);
-    if (!CopyArray<PT_Sint32>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!CopyArray<PT_Sint32>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13552,8 +13231,7 @@ static bool Interp_CopyArrayUint32(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<uint32_t>(S, PC);
-    if (!CopyArray<PT_Uint32>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!CopyArray<PT_Uint32>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13568,8 +13246,7 @@ static bool Interp_CopyArraySint64(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<uint32_t>(S, PC);
-    if (!CopyArray<PT_Sint64>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!CopyArray<PT_Sint64>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13584,8 +13261,7 @@ static bool Interp_CopyArrayUint64(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<uint32_t>(S, PC);
-    if (!CopyArray<PT_Uint64>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!CopyArray<PT_Uint64>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13600,8 +13276,7 @@ static bool Interp_CopyArrayIntAP(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<uint32_t>(S, PC);
-    if (!CopyArray<PT_IntAP>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!CopyArray<PT_IntAP>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13616,8 +13291,7 @@ static bool Interp_CopyArrayIntAPS(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<uint32_t>(S, PC);
-    if (!CopyArray<PT_IntAPS>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!CopyArray<PT_IntAPS>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13632,8 +13306,7 @@ static bool Interp_CopyArrayBool(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<uint32_t>(S, PC);
-    if (!CopyArray<PT_Bool>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!CopyArray<PT_Bool>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13648,8 +13321,7 @@ static bool Interp_CopyArrayFixedPoint(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<uint32_t>(S, PC);
-    if (!CopyArray<PT_FixedPoint>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!CopyArray<PT_FixedPoint>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13664,8 +13336,7 @@ static bool Interp_CopyArrayPtr(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<uint32_t>(S, PC);
-    if (!CopyArray<PT_Ptr>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!CopyArray<PT_Ptr>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13680,8 +13351,7 @@ static bool Interp_CopyArrayMemberPtr(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<uint32_t>(S, PC);
-    if (!CopyArray<PT_MemberPtr>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!CopyArray<PT_MemberPtr>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13696,8 +13366,7 @@ static bool Interp_CopyArrayFloat(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
     const auto V2 = ReadArg<uint32_t>(S, PC);
-    if (!CopyArray<PT_Float>(S, OpPC, V0, V1, V2))
-      return false;
+    if (!CopyArray<PT_Float>(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -13998,8 +13667,7 @@ static bool Interp_CopyMemberPtrPath(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const RecordDecl *>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
-    if (!CopyMemberPtrPath(S, OpPC, V0, V1))
-      return false;
+    if (!CopyMemberPtrPath(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14039,8 +13707,7 @@ OP_CtorCheck,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_CtorCheck(InterpState &S, CodePtr &PC) {
-  if (!CtorCheck(S, PC))
-    return false;
+  if (!CtorCheck(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -14102,8 +13769,7 @@ static bool Interp_DecSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Dec<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!Dec<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14116,8 +13782,7 @@ static bool Interp_DecUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Dec<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!Dec<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14130,8 +13795,7 @@ static bool Interp_DecSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Dec<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!Dec<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14144,8 +13808,7 @@ static bool Interp_DecUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Dec<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!Dec<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14158,8 +13821,7 @@ static bool Interp_DecSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Dec<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!Dec<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14172,8 +13834,7 @@ static bool Interp_DecUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Dec<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!Dec<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14186,8 +13847,7 @@ static bool Interp_DecSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Dec<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!Dec<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14200,8 +13860,7 @@ static bool Interp_DecUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Dec<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!Dec<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14214,8 +13873,7 @@ static bool Interp_DecIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Dec<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!Dec<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14228,8 +13886,7 @@ static bool Interp_DecIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Dec<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!Dec<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14242,8 +13899,7 @@ static bool Interp_DecBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Dec<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!Dec<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14256,8 +13912,7 @@ static bool Interp_DecFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Dec<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!Dec<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14506,8 +14161,7 @@ static bool Interp_DecBitfieldSint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecBitfield<PT_Sint8>(S, OpPC, V0, V1))
-      return false;
+    if (!DecBitfield<PT_Sint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14521,8 +14175,7 @@ static bool Interp_DecBitfieldUint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecBitfield<PT_Uint8>(S, OpPC, V0, V1))
-      return false;
+    if (!DecBitfield<PT_Uint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14536,8 +14189,7 @@ static bool Interp_DecBitfieldSint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecBitfield<PT_Sint16>(S, OpPC, V0, V1))
-      return false;
+    if (!DecBitfield<PT_Sint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14551,8 +14203,7 @@ static bool Interp_DecBitfieldUint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecBitfield<PT_Uint16>(S, OpPC, V0, V1))
-      return false;
+    if (!DecBitfield<PT_Uint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14566,8 +14217,7 @@ static bool Interp_DecBitfieldSint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecBitfield<PT_Sint32>(S, OpPC, V0, V1))
-      return false;
+    if (!DecBitfield<PT_Sint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14581,8 +14231,7 @@ static bool Interp_DecBitfieldUint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecBitfield<PT_Uint32>(S, OpPC, V0, V1))
-      return false;
+    if (!DecBitfield<PT_Uint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14596,8 +14245,7 @@ static bool Interp_DecBitfieldSint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecBitfield<PT_Sint64>(S, OpPC, V0, V1))
-      return false;
+    if (!DecBitfield<PT_Sint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14611,8 +14259,7 @@ static bool Interp_DecBitfieldUint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecBitfield<PT_Uint64>(S, OpPC, V0, V1))
-      return false;
+    if (!DecBitfield<PT_Uint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14626,8 +14273,7 @@ static bool Interp_DecBitfieldIntAP(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecBitfield<PT_IntAP>(S, OpPC, V0, V1))
-      return false;
+    if (!DecBitfield<PT_IntAP>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14641,8 +14287,7 @@ static bool Interp_DecBitfieldIntAPS(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecBitfield<PT_IntAPS>(S, OpPC, V0, V1))
-      return false;
+    if (!DecBitfield<PT_IntAPS>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14656,8 +14301,7 @@ static bool Interp_DecBitfieldBool(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecBitfield<PT_Bool>(S, OpPC, V0, V1))
-      return false;
+    if (!DecBitfield<PT_Bool>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14671,8 +14315,7 @@ static bool Interp_DecBitfieldFixedPoint(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecBitfield<PT_FixedPoint>(S, OpPC, V0, V1))
-      return false;
+    if (!DecBitfield<PT_FixedPoint>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14932,8 +14575,7 @@ static bool Interp_DecPopSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!DecPop<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!DecPop<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14946,8 +14588,7 @@ static bool Interp_DecPopUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!DecPop<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!DecPop<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14960,8 +14601,7 @@ static bool Interp_DecPopSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!DecPop<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!DecPop<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14974,8 +14614,7 @@ static bool Interp_DecPopUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!DecPop<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!DecPop<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -14988,8 +14627,7 @@ static bool Interp_DecPopSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!DecPop<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!DecPop<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15002,8 +14640,7 @@ static bool Interp_DecPopUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!DecPop<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!DecPop<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15016,8 +14653,7 @@ static bool Interp_DecPopSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!DecPop<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!DecPop<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15030,8 +14666,7 @@ static bool Interp_DecPopUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!DecPop<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!DecPop<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15044,8 +14679,7 @@ static bool Interp_DecPopIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!DecPop<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!DecPop<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15058,8 +14692,7 @@ static bool Interp_DecPopIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!DecPop<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!DecPop<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15072,8 +14705,7 @@ static bool Interp_DecPopBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!DecPop<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!DecPop<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15086,8 +14718,7 @@ static bool Interp_DecPopFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!DecPop<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!DecPop<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15336,8 +14967,7 @@ static bool Interp_DecPopBitfieldSint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecPopBitfield<PT_Sint8>(S, OpPC, V0, V1))
-      return false;
+    if (!DecPopBitfield<PT_Sint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15351,8 +14981,7 @@ static bool Interp_DecPopBitfieldUint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecPopBitfield<PT_Uint8>(S, OpPC, V0, V1))
-      return false;
+    if (!DecPopBitfield<PT_Uint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15366,8 +14995,7 @@ static bool Interp_DecPopBitfieldSint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecPopBitfield<PT_Sint16>(S, OpPC, V0, V1))
-      return false;
+    if (!DecPopBitfield<PT_Sint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15381,8 +15009,7 @@ static bool Interp_DecPopBitfieldUint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecPopBitfield<PT_Uint16>(S, OpPC, V0, V1))
-      return false;
+    if (!DecPopBitfield<PT_Uint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15396,8 +15023,7 @@ static bool Interp_DecPopBitfieldSint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecPopBitfield<PT_Sint32>(S, OpPC, V0, V1))
-      return false;
+    if (!DecPopBitfield<PT_Sint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15411,8 +15037,7 @@ static bool Interp_DecPopBitfieldUint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecPopBitfield<PT_Uint32>(S, OpPC, V0, V1))
-      return false;
+    if (!DecPopBitfield<PT_Uint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15426,8 +15051,7 @@ static bool Interp_DecPopBitfieldSint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecPopBitfield<PT_Sint64>(S, OpPC, V0, V1))
-      return false;
+    if (!DecPopBitfield<PT_Sint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15441,8 +15065,7 @@ static bool Interp_DecPopBitfieldUint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecPopBitfield<PT_Uint64>(S, OpPC, V0, V1))
-      return false;
+    if (!DecPopBitfield<PT_Uint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15456,8 +15079,7 @@ static bool Interp_DecPopBitfieldIntAP(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecPopBitfield<PT_IntAP>(S, OpPC, V0, V1))
-      return false;
+    if (!DecPopBitfield<PT_IntAP>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15471,8 +15093,7 @@ static bool Interp_DecPopBitfieldIntAPS(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecPopBitfield<PT_IntAPS>(S, OpPC, V0, V1))
-      return false;
+    if (!DecPopBitfield<PT_IntAPS>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15486,8 +15107,7 @@ static bool Interp_DecPopBitfieldBool(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecPopBitfield<PT_Bool>(S, OpPC, V0, V1))
-      return false;
+    if (!DecPopBitfield<PT_Bool>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15501,8 +15121,7 @@ static bool Interp_DecPopBitfieldFixedPoint(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!DecPopBitfield<PT_FixedPoint>(S, OpPC, V0, V1))
-      return false;
+    if (!DecPopBitfield<PT_FixedPoint>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15737,8 +15356,7 @@ OP_DecPtr,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_DecPtr(InterpState &S, CodePtr &PC) {
-  if (!DecPtr(S, PC))
-    return false;
+  if (!DecPtr(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -15781,8 +15399,7 @@ OP_DecayPtrMemberPtrMemberPtr,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_DecayPtrPtrPtr(InterpState &S, CodePtr &PC) {
-  if (!DecayPtr<PT_Ptr, PT_Ptr>(S, PC))
-    return false;
+  if (!DecayPtr<PT_Ptr, PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -15791,8 +15408,7 @@ static bool Interp_DecayPtrPtrPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DecayPtrPtrMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!DecayPtr<PT_Ptr, PT_MemberPtr>(S, PC))
-    return false;
+  if (!DecayPtr<PT_Ptr, PT_MemberPtr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -15801,8 +15417,7 @@ static bool Interp_DecayPtrPtrMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DecayPtrMemberPtrPtr(InterpState &S, CodePtr &PC) {
-  if (!DecayPtr<PT_MemberPtr, PT_Ptr>(S, PC))
-    return false;
+  if (!DecayPtr<PT_MemberPtr, PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -15811,8 +15426,7 @@ static bool Interp_DecayPtrMemberPtrPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DecayPtrMemberPtrMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!DecayPtr<PT_MemberPtr, PT_MemberPtr>(S, PC))
-    return false;
+  if (!DecayPtr<PT_MemberPtr, PT_MemberPtr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -15923,8 +15537,7 @@ static bool Interp_Decf(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!Decf(S, OpPC, V0))
-      return false;
+    if (!Decf(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -15966,8 +15579,7 @@ static bool Interp_DecfPop(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!DecfPop(S, OpPC, V0))
-      return false;
+    if (!DecfPop(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -16009,8 +15621,7 @@ static bool Interp_Destroy(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!Destroy(S, OpPC, V0))
-      return false;
+    if (!Destroy(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -16042,8 +15653,7 @@ OP_DiagTypeid,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_DiagTypeid(InterpState &S, CodePtr &PC) {
-  if (!DiagTypeid(S, PC))
-    return false;
+  if (!DiagTypeid(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16100,8 +15710,7 @@ OP_DivFixedPoint,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_DivSint8(InterpState &S, CodePtr &PC) {
-  if (!Div<PT_Sint8>(S, PC))
-    return false;
+  if (!Div<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16110,8 +15719,7 @@ static bool Interp_DivSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivUint8(InterpState &S, CodePtr &PC) {
-  if (!Div<PT_Uint8>(S, PC))
-    return false;
+  if (!Div<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16120,8 +15728,7 @@ static bool Interp_DivUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivSint16(InterpState &S, CodePtr &PC) {
-  if (!Div<PT_Sint16>(S, PC))
-    return false;
+  if (!Div<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16130,8 +15737,7 @@ static bool Interp_DivSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivUint16(InterpState &S, CodePtr &PC) {
-  if (!Div<PT_Uint16>(S, PC))
-    return false;
+  if (!Div<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16140,8 +15746,7 @@ static bool Interp_DivUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivSint32(InterpState &S, CodePtr &PC) {
-  if (!Div<PT_Sint32>(S, PC))
-    return false;
+  if (!Div<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16150,8 +15755,7 @@ static bool Interp_DivSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivUint32(InterpState &S, CodePtr &PC) {
-  if (!Div<PT_Uint32>(S, PC))
-    return false;
+  if (!Div<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16160,8 +15764,7 @@ static bool Interp_DivUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivSint64(InterpState &S, CodePtr &PC) {
-  if (!Div<PT_Sint64>(S, PC))
-    return false;
+  if (!Div<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16170,8 +15773,7 @@ static bool Interp_DivSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivUint64(InterpState &S, CodePtr &PC) {
-  if (!Div<PT_Uint64>(S, PC))
-    return false;
+  if (!Div<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16180,8 +15782,7 @@ static bool Interp_DivUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivIntAP(InterpState &S, CodePtr &PC) {
-  if (!Div<PT_IntAP>(S, PC))
-    return false;
+  if (!Div<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16190,8 +15791,7 @@ static bool Interp_DivIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Div<PT_IntAPS>(S, PC))
-    return false;
+  if (!Div<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16200,8 +15800,7 @@ static bool Interp_DivIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Div<PT_FixedPoint>(S, PC))
-    return false;
+  if (!Div<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16417,8 +16016,7 @@ OP_DivcFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_DivcSint8(InterpState &S, CodePtr &PC) {
-  if (!Divc<PT_Sint8>(S, PC))
-    return false;
+  if (!Divc<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16427,8 +16025,7 @@ static bool Interp_DivcSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivcUint8(InterpState &S, CodePtr &PC) {
-  if (!Divc<PT_Uint8>(S, PC))
-    return false;
+  if (!Divc<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16437,8 +16034,7 @@ static bool Interp_DivcUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivcSint16(InterpState &S, CodePtr &PC) {
-  if (!Divc<PT_Sint16>(S, PC))
-    return false;
+  if (!Divc<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16447,8 +16043,7 @@ static bool Interp_DivcSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivcUint16(InterpState &S, CodePtr &PC) {
-  if (!Divc<PT_Uint16>(S, PC))
-    return false;
+  if (!Divc<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16457,8 +16052,7 @@ static bool Interp_DivcUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivcSint32(InterpState &S, CodePtr &PC) {
-  if (!Divc<PT_Sint32>(S, PC))
-    return false;
+  if (!Divc<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16467,8 +16061,7 @@ static bool Interp_DivcSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivcUint32(InterpState &S, CodePtr &PC) {
-  if (!Divc<PT_Uint32>(S, PC))
-    return false;
+  if (!Divc<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16477,8 +16070,7 @@ static bool Interp_DivcUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivcSint64(InterpState &S, CodePtr &PC) {
-  if (!Divc<PT_Sint64>(S, PC))
-    return false;
+  if (!Divc<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16487,8 +16079,7 @@ static bool Interp_DivcSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivcUint64(InterpState &S, CodePtr &PC) {
-  if (!Divc<PT_Uint64>(S, PC))
-    return false;
+  if (!Divc<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16497,8 +16088,7 @@ static bool Interp_DivcUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivcIntAP(InterpState &S, CodePtr &PC) {
-  if (!Divc<PT_IntAP>(S, PC))
-    return false;
+  if (!Divc<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16507,8 +16097,7 @@ static bool Interp_DivcIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivcIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Divc<PT_IntAPS>(S, PC))
-    return false;
+  if (!Divc<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16517,8 +16106,7 @@ static bool Interp_DivcIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DivcFloat(InterpState &S, CodePtr &PC) {
-  if (!Divc<PT_Float>(S, PC))
-    return false;
+  if (!Divc<PT_Float>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16717,8 +16305,7 @@ static bool Interp_Divf(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!Divf(S, OpPC, V0))
-      return false;
+    if (!Divf(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -16757,8 +16344,7 @@ OP_Dump,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_Dump(InterpState &S, CodePtr &PC) {
-  if (!Dump(S, PC))
-    return false;
+  if (!Dump(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16823,8 +16409,7 @@ OP_DupFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_DupSint8(InterpState &S, CodePtr &PC) {
-  if (!Dup<PT_Sint8>(S, PC))
-    return false;
+  Dup<PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16833,8 +16418,7 @@ static bool Interp_DupSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DupUint8(InterpState &S, CodePtr &PC) {
-  if (!Dup<PT_Uint8>(S, PC))
-    return false;
+  Dup<PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16843,8 +16427,7 @@ static bool Interp_DupUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DupSint16(InterpState &S, CodePtr &PC) {
-  if (!Dup<PT_Sint16>(S, PC))
-    return false;
+  Dup<PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16853,8 +16436,7 @@ static bool Interp_DupSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DupUint16(InterpState &S, CodePtr &PC) {
-  if (!Dup<PT_Uint16>(S, PC))
-    return false;
+  Dup<PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16863,8 +16445,7 @@ static bool Interp_DupUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DupSint32(InterpState &S, CodePtr &PC) {
-  if (!Dup<PT_Sint32>(S, PC))
-    return false;
+  Dup<PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16873,8 +16454,7 @@ static bool Interp_DupSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DupUint32(InterpState &S, CodePtr &PC) {
-  if (!Dup<PT_Uint32>(S, PC))
-    return false;
+  Dup<PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16883,8 +16463,7 @@ static bool Interp_DupUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DupSint64(InterpState &S, CodePtr &PC) {
-  if (!Dup<PT_Sint64>(S, PC))
-    return false;
+  Dup<PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16893,8 +16472,7 @@ static bool Interp_DupSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DupUint64(InterpState &S, CodePtr &PC) {
-  if (!Dup<PT_Uint64>(S, PC))
-    return false;
+  Dup<PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16903,8 +16481,7 @@ static bool Interp_DupUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DupIntAP(InterpState &S, CodePtr &PC) {
-  if (!Dup<PT_IntAP>(S, PC))
-    return false;
+  Dup<PT_IntAP>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16913,8 +16490,7 @@ static bool Interp_DupIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DupIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Dup<PT_IntAPS>(S, PC))
-    return false;
+  Dup<PT_IntAPS>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16923,8 +16499,7 @@ static bool Interp_DupIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DupBool(InterpState &S, CodePtr &PC) {
-  if (!Dup<PT_Bool>(S, PC))
-    return false;
+  Dup<PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16933,8 +16508,7 @@ static bool Interp_DupBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DupFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Dup<PT_FixedPoint>(S, PC))
-    return false;
+  Dup<PT_FixedPoint>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16943,8 +16517,7 @@ static bool Interp_DupFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DupPtr(InterpState &S, CodePtr &PC) {
-  if (!Dup<PT_Ptr>(S, PC))
-    return false;
+  Dup<PT_Ptr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16953,8 +16526,7 @@ static bool Interp_DupPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DupMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Dup<PT_MemberPtr>(S, PC))
-    return false;
+  Dup<PT_MemberPtr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -16963,8 +16535,7 @@ static bool Interp_DupMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_DupFloat(InterpState &S, CodePtr &PC) {
-  if (!Dup<PT_Float>(S, PC))
-    return false;
+  Dup<PT_Float>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17207,6 +16778,50 @@ bool EvalEmitter::emitDupFloat(SourceInfo L) {
 }
 #endif
 #ifdef GET_OPCODE_NAMES
+OP_DynamicCast,
+#endif
+#ifdef GET_INTERPFN_LIST
+&Interp_DynamicCast,
+#endif
+#ifdef GET_INTERPFN_DISPATCHERS
+PRESERVE_NONE
+static bool Interp_DynamicCast(InterpState &S, CodePtr &PC) {
+  {
+    CodePtr OpPC = PC;
+    const auto V0 = ReadArg<const Type *>(S, PC);
+    const auto V1 = ReadArg<bool>(S, PC);
+    if (!DynamicCast(S, OpPC, V0, V1)) return false;
+  }
+#if USE_TAILCALLS
+  MUSTTAIL return InterpNext(S, PC);
+#else
+  return true;
+#endif
+}
+#endif
+#ifdef GET_DISASM
+case OP_DynamicCast:
+  Text.Op = PrintName("DynamicCast");
+  Text.Args.push_back(printArg<const Type *>(P, PC));
+  Text.Args.push_back(printArg<bool>(P, PC));
+  break;
+#endif
+#if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
+bool emitDynamicCast( const Type * ,  bool , SourceInfo);
+#endif
+#ifdef GET_LINK_IMPL
+bool ByteCodeEmitter::emitDynamicCast( const Type * A0,  bool A1, SourceInfo L) {
+  return emitOp<const Type *, bool>(OP_DynamicCast, A0, A1, L);
+}
+#endif
+#ifdef GET_EVAL_IMPL
+bool EvalEmitter::emitDynamicCast( const Type * A0,  bool A1, SourceInfo L) {
+  if (!isActive()) return true;
+  CurrentSource = L;
+  return DynamicCast(S, OpPC, A0, A1);
+}
+#endif
+#ifdef GET_OPCODE_NAMES
 OP_EQSint8,
 OP_EQUint8,
 OP_EQSint16,
@@ -17243,8 +16858,7 @@ OP_EQFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_EQSint8(InterpState &S, CodePtr &PC) {
-  if (!EQ<PT_Sint8>(S, PC))
-    return false;
+  if (!EQ<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17253,8 +16867,7 @@ static bool Interp_EQSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_EQUint8(InterpState &S, CodePtr &PC) {
-  if (!EQ<PT_Uint8>(S, PC))
-    return false;
+  if (!EQ<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17263,8 +16876,7 @@ static bool Interp_EQUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_EQSint16(InterpState &S, CodePtr &PC) {
-  if (!EQ<PT_Sint16>(S, PC))
-    return false;
+  if (!EQ<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17273,8 +16885,7 @@ static bool Interp_EQSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_EQUint16(InterpState &S, CodePtr &PC) {
-  if (!EQ<PT_Uint16>(S, PC))
-    return false;
+  if (!EQ<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17283,8 +16894,7 @@ static bool Interp_EQUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_EQSint32(InterpState &S, CodePtr &PC) {
-  if (!EQ<PT_Sint32>(S, PC))
-    return false;
+  if (!EQ<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17293,8 +16903,7 @@ static bool Interp_EQSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_EQUint32(InterpState &S, CodePtr &PC) {
-  if (!EQ<PT_Uint32>(S, PC))
-    return false;
+  if (!EQ<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17303,8 +16912,7 @@ static bool Interp_EQUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_EQSint64(InterpState &S, CodePtr &PC) {
-  if (!EQ<PT_Sint64>(S, PC))
-    return false;
+  if (!EQ<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17313,8 +16921,7 @@ static bool Interp_EQSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_EQUint64(InterpState &S, CodePtr &PC) {
-  if (!EQ<PT_Uint64>(S, PC))
-    return false;
+  if (!EQ<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17323,8 +16930,7 @@ static bool Interp_EQUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_EQIntAP(InterpState &S, CodePtr &PC) {
-  if (!EQ<PT_IntAP>(S, PC))
-    return false;
+  if (!EQ<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17333,8 +16939,7 @@ static bool Interp_EQIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_EQIntAPS(InterpState &S, CodePtr &PC) {
-  if (!EQ<PT_IntAPS>(S, PC))
-    return false;
+  if (!EQ<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17343,8 +16948,7 @@ static bool Interp_EQIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_EQBool(InterpState &S, CodePtr &PC) {
-  if (!EQ<PT_Bool>(S, PC))
-    return false;
+  if (!EQ<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17353,8 +16957,7 @@ static bool Interp_EQBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_EQFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!EQ<PT_FixedPoint>(S, PC))
-    return false;
+  if (!EQ<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17363,8 +16966,7 @@ static bool Interp_EQFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_EQPtr(InterpState &S, CodePtr &PC) {
-  if (!EQ<PT_Ptr>(S, PC))
-    return false;
+  if (!EQ<PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17373,8 +16975,7 @@ static bool Interp_EQPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_EQMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!EQ<PT_MemberPtr>(S, PC))
-    return false;
+  if (!EQ<PT_MemberPtr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17383,8 +16984,7 @@ static bool Interp_EQMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_EQFloat(InterpState &S, CodePtr &PC) {
-  if (!EQ<PT_Float>(S, PC))
-    return false;
+  if (!EQ<PT_Float>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17638,8 +17238,7 @@ static bool Interp_EnableLocal(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!EnableLocal(S, OpPC, V0))
-      return false;
+    if (!EnableLocal(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -17663,6 +17262,43 @@ bool ByteCodeEmitter::emitEnableLocal( uint32_t A0, SourceInfo L) {
 }
 #endif
 #ifdef GET_OPCODE_NAMES
+OP_EndInit,
+#endif
+#ifdef GET_INTERPFN_LIST
+&Interp_EndInit,
+#endif
+#ifdef GET_INTERPFN_DISPATCHERS
+PRESERVE_NONE
+static bool Interp_EndInit(InterpState &S, CodePtr &PC) {
+  EndInit(S, PC);
+#if USE_TAILCALLS
+  MUSTTAIL return InterpNext(S, PC);
+#else
+  return true;
+#endif
+}
+#endif
+#ifdef GET_DISASM
+case OP_EndInit:
+  Text.Op = PrintName("EndInit");
+  break;
+#endif
+#if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
+bool emitEndInit(SourceInfo);
+#endif
+#ifdef GET_LINK_IMPL
+bool ByteCodeEmitter::emitEndInit(SourceInfo L) {
+  return emitOp<>(OP_EndInit, L);
+}
+#endif
+#ifdef GET_EVAL_IMPL
+bool EvalEmitter::emitEndInit(SourceInfo L) {
+  if (!isActive()) return true;
+  CurrentSource = L;
+  return EndInit(S, OpPC);
+}
+#endif
+#ifdef GET_OPCODE_NAMES
 OP_EndLifetime,
 #endif
 #ifdef GET_INTERPFN_LIST
@@ -17671,8 +17307,7 @@ OP_EndLifetime,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_EndLifetime(InterpState &S, CodePtr &PC) {
-  if (!EndLifetime(S, PC))
-    return false;
+  if (!EndLifetime(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17709,8 +17344,7 @@ OP_EndLifetimePop,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_EndLifetimePop(InterpState &S, CodePtr &PC) {
-  if (!EndLifetimePop(S, PC))
-    return false;
+  if (!EndLifetimePop(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17779,8 +17413,7 @@ OP_Error,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_Error(InterpState &S, CodePtr &PC) {
-  if (!Error(S, PC))
-    return false;
+  if (!Error(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17817,8 +17450,7 @@ OP_ExpandPtr,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_ExpandPtr(InterpState &S, CodePtr &PC) {
-  if (!ExpandPtr(S, PC))
-    return false;
+  ExpandPtr(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17855,8 +17487,7 @@ OP_FinishInit,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_FinishInit(InterpState &S, CodePtr &PC) {
-  if (!FinishInit(S, PC))
-    return false;
+  FinishInit(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17893,8 +17524,7 @@ OP_FinishInitActivate,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_FinishInitActivate(InterpState &S, CodePtr &PC) {
-  if (!FinishInitActivate(S, PC))
-    return false;
+  FinishInitActivate(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17931,8 +17561,7 @@ OP_FinishInitActivatePop,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_FinishInitActivatePop(InterpState &S, CodePtr &PC) {
-  if (!FinishInitActivatePop(S, PC))
-    return false;
+  FinishInitActivatePop(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -17969,8 +17598,7 @@ OP_FinishInitGlobal,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_FinishInitGlobal(InterpState &S, CodePtr &PC) {
-  if (!FinishInitGlobal(S, PC))
-    return false;
+  FinishInitGlobal(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18007,8 +17635,7 @@ OP_FinishInitPop,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_FinishInitPop(InterpState &S, CodePtr &PC) {
-  if (!FinishInitPop(S, PC))
-    return false;
+  FinishInitPop(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18493,8 +18120,7 @@ OP_FlipFloatFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_FlipSint8Sint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint8, PT_Sint8>(S, PC))
-    return false;
+  Flip<PT_Sint8, PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18503,8 +18129,7 @@ static bool Interp_FlipSint8Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint8Uint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint8, PT_Uint8>(S, PC))
-    return false;
+  Flip<PT_Sint8, PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18513,8 +18138,7 @@ static bool Interp_FlipSint8Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint8Sint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint8, PT_Sint16>(S, PC))
-    return false;
+  Flip<PT_Sint8, PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18523,8 +18147,7 @@ static bool Interp_FlipSint8Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint8Uint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint8, PT_Uint16>(S, PC))
-    return false;
+  Flip<PT_Sint8, PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18533,8 +18156,7 @@ static bool Interp_FlipSint8Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint8Sint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint8, PT_Sint32>(S, PC))
-    return false;
+  Flip<PT_Sint8, PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18543,8 +18165,7 @@ static bool Interp_FlipSint8Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint8Uint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint8, PT_Uint32>(S, PC))
-    return false;
+  Flip<PT_Sint8, PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18553,8 +18174,7 @@ static bool Interp_FlipSint8Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint8Sint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint8, PT_Sint64>(S, PC))
-    return false;
+  Flip<PT_Sint8, PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18563,8 +18183,7 @@ static bool Interp_FlipSint8Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint8Uint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint8, PT_Uint64>(S, PC))
-    return false;
+  Flip<PT_Sint8, PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18573,8 +18192,7 @@ static bool Interp_FlipSint8Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint8IntAP(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint8, PT_IntAP>(S, PC))
-    return false;
+  Flip<PT_Sint8, PT_IntAP>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18583,8 +18201,7 @@ static bool Interp_FlipSint8IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint8IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint8, PT_IntAPS>(S, PC))
-    return false;
+  Flip<PT_Sint8, PT_IntAPS>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18593,8 +18210,7 @@ static bool Interp_FlipSint8IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint8Bool(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint8, PT_Bool>(S, PC))
-    return false;
+  Flip<PT_Sint8, PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18603,8 +18219,7 @@ static bool Interp_FlipSint8Bool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint8FixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint8, PT_FixedPoint>(S, PC))
-    return false;
+  Flip<PT_Sint8, PT_FixedPoint>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18613,8 +18228,7 @@ static bool Interp_FlipSint8FixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint8Ptr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint8, PT_Ptr>(S, PC))
-    return false;
+  Flip<PT_Sint8, PT_Ptr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18623,8 +18237,7 @@ static bool Interp_FlipSint8Ptr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint8MemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint8, PT_MemberPtr>(S, PC))
-    return false;
+  Flip<PT_Sint8, PT_MemberPtr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18633,8 +18246,7 @@ static bool Interp_FlipSint8MemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint8Float(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint8, PT_Float>(S, PC))
-    return false;
+  Flip<PT_Sint8, PT_Float>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18643,8 +18255,7 @@ static bool Interp_FlipSint8Float(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint8Sint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint8, PT_Sint8>(S, PC))
-    return false;
+  Flip<PT_Uint8, PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18653,8 +18264,7 @@ static bool Interp_FlipUint8Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint8Uint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint8, PT_Uint8>(S, PC))
-    return false;
+  Flip<PT_Uint8, PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18663,8 +18273,7 @@ static bool Interp_FlipUint8Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint8Sint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint8, PT_Sint16>(S, PC))
-    return false;
+  Flip<PT_Uint8, PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18673,8 +18282,7 @@ static bool Interp_FlipUint8Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint8Uint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint8, PT_Uint16>(S, PC))
-    return false;
+  Flip<PT_Uint8, PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18683,8 +18291,7 @@ static bool Interp_FlipUint8Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint8Sint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint8, PT_Sint32>(S, PC))
-    return false;
+  Flip<PT_Uint8, PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18693,8 +18300,7 @@ static bool Interp_FlipUint8Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint8Uint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint8, PT_Uint32>(S, PC))
-    return false;
+  Flip<PT_Uint8, PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18703,8 +18309,7 @@ static bool Interp_FlipUint8Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint8Sint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint8, PT_Sint64>(S, PC))
-    return false;
+  Flip<PT_Uint8, PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18713,8 +18318,7 @@ static bool Interp_FlipUint8Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint8Uint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint8, PT_Uint64>(S, PC))
-    return false;
+  Flip<PT_Uint8, PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18723,8 +18327,7 @@ static bool Interp_FlipUint8Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint8IntAP(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint8, PT_IntAP>(S, PC))
-    return false;
+  Flip<PT_Uint8, PT_IntAP>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18733,8 +18336,7 @@ static bool Interp_FlipUint8IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint8IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint8, PT_IntAPS>(S, PC))
-    return false;
+  Flip<PT_Uint8, PT_IntAPS>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18743,8 +18345,7 @@ static bool Interp_FlipUint8IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint8Bool(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint8, PT_Bool>(S, PC))
-    return false;
+  Flip<PT_Uint8, PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18753,8 +18354,7 @@ static bool Interp_FlipUint8Bool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint8FixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint8, PT_FixedPoint>(S, PC))
-    return false;
+  Flip<PT_Uint8, PT_FixedPoint>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18763,8 +18363,7 @@ static bool Interp_FlipUint8FixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint8Ptr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint8, PT_Ptr>(S, PC))
-    return false;
+  Flip<PT_Uint8, PT_Ptr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18773,8 +18372,7 @@ static bool Interp_FlipUint8Ptr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint8MemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint8, PT_MemberPtr>(S, PC))
-    return false;
+  Flip<PT_Uint8, PT_MemberPtr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18783,8 +18381,7 @@ static bool Interp_FlipUint8MemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint8Float(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint8, PT_Float>(S, PC))
-    return false;
+  Flip<PT_Uint8, PT_Float>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18793,8 +18390,7 @@ static bool Interp_FlipUint8Float(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint16Sint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint16, PT_Sint8>(S, PC))
-    return false;
+  Flip<PT_Sint16, PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18803,8 +18399,7 @@ static bool Interp_FlipSint16Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint16Uint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint16, PT_Uint8>(S, PC))
-    return false;
+  Flip<PT_Sint16, PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18813,8 +18408,7 @@ static bool Interp_FlipSint16Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint16Sint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint16, PT_Sint16>(S, PC))
-    return false;
+  Flip<PT_Sint16, PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18823,8 +18417,7 @@ static bool Interp_FlipSint16Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint16Uint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint16, PT_Uint16>(S, PC))
-    return false;
+  Flip<PT_Sint16, PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18833,8 +18426,7 @@ static bool Interp_FlipSint16Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint16Sint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint16, PT_Sint32>(S, PC))
-    return false;
+  Flip<PT_Sint16, PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18843,8 +18435,7 @@ static bool Interp_FlipSint16Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint16Uint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint16, PT_Uint32>(S, PC))
-    return false;
+  Flip<PT_Sint16, PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18853,8 +18444,7 @@ static bool Interp_FlipSint16Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint16Sint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint16, PT_Sint64>(S, PC))
-    return false;
+  Flip<PT_Sint16, PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18863,8 +18453,7 @@ static bool Interp_FlipSint16Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint16Uint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint16, PT_Uint64>(S, PC))
-    return false;
+  Flip<PT_Sint16, PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18873,8 +18462,7 @@ static bool Interp_FlipSint16Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint16IntAP(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint16, PT_IntAP>(S, PC))
-    return false;
+  Flip<PT_Sint16, PT_IntAP>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18883,8 +18471,7 @@ static bool Interp_FlipSint16IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint16IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint16, PT_IntAPS>(S, PC))
-    return false;
+  Flip<PT_Sint16, PT_IntAPS>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18893,8 +18480,7 @@ static bool Interp_FlipSint16IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint16Bool(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint16, PT_Bool>(S, PC))
-    return false;
+  Flip<PT_Sint16, PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18903,8 +18489,7 @@ static bool Interp_FlipSint16Bool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint16FixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint16, PT_FixedPoint>(S, PC))
-    return false;
+  Flip<PT_Sint16, PT_FixedPoint>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18913,8 +18498,7 @@ static bool Interp_FlipSint16FixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint16Ptr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint16, PT_Ptr>(S, PC))
-    return false;
+  Flip<PT_Sint16, PT_Ptr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18923,8 +18507,7 @@ static bool Interp_FlipSint16Ptr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint16MemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint16, PT_MemberPtr>(S, PC))
-    return false;
+  Flip<PT_Sint16, PT_MemberPtr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18933,8 +18516,7 @@ static bool Interp_FlipSint16MemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint16Float(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint16, PT_Float>(S, PC))
-    return false;
+  Flip<PT_Sint16, PT_Float>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18943,8 +18525,7 @@ static bool Interp_FlipSint16Float(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint16Sint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint16, PT_Sint8>(S, PC))
-    return false;
+  Flip<PT_Uint16, PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18953,8 +18534,7 @@ static bool Interp_FlipUint16Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint16Uint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint16, PT_Uint8>(S, PC))
-    return false;
+  Flip<PT_Uint16, PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18963,8 +18543,7 @@ static bool Interp_FlipUint16Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint16Sint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint16, PT_Sint16>(S, PC))
-    return false;
+  Flip<PT_Uint16, PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18973,8 +18552,7 @@ static bool Interp_FlipUint16Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint16Uint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint16, PT_Uint16>(S, PC))
-    return false;
+  Flip<PT_Uint16, PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18983,8 +18561,7 @@ static bool Interp_FlipUint16Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint16Sint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint16, PT_Sint32>(S, PC))
-    return false;
+  Flip<PT_Uint16, PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -18993,8 +18570,7 @@ static bool Interp_FlipUint16Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint16Uint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint16, PT_Uint32>(S, PC))
-    return false;
+  Flip<PT_Uint16, PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19003,8 +18579,7 @@ static bool Interp_FlipUint16Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint16Sint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint16, PT_Sint64>(S, PC))
-    return false;
+  Flip<PT_Uint16, PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19013,8 +18588,7 @@ static bool Interp_FlipUint16Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint16Uint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint16, PT_Uint64>(S, PC))
-    return false;
+  Flip<PT_Uint16, PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19023,8 +18597,7 @@ static bool Interp_FlipUint16Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint16IntAP(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint16, PT_IntAP>(S, PC))
-    return false;
+  Flip<PT_Uint16, PT_IntAP>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19033,8 +18606,7 @@ static bool Interp_FlipUint16IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint16IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint16, PT_IntAPS>(S, PC))
-    return false;
+  Flip<PT_Uint16, PT_IntAPS>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19043,8 +18615,7 @@ static bool Interp_FlipUint16IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint16Bool(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint16, PT_Bool>(S, PC))
-    return false;
+  Flip<PT_Uint16, PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19053,8 +18624,7 @@ static bool Interp_FlipUint16Bool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint16FixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint16, PT_FixedPoint>(S, PC))
-    return false;
+  Flip<PT_Uint16, PT_FixedPoint>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19063,8 +18633,7 @@ static bool Interp_FlipUint16FixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint16Ptr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint16, PT_Ptr>(S, PC))
-    return false;
+  Flip<PT_Uint16, PT_Ptr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19073,8 +18642,7 @@ static bool Interp_FlipUint16Ptr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint16MemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint16, PT_MemberPtr>(S, PC))
-    return false;
+  Flip<PT_Uint16, PT_MemberPtr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19083,8 +18651,7 @@ static bool Interp_FlipUint16MemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint16Float(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint16, PT_Float>(S, PC))
-    return false;
+  Flip<PT_Uint16, PT_Float>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19093,8 +18660,7 @@ static bool Interp_FlipUint16Float(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint32Sint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint32, PT_Sint8>(S, PC))
-    return false;
+  Flip<PT_Sint32, PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19103,8 +18669,7 @@ static bool Interp_FlipSint32Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint32Uint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint32, PT_Uint8>(S, PC))
-    return false;
+  Flip<PT_Sint32, PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19113,8 +18678,7 @@ static bool Interp_FlipSint32Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint32Sint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint32, PT_Sint16>(S, PC))
-    return false;
+  Flip<PT_Sint32, PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19123,8 +18687,7 @@ static bool Interp_FlipSint32Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint32Uint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint32, PT_Uint16>(S, PC))
-    return false;
+  Flip<PT_Sint32, PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19133,8 +18696,7 @@ static bool Interp_FlipSint32Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint32Sint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint32, PT_Sint32>(S, PC))
-    return false;
+  Flip<PT_Sint32, PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19143,8 +18705,7 @@ static bool Interp_FlipSint32Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint32Uint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint32, PT_Uint32>(S, PC))
-    return false;
+  Flip<PT_Sint32, PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19153,8 +18714,7 @@ static bool Interp_FlipSint32Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint32Sint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint32, PT_Sint64>(S, PC))
-    return false;
+  Flip<PT_Sint32, PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19163,8 +18723,7 @@ static bool Interp_FlipSint32Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint32Uint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint32, PT_Uint64>(S, PC))
-    return false;
+  Flip<PT_Sint32, PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19173,8 +18732,7 @@ static bool Interp_FlipSint32Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint32IntAP(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint32, PT_IntAP>(S, PC))
-    return false;
+  Flip<PT_Sint32, PT_IntAP>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19183,8 +18741,7 @@ static bool Interp_FlipSint32IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint32IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint32, PT_IntAPS>(S, PC))
-    return false;
+  Flip<PT_Sint32, PT_IntAPS>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19193,8 +18750,7 @@ static bool Interp_FlipSint32IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint32Bool(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint32, PT_Bool>(S, PC))
-    return false;
+  Flip<PT_Sint32, PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19203,8 +18759,7 @@ static bool Interp_FlipSint32Bool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint32FixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint32, PT_FixedPoint>(S, PC))
-    return false;
+  Flip<PT_Sint32, PT_FixedPoint>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19213,8 +18768,7 @@ static bool Interp_FlipSint32FixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint32Ptr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint32, PT_Ptr>(S, PC))
-    return false;
+  Flip<PT_Sint32, PT_Ptr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19223,8 +18777,7 @@ static bool Interp_FlipSint32Ptr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint32MemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint32, PT_MemberPtr>(S, PC))
-    return false;
+  Flip<PT_Sint32, PT_MemberPtr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19233,8 +18786,7 @@ static bool Interp_FlipSint32MemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint32Float(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint32, PT_Float>(S, PC))
-    return false;
+  Flip<PT_Sint32, PT_Float>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19243,8 +18795,7 @@ static bool Interp_FlipSint32Float(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint32Sint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint32, PT_Sint8>(S, PC))
-    return false;
+  Flip<PT_Uint32, PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19253,8 +18804,7 @@ static bool Interp_FlipUint32Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint32Uint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint32, PT_Uint8>(S, PC))
-    return false;
+  Flip<PT_Uint32, PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19263,8 +18813,7 @@ static bool Interp_FlipUint32Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint32Sint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint32, PT_Sint16>(S, PC))
-    return false;
+  Flip<PT_Uint32, PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19273,8 +18822,7 @@ static bool Interp_FlipUint32Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint32Uint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint32, PT_Uint16>(S, PC))
-    return false;
+  Flip<PT_Uint32, PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19283,8 +18831,7 @@ static bool Interp_FlipUint32Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint32Sint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint32, PT_Sint32>(S, PC))
-    return false;
+  Flip<PT_Uint32, PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19293,8 +18840,7 @@ static bool Interp_FlipUint32Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint32Uint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint32, PT_Uint32>(S, PC))
-    return false;
+  Flip<PT_Uint32, PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19303,8 +18849,7 @@ static bool Interp_FlipUint32Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint32Sint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint32, PT_Sint64>(S, PC))
-    return false;
+  Flip<PT_Uint32, PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19313,8 +18858,7 @@ static bool Interp_FlipUint32Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint32Uint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint32, PT_Uint64>(S, PC))
-    return false;
+  Flip<PT_Uint32, PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19323,8 +18867,7 @@ static bool Interp_FlipUint32Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint32IntAP(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint32, PT_IntAP>(S, PC))
-    return false;
+  Flip<PT_Uint32, PT_IntAP>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19333,8 +18876,7 @@ static bool Interp_FlipUint32IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint32IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint32, PT_IntAPS>(S, PC))
-    return false;
+  Flip<PT_Uint32, PT_IntAPS>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19343,8 +18885,7 @@ static bool Interp_FlipUint32IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint32Bool(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint32, PT_Bool>(S, PC))
-    return false;
+  Flip<PT_Uint32, PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19353,8 +18894,7 @@ static bool Interp_FlipUint32Bool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint32FixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint32, PT_FixedPoint>(S, PC))
-    return false;
+  Flip<PT_Uint32, PT_FixedPoint>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19363,8 +18903,7 @@ static bool Interp_FlipUint32FixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint32Ptr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint32, PT_Ptr>(S, PC))
-    return false;
+  Flip<PT_Uint32, PT_Ptr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19373,8 +18912,7 @@ static bool Interp_FlipUint32Ptr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint32MemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint32, PT_MemberPtr>(S, PC))
-    return false;
+  Flip<PT_Uint32, PT_MemberPtr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19383,8 +18921,7 @@ static bool Interp_FlipUint32MemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint32Float(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint32, PT_Float>(S, PC))
-    return false;
+  Flip<PT_Uint32, PT_Float>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19393,8 +18930,7 @@ static bool Interp_FlipUint32Float(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint64Sint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint64, PT_Sint8>(S, PC))
-    return false;
+  Flip<PT_Sint64, PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19403,8 +18939,7 @@ static bool Interp_FlipSint64Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint64Uint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint64, PT_Uint8>(S, PC))
-    return false;
+  Flip<PT_Sint64, PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19413,8 +18948,7 @@ static bool Interp_FlipSint64Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint64Sint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint64, PT_Sint16>(S, PC))
-    return false;
+  Flip<PT_Sint64, PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19423,8 +18957,7 @@ static bool Interp_FlipSint64Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint64Uint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint64, PT_Uint16>(S, PC))
-    return false;
+  Flip<PT_Sint64, PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19433,8 +18966,7 @@ static bool Interp_FlipSint64Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint64Sint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint64, PT_Sint32>(S, PC))
-    return false;
+  Flip<PT_Sint64, PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19443,8 +18975,7 @@ static bool Interp_FlipSint64Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint64Uint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint64, PT_Uint32>(S, PC))
-    return false;
+  Flip<PT_Sint64, PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19453,8 +18984,7 @@ static bool Interp_FlipSint64Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint64Sint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint64, PT_Sint64>(S, PC))
-    return false;
+  Flip<PT_Sint64, PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19463,8 +18993,7 @@ static bool Interp_FlipSint64Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint64Uint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint64, PT_Uint64>(S, PC))
-    return false;
+  Flip<PT_Sint64, PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19473,8 +19002,7 @@ static bool Interp_FlipSint64Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint64IntAP(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint64, PT_IntAP>(S, PC))
-    return false;
+  Flip<PT_Sint64, PT_IntAP>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19483,8 +19011,7 @@ static bool Interp_FlipSint64IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint64IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint64, PT_IntAPS>(S, PC))
-    return false;
+  Flip<PT_Sint64, PT_IntAPS>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19493,8 +19020,7 @@ static bool Interp_FlipSint64IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint64Bool(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint64, PT_Bool>(S, PC))
-    return false;
+  Flip<PT_Sint64, PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19503,8 +19029,7 @@ static bool Interp_FlipSint64Bool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint64FixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint64, PT_FixedPoint>(S, PC))
-    return false;
+  Flip<PT_Sint64, PT_FixedPoint>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19513,8 +19038,7 @@ static bool Interp_FlipSint64FixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint64Ptr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint64, PT_Ptr>(S, PC))
-    return false;
+  Flip<PT_Sint64, PT_Ptr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19523,8 +19047,7 @@ static bool Interp_FlipSint64Ptr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint64MemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint64, PT_MemberPtr>(S, PC))
-    return false;
+  Flip<PT_Sint64, PT_MemberPtr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19533,8 +19056,7 @@ static bool Interp_FlipSint64MemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipSint64Float(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Sint64, PT_Float>(S, PC))
-    return false;
+  Flip<PT_Sint64, PT_Float>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19543,8 +19065,7 @@ static bool Interp_FlipSint64Float(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint64Sint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint64, PT_Sint8>(S, PC))
-    return false;
+  Flip<PT_Uint64, PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19553,8 +19074,7 @@ static bool Interp_FlipUint64Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint64Uint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint64, PT_Uint8>(S, PC))
-    return false;
+  Flip<PT_Uint64, PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19563,8 +19083,7 @@ static bool Interp_FlipUint64Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint64Sint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint64, PT_Sint16>(S, PC))
-    return false;
+  Flip<PT_Uint64, PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19573,8 +19092,7 @@ static bool Interp_FlipUint64Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint64Uint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint64, PT_Uint16>(S, PC))
-    return false;
+  Flip<PT_Uint64, PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19583,8 +19101,7 @@ static bool Interp_FlipUint64Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint64Sint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint64, PT_Sint32>(S, PC))
-    return false;
+  Flip<PT_Uint64, PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19593,8 +19110,7 @@ static bool Interp_FlipUint64Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint64Uint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint64, PT_Uint32>(S, PC))
-    return false;
+  Flip<PT_Uint64, PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19603,8 +19119,7 @@ static bool Interp_FlipUint64Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint64Sint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint64, PT_Sint64>(S, PC))
-    return false;
+  Flip<PT_Uint64, PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19613,8 +19128,7 @@ static bool Interp_FlipUint64Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint64Uint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint64, PT_Uint64>(S, PC))
-    return false;
+  Flip<PT_Uint64, PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19623,8 +19137,7 @@ static bool Interp_FlipUint64Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint64IntAP(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint64, PT_IntAP>(S, PC))
-    return false;
+  Flip<PT_Uint64, PT_IntAP>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19633,8 +19146,7 @@ static bool Interp_FlipUint64IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint64IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint64, PT_IntAPS>(S, PC))
-    return false;
+  Flip<PT_Uint64, PT_IntAPS>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19643,8 +19155,7 @@ static bool Interp_FlipUint64IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint64Bool(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint64, PT_Bool>(S, PC))
-    return false;
+  Flip<PT_Uint64, PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19653,8 +19164,7 @@ static bool Interp_FlipUint64Bool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint64FixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint64, PT_FixedPoint>(S, PC))
-    return false;
+  Flip<PT_Uint64, PT_FixedPoint>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19663,8 +19173,7 @@ static bool Interp_FlipUint64FixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint64Ptr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint64, PT_Ptr>(S, PC))
-    return false;
+  Flip<PT_Uint64, PT_Ptr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19673,8 +19182,7 @@ static bool Interp_FlipUint64Ptr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint64MemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint64, PT_MemberPtr>(S, PC))
-    return false;
+  Flip<PT_Uint64, PT_MemberPtr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19683,8 +19191,7 @@ static bool Interp_FlipUint64MemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipUint64Float(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Uint64, PT_Float>(S, PC))
-    return false;
+  Flip<PT_Uint64, PT_Float>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19693,8 +19200,7 @@ static bool Interp_FlipUint64Float(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAP, PT_Sint8>(S, PC))
-    return false;
+  Flip<PT_IntAP, PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19703,8 +19209,7 @@ static bool Interp_FlipIntAPSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPUint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAP, PT_Uint8>(S, PC))
-    return false;
+  Flip<PT_IntAP, PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19713,8 +19218,7 @@ static bool Interp_FlipIntAPUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAP, PT_Sint16>(S, PC))
-    return false;
+  Flip<PT_IntAP, PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19723,8 +19227,7 @@ static bool Interp_FlipIntAPSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPUint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAP, PT_Uint16>(S, PC))
-    return false;
+  Flip<PT_IntAP, PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19733,8 +19236,7 @@ static bool Interp_FlipIntAPUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAP, PT_Sint32>(S, PC))
-    return false;
+  Flip<PT_IntAP, PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19743,8 +19245,7 @@ static bool Interp_FlipIntAPSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPUint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAP, PT_Uint32>(S, PC))
-    return false;
+  Flip<PT_IntAP, PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19753,8 +19254,7 @@ static bool Interp_FlipIntAPUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAP, PT_Sint64>(S, PC))
-    return false;
+  Flip<PT_IntAP, PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19763,8 +19263,7 @@ static bool Interp_FlipIntAPSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPUint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAP, PT_Uint64>(S, PC))
-    return false;
+  Flip<PT_IntAP, PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19773,8 +19272,7 @@ static bool Interp_FlipIntAPUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPIntAP(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAP, PT_IntAP>(S, PC))
-    return false;
+  Flip<PT_IntAP, PT_IntAP>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19783,8 +19281,7 @@ static bool Interp_FlipIntAPIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAP, PT_IntAPS>(S, PC))
-    return false;
+  Flip<PT_IntAP, PT_IntAPS>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19793,8 +19290,7 @@ static bool Interp_FlipIntAPIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPBool(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAP, PT_Bool>(S, PC))
-    return false;
+  Flip<PT_IntAP, PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19803,8 +19299,7 @@ static bool Interp_FlipIntAPBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAP, PT_FixedPoint>(S, PC))
-    return false;
+  Flip<PT_IntAP, PT_FixedPoint>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19813,8 +19308,7 @@ static bool Interp_FlipIntAPFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAP, PT_Ptr>(S, PC))
-    return false;
+  Flip<PT_IntAP, PT_Ptr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19823,8 +19317,7 @@ static bool Interp_FlipIntAPPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAP, PT_MemberPtr>(S, PC))
-    return false;
+  Flip<PT_IntAP, PT_MemberPtr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19833,8 +19326,7 @@ static bool Interp_FlipIntAPMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPFloat(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAP, PT_Float>(S, PC))
-    return false;
+  Flip<PT_IntAP, PT_Float>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19843,8 +19335,7 @@ static bool Interp_FlipIntAPFloat(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSSint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAPS, PT_Sint8>(S, PC))
-    return false;
+  Flip<PT_IntAPS, PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19853,8 +19344,7 @@ static bool Interp_FlipIntAPSSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSUint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAPS, PT_Uint8>(S, PC))
-    return false;
+  Flip<PT_IntAPS, PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19863,8 +19353,7 @@ static bool Interp_FlipIntAPSUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSSint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAPS, PT_Sint16>(S, PC))
-    return false;
+  Flip<PT_IntAPS, PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19873,8 +19362,7 @@ static bool Interp_FlipIntAPSSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSUint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAPS, PT_Uint16>(S, PC))
-    return false;
+  Flip<PT_IntAPS, PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19883,8 +19371,7 @@ static bool Interp_FlipIntAPSUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSSint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAPS, PT_Sint32>(S, PC))
-    return false;
+  Flip<PT_IntAPS, PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19893,8 +19380,7 @@ static bool Interp_FlipIntAPSSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSUint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAPS, PT_Uint32>(S, PC))
-    return false;
+  Flip<PT_IntAPS, PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19903,8 +19389,7 @@ static bool Interp_FlipIntAPSUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSSint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAPS, PT_Sint64>(S, PC))
-    return false;
+  Flip<PT_IntAPS, PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19913,8 +19398,7 @@ static bool Interp_FlipIntAPSSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSUint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAPS, PT_Uint64>(S, PC))
-    return false;
+  Flip<PT_IntAPS, PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19923,8 +19407,7 @@ static bool Interp_FlipIntAPSUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSIntAP(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAPS, PT_IntAP>(S, PC))
-    return false;
+  Flip<PT_IntAPS, PT_IntAP>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19933,8 +19416,7 @@ static bool Interp_FlipIntAPSIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAPS, PT_IntAPS>(S, PC))
-    return false;
+  Flip<PT_IntAPS, PT_IntAPS>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19943,8 +19425,7 @@ static bool Interp_FlipIntAPSIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSBool(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAPS, PT_Bool>(S, PC))
-    return false;
+  Flip<PT_IntAPS, PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19953,8 +19434,7 @@ static bool Interp_FlipIntAPSBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAPS, PT_FixedPoint>(S, PC))
-    return false;
+  Flip<PT_IntAPS, PT_FixedPoint>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19963,8 +19443,7 @@ static bool Interp_FlipIntAPSFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAPS, PT_Ptr>(S, PC))
-    return false;
+  Flip<PT_IntAPS, PT_Ptr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19973,8 +19452,7 @@ static bool Interp_FlipIntAPSPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAPS, PT_MemberPtr>(S, PC))
-    return false;
+  Flip<PT_IntAPS, PT_MemberPtr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19983,8 +19461,7 @@ static bool Interp_FlipIntAPSMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipIntAPSFloat(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_IntAPS, PT_Float>(S, PC))
-    return false;
+  Flip<PT_IntAPS, PT_Float>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -19993,8 +19470,7 @@ static bool Interp_FlipIntAPSFloat(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipBoolSint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Bool, PT_Sint8>(S, PC))
-    return false;
+  Flip<PT_Bool, PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20003,8 +19479,7 @@ static bool Interp_FlipBoolSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipBoolUint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Bool, PT_Uint8>(S, PC))
-    return false;
+  Flip<PT_Bool, PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20013,8 +19488,7 @@ static bool Interp_FlipBoolUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipBoolSint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Bool, PT_Sint16>(S, PC))
-    return false;
+  Flip<PT_Bool, PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20023,8 +19497,7 @@ static bool Interp_FlipBoolSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipBoolUint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Bool, PT_Uint16>(S, PC))
-    return false;
+  Flip<PT_Bool, PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20033,8 +19506,7 @@ static bool Interp_FlipBoolUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipBoolSint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Bool, PT_Sint32>(S, PC))
-    return false;
+  Flip<PT_Bool, PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20043,8 +19515,7 @@ static bool Interp_FlipBoolSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipBoolUint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Bool, PT_Uint32>(S, PC))
-    return false;
+  Flip<PT_Bool, PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20053,8 +19524,7 @@ static bool Interp_FlipBoolUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipBoolSint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Bool, PT_Sint64>(S, PC))
-    return false;
+  Flip<PT_Bool, PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20063,8 +19533,7 @@ static bool Interp_FlipBoolSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipBoolUint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Bool, PT_Uint64>(S, PC))
-    return false;
+  Flip<PT_Bool, PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20073,8 +19542,7 @@ static bool Interp_FlipBoolUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipBoolIntAP(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Bool, PT_IntAP>(S, PC))
-    return false;
+  Flip<PT_Bool, PT_IntAP>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20083,8 +19551,7 @@ static bool Interp_FlipBoolIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipBoolIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Bool, PT_IntAPS>(S, PC))
-    return false;
+  Flip<PT_Bool, PT_IntAPS>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20093,8 +19560,7 @@ static bool Interp_FlipBoolIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipBoolBool(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Bool, PT_Bool>(S, PC))
-    return false;
+  Flip<PT_Bool, PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20103,8 +19569,7 @@ static bool Interp_FlipBoolBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipBoolFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Bool, PT_FixedPoint>(S, PC))
-    return false;
+  Flip<PT_Bool, PT_FixedPoint>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20113,8 +19578,7 @@ static bool Interp_FlipBoolFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipBoolPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Bool, PT_Ptr>(S, PC))
-    return false;
+  Flip<PT_Bool, PT_Ptr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20123,8 +19587,7 @@ static bool Interp_FlipBoolPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipBoolMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Bool, PT_MemberPtr>(S, PC))
-    return false;
+  Flip<PT_Bool, PT_MemberPtr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20133,8 +19596,7 @@ static bool Interp_FlipBoolMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipBoolFloat(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Bool, PT_Float>(S, PC))
-    return false;
+  Flip<PT_Bool, PT_Float>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20143,8 +19605,7 @@ static bool Interp_FlipBoolFloat(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFixedPointSint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_FixedPoint, PT_Sint8>(S, PC))
-    return false;
+  Flip<PT_FixedPoint, PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20153,8 +19614,7 @@ static bool Interp_FlipFixedPointSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFixedPointUint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_FixedPoint, PT_Uint8>(S, PC))
-    return false;
+  Flip<PT_FixedPoint, PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20163,8 +19623,7 @@ static bool Interp_FlipFixedPointUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFixedPointSint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_FixedPoint, PT_Sint16>(S, PC))
-    return false;
+  Flip<PT_FixedPoint, PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20173,8 +19632,7 @@ static bool Interp_FlipFixedPointSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFixedPointUint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_FixedPoint, PT_Uint16>(S, PC))
-    return false;
+  Flip<PT_FixedPoint, PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20183,8 +19641,7 @@ static bool Interp_FlipFixedPointUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFixedPointSint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_FixedPoint, PT_Sint32>(S, PC))
-    return false;
+  Flip<PT_FixedPoint, PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20193,8 +19650,7 @@ static bool Interp_FlipFixedPointSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFixedPointUint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_FixedPoint, PT_Uint32>(S, PC))
-    return false;
+  Flip<PT_FixedPoint, PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20203,8 +19659,7 @@ static bool Interp_FlipFixedPointUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFixedPointSint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_FixedPoint, PT_Sint64>(S, PC))
-    return false;
+  Flip<PT_FixedPoint, PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20213,8 +19668,7 @@ static bool Interp_FlipFixedPointSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFixedPointUint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_FixedPoint, PT_Uint64>(S, PC))
-    return false;
+  Flip<PT_FixedPoint, PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20223,8 +19677,7 @@ static bool Interp_FlipFixedPointUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFixedPointIntAP(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_FixedPoint, PT_IntAP>(S, PC))
-    return false;
+  Flip<PT_FixedPoint, PT_IntAP>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20233,8 +19686,7 @@ static bool Interp_FlipFixedPointIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFixedPointIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_FixedPoint, PT_IntAPS>(S, PC))
-    return false;
+  Flip<PT_FixedPoint, PT_IntAPS>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20243,8 +19695,7 @@ static bool Interp_FlipFixedPointIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFixedPointBool(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_FixedPoint, PT_Bool>(S, PC))
-    return false;
+  Flip<PT_FixedPoint, PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20253,8 +19704,7 @@ static bool Interp_FlipFixedPointBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFixedPointFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_FixedPoint, PT_FixedPoint>(S, PC))
-    return false;
+  Flip<PT_FixedPoint, PT_FixedPoint>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20263,8 +19713,7 @@ static bool Interp_FlipFixedPointFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFixedPointPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_FixedPoint, PT_Ptr>(S, PC))
-    return false;
+  Flip<PT_FixedPoint, PT_Ptr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20273,8 +19722,7 @@ static bool Interp_FlipFixedPointPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFixedPointMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_FixedPoint, PT_MemberPtr>(S, PC))
-    return false;
+  Flip<PT_FixedPoint, PT_MemberPtr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20283,8 +19731,7 @@ static bool Interp_FlipFixedPointMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFixedPointFloat(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_FixedPoint, PT_Float>(S, PC))
-    return false;
+  Flip<PT_FixedPoint, PT_Float>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20293,8 +19740,7 @@ static bool Interp_FlipFixedPointFloat(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipPtrSint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Ptr, PT_Sint8>(S, PC))
-    return false;
+  Flip<PT_Ptr, PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20303,8 +19749,7 @@ static bool Interp_FlipPtrSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipPtrUint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Ptr, PT_Uint8>(S, PC))
-    return false;
+  Flip<PT_Ptr, PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20313,8 +19758,7 @@ static bool Interp_FlipPtrUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipPtrSint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Ptr, PT_Sint16>(S, PC))
-    return false;
+  Flip<PT_Ptr, PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20323,8 +19767,7 @@ static bool Interp_FlipPtrSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipPtrUint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Ptr, PT_Uint16>(S, PC))
-    return false;
+  Flip<PT_Ptr, PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20333,8 +19776,7 @@ static bool Interp_FlipPtrUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipPtrSint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Ptr, PT_Sint32>(S, PC))
-    return false;
+  Flip<PT_Ptr, PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20343,8 +19785,7 @@ static bool Interp_FlipPtrSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipPtrUint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Ptr, PT_Uint32>(S, PC))
-    return false;
+  Flip<PT_Ptr, PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20353,8 +19794,7 @@ static bool Interp_FlipPtrUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipPtrSint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Ptr, PT_Sint64>(S, PC))
-    return false;
+  Flip<PT_Ptr, PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20363,8 +19803,7 @@ static bool Interp_FlipPtrSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipPtrUint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Ptr, PT_Uint64>(S, PC))
-    return false;
+  Flip<PT_Ptr, PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20373,8 +19812,7 @@ static bool Interp_FlipPtrUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipPtrIntAP(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Ptr, PT_IntAP>(S, PC))
-    return false;
+  Flip<PT_Ptr, PT_IntAP>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20383,8 +19821,7 @@ static bool Interp_FlipPtrIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipPtrIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Ptr, PT_IntAPS>(S, PC))
-    return false;
+  Flip<PT_Ptr, PT_IntAPS>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20393,8 +19830,7 @@ static bool Interp_FlipPtrIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipPtrBool(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Ptr, PT_Bool>(S, PC))
-    return false;
+  Flip<PT_Ptr, PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20403,8 +19839,7 @@ static bool Interp_FlipPtrBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipPtrFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Ptr, PT_FixedPoint>(S, PC))
-    return false;
+  Flip<PT_Ptr, PT_FixedPoint>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20413,8 +19848,7 @@ static bool Interp_FlipPtrFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipPtrPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Ptr, PT_Ptr>(S, PC))
-    return false;
+  Flip<PT_Ptr, PT_Ptr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20423,8 +19857,7 @@ static bool Interp_FlipPtrPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipPtrMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Ptr, PT_MemberPtr>(S, PC))
-    return false;
+  Flip<PT_Ptr, PT_MemberPtr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20433,8 +19866,7 @@ static bool Interp_FlipPtrMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipPtrFloat(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Ptr, PT_Float>(S, PC))
-    return false;
+  Flip<PT_Ptr, PT_Float>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20443,8 +19875,7 @@ static bool Interp_FlipPtrFloat(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipMemberPtrSint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_MemberPtr, PT_Sint8>(S, PC))
-    return false;
+  Flip<PT_MemberPtr, PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20453,8 +19884,7 @@ static bool Interp_FlipMemberPtrSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipMemberPtrUint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_MemberPtr, PT_Uint8>(S, PC))
-    return false;
+  Flip<PT_MemberPtr, PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20463,8 +19893,7 @@ static bool Interp_FlipMemberPtrUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipMemberPtrSint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_MemberPtr, PT_Sint16>(S, PC))
-    return false;
+  Flip<PT_MemberPtr, PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20473,8 +19902,7 @@ static bool Interp_FlipMemberPtrSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipMemberPtrUint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_MemberPtr, PT_Uint16>(S, PC))
-    return false;
+  Flip<PT_MemberPtr, PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20483,8 +19911,7 @@ static bool Interp_FlipMemberPtrUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipMemberPtrSint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_MemberPtr, PT_Sint32>(S, PC))
-    return false;
+  Flip<PT_MemberPtr, PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20493,8 +19920,7 @@ static bool Interp_FlipMemberPtrSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipMemberPtrUint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_MemberPtr, PT_Uint32>(S, PC))
-    return false;
+  Flip<PT_MemberPtr, PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20503,8 +19929,7 @@ static bool Interp_FlipMemberPtrUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipMemberPtrSint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_MemberPtr, PT_Sint64>(S, PC))
-    return false;
+  Flip<PT_MemberPtr, PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20513,8 +19938,7 @@ static bool Interp_FlipMemberPtrSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipMemberPtrUint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_MemberPtr, PT_Uint64>(S, PC))
-    return false;
+  Flip<PT_MemberPtr, PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20523,8 +19947,7 @@ static bool Interp_FlipMemberPtrUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipMemberPtrIntAP(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_MemberPtr, PT_IntAP>(S, PC))
-    return false;
+  Flip<PT_MemberPtr, PT_IntAP>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20533,8 +19956,7 @@ static bool Interp_FlipMemberPtrIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipMemberPtrIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_MemberPtr, PT_IntAPS>(S, PC))
-    return false;
+  Flip<PT_MemberPtr, PT_IntAPS>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20543,8 +19965,7 @@ static bool Interp_FlipMemberPtrIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipMemberPtrBool(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_MemberPtr, PT_Bool>(S, PC))
-    return false;
+  Flip<PT_MemberPtr, PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20553,8 +19974,7 @@ static bool Interp_FlipMemberPtrBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipMemberPtrFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_MemberPtr, PT_FixedPoint>(S, PC))
-    return false;
+  Flip<PT_MemberPtr, PT_FixedPoint>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20563,8 +19983,7 @@ static bool Interp_FlipMemberPtrFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipMemberPtrPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_MemberPtr, PT_Ptr>(S, PC))
-    return false;
+  Flip<PT_MemberPtr, PT_Ptr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20573,8 +19992,7 @@ static bool Interp_FlipMemberPtrPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipMemberPtrMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_MemberPtr, PT_MemberPtr>(S, PC))
-    return false;
+  Flip<PT_MemberPtr, PT_MemberPtr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20583,8 +20001,7 @@ static bool Interp_FlipMemberPtrMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipMemberPtrFloat(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_MemberPtr, PT_Float>(S, PC))
-    return false;
+  Flip<PT_MemberPtr, PT_Float>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20593,8 +20010,7 @@ static bool Interp_FlipMemberPtrFloat(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFloatSint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Float, PT_Sint8>(S, PC))
-    return false;
+  Flip<PT_Float, PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20603,8 +20019,7 @@ static bool Interp_FlipFloatSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFloatUint8(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Float, PT_Uint8>(S, PC))
-    return false;
+  Flip<PT_Float, PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20613,8 +20028,7 @@ static bool Interp_FlipFloatUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFloatSint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Float, PT_Sint16>(S, PC))
-    return false;
+  Flip<PT_Float, PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20623,8 +20037,7 @@ static bool Interp_FlipFloatSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFloatUint16(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Float, PT_Uint16>(S, PC))
-    return false;
+  Flip<PT_Float, PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20633,8 +20046,7 @@ static bool Interp_FlipFloatUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFloatSint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Float, PT_Sint32>(S, PC))
-    return false;
+  Flip<PT_Float, PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20643,8 +20055,7 @@ static bool Interp_FlipFloatSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFloatUint32(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Float, PT_Uint32>(S, PC))
-    return false;
+  Flip<PT_Float, PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20653,8 +20064,7 @@ static bool Interp_FlipFloatUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFloatSint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Float, PT_Sint64>(S, PC))
-    return false;
+  Flip<PT_Float, PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20663,8 +20073,7 @@ static bool Interp_FlipFloatSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFloatUint64(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Float, PT_Uint64>(S, PC))
-    return false;
+  Flip<PT_Float, PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20673,8 +20082,7 @@ static bool Interp_FlipFloatUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFloatIntAP(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Float, PT_IntAP>(S, PC))
-    return false;
+  Flip<PT_Float, PT_IntAP>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20683,8 +20091,7 @@ static bool Interp_FlipFloatIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFloatIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Float, PT_IntAPS>(S, PC))
-    return false;
+  Flip<PT_Float, PT_IntAPS>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20693,8 +20100,7 @@ static bool Interp_FlipFloatIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFloatBool(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Float, PT_Bool>(S, PC))
-    return false;
+  Flip<PT_Float, PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20703,8 +20109,7 @@ static bool Interp_FlipFloatBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFloatFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Float, PT_FixedPoint>(S, PC))
-    return false;
+  Flip<PT_Float, PT_FixedPoint>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20713,8 +20118,7 @@ static bool Interp_FlipFloatFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFloatPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Float, PT_Ptr>(S, PC))
-    return false;
+  Flip<PT_Float, PT_Ptr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20723,8 +20127,7 @@ static bool Interp_FlipFloatPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFloatMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Float, PT_MemberPtr>(S, PC))
-    return false;
+  Flip<PT_Float, PT_MemberPtr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -20733,8 +20136,7 @@ static bool Interp_FlipFloatMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_FlipFloatFloat(InterpState &S, CodePtr &PC) {
-  if (!Flip<PT_Float, PT_Float>(S, PC))
-    return false;
+  Flip<PT_Float, PT_Float>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -23985,8 +23387,7 @@ OP_FnPtrCast,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_FnPtrCast(InterpState &S, CodePtr &PC) {
-  if (!FnPtrCast(S, PC))
-    return false;
+  if (!FnPtrCast(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24027,8 +23428,7 @@ static bool Interp_Free(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
-    if (!Free(S, OpPC, V0, V1))
-      return false;
+    if (!Free(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -24094,8 +23494,7 @@ OP_GEFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_GESint8(InterpState &S, CodePtr &PC) {
-  if (!GE<PT_Sint8>(S, PC))
-    return false;
+  if (!GE<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24104,8 +23503,7 @@ static bool Interp_GESint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GEUint8(InterpState &S, CodePtr &PC) {
-  if (!GE<PT_Uint8>(S, PC))
-    return false;
+  if (!GE<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24114,8 +23512,7 @@ static bool Interp_GEUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GESint16(InterpState &S, CodePtr &PC) {
-  if (!GE<PT_Sint16>(S, PC))
-    return false;
+  if (!GE<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24124,8 +23521,7 @@ static bool Interp_GESint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GEUint16(InterpState &S, CodePtr &PC) {
-  if (!GE<PT_Uint16>(S, PC))
-    return false;
+  if (!GE<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24134,8 +23530,7 @@ static bool Interp_GEUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GESint32(InterpState &S, CodePtr &PC) {
-  if (!GE<PT_Sint32>(S, PC))
-    return false;
+  if (!GE<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24144,8 +23539,7 @@ static bool Interp_GESint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GEUint32(InterpState &S, CodePtr &PC) {
-  if (!GE<PT_Uint32>(S, PC))
-    return false;
+  if (!GE<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24154,8 +23548,7 @@ static bool Interp_GEUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GESint64(InterpState &S, CodePtr &PC) {
-  if (!GE<PT_Sint64>(S, PC))
-    return false;
+  if (!GE<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24164,8 +23557,7 @@ static bool Interp_GESint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GEUint64(InterpState &S, CodePtr &PC) {
-  if (!GE<PT_Uint64>(S, PC))
-    return false;
+  if (!GE<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24174,8 +23566,7 @@ static bool Interp_GEUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GEIntAP(InterpState &S, CodePtr &PC) {
-  if (!GE<PT_IntAP>(S, PC))
-    return false;
+  if (!GE<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24184,8 +23575,7 @@ static bool Interp_GEIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GEIntAPS(InterpState &S, CodePtr &PC) {
-  if (!GE<PT_IntAPS>(S, PC))
-    return false;
+  if (!GE<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24194,8 +23584,7 @@ static bool Interp_GEIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GEBool(InterpState &S, CodePtr &PC) {
-  if (!GE<PT_Bool>(S, PC))
-    return false;
+  if (!GE<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24204,8 +23593,7 @@ static bool Interp_GEBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GEFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!GE<PT_FixedPoint>(S, PC))
-    return false;
+  if (!GE<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24214,8 +23602,7 @@ static bool Interp_GEFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GEPtr(InterpState &S, CodePtr &PC) {
-  if (!GE<PT_Ptr>(S, PC))
-    return false;
+  if (!GE<PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24224,8 +23611,7 @@ static bool Interp_GEPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GEFloat(InterpState &S, CodePtr &PC) {
-  if (!GE<PT_Float>(S, PC))
-    return false;
+  if (!GE<PT_Float>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24489,8 +23875,7 @@ OP_GTFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_GTSint8(InterpState &S, CodePtr &PC) {
-  if (!GT<PT_Sint8>(S, PC))
-    return false;
+  if (!GT<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24499,8 +23884,7 @@ static bool Interp_GTSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GTUint8(InterpState &S, CodePtr &PC) {
-  if (!GT<PT_Uint8>(S, PC))
-    return false;
+  if (!GT<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24509,8 +23893,7 @@ static bool Interp_GTUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GTSint16(InterpState &S, CodePtr &PC) {
-  if (!GT<PT_Sint16>(S, PC))
-    return false;
+  if (!GT<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24519,8 +23902,7 @@ static bool Interp_GTSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GTUint16(InterpState &S, CodePtr &PC) {
-  if (!GT<PT_Uint16>(S, PC))
-    return false;
+  if (!GT<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24529,8 +23911,7 @@ static bool Interp_GTUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GTSint32(InterpState &S, CodePtr &PC) {
-  if (!GT<PT_Sint32>(S, PC))
-    return false;
+  if (!GT<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24539,8 +23920,7 @@ static bool Interp_GTSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GTUint32(InterpState &S, CodePtr &PC) {
-  if (!GT<PT_Uint32>(S, PC))
-    return false;
+  if (!GT<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24549,8 +23929,7 @@ static bool Interp_GTUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GTSint64(InterpState &S, CodePtr &PC) {
-  if (!GT<PT_Sint64>(S, PC))
-    return false;
+  if (!GT<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24559,8 +23938,7 @@ static bool Interp_GTSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GTUint64(InterpState &S, CodePtr &PC) {
-  if (!GT<PT_Uint64>(S, PC))
-    return false;
+  if (!GT<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24569,8 +23947,7 @@ static bool Interp_GTUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GTIntAP(InterpState &S, CodePtr &PC) {
-  if (!GT<PT_IntAP>(S, PC))
-    return false;
+  if (!GT<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24579,8 +23956,7 @@ static bool Interp_GTIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GTIntAPS(InterpState &S, CodePtr &PC) {
-  if (!GT<PT_IntAPS>(S, PC))
-    return false;
+  if (!GT<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24589,8 +23965,7 @@ static bool Interp_GTIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GTBool(InterpState &S, CodePtr &PC) {
-  if (!GT<PT_Bool>(S, PC))
-    return false;
+  if (!GT<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24599,8 +23974,7 @@ static bool Interp_GTBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GTFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!GT<PT_FixedPoint>(S, PC))
-    return false;
+  if (!GT<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24609,8 +23983,7 @@ static bool Interp_GTFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GTPtr(InterpState &S, CodePtr &PC) {
-  if (!GT<PT_Ptr>(S, PC))
-    return false;
+  if (!GT<PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24619,8 +23992,7 @@ static bool Interp_GTPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_GTFloat(InterpState &S, CodePtr &PC) {
-  if (!GT<PT_Float>(S, PC))
-    return false;
+  if (!GT<PT_Float>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -24889,8 +24261,7 @@ static bool Interp_GetFieldSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetField<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!GetField<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -24903,8 +24274,7 @@ static bool Interp_GetFieldUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetField<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!GetField<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -24917,8 +24287,7 @@ static bool Interp_GetFieldSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetField<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!GetField<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -24931,8 +24300,7 @@ static bool Interp_GetFieldUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetField<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!GetField<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -24945,8 +24313,7 @@ static bool Interp_GetFieldSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetField<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!GetField<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -24959,8 +24326,7 @@ static bool Interp_GetFieldUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetField<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!GetField<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -24973,8 +24339,7 @@ static bool Interp_GetFieldSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetField<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!GetField<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -24987,8 +24352,7 @@ static bool Interp_GetFieldUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetField<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!GetField<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25001,8 +24365,7 @@ static bool Interp_GetFieldIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetField<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!GetField<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25015,8 +24378,7 @@ static bool Interp_GetFieldIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetField<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!GetField<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25029,8 +24391,7 @@ static bool Interp_GetFieldBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetField<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!GetField<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25043,8 +24404,7 @@ static bool Interp_GetFieldFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetField<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!GetField<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25057,8 +24417,7 @@ static bool Interp_GetFieldPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetField<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!GetField<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25071,8 +24430,7 @@ static bool Interp_GetFieldMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetField<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!GetField<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25085,8 +24443,7 @@ static bool Interp_GetFieldFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetField<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!GetField<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25384,8 +24741,7 @@ static bool Interp_GetFieldPopSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetFieldPop<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!GetFieldPop<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25398,8 +24754,7 @@ static bool Interp_GetFieldPopUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetFieldPop<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!GetFieldPop<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25412,8 +24767,7 @@ static bool Interp_GetFieldPopSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetFieldPop<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!GetFieldPop<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25426,8 +24780,7 @@ static bool Interp_GetFieldPopUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetFieldPop<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!GetFieldPop<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25440,8 +24793,7 @@ static bool Interp_GetFieldPopSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetFieldPop<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!GetFieldPop<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25454,8 +24806,7 @@ static bool Interp_GetFieldPopUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetFieldPop<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!GetFieldPop<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25468,8 +24819,7 @@ static bool Interp_GetFieldPopSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetFieldPop<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!GetFieldPop<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25482,8 +24832,7 @@ static bool Interp_GetFieldPopUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetFieldPop<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!GetFieldPop<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25496,8 +24845,7 @@ static bool Interp_GetFieldPopIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetFieldPop<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!GetFieldPop<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25510,8 +24858,7 @@ static bool Interp_GetFieldPopIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetFieldPop<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!GetFieldPop<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25524,8 +24871,7 @@ static bool Interp_GetFieldPopBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetFieldPop<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!GetFieldPop<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25538,8 +24884,7 @@ static bool Interp_GetFieldPopFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetFieldPop<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!GetFieldPop<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25552,8 +24897,7 @@ static bool Interp_GetFieldPopPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetFieldPop<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!GetFieldPop<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25566,8 +24910,7 @@ static bool Interp_GetFieldPopMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetFieldPop<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!GetFieldPop<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25580,8 +24923,7 @@ static bool Interp_GetFieldPopFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetFieldPop<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!GetFieldPop<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25851,8 +25193,7 @@ static bool Interp_GetFnPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Function *>(S, PC);
-    if (!GetFnPtr(S, OpPC, V0))
-      return false;
+    GetFnPtr(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25922,8 +25263,7 @@ static bool Interp_GetGlobalSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobal<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!GetGlobal<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25936,8 +25276,7 @@ static bool Interp_GetGlobalUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobal<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!GetGlobal<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25950,8 +25289,7 @@ static bool Interp_GetGlobalSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobal<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!GetGlobal<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25964,8 +25302,7 @@ static bool Interp_GetGlobalUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobal<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!GetGlobal<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25978,8 +25315,7 @@ static bool Interp_GetGlobalSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobal<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!GetGlobal<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -25992,8 +25328,7 @@ static bool Interp_GetGlobalUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobal<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!GetGlobal<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26006,8 +25341,7 @@ static bool Interp_GetGlobalSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobal<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!GetGlobal<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26020,8 +25354,7 @@ static bool Interp_GetGlobalUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobal<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!GetGlobal<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26034,8 +25367,7 @@ static bool Interp_GetGlobalIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobal<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!GetGlobal<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26048,8 +25380,7 @@ static bool Interp_GetGlobalIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobal<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!GetGlobal<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26062,8 +25393,7 @@ static bool Interp_GetGlobalBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobal<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!GetGlobal<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26076,8 +25406,7 @@ static bool Interp_GetGlobalFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobal<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!GetGlobal<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26090,8 +25419,7 @@ static bool Interp_GetGlobalPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobal<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!GetGlobal<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26104,8 +25432,7 @@ static bool Interp_GetGlobalMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobal<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!GetGlobal<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26118,8 +25445,7 @@ static bool Interp_GetGlobalFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobal<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!GetGlobal<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26417,8 +25743,7 @@ static bool Interp_GetGlobalUncheckedSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobalUnchecked<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!GetGlobalUnchecked<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26431,8 +25756,7 @@ static bool Interp_GetGlobalUncheckedUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobalUnchecked<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!GetGlobalUnchecked<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26445,8 +25769,7 @@ static bool Interp_GetGlobalUncheckedSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobalUnchecked<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!GetGlobalUnchecked<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26459,8 +25782,7 @@ static bool Interp_GetGlobalUncheckedUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobalUnchecked<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!GetGlobalUnchecked<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26473,8 +25795,7 @@ static bool Interp_GetGlobalUncheckedSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobalUnchecked<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!GetGlobalUnchecked<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26487,8 +25808,7 @@ static bool Interp_GetGlobalUncheckedUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobalUnchecked<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!GetGlobalUnchecked<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26501,8 +25821,7 @@ static bool Interp_GetGlobalUncheckedSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobalUnchecked<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!GetGlobalUnchecked<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26515,8 +25834,7 @@ static bool Interp_GetGlobalUncheckedUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobalUnchecked<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!GetGlobalUnchecked<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26529,8 +25847,7 @@ static bool Interp_GetGlobalUncheckedIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobalUnchecked<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!GetGlobalUnchecked<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26543,8 +25860,7 @@ static bool Interp_GetGlobalUncheckedIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobalUnchecked<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!GetGlobalUnchecked<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26557,8 +25873,7 @@ static bool Interp_GetGlobalUncheckedBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobalUnchecked<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!GetGlobalUnchecked<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26571,8 +25886,7 @@ static bool Interp_GetGlobalUncheckedFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobalUnchecked<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!GetGlobalUnchecked<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26585,8 +25899,7 @@ static bool Interp_GetGlobalUncheckedPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobalUnchecked<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!GetGlobalUnchecked<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26599,8 +25912,7 @@ static bool Interp_GetGlobalUncheckedMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobalUnchecked<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!GetGlobalUnchecked<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26613,8 +25925,7 @@ static bool Interp_GetGlobalUncheckedFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetGlobalUnchecked<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!GetGlobalUnchecked<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26905,9 +26216,8 @@ PRESERVE_NONE
 static bool Interp_GetIntPtrSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Descriptor *>(S, PC);
-    if (!GetIntPtr<PT_Sint8>(S, OpPC, V0))
-      return false;
+    const auto V0 = ReadArg<const Type *>(S, PC);
+    if (!GetIntPtr<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26919,9 +26229,8 @@ PRESERVE_NONE
 static bool Interp_GetIntPtrUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Descriptor *>(S, PC);
-    if (!GetIntPtr<PT_Uint8>(S, OpPC, V0))
-      return false;
+    const auto V0 = ReadArg<const Type *>(S, PC);
+    if (!GetIntPtr<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26933,9 +26242,8 @@ PRESERVE_NONE
 static bool Interp_GetIntPtrSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Descriptor *>(S, PC);
-    if (!GetIntPtr<PT_Sint16>(S, OpPC, V0))
-      return false;
+    const auto V0 = ReadArg<const Type *>(S, PC);
+    if (!GetIntPtr<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26947,9 +26255,8 @@ PRESERVE_NONE
 static bool Interp_GetIntPtrUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Descriptor *>(S, PC);
-    if (!GetIntPtr<PT_Uint16>(S, OpPC, V0))
-      return false;
+    const auto V0 = ReadArg<const Type *>(S, PC);
+    if (!GetIntPtr<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26961,9 +26268,8 @@ PRESERVE_NONE
 static bool Interp_GetIntPtrSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Descriptor *>(S, PC);
-    if (!GetIntPtr<PT_Sint32>(S, OpPC, V0))
-      return false;
+    const auto V0 = ReadArg<const Type *>(S, PC);
+    if (!GetIntPtr<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26975,9 +26281,8 @@ PRESERVE_NONE
 static bool Interp_GetIntPtrUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Descriptor *>(S, PC);
-    if (!GetIntPtr<PT_Uint32>(S, OpPC, V0))
-      return false;
+    const auto V0 = ReadArg<const Type *>(S, PC);
+    if (!GetIntPtr<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -26989,9 +26294,8 @@ PRESERVE_NONE
 static bool Interp_GetIntPtrSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Descriptor *>(S, PC);
-    if (!GetIntPtr<PT_Sint64>(S, OpPC, V0))
-      return false;
+    const auto V0 = ReadArg<const Type *>(S, PC);
+    if (!GetIntPtr<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27003,9 +26307,8 @@ PRESERVE_NONE
 static bool Interp_GetIntPtrUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Descriptor *>(S, PC);
-    if (!GetIntPtr<PT_Uint64>(S, OpPC, V0))
-      return false;
+    const auto V0 = ReadArg<const Type *>(S, PC);
+    if (!GetIntPtr<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27017,9 +26320,8 @@ PRESERVE_NONE
 static bool Interp_GetIntPtrIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Descriptor *>(S, PC);
-    if (!GetIntPtr<PT_IntAP>(S, OpPC, V0))
-      return false;
+    const auto V0 = ReadArg<const Type *>(S, PC);
+    if (!GetIntPtr<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27031,9 +26333,8 @@ PRESERVE_NONE
 static bool Interp_GetIntPtrIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Descriptor *>(S, PC);
-    if (!GetIntPtr<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    const auto V0 = ReadArg<const Type *>(S, PC);
+    if (!GetIntPtr<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27045,9 +26346,8 @@ PRESERVE_NONE
 static bool Interp_GetIntPtrBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Descriptor *>(S, PC);
-    if (!GetIntPtr<PT_Bool>(S, OpPC, V0))
-      return false;
+    const auto V0 = ReadArg<const Type *>(S, PC);
+    if (!GetIntPtr<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27059,9 +26359,8 @@ PRESERVE_NONE
 static bool Interp_GetIntPtrFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
-    const auto V0 = ReadArg<const Descriptor *>(S, PC);
-    if (!GetIntPtr<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    const auto V0 = ReadArg<const Type *>(S, PC);
+    if (!GetIntPtr<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27073,69 +26372,69 @@ static bool Interp_GetIntPtrFixedPoint(InterpState &S, CodePtr &PC) {
 #ifdef GET_DISASM
 case OP_GetIntPtrSint8:
   Text.Op = PrintName("GetIntPtrSint8");
-  Text.Args.push_back(printArg<const Descriptor *>(P, PC));
+  Text.Args.push_back(printArg<const Type *>(P, PC));
   break;
 case OP_GetIntPtrUint8:
   Text.Op = PrintName("GetIntPtrUint8");
-  Text.Args.push_back(printArg<const Descriptor *>(P, PC));
+  Text.Args.push_back(printArg<const Type *>(P, PC));
   break;
 case OP_GetIntPtrSint16:
   Text.Op = PrintName("GetIntPtrSint16");
-  Text.Args.push_back(printArg<const Descriptor *>(P, PC));
+  Text.Args.push_back(printArg<const Type *>(P, PC));
   break;
 case OP_GetIntPtrUint16:
   Text.Op = PrintName("GetIntPtrUint16");
-  Text.Args.push_back(printArg<const Descriptor *>(P, PC));
+  Text.Args.push_back(printArg<const Type *>(P, PC));
   break;
 case OP_GetIntPtrSint32:
   Text.Op = PrintName("GetIntPtrSint32");
-  Text.Args.push_back(printArg<const Descriptor *>(P, PC));
+  Text.Args.push_back(printArg<const Type *>(P, PC));
   break;
 case OP_GetIntPtrUint32:
   Text.Op = PrintName("GetIntPtrUint32");
-  Text.Args.push_back(printArg<const Descriptor *>(P, PC));
+  Text.Args.push_back(printArg<const Type *>(P, PC));
   break;
 case OP_GetIntPtrSint64:
   Text.Op = PrintName("GetIntPtrSint64");
-  Text.Args.push_back(printArg<const Descriptor *>(P, PC));
+  Text.Args.push_back(printArg<const Type *>(P, PC));
   break;
 case OP_GetIntPtrUint64:
   Text.Op = PrintName("GetIntPtrUint64");
-  Text.Args.push_back(printArg<const Descriptor *>(P, PC));
+  Text.Args.push_back(printArg<const Type *>(P, PC));
   break;
 case OP_GetIntPtrIntAP:
   Text.Op = PrintName("GetIntPtrIntAP");
-  Text.Args.push_back(printArg<const Descriptor *>(P, PC));
+  Text.Args.push_back(printArg<const Type *>(P, PC));
   break;
 case OP_GetIntPtrIntAPS:
   Text.Op = PrintName("GetIntPtrIntAPS");
-  Text.Args.push_back(printArg<const Descriptor *>(P, PC));
+  Text.Args.push_back(printArg<const Type *>(P, PC));
   break;
 case OP_GetIntPtrBool:
   Text.Op = PrintName("GetIntPtrBool");
-  Text.Args.push_back(printArg<const Descriptor *>(P, PC));
+  Text.Args.push_back(printArg<const Type *>(P, PC));
   break;
 case OP_GetIntPtrFixedPoint:
   Text.Op = PrintName("GetIntPtrFixedPoint");
-  Text.Args.push_back(printArg<const Descriptor *>(P, PC));
+  Text.Args.push_back(printArg<const Type *>(P, PC));
   break;
 #endif
 #if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
-bool emitGetIntPtrSint8( const Descriptor * , SourceInfo);
-bool emitGetIntPtrUint8( const Descriptor * , SourceInfo);
-bool emitGetIntPtrSint16( const Descriptor * , SourceInfo);
-bool emitGetIntPtrUint16( const Descriptor * , SourceInfo);
-bool emitGetIntPtrSint32( const Descriptor * , SourceInfo);
-bool emitGetIntPtrUint32( const Descriptor * , SourceInfo);
-bool emitGetIntPtrSint64( const Descriptor * , SourceInfo);
-bool emitGetIntPtrUint64( const Descriptor * , SourceInfo);
-bool emitGetIntPtrIntAP( const Descriptor * , SourceInfo);
-bool emitGetIntPtrIntAPS( const Descriptor * , SourceInfo);
-bool emitGetIntPtrBool( const Descriptor * , SourceInfo);
-bool emitGetIntPtrFixedPoint( const Descriptor * , SourceInfo);
+bool emitGetIntPtrSint8( const Type * , SourceInfo);
+bool emitGetIntPtrUint8( const Type * , SourceInfo);
+bool emitGetIntPtrSint16( const Type * , SourceInfo);
+bool emitGetIntPtrUint16( const Type * , SourceInfo);
+bool emitGetIntPtrSint32( const Type * , SourceInfo);
+bool emitGetIntPtrUint32( const Type * , SourceInfo);
+bool emitGetIntPtrSint64( const Type * , SourceInfo);
+bool emitGetIntPtrUint64( const Type * , SourceInfo);
+bool emitGetIntPtrIntAP( const Type * , SourceInfo);
+bool emitGetIntPtrIntAPS( const Type * , SourceInfo);
+bool emitGetIntPtrBool( const Type * , SourceInfo);
+bool emitGetIntPtrFixedPoint( const Type * , SourceInfo);
 #endif
 #if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
-[[nodiscard]] bool emitGetIntPtr(PrimType, const Descriptor *, SourceInfo I);
+[[nodiscard]] bool emitGetIntPtr(PrimType, const Type *, SourceInfo I);
 #endif
 #if defined(GET_EVAL_IMPL) || defined(GET_LINK_IMPL)
 bool
@@ -27144,7 +26443,7 @@ EvalEmitter
 #else
 ByteCodeEmitter
 #endif
-::emitGetIntPtr(PrimType T0,  const Descriptor * A0, SourceInfo I) {
+::emitGetIntPtr(PrimType T0,  const Type * A0, SourceInfo I) {
   switch (T0) {
   case PT_Sint8:
     return emitGetIntPtrSint8(A0, I);
@@ -27176,100 +26475,100 @@ ByteCodeEmitter
 }
 #endif
 #ifdef GET_LINK_IMPL
-bool ByteCodeEmitter::emitGetIntPtrSint8( const Descriptor * A0, SourceInfo L) {
-  return emitOp<const Descriptor *>(OP_GetIntPtrSint8, A0, L);
+bool ByteCodeEmitter::emitGetIntPtrSint8( const Type * A0, SourceInfo L) {
+  return emitOp<const Type *>(OP_GetIntPtrSint8, A0, L);
 }
-bool ByteCodeEmitter::emitGetIntPtrUint8( const Descriptor * A0, SourceInfo L) {
-  return emitOp<const Descriptor *>(OP_GetIntPtrUint8, A0, L);
+bool ByteCodeEmitter::emitGetIntPtrUint8( const Type * A0, SourceInfo L) {
+  return emitOp<const Type *>(OP_GetIntPtrUint8, A0, L);
 }
-bool ByteCodeEmitter::emitGetIntPtrSint16( const Descriptor * A0, SourceInfo L) {
-  return emitOp<const Descriptor *>(OP_GetIntPtrSint16, A0, L);
+bool ByteCodeEmitter::emitGetIntPtrSint16( const Type * A0, SourceInfo L) {
+  return emitOp<const Type *>(OP_GetIntPtrSint16, A0, L);
 }
-bool ByteCodeEmitter::emitGetIntPtrUint16( const Descriptor * A0, SourceInfo L) {
-  return emitOp<const Descriptor *>(OP_GetIntPtrUint16, A0, L);
+bool ByteCodeEmitter::emitGetIntPtrUint16( const Type * A0, SourceInfo L) {
+  return emitOp<const Type *>(OP_GetIntPtrUint16, A0, L);
 }
-bool ByteCodeEmitter::emitGetIntPtrSint32( const Descriptor * A0, SourceInfo L) {
-  return emitOp<const Descriptor *>(OP_GetIntPtrSint32, A0, L);
+bool ByteCodeEmitter::emitGetIntPtrSint32( const Type * A0, SourceInfo L) {
+  return emitOp<const Type *>(OP_GetIntPtrSint32, A0, L);
 }
-bool ByteCodeEmitter::emitGetIntPtrUint32( const Descriptor * A0, SourceInfo L) {
-  return emitOp<const Descriptor *>(OP_GetIntPtrUint32, A0, L);
+bool ByteCodeEmitter::emitGetIntPtrUint32( const Type * A0, SourceInfo L) {
+  return emitOp<const Type *>(OP_GetIntPtrUint32, A0, L);
 }
-bool ByteCodeEmitter::emitGetIntPtrSint64( const Descriptor * A0, SourceInfo L) {
-  return emitOp<const Descriptor *>(OP_GetIntPtrSint64, A0, L);
+bool ByteCodeEmitter::emitGetIntPtrSint64( const Type * A0, SourceInfo L) {
+  return emitOp<const Type *>(OP_GetIntPtrSint64, A0, L);
 }
-bool ByteCodeEmitter::emitGetIntPtrUint64( const Descriptor * A0, SourceInfo L) {
-  return emitOp<const Descriptor *>(OP_GetIntPtrUint64, A0, L);
+bool ByteCodeEmitter::emitGetIntPtrUint64( const Type * A0, SourceInfo L) {
+  return emitOp<const Type *>(OP_GetIntPtrUint64, A0, L);
 }
-bool ByteCodeEmitter::emitGetIntPtrIntAP( const Descriptor * A0, SourceInfo L) {
-  return emitOp<const Descriptor *>(OP_GetIntPtrIntAP, A0, L);
+bool ByteCodeEmitter::emitGetIntPtrIntAP( const Type * A0, SourceInfo L) {
+  return emitOp<const Type *>(OP_GetIntPtrIntAP, A0, L);
 }
-bool ByteCodeEmitter::emitGetIntPtrIntAPS( const Descriptor * A0, SourceInfo L) {
-  return emitOp<const Descriptor *>(OP_GetIntPtrIntAPS, A0, L);
+bool ByteCodeEmitter::emitGetIntPtrIntAPS( const Type * A0, SourceInfo L) {
+  return emitOp<const Type *>(OP_GetIntPtrIntAPS, A0, L);
 }
-bool ByteCodeEmitter::emitGetIntPtrBool( const Descriptor * A0, SourceInfo L) {
-  return emitOp<const Descriptor *>(OP_GetIntPtrBool, A0, L);
+bool ByteCodeEmitter::emitGetIntPtrBool( const Type * A0, SourceInfo L) {
+  return emitOp<const Type *>(OP_GetIntPtrBool, A0, L);
 }
-bool ByteCodeEmitter::emitGetIntPtrFixedPoint( const Descriptor * A0, SourceInfo L) {
-  return emitOp<const Descriptor *>(OP_GetIntPtrFixedPoint, A0, L);
+bool ByteCodeEmitter::emitGetIntPtrFixedPoint( const Type * A0, SourceInfo L) {
+  return emitOp<const Type *>(OP_GetIntPtrFixedPoint, A0, L);
 }
 #endif
 #ifdef GET_EVAL_IMPL
-bool EvalEmitter::emitGetIntPtrSint8( const Descriptor * A0, SourceInfo L) {
+bool EvalEmitter::emitGetIntPtrSint8( const Type * A0, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return GetIntPtr<PT_Sint8>(S, OpPC, A0);
 }
-bool EvalEmitter::emitGetIntPtrUint8( const Descriptor * A0, SourceInfo L) {
+bool EvalEmitter::emitGetIntPtrUint8( const Type * A0, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return GetIntPtr<PT_Uint8>(S, OpPC, A0);
 }
-bool EvalEmitter::emitGetIntPtrSint16( const Descriptor * A0, SourceInfo L) {
+bool EvalEmitter::emitGetIntPtrSint16( const Type * A0, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return GetIntPtr<PT_Sint16>(S, OpPC, A0);
 }
-bool EvalEmitter::emitGetIntPtrUint16( const Descriptor * A0, SourceInfo L) {
+bool EvalEmitter::emitGetIntPtrUint16( const Type * A0, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return GetIntPtr<PT_Uint16>(S, OpPC, A0);
 }
-bool EvalEmitter::emitGetIntPtrSint32( const Descriptor * A0, SourceInfo L) {
+bool EvalEmitter::emitGetIntPtrSint32( const Type * A0, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return GetIntPtr<PT_Sint32>(S, OpPC, A0);
 }
-bool EvalEmitter::emitGetIntPtrUint32( const Descriptor * A0, SourceInfo L) {
+bool EvalEmitter::emitGetIntPtrUint32( const Type * A0, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return GetIntPtr<PT_Uint32>(S, OpPC, A0);
 }
-bool EvalEmitter::emitGetIntPtrSint64( const Descriptor * A0, SourceInfo L) {
+bool EvalEmitter::emitGetIntPtrSint64( const Type * A0, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return GetIntPtr<PT_Sint64>(S, OpPC, A0);
 }
-bool EvalEmitter::emitGetIntPtrUint64( const Descriptor * A0, SourceInfo L) {
+bool EvalEmitter::emitGetIntPtrUint64( const Type * A0, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return GetIntPtr<PT_Uint64>(S, OpPC, A0);
 }
-bool EvalEmitter::emitGetIntPtrIntAP( const Descriptor * A0, SourceInfo L) {
+bool EvalEmitter::emitGetIntPtrIntAP( const Type * A0, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return GetIntPtr<PT_IntAP>(S, OpPC, A0);
 }
-bool EvalEmitter::emitGetIntPtrIntAPS( const Descriptor * A0, SourceInfo L) {
+bool EvalEmitter::emitGetIntPtrIntAPS( const Type * A0, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return GetIntPtr<PT_IntAPS>(S, OpPC, A0);
 }
-bool EvalEmitter::emitGetIntPtrBool( const Descriptor * A0, SourceInfo L) {
+bool EvalEmitter::emitGetIntPtrBool( const Type * A0, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return GetIntPtr<PT_Bool>(S, OpPC, A0);
 }
-bool EvalEmitter::emitGetIntPtrFixedPoint( const Descriptor * A0, SourceInfo L) {
+bool EvalEmitter::emitGetIntPtrFixedPoint( const Type * A0, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return GetIntPtr<PT_FixedPoint>(S, OpPC, A0);
@@ -27315,8 +26614,7 @@ static bool Interp_GetLocalSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetLocal<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!GetLocal<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27329,8 +26627,7 @@ static bool Interp_GetLocalUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetLocal<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!GetLocal<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27343,8 +26640,7 @@ static bool Interp_GetLocalSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetLocal<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!GetLocal<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27357,8 +26653,7 @@ static bool Interp_GetLocalUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetLocal<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!GetLocal<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27371,8 +26666,7 @@ static bool Interp_GetLocalSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetLocal<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!GetLocal<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27385,8 +26679,7 @@ static bool Interp_GetLocalUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetLocal<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!GetLocal<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27399,8 +26692,7 @@ static bool Interp_GetLocalSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetLocal<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!GetLocal<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27413,8 +26705,7 @@ static bool Interp_GetLocalUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetLocal<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!GetLocal<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27427,8 +26718,7 @@ static bool Interp_GetLocalIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetLocal<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!GetLocal<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27441,8 +26731,7 @@ static bool Interp_GetLocalIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetLocal<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!GetLocal<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27455,8 +26744,7 @@ static bool Interp_GetLocalBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetLocal<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!GetLocal<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27469,8 +26757,7 @@ static bool Interp_GetLocalFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetLocal<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!GetLocal<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27483,8 +26770,7 @@ static bool Interp_GetLocalPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetLocal<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!GetLocal<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27497,8 +26783,7 @@ static bool Interp_GetLocalMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetLocal<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!GetLocal<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27511,8 +26796,7 @@ static bool Interp_GetLocalFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetLocal<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!GetLocal<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27784,8 +27068,7 @@ static bool Interp_GetLocalEnabled(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetLocalEnabled(S, OpPC, V0))
-      return false;
+    if (!GetLocalEnabled(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27820,8 +27103,7 @@ static bool Interp_GetMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const ValueDecl*>(S, PC);
-    if (!GetMemberPtr(S, OpPC, V0))
-      return false;
+    GetMemberPtr(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27860,8 +27142,7 @@ OP_GetMemberPtrBase,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_GetMemberPtrBase(InterpState &S, CodePtr &PC) {
-  if (!GetMemberPtrBase(S, PC))
-    return false;
+  if (!GetMemberPtrBase(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -27898,8 +27179,7 @@ OP_GetMemberPtrDecl,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_GetMemberPtrDecl(InterpState &S, CodePtr &PC) {
-  if (!GetMemberPtrDecl(S, PC))
-    return false;
+  if (!GetMemberPtrDecl(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -27967,8 +27247,7 @@ static bool Interp_GetParamSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetParam<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!GetParam<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27981,8 +27260,7 @@ static bool Interp_GetParamUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetParam<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!GetParam<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -27995,8 +27273,7 @@ static bool Interp_GetParamSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetParam<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!GetParam<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28009,8 +27286,7 @@ static bool Interp_GetParamUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetParam<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!GetParam<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28023,8 +27299,7 @@ static bool Interp_GetParamSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetParam<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!GetParam<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28037,8 +27312,7 @@ static bool Interp_GetParamUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetParam<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!GetParam<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28051,8 +27325,7 @@ static bool Interp_GetParamSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetParam<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!GetParam<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28065,8 +27338,7 @@ static bool Interp_GetParamUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetParam<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!GetParam<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28079,8 +27351,7 @@ static bool Interp_GetParamIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetParam<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!GetParam<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28093,8 +27364,7 @@ static bool Interp_GetParamIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetParam<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!GetParam<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28107,8 +27377,7 @@ static bool Interp_GetParamBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetParam<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!GetParam<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28121,8 +27390,7 @@ static bool Interp_GetParamFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetParam<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!GetParam<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28135,8 +27403,7 @@ static bool Interp_GetParamPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetParam<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!GetParam<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28149,8 +27416,7 @@ static bool Interp_GetParamMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetParam<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!GetParam<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28163,8 +27429,7 @@ static bool Interp_GetParamFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetParam<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!GetParam<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28434,8 +27699,7 @@ static bool Interp_GetPtrBase(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetPtrBase(S, OpPC, V0))
-      return false;
+    if (!GetPtrBase(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28478,8 +27742,7 @@ static bool Interp_GetPtrBasePop(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
-    if (!GetPtrBasePop(S, OpPC, V0, V1))
-      return false;
+    if (!GetPtrBasePop(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28524,8 +27787,7 @@ static bool Interp_GetPtrDerivedPop(InterpState &S, CodePtr &PC) {
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
     const auto V2 = ReadArg<const Type *>(S, PC);
-    if (!GetPtrDerivedPop(S, OpPC, V0, V1, V2))
-      return false;
+    if (!GetPtrDerivedPop(S, OpPC, V0, V1, V2)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28569,8 +27831,7 @@ static bool Interp_GetPtrField(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetPtrField(S, OpPC, V0))
-      return false;
+    if (!GetPtrField(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28612,8 +27873,7 @@ static bool Interp_GetPtrFieldPop(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetPtrFieldPop(S, OpPC, V0))
-      return false;
+    if (!GetPtrFieldPop(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28655,8 +27915,7 @@ static bool Interp_GetPtrGlobal(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetPtrGlobal(S, OpPC, V0))
-      return false;
+    if (!GetPtrGlobal(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28698,8 +27957,7 @@ static bool Interp_GetPtrLocal(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetPtrLocal(S, OpPC, V0))
-      return false;
+    if (!GetPtrLocal(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28734,8 +27992,7 @@ static bool Interp_GetPtrParam(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetPtrParam(S, OpPC, V0))
-      return false;
+    if (!GetPtrParam(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28777,8 +28034,7 @@ static bool Interp_GetPtrThisBase(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetPtrThisBase(S, OpPC, V0))
-      return false;
+    if (!GetPtrThisBase(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28820,8 +28076,7 @@ static bool Interp_GetPtrThisField(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetPtrThisField(S, OpPC, V0))
-      return false;
+    if (!GetPtrThisField(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28863,8 +28118,7 @@ static bool Interp_GetPtrThisVirtBase(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const RecordDecl *>(S, PC);
-    if (!GetPtrThisVirtBase(S, OpPC, V0))
-      return false;
+    if (!GetPtrThisVirtBase(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28906,8 +28160,7 @@ static bool Interp_GetPtrVirtBasePop(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const RecordDecl *>(S, PC);
-    if (!GetPtrVirtBasePop(S, OpPC, V0))
-      return false;
+    if (!GetPtrVirtBasePop(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -28938,6 +28191,48 @@ bool EvalEmitter::emitGetPtrVirtBasePop( const RecordDecl * A0, SourceInfo L) {
 }
 #endif
 #ifdef GET_OPCODE_NAMES
+OP_GetRefGlobal,
+#endif
+#ifdef GET_INTERPFN_LIST
+&Interp_GetRefGlobal,
+#endif
+#ifdef GET_INTERPFN_DISPATCHERS
+PRESERVE_NONE
+static bool Interp_GetRefGlobal(InterpState &S, CodePtr &PC) {
+  {
+    CodePtr OpPC = PC;
+    const auto V0 = ReadArg<uint32_t>(S, PC);
+    if (!GetRefGlobal(S, OpPC, V0)) return false;
+  }
+#if USE_TAILCALLS
+  MUSTTAIL return InterpNext(S, PC);
+#else
+  return true;
+#endif
+}
+#endif
+#ifdef GET_DISASM
+case OP_GetRefGlobal:
+  Text.Op = PrintName("GetRefGlobal");
+  Text.Args.push_back(printArg<uint32_t>(P, PC));
+  break;
+#endif
+#if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
+bool emitGetRefGlobal( uint32_t , SourceInfo);
+#endif
+#ifdef GET_LINK_IMPL
+bool ByteCodeEmitter::emitGetRefGlobal( uint32_t A0, SourceInfo L) {
+  return emitOp<uint32_t>(OP_GetRefGlobal, A0, L);
+}
+#endif
+#ifdef GET_EVAL_IMPL
+bool EvalEmitter::emitGetRefGlobal( uint32_t A0, SourceInfo L) {
+  if (!isActive()) return true;
+  CurrentSource = L;
+  return GetRefGlobal(S, OpPC, A0);
+}
+#endif
+#ifdef GET_OPCODE_NAMES
 OP_GetRefLocal,
 #endif
 #ifdef GET_INTERPFN_LIST
@@ -28949,8 +28244,7 @@ static bool Interp_GetRefLocal(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetRefLocal(S, OpPC, V0))
-      return false;
+    if (!GetRefLocal(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29013,8 +28307,7 @@ static bool Interp_GetThisFieldSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetThisField<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!GetThisField<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29027,8 +28320,7 @@ static bool Interp_GetThisFieldUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetThisField<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!GetThisField<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29041,8 +28333,7 @@ static bool Interp_GetThisFieldSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetThisField<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!GetThisField<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29055,8 +28346,7 @@ static bool Interp_GetThisFieldUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetThisField<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!GetThisField<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29069,8 +28359,7 @@ static bool Interp_GetThisFieldSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetThisField<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!GetThisField<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29083,8 +28372,7 @@ static bool Interp_GetThisFieldUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetThisField<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!GetThisField<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29097,8 +28385,7 @@ static bool Interp_GetThisFieldSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetThisField<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!GetThisField<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29111,8 +28398,7 @@ static bool Interp_GetThisFieldUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetThisField<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!GetThisField<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29125,8 +28411,7 @@ static bool Interp_GetThisFieldIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetThisField<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!GetThisField<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29139,8 +28424,7 @@ static bool Interp_GetThisFieldIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetThisField<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!GetThisField<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29153,8 +28437,7 @@ static bool Interp_GetThisFieldBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetThisField<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!GetThisField<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29167,8 +28450,7 @@ static bool Interp_GetThisFieldFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetThisField<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!GetThisField<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29181,8 +28463,7 @@ static bool Interp_GetThisFieldPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetThisField<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!GetThisField<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29195,8 +28476,7 @@ static bool Interp_GetThisFieldMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetThisField<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!GetThisField<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29209,8 +28489,7 @@ static bool Interp_GetThisFieldFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!GetThisField<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!GetThisField<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29481,8 +28760,7 @@ static bool Interp_GetTypeid(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Type *>(S, PC);
     const auto V1 = ReadArg<const Type *>(S, PC);
-    if (!GetTypeid(S, OpPC, V0, V1))
-      return false;
+    if (!GetTypeid(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29525,8 +28803,7 @@ static bool Interp_GetTypeidPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Type *>(S, PC);
-    if (!GetTypeidPtr(S, OpPC, V0))
-      return false;
+    if (!GetTypeidPtr(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29590,8 +28867,7 @@ static bool Interp_IncSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Inc<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!Inc<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29604,8 +28880,7 @@ static bool Interp_IncUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Inc<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!Inc<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29618,8 +28893,7 @@ static bool Interp_IncSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Inc<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!Inc<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29632,8 +28906,7 @@ static bool Interp_IncUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Inc<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!Inc<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29646,8 +28919,7 @@ static bool Interp_IncSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Inc<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!Inc<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29660,8 +28932,7 @@ static bool Interp_IncUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Inc<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!Inc<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29674,8 +28945,7 @@ static bool Interp_IncSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Inc<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!Inc<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29688,8 +28958,7 @@ static bool Interp_IncUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Inc<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!Inc<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29702,8 +28971,7 @@ static bool Interp_IncIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Inc<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!Inc<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29716,8 +28984,7 @@ static bool Interp_IncIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Inc<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!Inc<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29730,8 +28997,7 @@ static bool Interp_IncBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Inc<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!Inc<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29744,8 +29010,7 @@ static bool Interp_IncFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!Inc<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!Inc<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -29994,8 +29259,7 @@ static bool Interp_IncBitfieldSint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncBitfield<PT_Sint8>(S, OpPC, V0, V1))
-      return false;
+    if (!IncBitfield<PT_Sint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30009,8 +29273,7 @@ static bool Interp_IncBitfieldUint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncBitfield<PT_Uint8>(S, OpPC, V0, V1))
-      return false;
+    if (!IncBitfield<PT_Uint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30024,8 +29287,7 @@ static bool Interp_IncBitfieldSint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncBitfield<PT_Sint16>(S, OpPC, V0, V1))
-      return false;
+    if (!IncBitfield<PT_Sint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30039,8 +29301,7 @@ static bool Interp_IncBitfieldUint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncBitfield<PT_Uint16>(S, OpPC, V0, V1))
-      return false;
+    if (!IncBitfield<PT_Uint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30054,8 +29315,7 @@ static bool Interp_IncBitfieldSint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncBitfield<PT_Sint32>(S, OpPC, V0, V1))
-      return false;
+    if (!IncBitfield<PT_Sint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30069,8 +29329,7 @@ static bool Interp_IncBitfieldUint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncBitfield<PT_Uint32>(S, OpPC, V0, V1))
-      return false;
+    if (!IncBitfield<PT_Uint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30084,8 +29343,7 @@ static bool Interp_IncBitfieldSint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncBitfield<PT_Sint64>(S, OpPC, V0, V1))
-      return false;
+    if (!IncBitfield<PT_Sint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30099,8 +29357,7 @@ static bool Interp_IncBitfieldUint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncBitfield<PT_Uint64>(S, OpPC, V0, V1))
-      return false;
+    if (!IncBitfield<PT_Uint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30114,8 +29371,7 @@ static bool Interp_IncBitfieldIntAP(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncBitfield<PT_IntAP>(S, OpPC, V0, V1))
-      return false;
+    if (!IncBitfield<PT_IntAP>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30129,8 +29385,7 @@ static bool Interp_IncBitfieldIntAPS(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncBitfield<PT_IntAPS>(S, OpPC, V0, V1))
-      return false;
+    if (!IncBitfield<PT_IntAPS>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30144,8 +29399,7 @@ static bool Interp_IncBitfieldBool(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncBitfield<PT_Bool>(S, OpPC, V0, V1))
-      return false;
+    if (!IncBitfield<PT_Bool>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30159,8 +29413,7 @@ static bool Interp_IncBitfieldFixedPoint(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncBitfield<PT_FixedPoint>(S, OpPC, V0, V1))
-      return false;
+    if (!IncBitfield<PT_FixedPoint>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30420,8 +29673,7 @@ static bool Interp_IncPopSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!IncPop<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!IncPop<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30434,8 +29686,7 @@ static bool Interp_IncPopUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!IncPop<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!IncPop<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30448,8 +29699,7 @@ static bool Interp_IncPopSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!IncPop<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!IncPop<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30462,8 +29712,7 @@ static bool Interp_IncPopUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!IncPop<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!IncPop<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30476,8 +29725,7 @@ static bool Interp_IncPopSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!IncPop<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!IncPop<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30490,8 +29738,7 @@ static bool Interp_IncPopUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!IncPop<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!IncPop<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30504,8 +29751,7 @@ static bool Interp_IncPopSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!IncPop<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!IncPop<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30518,8 +29764,7 @@ static bool Interp_IncPopUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!IncPop<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!IncPop<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30532,8 +29777,7 @@ static bool Interp_IncPopIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!IncPop<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!IncPop<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30546,8 +29790,7 @@ static bool Interp_IncPopIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!IncPop<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!IncPop<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30560,8 +29803,7 @@ static bool Interp_IncPopBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!IncPop<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!IncPop<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30574,8 +29816,7 @@ static bool Interp_IncPopFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!IncPop<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!IncPop<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30824,8 +30065,7 @@ static bool Interp_IncPopBitfieldSint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncPopBitfield<PT_Sint8>(S, OpPC, V0, V1))
-      return false;
+    if (!IncPopBitfield<PT_Sint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30839,8 +30079,7 @@ static bool Interp_IncPopBitfieldUint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncPopBitfield<PT_Uint8>(S, OpPC, V0, V1))
-      return false;
+    if (!IncPopBitfield<PT_Uint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30854,8 +30093,7 @@ static bool Interp_IncPopBitfieldSint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncPopBitfield<PT_Sint16>(S, OpPC, V0, V1))
-      return false;
+    if (!IncPopBitfield<PT_Sint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30869,8 +30107,7 @@ static bool Interp_IncPopBitfieldUint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncPopBitfield<PT_Uint16>(S, OpPC, V0, V1))
-      return false;
+    if (!IncPopBitfield<PT_Uint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30884,8 +30121,7 @@ static bool Interp_IncPopBitfieldSint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncPopBitfield<PT_Sint32>(S, OpPC, V0, V1))
-      return false;
+    if (!IncPopBitfield<PT_Sint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30899,8 +30135,7 @@ static bool Interp_IncPopBitfieldUint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncPopBitfield<PT_Uint32>(S, OpPC, V0, V1))
-      return false;
+    if (!IncPopBitfield<PT_Uint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30914,8 +30149,7 @@ static bool Interp_IncPopBitfieldSint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncPopBitfield<PT_Sint64>(S, OpPC, V0, V1))
-      return false;
+    if (!IncPopBitfield<PT_Sint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30929,8 +30163,7 @@ static bool Interp_IncPopBitfieldUint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncPopBitfield<PT_Uint64>(S, OpPC, V0, V1))
-      return false;
+    if (!IncPopBitfield<PT_Uint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30944,8 +30177,7 @@ static bool Interp_IncPopBitfieldIntAP(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncPopBitfield<PT_IntAP>(S, OpPC, V0, V1))
-      return false;
+    if (!IncPopBitfield<PT_IntAP>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30959,8 +30191,7 @@ static bool Interp_IncPopBitfieldIntAPS(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncPopBitfield<PT_IntAPS>(S, OpPC, V0, V1))
-      return false;
+    if (!IncPopBitfield<PT_IntAPS>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30974,8 +30205,7 @@ static bool Interp_IncPopBitfieldBool(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncPopBitfield<PT_Bool>(S, OpPC, V0, V1))
-      return false;
+    if (!IncPopBitfield<PT_Bool>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -30989,8 +30219,7 @@ static bool Interp_IncPopBitfieldFixedPoint(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!IncPopBitfield<PT_FixedPoint>(S, OpPC, V0, V1))
-      return false;
+    if (!IncPopBitfield<PT_FixedPoint>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -31225,8 +30454,7 @@ OP_IncPtr,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_IncPtr(InterpState &S, CodePtr &PC) {
-  if (!IncPtr(S, PC))
-    return false;
+  if (!IncPtr(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -31266,8 +30494,7 @@ static bool Interp_Incf(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!Incf(S, OpPC, V0))
-      return false;
+    if (!Incf(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -31309,8 +30536,7 @@ static bool Interp_IncfPop(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!IncfPop(S, OpPC, V0))
-      return false;
+    if (!IncfPop(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -31377,8 +30603,7 @@ OP_InitFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_InitSint8(InterpState &S, CodePtr &PC) {
-  if (!Init<PT_Sint8>(S, PC))
-    return false;
+  if (!Init<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -31387,8 +30612,7 @@ static bool Interp_InitSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitUint8(InterpState &S, CodePtr &PC) {
-  if (!Init<PT_Uint8>(S, PC))
-    return false;
+  if (!Init<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -31397,8 +30621,7 @@ static bool Interp_InitUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitSint16(InterpState &S, CodePtr &PC) {
-  if (!Init<PT_Sint16>(S, PC))
-    return false;
+  if (!Init<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -31407,8 +30630,7 @@ static bool Interp_InitSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitUint16(InterpState &S, CodePtr &PC) {
-  if (!Init<PT_Uint16>(S, PC))
-    return false;
+  if (!Init<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -31417,8 +30639,7 @@ static bool Interp_InitUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitSint32(InterpState &S, CodePtr &PC) {
-  if (!Init<PT_Sint32>(S, PC))
-    return false;
+  if (!Init<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -31427,8 +30648,7 @@ static bool Interp_InitSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitUint32(InterpState &S, CodePtr &PC) {
-  if (!Init<PT_Uint32>(S, PC))
-    return false;
+  if (!Init<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -31437,8 +30657,7 @@ static bool Interp_InitUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitSint64(InterpState &S, CodePtr &PC) {
-  if (!Init<PT_Sint64>(S, PC))
-    return false;
+  if (!Init<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -31447,8 +30666,7 @@ static bool Interp_InitSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitUint64(InterpState &S, CodePtr &PC) {
-  if (!Init<PT_Uint64>(S, PC))
-    return false;
+  if (!Init<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -31457,8 +30675,7 @@ static bool Interp_InitUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitIntAP(InterpState &S, CodePtr &PC) {
-  if (!Init<PT_IntAP>(S, PC))
-    return false;
+  if (!Init<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -31467,8 +30684,7 @@ static bool Interp_InitIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Init<PT_IntAPS>(S, PC))
-    return false;
+  if (!Init<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -31477,8 +30693,7 @@ static bool Interp_InitIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitBool(InterpState &S, CodePtr &PC) {
-  if (!Init<PT_Bool>(S, PC))
-    return false;
+  if (!Init<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -31487,8 +30702,7 @@ static bool Interp_InitBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Init<PT_FixedPoint>(S, PC))
-    return false;
+  if (!Init<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -31497,8 +30711,7 @@ static bool Interp_InitFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitPtr(InterpState &S, CodePtr &PC) {
-  if (!Init<PT_Ptr>(S, PC))
-    return false;
+  if (!Init<PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -31507,8 +30720,7 @@ static bool Interp_InitPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Init<PT_MemberPtr>(S, PC))
-    return false;
+  if (!Init<PT_MemberPtr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -31517,8 +30729,7 @@ static bool Interp_InitMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitFloat(InterpState &S, CodePtr &PC) {
-  if (!Init<PT_Float>(S, PC))
-    return false;
+  if (!Init<PT_Float>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -31793,8 +31004,7 @@ static bool Interp_InitBitFieldSint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitField<PT_Sint8>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitField<PT_Sint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -31808,8 +31018,7 @@ static bool Interp_InitBitFieldUint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitField<PT_Uint8>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitField<PT_Uint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -31823,8 +31032,7 @@ static bool Interp_InitBitFieldSint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitField<PT_Sint16>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitField<PT_Sint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -31838,8 +31046,7 @@ static bool Interp_InitBitFieldUint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitField<PT_Uint16>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitField<PT_Uint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -31853,8 +31060,7 @@ static bool Interp_InitBitFieldSint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitField<PT_Sint32>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitField<PT_Sint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -31868,8 +31074,7 @@ static bool Interp_InitBitFieldUint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitField<PT_Uint32>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitField<PT_Uint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -31883,8 +31088,7 @@ static bool Interp_InitBitFieldSint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitField<PT_Sint64>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitField<PT_Sint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -31898,8 +31102,7 @@ static bool Interp_InitBitFieldUint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitField<PT_Uint64>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitField<PT_Uint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -31913,8 +31116,7 @@ static bool Interp_InitBitFieldIntAP(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitField<PT_IntAP>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitField<PT_IntAP>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -31928,8 +31130,7 @@ static bool Interp_InitBitFieldIntAPS(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitField<PT_IntAPS>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitField<PT_IntAPS>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -31943,8 +31144,7 @@ static bool Interp_InitBitFieldBool(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitField<PT_Bool>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitField<PT_Bool>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32187,8 +31387,7 @@ static bool Interp_InitBitFieldActivateSint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitFieldActivate<PT_Sint8>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitFieldActivate<PT_Sint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32202,8 +31401,7 @@ static bool Interp_InitBitFieldActivateUint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitFieldActivate<PT_Uint8>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitFieldActivate<PT_Uint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32217,8 +31415,7 @@ static bool Interp_InitBitFieldActivateSint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitFieldActivate<PT_Sint16>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitFieldActivate<PT_Sint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32232,8 +31429,7 @@ static bool Interp_InitBitFieldActivateUint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitFieldActivate<PT_Uint16>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitFieldActivate<PT_Uint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32247,8 +31443,7 @@ static bool Interp_InitBitFieldActivateSint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitFieldActivate<PT_Sint32>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitFieldActivate<PT_Sint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32262,8 +31457,7 @@ static bool Interp_InitBitFieldActivateUint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitFieldActivate<PT_Uint32>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitFieldActivate<PT_Uint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32277,8 +31471,7 @@ static bool Interp_InitBitFieldActivateSint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitFieldActivate<PT_Sint64>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitFieldActivate<PT_Sint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32292,8 +31485,7 @@ static bool Interp_InitBitFieldActivateUint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitFieldActivate<PT_Uint64>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitFieldActivate<PT_Uint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32307,8 +31499,7 @@ static bool Interp_InitBitFieldActivateIntAP(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitFieldActivate<PT_IntAP>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitFieldActivate<PT_IntAP>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32322,8 +31513,7 @@ static bool Interp_InitBitFieldActivateIntAPS(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitFieldActivate<PT_IntAPS>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitFieldActivate<PT_IntAPS>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32337,8 +31527,7 @@ static bool Interp_InitBitFieldActivateBool(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitBitFieldActivate<PT_Bool>(S, OpPC, V0, V1))
-      return false;
+    if (!InitBitFieldActivate<PT_Bool>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32588,8 +31777,7 @@ static bool Interp_InitElemSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElem<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!InitElem<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32602,8 +31790,7 @@ static bool Interp_InitElemUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElem<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!InitElem<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32616,8 +31803,7 @@ static bool Interp_InitElemSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElem<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!InitElem<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32630,8 +31816,7 @@ static bool Interp_InitElemUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElem<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!InitElem<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32644,8 +31829,7 @@ static bool Interp_InitElemSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElem<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!InitElem<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32658,8 +31842,7 @@ static bool Interp_InitElemUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElem<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!InitElem<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32672,8 +31855,7 @@ static bool Interp_InitElemSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElem<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!InitElem<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32686,8 +31868,7 @@ static bool Interp_InitElemUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElem<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!InitElem<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32700,8 +31881,7 @@ static bool Interp_InitElemIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElem<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!InitElem<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32714,8 +31894,7 @@ static bool Interp_InitElemIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElem<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!InitElem<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32728,8 +31907,7 @@ static bool Interp_InitElemBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElem<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!InitElem<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32742,8 +31920,7 @@ static bool Interp_InitElemFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElem<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!InitElem<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32756,8 +31933,7 @@ static bool Interp_InitElemPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElem<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!InitElem<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32770,8 +31946,7 @@ static bool Interp_InitElemMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElem<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!InitElem<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -32784,8 +31959,7 @@ static bool Interp_InitElemFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElem<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!InitElem<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33083,8 +32257,7 @@ static bool Interp_InitElemPopSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElemPop<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!InitElemPop<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33097,8 +32270,7 @@ static bool Interp_InitElemPopUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElemPop<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!InitElemPop<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33111,8 +32283,7 @@ static bool Interp_InitElemPopSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElemPop<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!InitElemPop<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33125,8 +32296,7 @@ static bool Interp_InitElemPopUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElemPop<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!InitElemPop<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33139,8 +32309,7 @@ static bool Interp_InitElemPopSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElemPop<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!InitElemPop<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33153,8 +32322,7 @@ static bool Interp_InitElemPopUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElemPop<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!InitElemPop<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33167,8 +32335,7 @@ static bool Interp_InitElemPopSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElemPop<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!InitElemPop<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33181,8 +32348,7 @@ static bool Interp_InitElemPopUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElemPop<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!InitElemPop<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33195,8 +32361,7 @@ static bool Interp_InitElemPopIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElemPop<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!InitElemPop<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33209,8 +32374,7 @@ static bool Interp_InitElemPopIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElemPop<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!InitElemPop<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33223,8 +32387,7 @@ static bool Interp_InitElemPopBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElemPop<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!InitElemPop<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33237,8 +32400,7 @@ static bool Interp_InitElemPopFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElemPop<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!InitElemPop<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33251,8 +32413,7 @@ static bool Interp_InitElemPopPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElemPop<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!InitElemPop<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33265,8 +32426,7 @@ static bool Interp_InitElemPopMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElemPop<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!InitElemPop<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33279,8 +32439,7 @@ static bool Interp_InitElemPopFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitElemPop<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!InitElemPop<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33578,8 +32737,7 @@ static bool Interp_InitFieldSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitField<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!InitField<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33592,8 +32750,7 @@ static bool Interp_InitFieldUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitField<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!InitField<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33606,8 +32763,7 @@ static bool Interp_InitFieldSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitField<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!InitField<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33620,8 +32776,7 @@ static bool Interp_InitFieldUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitField<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!InitField<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33634,8 +32789,7 @@ static bool Interp_InitFieldSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitField<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!InitField<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33648,8 +32802,7 @@ static bool Interp_InitFieldUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitField<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!InitField<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33662,8 +32815,7 @@ static bool Interp_InitFieldSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitField<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!InitField<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33676,8 +32828,7 @@ static bool Interp_InitFieldUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitField<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!InitField<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33690,8 +32841,7 @@ static bool Interp_InitFieldIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitField<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!InitField<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33704,8 +32854,7 @@ static bool Interp_InitFieldIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitField<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!InitField<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33718,8 +32867,7 @@ static bool Interp_InitFieldBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitField<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!InitField<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33732,8 +32880,7 @@ static bool Interp_InitFieldFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitField<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!InitField<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33746,8 +32893,7 @@ static bool Interp_InitFieldPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitField<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!InitField<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33760,8 +32906,7 @@ static bool Interp_InitFieldMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitField<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!InitField<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -33774,8 +32919,7 @@ static bool Interp_InitFieldFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitField<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!InitField<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34073,8 +33217,7 @@ static bool Interp_InitFieldActivateSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitFieldActivate<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!InitFieldActivate<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34087,8 +33230,7 @@ static bool Interp_InitFieldActivateUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitFieldActivate<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!InitFieldActivate<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34101,8 +33243,7 @@ static bool Interp_InitFieldActivateSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitFieldActivate<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!InitFieldActivate<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34115,8 +33256,7 @@ static bool Interp_InitFieldActivateUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitFieldActivate<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!InitFieldActivate<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34129,8 +33269,7 @@ static bool Interp_InitFieldActivateSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitFieldActivate<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!InitFieldActivate<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34143,8 +33282,7 @@ static bool Interp_InitFieldActivateUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitFieldActivate<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!InitFieldActivate<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34157,8 +33295,7 @@ static bool Interp_InitFieldActivateSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitFieldActivate<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!InitFieldActivate<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34171,8 +33308,7 @@ static bool Interp_InitFieldActivateUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitFieldActivate<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!InitFieldActivate<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34185,8 +33321,7 @@ static bool Interp_InitFieldActivateIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitFieldActivate<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!InitFieldActivate<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34199,8 +33334,7 @@ static bool Interp_InitFieldActivateIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitFieldActivate<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!InitFieldActivate<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34213,8 +33347,7 @@ static bool Interp_InitFieldActivateBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitFieldActivate<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!InitFieldActivate<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34227,8 +33360,7 @@ static bool Interp_InitFieldActivateFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitFieldActivate<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!InitFieldActivate<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34241,8 +33373,7 @@ static bool Interp_InitFieldActivatePtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitFieldActivate<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!InitFieldActivate<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34255,8 +33386,7 @@ static bool Interp_InitFieldActivateMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitFieldActivate<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!InitFieldActivate<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34269,8 +33399,7 @@ static bool Interp_InitFieldActivateFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitFieldActivate<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!InitFieldActivate<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34568,8 +33697,7 @@ static bool Interp_InitGlobalSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitGlobal<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!InitGlobal<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34582,8 +33710,7 @@ static bool Interp_InitGlobalUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitGlobal<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!InitGlobal<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34596,8 +33723,7 @@ static bool Interp_InitGlobalSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitGlobal<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!InitGlobal<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34610,8 +33736,7 @@ static bool Interp_InitGlobalUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitGlobal<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!InitGlobal<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34624,8 +33749,7 @@ static bool Interp_InitGlobalSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitGlobal<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!InitGlobal<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34638,8 +33762,7 @@ static bool Interp_InitGlobalUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitGlobal<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!InitGlobal<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34652,8 +33775,7 @@ static bool Interp_InitGlobalSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitGlobal<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!InitGlobal<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34666,8 +33788,7 @@ static bool Interp_InitGlobalUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitGlobal<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!InitGlobal<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34680,8 +33801,7 @@ static bool Interp_InitGlobalIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitGlobal<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!InitGlobal<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34694,8 +33814,7 @@ static bool Interp_InitGlobalIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitGlobal<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!InitGlobal<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34708,8 +33827,7 @@ static bool Interp_InitGlobalBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitGlobal<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!InitGlobal<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34722,8 +33840,7 @@ static bool Interp_InitGlobalFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitGlobal<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!InitGlobal<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34736,8 +33853,7 @@ static bool Interp_InitGlobalPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitGlobal<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!InitGlobal<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34750,8 +33866,7 @@ static bool Interp_InitGlobalMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitGlobal<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!InitGlobal<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -34764,8 +33879,7 @@ static bool Interp_InitGlobalFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitGlobal<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!InitGlobal<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -35064,8 +34178,7 @@ static bool Interp_InitGlobalTempSint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<const LifetimeExtendedTemporaryDecl *>(S, PC);
-    if (!InitGlobalTemp<PT_Sint8>(S, OpPC, V0, V1))
-      return false;
+    if (!InitGlobalTemp<PT_Sint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -35079,8 +34192,7 @@ static bool Interp_InitGlobalTempUint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<const LifetimeExtendedTemporaryDecl *>(S, PC);
-    if (!InitGlobalTemp<PT_Uint8>(S, OpPC, V0, V1))
-      return false;
+    if (!InitGlobalTemp<PT_Uint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -35094,8 +34206,7 @@ static bool Interp_InitGlobalTempSint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<const LifetimeExtendedTemporaryDecl *>(S, PC);
-    if (!InitGlobalTemp<PT_Sint16>(S, OpPC, V0, V1))
-      return false;
+    if (!InitGlobalTemp<PT_Sint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -35109,8 +34220,7 @@ static bool Interp_InitGlobalTempUint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<const LifetimeExtendedTemporaryDecl *>(S, PC);
-    if (!InitGlobalTemp<PT_Uint16>(S, OpPC, V0, V1))
-      return false;
+    if (!InitGlobalTemp<PT_Uint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -35124,8 +34234,7 @@ static bool Interp_InitGlobalTempSint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<const LifetimeExtendedTemporaryDecl *>(S, PC);
-    if (!InitGlobalTemp<PT_Sint32>(S, OpPC, V0, V1))
-      return false;
+    if (!InitGlobalTemp<PT_Sint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -35139,8 +34248,7 @@ static bool Interp_InitGlobalTempUint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<const LifetimeExtendedTemporaryDecl *>(S, PC);
-    if (!InitGlobalTemp<PT_Uint32>(S, OpPC, V0, V1))
-      return false;
+    if (!InitGlobalTemp<PT_Uint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -35154,8 +34262,7 @@ static bool Interp_InitGlobalTempSint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<const LifetimeExtendedTemporaryDecl *>(S, PC);
-    if (!InitGlobalTemp<PT_Sint64>(S, OpPC, V0, V1))
-      return false;
+    if (!InitGlobalTemp<PT_Sint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -35169,8 +34276,7 @@ static bool Interp_InitGlobalTempUint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<const LifetimeExtendedTemporaryDecl *>(S, PC);
-    if (!InitGlobalTemp<PT_Uint64>(S, OpPC, V0, V1))
-      return false;
+    if (!InitGlobalTemp<PT_Uint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -35184,8 +34290,7 @@ static bool Interp_InitGlobalTempIntAP(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<const LifetimeExtendedTemporaryDecl *>(S, PC);
-    if (!InitGlobalTemp<PT_IntAP>(S, OpPC, V0, V1))
-      return false;
+    if (!InitGlobalTemp<PT_IntAP>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -35199,8 +34304,7 @@ static bool Interp_InitGlobalTempIntAPS(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<const LifetimeExtendedTemporaryDecl *>(S, PC);
-    if (!InitGlobalTemp<PT_IntAPS>(S, OpPC, V0, V1))
-      return false;
+    if (!InitGlobalTemp<PT_IntAPS>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -35214,8 +34318,7 @@ static bool Interp_InitGlobalTempBool(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<const LifetimeExtendedTemporaryDecl *>(S, PC);
-    if (!InitGlobalTemp<PT_Bool>(S, OpPC, V0, V1))
-      return false;
+    if (!InitGlobalTemp<PT_Bool>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -35229,8 +34332,7 @@ static bool Interp_InitGlobalTempFixedPoint(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<const LifetimeExtendedTemporaryDecl *>(S, PC);
-    if (!InitGlobalTemp<PT_FixedPoint>(S, OpPC, V0, V1))
-      return false;
+    if (!InitGlobalTemp<PT_FixedPoint>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -35244,8 +34346,7 @@ static bool Interp_InitGlobalTempPtr(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<const LifetimeExtendedTemporaryDecl *>(S, PC);
-    if (!InitGlobalTemp<PT_Ptr>(S, OpPC, V0, V1))
-      return false;
+    if (!InitGlobalTemp<PT_Ptr>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -35259,8 +34360,7 @@ static bool Interp_InitGlobalTempMemberPtr(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<const LifetimeExtendedTemporaryDecl *>(S, PC);
-    if (!InitGlobalTemp<PT_MemberPtr>(S, OpPC, V0, V1))
-      return false;
+    if (!InitGlobalTemp<PT_MemberPtr>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -35274,8 +34374,7 @@ static bool Interp_InitGlobalTempFloat(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<const LifetimeExtendedTemporaryDecl *>(S, PC);
-    if (!InitGlobalTemp<PT_Float>(S, OpPC, V0, V1))
-      return false;
+    if (!InitGlobalTemp<PT_Float>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -35560,8 +34659,7 @@ static bool Interp_InitGlobalTempComp(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const LifetimeExtendedTemporaryDecl *>(S, PC);
-    if (!InitGlobalTempComp(S, OpPC, V0))
-      return false;
+    if (!InitGlobalTempComp(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -35628,8 +34726,7 @@ OP_InitPopFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_InitPopSint8(InterpState &S, CodePtr &PC) {
-  if (!InitPop<PT_Sint8>(S, PC))
-    return false;
+  if (!InitPop<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -35638,8 +34735,7 @@ static bool Interp_InitPopSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitPopUint8(InterpState &S, CodePtr &PC) {
-  if (!InitPop<PT_Uint8>(S, PC))
-    return false;
+  if (!InitPop<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -35648,8 +34744,7 @@ static bool Interp_InitPopUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitPopSint16(InterpState &S, CodePtr &PC) {
-  if (!InitPop<PT_Sint16>(S, PC))
-    return false;
+  if (!InitPop<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -35658,8 +34753,7 @@ static bool Interp_InitPopSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitPopUint16(InterpState &S, CodePtr &PC) {
-  if (!InitPop<PT_Uint16>(S, PC))
-    return false;
+  if (!InitPop<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -35668,8 +34762,7 @@ static bool Interp_InitPopUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitPopSint32(InterpState &S, CodePtr &PC) {
-  if (!InitPop<PT_Sint32>(S, PC))
-    return false;
+  if (!InitPop<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -35678,8 +34771,7 @@ static bool Interp_InitPopSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitPopUint32(InterpState &S, CodePtr &PC) {
-  if (!InitPop<PT_Uint32>(S, PC))
-    return false;
+  if (!InitPop<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -35688,8 +34780,7 @@ static bool Interp_InitPopUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitPopSint64(InterpState &S, CodePtr &PC) {
-  if (!InitPop<PT_Sint64>(S, PC))
-    return false;
+  if (!InitPop<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -35698,8 +34789,7 @@ static bool Interp_InitPopSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitPopUint64(InterpState &S, CodePtr &PC) {
-  if (!InitPop<PT_Uint64>(S, PC))
-    return false;
+  if (!InitPop<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -35708,8 +34798,7 @@ static bool Interp_InitPopUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitPopIntAP(InterpState &S, CodePtr &PC) {
-  if (!InitPop<PT_IntAP>(S, PC))
-    return false;
+  if (!InitPop<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -35718,8 +34807,7 @@ static bool Interp_InitPopIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitPopIntAPS(InterpState &S, CodePtr &PC) {
-  if (!InitPop<PT_IntAPS>(S, PC))
-    return false;
+  if (!InitPop<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -35728,8 +34816,7 @@ static bool Interp_InitPopIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitPopBool(InterpState &S, CodePtr &PC) {
-  if (!InitPop<PT_Bool>(S, PC))
-    return false;
+  if (!InitPop<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -35738,8 +34825,7 @@ static bool Interp_InitPopBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitPopFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!InitPop<PT_FixedPoint>(S, PC))
-    return false;
+  if (!InitPop<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -35748,8 +34834,7 @@ static bool Interp_InitPopFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitPopPtr(InterpState &S, CodePtr &PC) {
-  if (!InitPop<PT_Ptr>(S, PC))
-    return false;
+  if (!InitPop<PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -35758,8 +34843,7 @@ static bool Interp_InitPopPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitPopMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!InitPop<PT_MemberPtr>(S, PC))
-    return false;
+  if (!InitPop<PT_MemberPtr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -35768,8 +34852,7 @@ static bool Interp_InitPopMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_InitPopFloat(InterpState &S, CodePtr &PC) {
-  if (!InitPop<PT_Float>(S, PC))
-    return false;
+  if (!InitPop<PT_Float>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -36023,8 +35106,7 @@ static bool Interp_InitScope(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitScope(S, OpPC, V0))
-      return false;
+    if (!InitScope(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36087,8 +35169,7 @@ static bool Interp_InitThisBitFieldSint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitField<PT_Sint8>(S, OpPC, V0, V1))
-      return false;
+    if (!InitThisBitField<PT_Sint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36102,8 +35183,7 @@ static bool Interp_InitThisBitFieldUint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitField<PT_Uint8>(S, OpPC, V0, V1))
-      return false;
+    if (!InitThisBitField<PT_Uint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36117,8 +35197,7 @@ static bool Interp_InitThisBitFieldSint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitField<PT_Sint16>(S, OpPC, V0, V1))
-      return false;
+    if (!InitThisBitField<PT_Sint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36132,8 +35211,7 @@ static bool Interp_InitThisBitFieldUint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitField<PT_Uint16>(S, OpPC, V0, V1))
-      return false;
+    if (!InitThisBitField<PT_Uint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36147,8 +35225,7 @@ static bool Interp_InitThisBitFieldSint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitField<PT_Sint32>(S, OpPC, V0, V1))
-      return false;
+    if (!InitThisBitField<PT_Sint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36162,8 +35239,7 @@ static bool Interp_InitThisBitFieldUint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitField<PT_Uint32>(S, OpPC, V0, V1))
-      return false;
+    if (!InitThisBitField<PT_Uint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36177,8 +35253,7 @@ static bool Interp_InitThisBitFieldSint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitField<PT_Sint64>(S, OpPC, V0, V1))
-      return false;
+    if (!InitThisBitField<PT_Sint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36192,8 +35267,7 @@ static bool Interp_InitThisBitFieldUint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitField<PT_Uint64>(S, OpPC, V0, V1))
-      return false;
+    if (!InitThisBitField<PT_Uint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36207,8 +35281,7 @@ static bool Interp_InitThisBitFieldIntAP(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitField<PT_IntAP>(S, OpPC, V0, V1))
-      return false;
+    if (!InitThisBitField<PT_IntAP>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36222,8 +35295,7 @@ static bool Interp_InitThisBitFieldIntAPS(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitField<PT_IntAPS>(S, OpPC, V0, V1))
-      return false;
+    if (!InitThisBitField<PT_IntAPS>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36237,8 +35309,7 @@ static bool Interp_InitThisBitFieldBool(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisBitField<PT_Bool>(S, OpPC, V0, V1))
-      return false;
+    if (!InitThisBitField<PT_Bool>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36488,8 +35559,7 @@ static bool Interp_InitThisFieldSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisField<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!InitThisField<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36502,8 +35572,7 @@ static bool Interp_InitThisFieldUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisField<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!InitThisField<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36516,8 +35585,7 @@ static bool Interp_InitThisFieldSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisField<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!InitThisField<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36530,8 +35598,7 @@ static bool Interp_InitThisFieldUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisField<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!InitThisField<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36544,8 +35611,7 @@ static bool Interp_InitThisFieldSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisField<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!InitThisField<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36558,8 +35624,7 @@ static bool Interp_InitThisFieldUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisField<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!InitThisField<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36572,8 +35637,7 @@ static bool Interp_InitThisFieldSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisField<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!InitThisField<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36586,8 +35650,7 @@ static bool Interp_InitThisFieldUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisField<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!InitThisField<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36600,8 +35663,7 @@ static bool Interp_InitThisFieldIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisField<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!InitThisField<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36614,8 +35676,7 @@ static bool Interp_InitThisFieldIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisField<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!InitThisField<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36628,8 +35689,7 @@ static bool Interp_InitThisFieldBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisField<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!InitThisField<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36642,8 +35702,7 @@ static bool Interp_InitThisFieldFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisField<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!InitThisField<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36656,8 +35715,7 @@ static bool Interp_InitThisFieldPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisField<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!InitThisField<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36670,8 +35728,7 @@ static bool Interp_InitThisFieldMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisField<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!InitThisField<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36684,8 +35741,7 @@ static bool Interp_InitThisFieldFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisField<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!InitThisField<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36983,8 +36039,7 @@ static bool Interp_InitThisFieldActivateSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisFieldActivate<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!InitThisFieldActivate<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -36997,8 +36052,7 @@ static bool Interp_InitThisFieldActivateUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisFieldActivate<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!InitThisFieldActivate<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37011,8 +36065,7 @@ static bool Interp_InitThisFieldActivateSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisFieldActivate<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!InitThisFieldActivate<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37025,8 +36078,7 @@ static bool Interp_InitThisFieldActivateUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisFieldActivate<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!InitThisFieldActivate<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37039,8 +36091,7 @@ static bool Interp_InitThisFieldActivateSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisFieldActivate<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!InitThisFieldActivate<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37053,8 +36104,7 @@ static bool Interp_InitThisFieldActivateUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisFieldActivate<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!InitThisFieldActivate<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37067,8 +36117,7 @@ static bool Interp_InitThisFieldActivateSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisFieldActivate<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!InitThisFieldActivate<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37081,8 +36130,7 @@ static bool Interp_InitThisFieldActivateUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisFieldActivate<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!InitThisFieldActivate<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37095,8 +36143,7 @@ static bool Interp_InitThisFieldActivateIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisFieldActivate<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!InitThisFieldActivate<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37109,8 +36156,7 @@ static bool Interp_InitThisFieldActivateIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisFieldActivate<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!InitThisFieldActivate<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37123,8 +36169,7 @@ static bool Interp_InitThisFieldActivateBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisFieldActivate<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!InitThisFieldActivate<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37137,8 +36182,7 @@ static bool Interp_InitThisFieldActivateFixedPoint(InterpState &S, CodePtr &PC) 
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisFieldActivate<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!InitThisFieldActivate<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37151,8 +36195,7 @@ static bool Interp_InitThisFieldActivatePtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisFieldActivate<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!InitThisFieldActivate<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37165,8 +36208,7 @@ static bool Interp_InitThisFieldActivateMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisFieldActivate<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!InitThisFieldActivate<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37179,8 +36221,7 @@ static bool Interp_InitThisFieldActivateFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InitThisFieldActivate<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!InitThisFieldActivate<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37447,8 +36488,7 @@ OP_Inv,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_Inv(InterpState &S, CodePtr &PC) {
-  if (!Inv(S, PC))
-    return false;
+  if (!Inv(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -37485,8 +36525,7 @@ OP_Invalid,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_Invalid(InterpState &S, CodePtr &PC) {
-  if (!Invalid(S, PC))
-    return false;
+  if (!Invalid(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -37527,8 +36566,7 @@ static bool Interp_InvalidCast(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<interp::CastKind>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
-    if (!InvalidCast(S, OpPC, V0, V1))
-      return false;
+    if (!InvalidCast(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37572,8 +36610,7 @@ static bool Interp_InvalidDeclRef(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const DeclRefExpr *>(S, PC);
     const auto V1 = ReadArg<bool>(S, PC);
-    if (!InvalidDeclRef(S, OpPC, V0, V1))
-      return false;
+    if (!InvalidDeclRef(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37616,8 +36653,7 @@ static bool Interp_InvalidNewDeleteExpr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Expr *>(S, PC);
-    if (!InvalidNewDeleteExpr(S, OpPC, V0))
-      return false;
+    if (!InvalidNewDeleteExpr(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37659,8 +36695,7 @@ static bool Interp_InvalidShuffleVectorIndex(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!InvalidShuffleVectorIndex(S, OpPC, V0))
-      return false;
+    if (!InvalidShuffleVectorIndex(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37702,8 +36737,7 @@ static bool Interp_InvalidStore(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const Type *>(S, PC);
-    if (!InvalidStore(S, OpPC, V0))
-      return false;
+    if (!InvalidStore(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37742,8 +36776,7 @@ OP_IsConstantContext,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_IsConstantContext(InterpState &S, CodePtr &PC) {
-  if (!IsConstantContext(S, PC))
-    return false;
+  if (!IsConstantContext(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -37782,8 +36815,7 @@ OP_IsNonNullMemberPtr,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_IsNonNullPtr(InterpState &S, CodePtr &PC) {
-  if (!IsNonNull<PT_Ptr>(S, PC))
-    return false;
+  if (!IsNonNull<PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -37792,8 +36824,7 @@ static bool Interp_IsNonNullPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_IsNonNullMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!IsNonNull<PT_MemberPtr>(S, PC))
-    return false;
+  if (!IsNonNull<PT_MemberPtr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -37865,8 +36896,7 @@ PRESERVE_NONE
 static bool Interp_Jf(InterpState &S, CodePtr &PC) {
   {
     const auto V0 = ReadArg<int32_t>(S, PC);
-    if (!Jf(S, PC, V0))
-      return false;
+    if (!Jf(S, PC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37900,8 +36930,7 @@ PRESERVE_NONE
 static bool Interp_Jmp(InterpState &S, CodePtr &PC) {
   {
     const auto V0 = ReadArg<int32_t>(S, PC);
-    if (!Jmp(S, PC, V0))
-      return false;
+    if (!Jmp(S, PC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37935,8 +36964,7 @@ PRESERVE_NONE
 static bool Interp_Jt(InterpState &S, CodePtr &PC) {
   {
     const auto V0 = ReadArg<int32_t>(S, PC);
-    if (!Jt(S, PC, V0))
-      return false;
+    if (!Jt(S, PC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -37994,8 +37022,7 @@ OP_LEFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_LESint8(InterpState &S, CodePtr &PC) {
-  if (!LE<PT_Sint8>(S, PC))
-    return false;
+  if (!LE<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38004,8 +37031,7 @@ static bool Interp_LESint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LEUint8(InterpState &S, CodePtr &PC) {
-  if (!LE<PT_Uint8>(S, PC))
-    return false;
+  if (!LE<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38014,8 +37040,7 @@ static bool Interp_LEUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LESint16(InterpState &S, CodePtr &PC) {
-  if (!LE<PT_Sint16>(S, PC))
-    return false;
+  if (!LE<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38024,8 +37049,7 @@ static bool Interp_LESint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LEUint16(InterpState &S, CodePtr &PC) {
-  if (!LE<PT_Uint16>(S, PC))
-    return false;
+  if (!LE<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38034,8 +37058,7 @@ static bool Interp_LEUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LESint32(InterpState &S, CodePtr &PC) {
-  if (!LE<PT_Sint32>(S, PC))
-    return false;
+  if (!LE<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38044,8 +37067,7 @@ static bool Interp_LESint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LEUint32(InterpState &S, CodePtr &PC) {
-  if (!LE<PT_Uint32>(S, PC))
-    return false;
+  if (!LE<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38054,8 +37076,7 @@ static bool Interp_LEUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LESint64(InterpState &S, CodePtr &PC) {
-  if (!LE<PT_Sint64>(S, PC))
-    return false;
+  if (!LE<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38064,8 +37085,7 @@ static bool Interp_LESint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LEUint64(InterpState &S, CodePtr &PC) {
-  if (!LE<PT_Uint64>(S, PC))
-    return false;
+  if (!LE<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38074,8 +37094,7 @@ static bool Interp_LEUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LEIntAP(InterpState &S, CodePtr &PC) {
-  if (!LE<PT_IntAP>(S, PC))
-    return false;
+  if (!LE<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38084,8 +37103,7 @@ static bool Interp_LEIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LEIntAPS(InterpState &S, CodePtr &PC) {
-  if (!LE<PT_IntAPS>(S, PC))
-    return false;
+  if (!LE<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38094,8 +37112,7 @@ static bool Interp_LEIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LEBool(InterpState &S, CodePtr &PC) {
-  if (!LE<PT_Bool>(S, PC))
-    return false;
+  if (!LE<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38104,8 +37121,7 @@ static bool Interp_LEBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LEFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!LE<PT_FixedPoint>(S, PC))
-    return false;
+  if (!LE<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38114,8 +37130,7 @@ static bool Interp_LEFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LEPtr(InterpState &S, CodePtr &PC) {
-  if (!LE<PT_Ptr>(S, PC))
-    return false;
+  if (!LE<PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38124,8 +37139,7 @@ static bool Interp_LEPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LEFloat(InterpState &S, CodePtr &PC) {
-  if (!LE<PT_Float>(S, PC))
-    return false;
+  if (!LE<PT_Float>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38389,8 +37403,7 @@ OP_LTFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_LTSint8(InterpState &S, CodePtr &PC) {
-  if (!LT<PT_Sint8>(S, PC))
-    return false;
+  if (!LT<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38399,8 +37412,7 @@ static bool Interp_LTSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LTUint8(InterpState &S, CodePtr &PC) {
-  if (!LT<PT_Uint8>(S, PC))
-    return false;
+  if (!LT<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38409,8 +37421,7 @@ static bool Interp_LTUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LTSint16(InterpState &S, CodePtr &PC) {
-  if (!LT<PT_Sint16>(S, PC))
-    return false;
+  if (!LT<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38419,8 +37430,7 @@ static bool Interp_LTSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LTUint16(InterpState &S, CodePtr &PC) {
-  if (!LT<PT_Uint16>(S, PC))
-    return false;
+  if (!LT<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38429,8 +37439,7 @@ static bool Interp_LTUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LTSint32(InterpState &S, CodePtr &PC) {
-  if (!LT<PT_Sint32>(S, PC))
-    return false;
+  if (!LT<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38439,8 +37448,7 @@ static bool Interp_LTSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LTUint32(InterpState &S, CodePtr &PC) {
-  if (!LT<PT_Uint32>(S, PC))
-    return false;
+  if (!LT<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38449,8 +37457,7 @@ static bool Interp_LTUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LTSint64(InterpState &S, CodePtr &PC) {
-  if (!LT<PT_Sint64>(S, PC))
-    return false;
+  if (!LT<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38459,8 +37466,7 @@ static bool Interp_LTSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LTUint64(InterpState &S, CodePtr &PC) {
-  if (!LT<PT_Uint64>(S, PC))
-    return false;
+  if (!LT<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38469,8 +37475,7 @@ static bool Interp_LTUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LTIntAP(InterpState &S, CodePtr &PC) {
-  if (!LT<PT_IntAP>(S, PC))
-    return false;
+  if (!LT<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38479,8 +37484,7 @@ static bool Interp_LTIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LTIntAPS(InterpState &S, CodePtr &PC) {
-  if (!LT<PT_IntAPS>(S, PC))
-    return false;
+  if (!LT<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38489,8 +37493,7 @@ static bool Interp_LTIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LTBool(InterpState &S, CodePtr &PC) {
-  if (!LT<PT_Bool>(S, PC))
-    return false;
+  if (!LT<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38499,8 +37502,7 @@ static bool Interp_LTBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LTFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!LT<PT_FixedPoint>(S, PC))
-    return false;
+  if (!LT<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38509,8 +37511,7 @@ static bool Interp_LTFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LTPtr(InterpState &S, CodePtr &PC) {
-  if (!LT<PT_Ptr>(S, PC))
-    return false;
+  if (!LT<PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38519,8 +37520,7 @@ static bool Interp_LTPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LTFloat(InterpState &S, CodePtr &PC) {
-  if (!LT<PT_Float>(S, PC))
-    return false;
+  if (!LT<PT_Float>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38786,8 +37786,7 @@ OP_LoadFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_LoadSint8(InterpState &S, CodePtr &PC) {
-  if (!Load<PT_Sint8>(S, PC))
-    return false;
+  if (!Load<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38796,8 +37795,7 @@ static bool Interp_LoadSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadUint8(InterpState &S, CodePtr &PC) {
-  if (!Load<PT_Uint8>(S, PC))
-    return false;
+  if (!Load<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38806,8 +37804,7 @@ static bool Interp_LoadUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadSint16(InterpState &S, CodePtr &PC) {
-  if (!Load<PT_Sint16>(S, PC))
-    return false;
+  if (!Load<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38816,8 +37813,7 @@ static bool Interp_LoadSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadUint16(InterpState &S, CodePtr &PC) {
-  if (!Load<PT_Uint16>(S, PC))
-    return false;
+  if (!Load<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38826,8 +37822,7 @@ static bool Interp_LoadUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadSint32(InterpState &S, CodePtr &PC) {
-  if (!Load<PT_Sint32>(S, PC))
-    return false;
+  if (!Load<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38836,8 +37831,7 @@ static bool Interp_LoadSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadUint32(InterpState &S, CodePtr &PC) {
-  if (!Load<PT_Uint32>(S, PC))
-    return false;
+  if (!Load<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38846,8 +37840,7 @@ static bool Interp_LoadUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadSint64(InterpState &S, CodePtr &PC) {
-  if (!Load<PT_Sint64>(S, PC))
-    return false;
+  if (!Load<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38856,8 +37849,7 @@ static bool Interp_LoadSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadUint64(InterpState &S, CodePtr &PC) {
-  if (!Load<PT_Uint64>(S, PC))
-    return false;
+  if (!Load<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38866,8 +37858,7 @@ static bool Interp_LoadUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadIntAP(InterpState &S, CodePtr &PC) {
-  if (!Load<PT_IntAP>(S, PC))
-    return false;
+  if (!Load<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38876,8 +37867,7 @@ static bool Interp_LoadIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Load<PT_IntAPS>(S, PC))
-    return false;
+  if (!Load<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38886,8 +37876,7 @@ static bool Interp_LoadIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadBool(InterpState &S, CodePtr &PC) {
-  if (!Load<PT_Bool>(S, PC))
-    return false;
+  if (!Load<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38896,8 +37885,7 @@ static bool Interp_LoadBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Load<PT_FixedPoint>(S, PC))
-    return false;
+  if (!Load<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38906,8 +37894,7 @@ static bool Interp_LoadFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadPtr(InterpState &S, CodePtr &PC) {
-  if (!Load<PT_Ptr>(S, PC))
-    return false;
+  if (!Load<PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38916,8 +37903,7 @@ static bool Interp_LoadPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Load<PT_MemberPtr>(S, PC))
-    return false;
+  if (!Load<PT_MemberPtr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -38926,8 +37912,7 @@ static bool Interp_LoadMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadFloat(InterpState &S, CodePtr &PC) {
-  if (!Load<PT_Float>(S, PC))
-    return false;
+  if (!Load<PT_Float>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39206,8 +38191,7 @@ OP_LoadPopFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_LoadPopSint8(InterpState &S, CodePtr &PC) {
-  if (!LoadPop<PT_Sint8>(S, PC))
-    return false;
+  if (!LoadPop<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39216,8 +38200,7 @@ static bool Interp_LoadPopSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadPopUint8(InterpState &S, CodePtr &PC) {
-  if (!LoadPop<PT_Uint8>(S, PC))
-    return false;
+  if (!LoadPop<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39226,8 +38209,7 @@ static bool Interp_LoadPopUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadPopSint16(InterpState &S, CodePtr &PC) {
-  if (!LoadPop<PT_Sint16>(S, PC))
-    return false;
+  if (!LoadPop<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39236,8 +38218,7 @@ static bool Interp_LoadPopSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadPopUint16(InterpState &S, CodePtr &PC) {
-  if (!LoadPop<PT_Uint16>(S, PC))
-    return false;
+  if (!LoadPop<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39246,8 +38227,7 @@ static bool Interp_LoadPopUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadPopSint32(InterpState &S, CodePtr &PC) {
-  if (!LoadPop<PT_Sint32>(S, PC))
-    return false;
+  if (!LoadPop<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39256,8 +38236,7 @@ static bool Interp_LoadPopSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadPopUint32(InterpState &S, CodePtr &PC) {
-  if (!LoadPop<PT_Uint32>(S, PC))
-    return false;
+  if (!LoadPop<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39266,8 +38245,7 @@ static bool Interp_LoadPopUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadPopSint64(InterpState &S, CodePtr &PC) {
-  if (!LoadPop<PT_Sint64>(S, PC))
-    return false;
+  if (!LoadPop<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39276,8 +38254,7 @@ static bool Interp_LoadPopSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadPopUint64(InterpState &S, CodePtr &PC) {
-  if (!LoadPop<PT_Uint64>(S, PC))
-    return false;
+  if (!LoadPop<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39286,8 +38263,7 @@ static bool Interp_LoadPopUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadPopIntAP(InterpState &S, CodePtr &PC) {
-  if (!LoadPop<PT_IntAP>(S, PC))
-    return false;
+  if (!LoadPop<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39296,8 +38272,7 @@ static bool Interp_LoadPopIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadPopIntAPS(InterpState &S, CodePtr &PC) {
-  if (!LoadPop<PT_IntAPS>(S, PC))
-    return false;
+  if (!LoadPop<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39306,8 +38281,7 @@ static bool Interp_LoadPopIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadPopBool(InterpState &S, CodePtr &PC) {
-  if (!LoadPop<PT_Bool>(S, PC))
-    return false;
+  if (!LoadPop<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39316,8 +38290,7 @@ static bool Interp_LoadPopBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadPopFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!LoadPop<PT_FixedPoint>(S, PC))
-    return false;
+  if (!LoadPop<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39326,8 +38299,7 @@ static bool Interp_LoadPopFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadPopPtr(InterpState &S, CodePtr &PC) {
-  if (!LoadPop<PT_Ptr>(S, PC))
-    return false;
+  if (!LoadPop<PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39336,8 +38308,7 @@ static bool Interp_LoadPopPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadPopMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!LoadPop<PT_MemberPtr>(S, PC))
-    return false;
+  if (!LoadPop<PT_MemberPtr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39346,8 +38317,7 @@ static bool Interp_LoadPopMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_LoadPopFloat(InterpState &S, CodePtr &PC) {
-  if (!LoadPop<PT_Float>(S, PC))
-    return false;
+  if (!LoadPop<PT_Float>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39598,8 +38568,7 @@ OP_MarkDestroyed,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_MarkDestroyed(InterpState &S, CodePtr &PC) {
-  if (!MarkDestroyed(S, PC))
-    return false;
+  if (!MarkDestroyed(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39636,8 +38605,7 @@ OP_Memcpy,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_Memcpy(InterpState &S, CodePtr &PC) {
-  if (!Memcpy(S, PC))
-    return false;
+  if (!Memcpy(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39696,8 +38664,7 @@ OP_MulFixedPoint,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_MulSint8(InterpState &S, CodePtr &PC) {
-  if (!Mul<PT_Sint8>(S, PC))
-    return false;
+  if (!Mul<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39706,8 +38673,7 @@ static bool Interp_MulSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulUint8(InterpState &S, CodePtr &PC) {
-  if (!Mul<PT_Uint8>(S, PC))
-    return false;
+  if (!Mul<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39716,8 +38682,7 @@ static bool Interp_MulUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulSint16(InterpState &S, CodePtr &PC) {
-  if (!Mul<PT_Sint16>(S, PC))
-    return false;
+  if (!Mul<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39726,8 +38691,7 @@ static bool Interp_MulSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulUint16(InterpState &S, CodePtr &PC) {
-  if (!Mul<PT_Uint16>(S, PC))
-    return false;
+  if (!Mul<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39736,8 +38700,7 @@ static bool Interp_MulUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulSint32(InterpState &S, CodePtr &PC) {
-  if (!Mul<PT_Sint32>(S, PC))
-    return false;
+  if (!Mul<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39746,8 +38709,7 @@ static bool Interp_MulSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulUint32(InterpState &S, CodePtr &PC) {
-  if (!Mul<PT_Uint32>(S, PC))
-    return false;
+  if (!Mul<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39756,8 +38718,7 @@ static bool Interp_MulUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulSint64(InterpState &S, CodePtr &PC) {
-  if (!Mul<PT_Sint64>(S, PC))
-    return false;
+  if (!Mul<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39766,8 +38727,7 @@ static bool Interp_MulSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulUint64(InterpState &S, CodePtr &PC) {
-  if (!Mul<PT_Uint64>(S, PC))
-    return false;
+  if (!Mul<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39776,8 +38736,7 @@ static bool Interp_MulUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulIntAP(InterpState &S, CodePtr &PC) {
-  if (!Mul<PT_IntAP>(S, PC))
-    return false;
+  if (!Mul<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39786,8 +38745,7 @@ static bool Interp_MulIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Mul<PT_IntAPS>(S, PC))
-    return false;
+  if (!Mul<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39796,8 +38754,7 @@ static bool Interp_MulIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulBool(InterpState &S, CodePtr &PC) {
-  if (!Mul<PT_Bool>(S, PC))
-    return false;
+  if (!Mul<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -39806,8 +38763,7 @@ static bool Interp_MulBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Mul<PT_FixedPoint>(S, PC))
-    return false;
+  if (!Mul<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40037,8 +38993,7 @@ OP_MulcFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_MulcSint8(InterpState &S, CodePtr &PC) {
-  if (!Mulc<PT_Sint8>(S, PC))
-    return false;
+  if (!Mulc<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40047,8 +39002,7 @@ static bool Interp_MulcSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulcUint8(InterpState &S, CodePtr &PC) {
-  if (!Mulc<PT_Uint8>(S, PC))
-    return false;
+  if (!Mulc<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40057,8 +39011,7 @@ static bool Interp_MulcUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulcSint16(InterpState &S, CodePtr &PC) {
-  if (!Mulc<PT_Sint16>(S, PC))
-    return false;
+  if (!Mulc<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40067,8 +39020,7 @@ static bool Interp_MulcSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulcUint16(InterpState &S, CodePtr &PC) {
-  if (!Mulc<PT_Uint16>(S, PC))
-    return false;
+  if (!Mulc<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40077,8 +39029,7 @@ static bool Interp_MulcUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulcSint32(InterpState &S, CodePtr &PC) {
-  if (!Mulc<PT_Sint32>(S, PC))
-    return false;
+  if (!Mulc<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40087,8 +39038,7 @@ static bool Interp_MulcSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulcUint32(InterpState &S, CodePtr &PC) {
-  if (!Mulc<PT_Uint32>(S, PC))
-    return false;
+  if (!Mulc<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40097,8 +39047,7 @@ static bool Interp_MulcUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulcSint64(InterpState &S, CodePtr &PC) {
-  if (!Mulc<PT_Sint64>(S, PC))
-    return false;
+  if (!Mulc<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40107,8 +39056,7 @@ static bool Interp_MulcSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulcUint64(InterpState &S, CodePtr &PC) {
-  if (!Mulc<PT_Uint64>(S, PC))
-    return false;
+  if (!Mulc<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40117,8 +39065,7 @@ static bool Interp_MulcUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulcIntAP(InterpState &S, CodePtr &PC) {
-  if (!Mulc<PT_IntAP>(S, PC))
-    return false;
+  if (!Mulc<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40127,8 +39074,7 @@ static bool Interp_MulcIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulcIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Mulc<PT_IntAPS>(S, PC))
-    return false;
+  if (!Mulc<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40137,8 +39083,7 @@ static bool Interp_MulcIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_MulcFloat(InterpState &S, CodePtr &PC) {
-  if (!Mulc<PT_Float>(S, PC))
-    return false;
+  if (!Mulc<PT_Float>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40337,8 +39282,7 @@ static bool Interp_Mulf(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!Mulf(S, OpPC, V0))
-      return false;
+    if (!Mulf(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -40405,8 +39349,7 @@ OP_NEFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_NESint8(InterpState &S, CodePtr &PC) {
-  if (!NE<PT_Sint8>(S, PC))
-    return false;
+  if (!NE<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40415,8 +39358,7 @@ static bool Interp_NESint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NEUint8(InterpState &S, CodePtr &PC) {
-  if (!NE<PT_Uint8>(S, PC))
-    return false;
+  if (!NE<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40425,8 +39367,7 @@ static bool Interp_NEUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NESint16(InterpState &S, CodePtr &PC) {
-  if (!NE<PT_Sint16>(S, PC))
-    return false;
+  if (!NE<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40435,8 +39376,7 @@ static bool Interp_NESint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NEUint16(InterpState &S, CodePtr &PC) {
-  if (!NE<PT_Uint16>(S, PC))
-    return false;
+  if (!NE<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40445,8 +39385,7 @@ static bool Interp_NEUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NESint32(InterpState &S, CodePtr &PC) {
-  if (!NE<PT_Sint32>(S, PC))
-    return false;
+  if (!NE<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40455,8 +39394,7 @@ static bool Interp_NESint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NEUint32(InterpState &S, CodePtr &PC) {
-  if (!NE<PT_Uint32>(S, PC))
-    return false;
+  if (!NE<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40465,8 +39403,7 @@ static bool Interp_NEUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NESint64(InterpState &S, CodePtr &PC) {
-  if (!NE<PT_Sint64>(S, PC))
-    return false;
+  if (!NE<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40475,8 +39412,7 @@ static bool Interp_NESint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NEUint64(InterpState &S, CodePtr &PC) {
-  if (!NE<PT_Uint64>(S, PC))
-    return false;
+  if (!NE<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40485,8 +39421,7 @@ static bool Interp_NEUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NEIntAP(InterpState &S, CodePtr &PC) {
-  if (!NE<PT_IntAP>(S, PC))
-    return false;
+  if (!NE<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40495,8 +39430,7 @@ static bool Interp_NEIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NEIntAPS(InterpState &S, CodePtr &PC) {
-  if (!NE<PT_IntAPS>(S, PC))
-    return false;
+  if (!NE<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40505,8 +39439,7 @@ static bool Interp_NEIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NEBool(InterpState &S, CodePtr &PC) {
-  if (!NE<PT_Bool>(S, PC))
-    return false;
+  if (!NE<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40515,8 +39448,7 @@ static bool Interp_NEBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NEFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!NE<PT_FixedPoint>(S, PC))
-    return false;
+  if (!NE<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40525,8 +39457,7 @@ static bool Interp_NEFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NEPtr(InterpState &S, CodePtr &PC) {
-  if (!NE<PT_Ptr>(S, PC))
-    return false;
+  if (!NE<PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40535,8 +39466,7 @@ static bool Interp_NEPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NEMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!NE<PT_MemberPtr>(S, PC))
-    return false;
+  if (!NE<PT_MemberPtr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40545,8 +39475,7 @@ static bool Interp_NEMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NEFloat(InterpState &S, CodePtr &PC) {
-  if (!NE<PT_Float>(S, PC))
-    return false;
+  if (!NE<PT_Float>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40797,8 +39726,7 @@ OP_NarrowPtr,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_NarrowPtr(InterpState &S, CodePtr &PC) {
-  if (!NarrowPtr(S, PC))
-    return false;
+  NarrowPtr(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40859,8 +39787,7 @@ OP_NegFixedPoint,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_NegSint8(InterpState &S, CodePtr &PC) {
-  if (!Neg<PT_Sint8>(S, PC))
-    return false;
+  if (!Neg<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40869,8 +39796,7 @@ static bool Interp_NegSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NegUint8(InterpState &S, CodePtr &PC) {
-  if (!Neg<PT_Uint8>(S, PC))
-    return false;
+  if (!Neg<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40879,8 +39805,7 @@ static bool Interp_NegUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NegSint16(InterpState &S, CodePtr &PC) {
-  if (!Neg<PT_Sint16>(S, PC))
-    return false;
+  if (!Neg<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40889,8 +39814,7 @@ static bool Interp_NegSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NegUint16(InterpState &S, CodePtr &PC) {
-  if (!Neg<PT_Uint16>(S, PC))
-    return false;
+  if (!Neg<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40899,8 +39823,7 @@ static bool Interp_NegUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NegSint32(InterpState &S, CodePtr &PC) {
-  if (!Neg<PT_Sint32>(S, PC))
-    return false;
+  if (!Neg<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40909,8 +39832,7 @@ static bool Interp_NegSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NegUint32(InterpState &S, CodePtr &PC) {
-  if (!Neg<PT_Uint32>(S, PC))
-    return false;
+  if (!Neg<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40919,8 +39841,7 @@ static bool Interp_NegUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NegSint64(InterpState &S, CodePtr &PC) {
-  if (!Neg<PT_Sint64>(S, PC))
-    return false;
+  if (!Neg<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40929,8 +39850,7 @@ static bool Interp_NegSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NegUint64(InterpState &S, CodePtr &PC) {
-  if (!Neg<PT_Uint64>(S, PC))
-    return false;
+  if (!Neg<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40939,8 +39859,7 @@ static bool Interp_NegUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NegIntAP(InterpState &S, CodePtr &PC) {
-  if (!Neg<PT_IntAP>(S, PC))
-    return false;
+  if (!Neg<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40949,8 +39868,7 @@ static bool Interp_NegIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NegIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Neg<PT_IntAPS>(S, PC))
-    return false;
+  if (!Neg<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40959,8 +39877,7 @@ static bool Interp_NegIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NegBool(InterpState &S, CodePtr &PC) {
-  if (!Neg<PT_Bool>(S, PC))
-    return false;
+  if (!Neg<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40969,8 +39886,7 @@ static bool Interp_NegBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NegFloat(InterpState &S, CodePtr &PC) {
-  if (!Neg<PT_Float>(S, PC))
-    return false;
+  if (!Neg<PT_Float>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -40979,8 +39895,7 @@ static bool Interp_NegFloat(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_NegFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Neg<PT_FixedPoint>(S, PC))
-    return false;
+  if (!Neg<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -41204,8 +40119,7 @@ OP_NoRet,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_NoRet(InterpState &S, CodePtr &PC) {
-  if (!NoRet(S, PC))
-    return false;
+  if (!NoRet(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -41247,9 +40161,8 @@ static bool Interp_NullPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint64_t>(S, PC);
-    const auto V1 = ReadArg<const Descriptor *>(S, PC);
-    if (!Null<PT_Ptr>(S, OpPC, V0, V1))
-      return false;
+    const auto V1 = ReadArg<const Type *>(S, PC);
+    Null<PT_Ptr>(S, OpPC, V0, V1);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -41262,9 +40175,8 @@ static bool Interp_NullMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint64_t>(S, PC);
-    const auto V1 = ReadArg<const Descriptor *>(S, PC);
-    if (!Null<PT_MemberPtr>(S, OpPC, V0, V1))
-      return false;
+    const auto V1 = ReadArg<const Type *>(S, PC);
+    Null<PT_MemberPtr>(S, OpPC, V0, V1);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -41277,20 +40189,20 @@ static bool Interp_NullMemberPtr(InterpState &S, CodePtr &PC) {
 case OP_NullPtr:
   Text.Op = PrintName("NullPtr");
   Text.Args.push_back(printArg<uint64_t>(P, PC));
-  Text.Args.push_back(printArg<const Descriptor *>(P, PC));
+  Text.Args.push_back(printArg<const Type *>(P, PC));
   break;
 case OP_NullMemberPtr:
   Text.Op = PrintName("NullMemberPtr");
   Text.Args.push_back(printArg<uint64_t>(P, PC));
-  Text.Args.push_back(printArg<const Descriptor *>(P, PC));
+  Text.Args.push_back(printArg<const Type *>(P, PC));
   break;
 #endif
 #if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
-bool emitNullPtr( uint64_t ,  const Descriptor * , SourceInfo);
-bool emitNullMemberPtr( uint64_t ,  const Descriptor * , SourceInfo);
+bool emitNullPtr( uint64_t ,  const Type * , SourceInfo);
+bool emitNullMemberPtr( uint64_t ,  const Type * , SourceInfo);
 #endif
 #if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
-[[nodiscard]] bool emitNull(PrimType, uint64_t, const Descriptor *, SourceInfo I);
+[[nodiscard]] bool emitNull(PrimType, uint64_t, const Type *, SourceInfo I);
 #endif
 #if defined(GET_EVAL_IMPL) || defined(GET_LINK_IMPL)
 bool
@@ -41299,7 +40211,7 @@ EvalEmitter
 #else
 ByteCodeEmitter
 #endif
-::emitNull(PrimType T0,  uint64_t A0,  const Descriptor * A1, SourceInfo I) {
+::emitNull(PrimType T0,  uint64_t A0,  const Type * A1, SourceInfo I) {
   switch (T0) {
   case PT_Ptr:
     return emitNullPtr(A0, A1, I);
@@ -41311,20 +40223,20 @@ ByteCodeEmitter
 }
 #endif
 #ifdef GET_LINK_IMPL
-bool ByteCodeEmitter::emitNullPtr( uint64_t A0,  const Descriptor * A1, SourceInfo L) {
-  return emitOp<uint64_t, const Descriptor *>(OP_NullPtr, A0, A1, L);
+bool ByteCodeEmitter::emitNullPtr( uint64_t A0,  const Type * A1, SourceInfo L) {
+  return emitOp<uint64_t, const Type *>(OP_NullPtr, A0, A1, L);
 }
-bool ByteCodeEmitter::emitNullMemberPtr( uint64_t A0,  const Descriptor * A1, SourceInfo L) {
-  return emitOp<uint64_t, const Descriptor *>(OP_NullMemberPtr, A0, A1, L);
+bool ByteCodeEmitter::emitNullMemberPtr( uint64_t A0,  const Type * A1, SourceInfo L) {
+  return emitOp<uint64_t, const Type *>(OP_NullMemberPtr, A0, A1, L);
 }
 #endif
 #ifdef GET_EVAL_IMPL
-bool EvalEmitter::emitNullPtr( uint64_t A0,  const Descriptor * A1, SourceInfo L) {
+bool EvalEmitter::emitNullPtr( uint64_t A0,  const Type * A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return Null<PT_Ptr>(S, OpPC, A0, A1);
 }
-bool EvalEmitter::emitNullMemberPtr( uint64_t A0,  const Descriptor * A1, SourceInfo L) {
+bool EvalEmitter::emitNullMemberPtr( uint64_t A0,  const Type * A1, SourceInfo L) {
   if (!isActive()) return true;
   CurrentSource = L;
   return Null<PT_MemberPtr>(S, OpPC, A0, A1);
@@ -41360,8 +40272,7 @@ static bool Interp_OffsetOfSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const OffsetOfExpr *>(S, PC);
-    if (!OffsetOf<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!OffsetOf<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -41374,8 +40285,7 @@ static bool Interp_OffsetOfUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const OffsetOfExpr *>(S, PC);
-    if (!OffsetOf<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!OffsetOf<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -41388,8 +40298,7 @@ static bool Interp_OffsetOfSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const OffsetOfExpr *>(S, PC);
-    if (!OffsetOf<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!OffsetOf<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -41402,8 +40311,7 @@ static bool Interp_OffsetOfUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const OffsetOfExpr *>(S, PC);
-    if (!OffsetOf<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!OffsetOf<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -41416,8 +40324,7 @@ static bool Interp_OffsetOfSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const OffsetOfExpr *>(S, PC);
-    if (!OffsetOf<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!OffsetOf<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -41430,8 +40337,7 @@ static bool Interp_OffsetOfUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const OffsetOfExpr *>(S, PC);
-    if (!OffsetOf<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!OffsetOf<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -41444,8 +40350,7 @@ static bool Interp_OffsetOfSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const OffsetOfExpr *>(S, PC);
-    if (!OffsetOf<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!OffsetOf<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -41458,8 +40363,7 @@ static bool Interp_OffsetOfUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const OffsetOfExpr *>(S, PC);
-    if (!OffsetOf<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!OffsetOf<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -41472,8 +40376,7 @@ static bool Interp_OffsetOfIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const OffsetOfExpr *>(S, PC);
-    if (!OffsetOf<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!OffsetOf<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -41486,8 +40389,7 @@ static bool Interp_OffsetOfIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<const OffsetOfExpr *>(S, PC);
-    if (!OffsetOf<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!OffsetOf<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -41708,8 +40610,7 @@ OP_PopFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_PopSint8(InterpState &S, CodePtr &PC) {
-  if (!Pop<PT_Sint8>(S, PC))
-    return false;
+  Pop<PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -41718,8 +40619,7 @@ static bool Interp_PopSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_PopUint8(InterpState &S, CodePtr &PC) {
-  if (!Pop<PT_Uint8>(S, PC))
-    return false;
+  Pop<PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -41728,8 +40628,7 @@ static bool Interp_PopUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_PopSint16(InterpState &S, CodePtr &PC) {
-  if (!Pop<PT_Sint16>(S, PC))
-    return false;
+  Pop<PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -41738,8 +40637,7 @@ static bool Interp_PopSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_PopUint16(InterpState &S, CodePtr &PC) {
-  if (!Pop<PT_Uint16>(S, PC))
-    return false;
+  Pop<PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -41748,8 +40646,7 @@ static bool Interp_PopUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_PopSint32(InterpState &S, CodePtr &PC) {
-  if (!Pop<PT_Sint32>(S, PC))
-    return false;
+  Pop<PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -41758,8 +40655,7 @@ static bool Interp_PopSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_PopUint32(InterpState &S, CodePtr &PC) {
-  if (!Pop<PT_Uint32>(S, PC))
-    return false;
+  Pop<PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -41768,8 +40664,7 @@ static bool Interp_PopUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_PopSint64(InterpState &S, CodePtr &PC) {
-  if (!Pop<PT_Sint64>(S, PC))
-    return false;
+  Pop<PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -41778,8 +40673,7 @@ static bool Interp_PopSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_PopUint64(InterpState &S, CodePtr &PC) {
-  if (!Pop<PT_Uint64>(S, PC))
-    return false;
+  Pop<PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -41788,8 +40682,7 @@ static bool Interp_PopUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_PopIntAP(InterpState &S, CodePtr &PC) {
-  if (!Pop<PT_IntAP>(S, PC))
-    return false;
+  Pop<PT_IntAP>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -41798,8 +40691,7 @@ static bool Interp_PopIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_PopIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Pop<PT_IntAPS>(S, PC))
-    return false;
+  Pop<PT_IntAPS>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -41808,8 +40700,7 @@ static bool Interp_PopIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_PopBool(InterpState &S, CodePtr &PC) {
-  if (!Pop<PT_Bool>(S, PC))
-    return false;
+  Pop<PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -41818,8 +40709,7 @@ static bool Interp_PopBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_PopFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Pop<PT_FixedPoint>(S, PC))
-    return false;
+  Pop<PT_FixedPoint>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -41828,8 +40718,7 @@ static bool Interp_PopFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_PopPtr(InterpState &S, CodePtr &PC) {
-  if (!Pop<PT_Ptr>(S, PC))
-    return false;
+  Pop<PT_Ptr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -41838,8 +40727,7 @@ static bool Interp_PopPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_PopMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Pop<PT_MemberPtr>(S, PC))
-    return false;
+  Pop<PT_MemberPtr>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -41848,8 +40736,7 @@ static bool Interp_PopMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_PopFloat(InterpState &S, CodePtr &PC) {
-  if (!Pop<PT_Float>(S, PC))
-    return false;
+  Pop<PT_Float>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -42100,8 +40987,7 @@ OP_PopCC,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_PopCC(InterpState &S, CodePtr &PC) {
-  if (!PopCC(S, PC))
-    return false;
+  PopCC(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -42138,8 +41024,7 @@ OP_PopIgnoreDiags,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_PopIgnoreDiags(InterpState &S, CodePtr &PC) {
-  if (!PopIgnoreDiags(S, PC))
-    return false;
+  PopIgnoreDiags(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -42176,8 +41061,7 @@ OP_PopMSVCCE,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_PopMSVCCE(InterpState &S, CodePtr &PC) {
-  if (!PopMSVCCE(S, PC))
-    return false;
+  PopMSVCCE(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -42239,8 +41123,7 @@ static bool Interp_PreDecSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreDec<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!PreDec<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42253,8 +41136,7 @@ static bool Interp_PreDecUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreDec<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!PreDec<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42267,8 +41149,7 @@ static bool Interp_PreDecSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreDec<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!PreDec<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42281,8 +41162,7 @@ static bool Interp_PreDecUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreDec<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!PreDec<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42295,8 +41175,7 @@ static bool Interp_PreDecSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreDec<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!PreDec<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42309,8 +41188,7 @@ static bool Interp_PreDecUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreDec<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!PreDec<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42323,8 +41201,7 @@ static bool Interp_PreDecSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreDec<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!PreDec<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42337,8 +41214,7 @@ static bool Interp_PreDecUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreDec<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!PreDec<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42351,8 +41227,7 @@ static bool Interp_PreDecIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreDec<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!PreDec<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42365,8 +41240,7 @@ static bool Interp_PreDecIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreDec<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!PreDec<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42379,8 +41253,7 @@ static bool Interp_PreDecBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreDec<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!PreDec<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42393,8 +41266,7 @@ static bool Interp_PreDecFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreDec<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!PreDec<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42643,8 +41515,7 @@ static bool Interp_PreDecBitfieldSint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreDecBitfield<PT_Sint8>(S, OpPC, V0, V1))
-      return false;
+    if (!PreDecBitfield<PT_Sint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42658,8 +41529,7 @@ static bool Interp_PreDecBitfieldUint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreDecBitfield<PT_Uint8>(S, OpPC, V0, V1))
-      return false;
+    if (!PreDecBitfield<PT_Uint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42673,8 +41543,7 @@ static bool Interp_PreDecBitfieldSint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreDecBitfield<PT_Sint16>(S, OpPC, V0, V1))
-      return false;
+    if (!PreDecBitfield<PT_Sint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42688,8 +41557,7 @@ static bool Interp_PreDecBitfieldUint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreDecBitfield<PT_Uint16>(S, OpPC, V0, V1))
-      return false;
+    if (!PreDecBitfield<PT_Uint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42703,8 +41571,7 @@ static bool Interp_PreDecBitfieldSint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreDecBitfield<PT_Sint32>(S, OpPC, V0, V1))
-      return false;
+    if (!PreDecBitfield<PT_Sint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42718,8 +41585,7 @@ static bool Interp_PreDecBitfieldUint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreDecBitfield<PT_Uint32>(S, OpPC, V0, V1))
-      return false;
+    if (!PreDecBitfield<PT_Uint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42733,8 +41599,7 @@ static bool Interp_PreDecBitfieldSint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreDecBitfield<PT_Sint64>(S, OpPC, V0, V1))
-      return false;
+    if (!PreDecBitfield<PT_Sint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42748,8 +41613,7 @@ static bool Interp_PreDecBitfieldUint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreDecBitfield<PT_Uint64>(S, OpPC, V0, V1))
-      return false;
+    if (!PreDecBitfield<PT_Uint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42763,8 +41627,7 @@ static bool Interp_PreDecBitfieldIntAP(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreDecBitfield<PT_IntAP>(S, OpPC, V0, V1))
-      return false;
+    if (!PreDecBitfield<PT_IntAP>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42778,8 +41641,7 @@ static bool Interp_PreDecBitfieldIntAPS(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreDecBitfield<PT_IntAPS>(S, OpPC, V0, V1))
-      return false;
+    if (!PreDecBitfield<PT_IntAPS>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42793,8 +41655,7 @@ static bool Interp_PreDecBitfieldBool(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreDecBitfield<PT_Bool>(S, OpPC, V0, V1))
-      return false;
+    if (!PreDecBitfield<PT_Bool>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -42808,8 +41669,7 @@ static bool Interp_PreDecBitfieldFixedPoint(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreDecBitfield<PT_FixedPoint>(S, OpPC, V0, V1))
-      return false;
+    if (!PreDecBitfield<PT_FixedPoint>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43069,8 +41929,7 @@ static bool Interp_PreIncSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreInc<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!PreInc<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43083,8 +41942,7 @@ static bool Interp_PreIncUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreInc<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!PreInc<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43097,8 +41955,7 @@ static bool Interp_PreIncSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreInc<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!PreInc<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43111,8 +41968,7 @@ static bool Interp_PreIncUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreInc<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!PreInc<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43125,8 +41981,7 @@ static bool Interp_PreIncSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreInc<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!PreInc<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43139,8 +41994,7 @@ static bool Interp_PreIncUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreInc<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!PreInc<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43153,8 +42007,7 @@ static bool Interp_PreIncSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreInc<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!PreInc<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43167,8 +42020,7 @@ static bool Interp_PreIncUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreInc<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!PreInc<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43181,8 +42033,7 @@ static bool Interp_PreIncIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreInc<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!PreInc<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43195,8 +42046,7 @@ static bool Interp_PreIncIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreInc<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!PreInc<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43209,8 +42059,7 @@ static bool Interp_PreIncBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreInc<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!PreInc<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43223,8 +42072,7 @@ static bool Interp_PreIncFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PreInc<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!PreInc<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43473,8 +42321,7 @@ static bool Interp_PreIncBitfieldSint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreIncBitfield<PT_Sint8>(S, OpPC, V0, V1))
-      return false;
+    if (!PreIncBitfield<PT_Sint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43488,8 +42335,7 @@ static bool Interp_PreIncBitfieldUint8(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreIncBitfield<PT_Uint8>(S, OpPC, V0, V1))
-      return false;
+    if (!PreIncBitfield<PT_Uint8>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43503,8 +42349,7 @@ static bool Interp_PreIncBitfieldSint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreIncBitfield<PT_Sint16>(S, OpPC, V0, V1))
-      return false;
+    if (!PreIncBitfield<PT_Sint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43518,8 +42363,7 @@ static bool Interp_PreIncBitfieldUint16(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreIncBitfield<PT_Uint16>(S, OpPC, V0, V1))
-      return false;
+    if (!PreIncBitfield<PT_Uint16>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43533,8 +42377,7 @@ static bool Interp_PreIncBitfieldSint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreIncBitfield<PT_Sint32>(S, OpPC, V0, V1))
-      return false;
+    if (!PreIncBitfield<PT_Sint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43548,8 +42391,7 @@ static bool Interp_PreIncBitfieldUint32(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreIncBitfield<PT_Uint32>(S, OpPC, V0, V1))
-      return false;
+    if (!PreIncBitfield<PT_Uint32>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43563,8 +42405,7 @@ static bool Interp_PreIncBitfieldSint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreIncBitfield<PT_Sint64>(S, OpPC, V0, V1))
-      return false;
+    if (!PreIncBitfield<PT_Sint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43578,8 +42419,7 @@ static bool Interp_PreIncBitfieldUint64(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreIncBitfield<PT_Uint64>(S, OpPC, V0, V1))
-      return false;
+    if (!PreIncBitfield<PT_Uint64>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43593,8 +42433,7 @@ static bool Interp_PreIncBitfieldIntAP(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreIncBitfield<PT_IntAP>(S, OpPC, V0, V1))
-      return false;
+    if (!PreIncBitfield<PT_IntAP>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43608,8 +42447,7 @@ static bool Interp_PreIncBitfieldIntAPS(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreIncBitfield<PT_IntAPS>(S, OpPC, V0, V1))
-      return false;
+    if (!PreIncBitfield<PT_IntAPS>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43623,8 +42461,7 @@ static bool Interp_PreIncBitfieldBool(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreIncBitfield<PT_Bool>(S, OpPC, V0, V1))
-      return false;
+    if (!PreIncBitfield<PT_Bool>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43638,8 +42475,7 @@ static bool Interp_PreIncBitfieldFixedPoint(InterpState &S, CodePtr &PC) {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
     const auto V1 = ReadArg<uint32_t>(S, PC);
-    if (!PreIncBitfield<PT_FixedPoint>(S, OpPC, V0, V1))
-      return false;
+    if (!PreIncBitfield<PT_FixedPoint>(S, OpPC, V0, V1)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43877,8 +42713,7 @@ static bool Interp_PtrPtrCast(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PtrPtrCast(S, OpPC, V0))
-      return false;
+    if (!PtrPtrCast(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43920,8 +42755,7 @@ static bool Interp_PushCC(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!PushCC(S, OpPC, V0))
-      return false;
+    PushCC(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -43960,8 +42794,7 @@ OP_PushIgnoreDiags,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_PushIgnoreDiags(InterpState &S, CodePtr &PC) {
-  if (!PushIgnoreDiags(S, PC))
-    return false;
+  PushIgnoreDiags(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -43998,8 +42831,7 @@ OP_PushMSVCCE,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_PushMSVCCE(InterpState &S, CodePtr &PC) {
-  if (!PushMSVCCE(S, PC))
-    return false;
+  PushMSVCCE(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -44036,8 +42868,7 @@ OP_RVOPtr,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_RVOPtr(InterpState &S, CodePtr &PC) {
-  if (!RVOPtr(S, PC))
-    return false;
+  if (!RVOPtr(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -44094,8 +42925,7 @@ OP_RemFixedPoint,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_RemSint8(InterpState &S, CodePtr &PC) {
-  if (!Rem<PT_Sint8>(S, PC))
-    return false;
+  if (!Rem<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -44104,8 +42934,7 @@ static bool Interp_RemSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_RemUint8(InterpState &S, CodePtr &PC) {
-  if (!Rem<PT_Uint8>(S, PC))
-    return false;
+  if (!Rem<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -44114,8 +42943,7 @@ static bool Interp_RemUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_RemSint16(InterpState &S, CodePtr &PC) {
-  if (!Rem<PT_Sint16>(S, PC))
-    return false;
+  if (!Rem<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -44124,8 +42952,7 @@ static bool Interp_RemSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_RemUint16(InterpState &S, CodePtr &PC) {
-  if (!Rem<PT_Uint16>(S, PC))
-    return false;
+  if (!Rem<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -44134,8 +42961,7 @@ static bool Interp_RemUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_RemSint32(InterpState &S, CodePtr &PC) {
-  if (!Rem<PT_Sint32>(S, PC))
-    return false;
+  if (!Rem<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -44144,8 +42970,7 @@ static bool Interp_RemSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_RemUint32(InterpState &S, CodePtr &PC) {
-  if (!Rem<PT_Uint32>(S, PC))
-    return false;
+  if (!Rem<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -44154,8 +42979,7 @@ static bool Interp_RemUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_RemSint64(InterpState &S, CodePtr &PC) {
-  if (!Rem<PT_Sint64>(S, PC))
-    return false;
+  if (!Rem<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -44164,8 +42988,7 @@ static bool Interp_RemSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_RemUint64(InterpState &S, CodePtr &PC) {
-  if (!Rem<PT_Uint64>(S, PC))
-    return false;
+  if (!Rem<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -44174,8 +42997,7 @@ static bool Interp_RemUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_RemIntAP(InterpState &S, CodePtr &PC) {
-  if (!Rem<PT_IntAP>(S, PC))
-    return false;
+  if (!Rem<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -44184,8 +43006,7 @@ static bool Interp_RemIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_RemIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Rem<PT_IntAPS>(S, PC))
-    return false;
+  if (!Rem<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -44194,8 +43015,7 @@ static bool Interp_RemIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_RemFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Rem<PT_FixedPoint>(S, PC))
-    return false;
+  if (!Rem<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -44804,8 +43624,7 @@ static bool Interp_SetFieldSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetField<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!SetField<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -44818,8 +43637,7 @@ static bool Interp_SetFieldUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetField<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!SetField<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -44832,8 +43650,7 @@ static bool Interp_SetFieldSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetField<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!SetField<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -44846,8 +43663,7 @@ static bool Interp_SetFieldUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetField<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!SetField<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -44860,8 +43676,7 @@ static bool Interp_SetFieldSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetField<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!SetField<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -44874,8 +43689,7 @@ static bool Interp_SetFieldUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetField<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!SetField<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -44888,8 +43702,7 @@ static bool Interp_SetFieldSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetField<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!SetField<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -44902,8 +43715,7 @@ static bool Interp_SetFieldUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetField<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!SetField<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -44916,8 +43728,7 @@ static bool Interp_SetFieldIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetField<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!SetField<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -44930,8 +43741,7 @@ static bool Interp_SetFieldIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetField<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!SetField<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -44944,8 +43754,7 @@ static bool Interp_SetFieldBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetField<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!SetField<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -44958,8 +43767,7 @@ static bool Interp_SetFieldFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetField<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!SetField<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -44972,8 +43780,7 @@ static bool Interp_SetFieldPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetField<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!SetField<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -44986,8 +43793,7 @@ static bool Interp_SetFieldMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetField<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!SetField<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45000,8 +43806,7 @@ static bool Interp_SetFieldFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetField<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!SetField<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45299,8 +44104,7 @@ static bool Interp_SetGlobalSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetGlobal<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!SetGlobal<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45313,8 +44117,7 @@ static bool Interp_SetGlobalUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetGlobal<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!SetGlobal<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45327,8 +44130,7 @@ static bool Interp_SetGlobalSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetGlobal<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!SetGlobal<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45341,8 +44143,7 @@ static bool Interp_SetGlobalUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetGlobal<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!SetGlobal<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45355,8 +44156,7 @@ static bool Interp_SetGlobalSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetGlobal<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!SetGlobal<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45369,8 +44169,7 @@ static bool Interp_SetGlobalUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetGlobal<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!SetGlobal<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45383,8 +44182,7 @@ static bool Interp_SetGlobalSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetGlobal<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!SetGlobal<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45397,8 +44195,7 @@ static bool Interp_SetGlobalUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetGlobal<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!SetGlobal<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45411,8 +44208,7 @@ static bool Interp_SetGlobalIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetGlobal<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!SetGlobal<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45425,8 +44221,7 @@ static bool Interp_SetGlobalIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetGlobal<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!SetGlobal<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45439,8 +44234,7 @@ static bool Interp_SetGlobalBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetGlobal<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!SetGlobal<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45453,8 +44247,7 @@ static bool Interp_SetGlobalFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetGlobal<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!SetGlobal<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45467,8 +44260,7 @@ static bool Interp_SetGlobalPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetGlobal<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!SetGlobal<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45481,8 +44273,7 @@ static bool Interp_SetGlobalMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetGlobal<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!SetGlobal<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45495,8 +44286,7 @@ static bool Interp_SetGlobalFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetGlobal<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!SetGlobal<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45794,8 +44584,7 @@ static bool Interp_SetLocalSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetLocal<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!SetLocal<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45808,8 +44597,7 @@ static bool Interp_SetLocalUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetLocal<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!SetLocal<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45822,8 +44610,7 @@ static bool Interp_SetLocalSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetLocal<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!SetLocal<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45836,8 +44623,7 @@ static bool Interp_SetLocalUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetLocal<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!SetLocal<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45850,8 +44636,7 @@ static bool Interp_SetLocalSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetLocal<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!SetLocal<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45864,8 +44649,7 @@ static bool Interp_SetLocalUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetLocal<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!SetLocal<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45878,8 +44662,7 @@ static bool Interp_SetLocalSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetLocal<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!SetLocal<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45892,8 +44675,7 @@ static bool Interp_SetLocalUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetLocal<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!SetLocal<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45906,8 +44688,7 @@ static bool Interp_SetLocalIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetLocal<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!SetLocal<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45920,8 +44701,7 @@ static bool Interp_SetLocalIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetLocal<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!SetLocal<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45934,8 +44714,7 @@ static bool Interp_SetLocalBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetLocal<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!SetLocal<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45948,8 +44727,7 @@ static bool Interp_SetLocalFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetLocal<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!SetLocal<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45962,8 +44740,7 @@ static bool Interp_SetLocalPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetLocal<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!SetLocal<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45976,8 +44753,7 @@ static bool Interp_SetLocalMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetLocal<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!SetLocal<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -45990,8 +44766,7 @@ static bool Interp_SetLocalFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetLocal<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!SetLocal<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46291,8 +45066,7 @@ static bool Interp_SetParamSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetParam<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!SetParam<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46305,8 +45079,7 @@ static bool Interp_SetParamUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetParam<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!SetParam<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46319,8 +45092,7 @@ static bool Interp_SetParamSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetParam<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!SetParam<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46333,8 +45105,7 @@ static bool Interp_SetParamUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetParam<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!SetParam<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46347,8 +45118,7 @@ static bool Interp_SetParamSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetParam<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!SetParam<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46361,8 +45131,7 @@ static bool Interp_SetParamUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetParam<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!SetParam<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46375,8 +45144,7 @@ static bool Interp_SetParamSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetParam<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!SetParam<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46389,8 +45157,7 @@ static bool Interp_SetParamUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetParam<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!SetParam<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46403,8 +45170,7 @@ static bool Interp_SetParamIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetParam<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!SetParam<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46417,8 +45183,7 @@ static bool Interp_SetParamIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetParam<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!SetParam<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46431,8 +45196,7 @@ static bool Interp_SetParamBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetParam<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!SetParam<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46445,8 +45209,7 @@ static bool Interp_SetParamFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetParam<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!SetParam<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46459,8 +45222,7 @@ static bool Interp_SetParamPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetParam<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!SetParam<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46473,8 +45235,7 @@ static bool Interp_SetParamMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetParam<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!SetParam<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46487,8 +45248,7 @@ static bool Interp_SetParamFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetParam<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!SetParam<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46786,8 +45546,7 @@ static bool Interp_SetThisFieldSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetThisField<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!SetThisField<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46800,8 +45559,7 @@ static bool Interp_SetThisFieldUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetThisField<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!SetThisField<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46814,8 +45572,7 @@ static bool Interp_SetThisFieldSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetThisField<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!SetThisField<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46828,8 +45585,7 @@ static bool Interp_SetThisFieldUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetThisField<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!SetThisField<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46842,8 +45598,7 @@ static bool Interp_SetThisFieldSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetThisField<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!SetThisField<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46856,8 +45611,7 @@ static bool Interp_SetThisFieldUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetThisField<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!SetThisField<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46870,8 +45624,7 @@ static bool Interp_SetThisFieldSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetThisField<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!SetThisField<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46884,8 +45637,7 @@ static bool Interp_SetThisFieldUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetThisField<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!SetThisField<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46898,8 +45650,7 @@ static bool Interp_SetThisFieldIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetThisField<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!SetThisField<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46912,8 +45663,7 @@ static bool Interp_SetThisFieldIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetThisField<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!SetThisField<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46926,8 +45676,7 @@ static bool Interp_SetThisFieldBool(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetThisField<PT_Bool>(S, OpPC, V0))
-      return false;
+    if (!SetThisField<PT_Bool>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46940,8 +45689,7 @@ static bool Interp_SetThisFieldFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetThisField<PT_FixedPoint>(S, OpPC, V0))
-      return false;
+    if (!SetThisField<PT_FixedPoint>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46954,8 +45702,7 @@ static bool Interp_SetThisFieldPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetThisField<PT_Ptr>(S, OpPC, V0))
-      return false;
+    if (!SetThisField<PT_Ptr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46968,8 +45715,7 @@ static bool Interp_SetThisFieldMemberPtr(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetThisField<PT_MemberPtr>(S, OpPC, V0))
-      return false;
+    if (!SetThisField<PT_MemberPtr>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -46982,8 +45728,7 @@ static bool Interp_SetThisFieldFloat(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!SetThisField<PT_Float>(S, OpPC, V0))
-      return false;
+    if (!SetThisField<PT_Float>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -47253,8 +45998,7 @@ static bool Interp_ShiftFixedPoint(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!ShiftFixedPoint(S, OpPC, V0))
-      return false;
+    if (!ShiftFixedPoint(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -47491,8 +46235,7 @@ OP_ShlIntAPSIntAPS,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_ShlSint8Sint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint8, PT_Sint8>(S, PC))
-    return false;
+  if (!Shl<PT_Sint8, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47501,8 +46244,7 @@ static bool Interp_ShlSint8Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint8Uint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint8, PT_Uint8>(S, PC))
-    return false;
+  if (!Shl<PT_Sint8, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47511,8 +46253,7 @@ static bool Interp_ShlSint8Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint8Sint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint8, PT_Sint16>(S, PC))
-    return false;
+  if (!Shl<PT_Sint8, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47521,8 +46262,7 @@ static bool Interp_ShlSint8Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint8Uint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint8, PT_Uint16>(S, PC))
-    return false;
+  if (!Shl<PT_Sint8, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47531,8 +46271,7 @@ static bool Interp_ShlSint8Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint8Sint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint8, PT_Sint32>(S, PC))
-    return false;
+  if (!Shl<PT_Sint8, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47541,8 +46280,7 @@ static bool Interp_ShlSint8Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint8Uint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint8, PT_Uint32>(S, PC))
-    return false;
+  if (!Shl<PT_Sint8, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47551,8 +46289,7 @@ static bool Interp_ShlSint8Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint8Sint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint8, PT_Sint64>(S, PC))
-    return false;
+  if (!Shl<PT_Sint8, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47561,8 +46298,7 @@ static bool Interp_ShlSint8Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint8Uint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint8, PT_Uint64>(S, PC))
-    return false;
+  if (!Shl<PT_Sint8, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47571,8 +46307,7 @@ static bool Interp_ShlSint8Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint8IntAP(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint8, PT_IntAP>(S, PC))
-    return false;
+  if (!Shl<PT_Sint8, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47581,8 +46316,7 @@ static bool Interp_ShlSint8IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint8IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint8, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shl<PT_Sint8, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47591,8 +46325,7 @@ static bool Interp_ShlSint8IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint8Sint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint8, PT_Sint8>(S, PC))
-    return false;
+  if (!Shl<PT_Uint8, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47601,8 +46334,7 @@ static bool Interp_ShlUint8Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint8Uint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint8, PT_Uint8>(S, PC))
-    return false;
+  if (!Shl<PT_Uint8, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47611,8 +46343,7 @@ static bool Interp_ShlUint8Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint8Sint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint8, PT_Sint16>(S, PC))
-    return false;
+  if (!Shl<PT_Uint8, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47621,8 +46352,7 @@ static bool Interp_ShlUint8Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint8Uint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint8, PT_Uint16>(S, PC))
-    return false;
+  if (!Shl<PT_Uint8, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47631,8 +46361,7 @@ static bool Interp_ShlUint8Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint8Sint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint8, PT_Sint32>(S, PC))
-    return false;
+  if (!Shl<PT_Uint8, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47641,8 +46370,7 @@ static bool Interp_ShlUint8Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint8Uint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint8, PT_Uint32>(S, PC))
-    return false;
+  if (!Shl<PT_Uint8, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47651,8 +46379,7 @@ static bool Interp_ShlUint8Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint8Sint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint8, PT_Sint64>(S, PC))
-    return false;
+  if (!Shl<PT_Uint8, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47661,8 +46388,7 @@ static bool Interp_ShlUint8Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint8Uint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint8, PT_Uint64>(S, PC))
-    return false;
+  if (!Shl<PT_Uint8, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47671,8 +46397,7 @@ static bool Interp_ShlUint8Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint8IntAP(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint8, PT_IntAP>(S, PC))
-    return false;
+  if (!Shl<PT_Uint8, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47681,8 +46406,7 @@ static bool Interp_ShlUint8IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint8IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint8, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shl<PT_Uint8, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47691,8 +46415,7 @@ static bool Interp_ShlUint8IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint16Sint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint16, PT_Sint8>(S, PC))
-    return false;
+  if (!Shl<PT_Sint16, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47701,8 +46424,7 @@ static bool Interp_ShlSint16Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint16Uint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint16, PT_Uint8>(S, PC))
-    return false;
+  if (!Shl<PT_Sint16, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47711,8 +46433,7 @@ static bool Interp_ShlSint16Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint16Sint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint16, PT_Sint16>(S, PC))
-    return false;
+  if (!Shl<PT_Sint16, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47721,8 +46442,7 @@ static bool Interp_ShlSint16Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint16Uint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint16, PT_Uint16>(S, PC))
-    return false;
+  if (!Shl<PT_Sint16, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47731,8 +46451,7 @@ static bool Interp_ShlSint16Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint16Sint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint16, PT_Sint32>(S, PC))
-    return false;
+  if (!Shl<PT_Sint16, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47741,8 +46460,7 @@ static bool Interp_ShlSint16Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint16Uint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint16, PT_Uint32>(S, PC))
-    return false;
+  if (!Shl<PT_Sint16, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47751,8 +46469,7 @@ static bool Interp_ShlSint16Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint16Sint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint16, PT_Sint64>(S, PC))
-    return false;
+  if (!Shl<PT_Sint16, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47761,8 +46478,7 @@ static bool Interp_ShlSint16Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint16Uint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint16, PT_Uint64>(S, PC))
-    return false;
+  if (!Shl<PT_Sint16, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47771,8 +46487,7 @@ static bool Interp_ShlSint16Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint16IntAP(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint16, PT_IntAP>(S, PC))
-    return false;
+  if (!Shl<PT_Sint16, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47781,8 +46496,7 @@ static bool Interp_ShlSint16IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint16IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint16, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shl<PT_Sint16, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47791,8 +46505,7 @@ static bool Interp_ShlSint16IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint16Sint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint16, PT_Sint8>(S, PC))
-    return false;
+  if (!Shl<PT_Uint16, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47801,8 +46514,7 @@ static bool Interp_ShlUint16Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint16Uint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint16, PT_Uint8>(S, PC))
-    return false;
+  if (!Shl<PT_Uint16, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47811,8 +46523,7 @@ static bool Interp_ShlUint16Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint16Sint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint16, PT_Sint16>(S, PC))
-    return false;
+  if (!Shl<PT_Uint16, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47821,8 +46532,7 @@ static bool Interp_ShlUint16Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint16Uint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint16, PT_Uint16>(S, PC))
-    return false;
+  if (!Shl<PT_Uint16, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47831,8 +46541,7 @@ static bool Interp_ShlUint16Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint16Sint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint16, PT_Sint32>(S, PC))
-    return false;
+  if (!Shl<PT_Uint16, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47841,8 +46550,7 @@ static bool Interp_ShlUint16Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint16Uint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint16, PT_Uint32>(S, PC))
-    return false;
+  if (!Shl<PT_Uint16, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47851,8 +46559,7 @@ static bool Interp_ShlUint16Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint16Sint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint16, PT_Sint64>(S, PC))
-    return false;
+  if (!Shl<PT_Uint16, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47861,8 +46568,7 @@ static bool Interp_ShlUint16Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint16Uint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint16, PT_Uint64>(S, PC))
-    return false;
+  if (!Shl<PT_Uint16, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47871,8 +46577,7 @@ static bool Interp_ShlUint16Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint16IntAP(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint16, PT_IntAP>(S, PC))
-    return false;
+  if (!Shl<PT_Uint16, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47881,8 +46586,7 @@ static bool Interp_ShlUint16IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint16IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint16, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shl<PT_Uint16, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47891,8 +46595,7 @@ static bool Interp_ShlUint16IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint32Sint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint32, PT_Sint8>(S, PC))
-    return false;
+  if (!Shl<PT_Sint32, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47901,8 +46604,7 @@ static bool Interp_ShlSint32Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint32Uint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint32, PT_Uint8>(S, PC))
-    return false;
+  if (!Shl<PT_Sint32, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47911,8 +46613,7 @@ static bool Interp_ShlSint32Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint32Sint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint32, PT_Sint16>(S, PC))
-    return false;
+  if (!Shl<PT_Sint32, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47921,8 +46622,7 @@ static bool Interp_ShlSint32Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint32Uint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint32, PT_Uint16>(S, PC))
-    return false;
+  if (!Shl<PT_Sint32, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47931,8 +46631,7 @@ static bool Interp_ShlSint32Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint32Sint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint32, PT_Sint32>(S, PC))
-    return false;
+  if (!Shl<PT_Sint32, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47941,8 +46640,7 @@ static bool Interp_ShlSint32Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint32Uint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint32, PT_Uint32>(S, PC))
-    return false;
+  if (!Shl<PT_Sint32, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47951,8 +46649,7 @@ static bool Interp_ShlSint32Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint32Sint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint32, PT_Sint64>(S, PC))
-    return false;
+  if (!Shl<PT_Sint32, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47961,8 +46658,7 @@ static bool Interp_ShlSint32Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint32Uint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint32, PT_Uint64>(S, PC))
-    return false;
+  if (!Shl<PT_Sint32, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47971,8 +46667,7 @@ static bool Interp_ShlSint32Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint32IntAP(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint32, PT_IntAP>(S, PC))
-    return false;
+  if (!Shl<PT_Sint32, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47981,8 +46676,7 @@ static bool Interp_ShlSint32IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint32IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint32, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shl<PT_Sint32, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -47991,8 +46685,7 @@ static bool Interp_ShlSint32IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint32Sint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint32, PT_Sint8>(S, PC))
-    return false;
+  if (!Shl<PT_Uint32, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48001,8 +46694,7 @@ static bool Interp_ShlUint32Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint32Uint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint32, PT_Uint8>(S, PC))
-    return false;
+  if (!Shl<PT_Uint32, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48011,8 +46703,7 @@ static bool Interp_ShlUint32Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint32Sint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint32, PT_Sint16>(S, PC))
-    return false;
+  if (!Shl<PT_Uint32, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48021,8 +46712,7 @@ static bool Interp_ShlUint32Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint32Uint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint32, PT_Uint16>(S, PC))
-    return false;
+  if (!Shl<PT_Uint32, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48031,8 +46721,7 @@ static bool Interp_ShlUint32Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint32Sint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint32, PT_Sint32>(S, PC))
-    return false;
+  if (!Shl<PT_Uint32, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48041,8 +46730,7 @@ static bool Interp_ShlUint32Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint32Uint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint32, PT_Uint32>(S, PC))
-    return false;
+  if (!Shl<PT_Uint32, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48051,8 +46739,7 @@ static bool Interp_ShlUint32Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint32Sint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint32, PT_Sint64>(S, PC))
-    return false;
+  if (!Shl<PT_Uint32, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48061,8 +46748,7 @@ static bool Interp_ShlUint32Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint32Uint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint32, PT_Uint64>(S, PC))
-    return false;
+  if (!Shl<PT_Uint32, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48071,8 +46757,7 @@ static bool Interp_ShlUint32Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint32IntAP(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint32, PT_IntAP>(S, PC))
-    return false;
+  if (!Shl<PT_Uint32, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48081,8 +46766,7 @@ static bool Interp_ShlUint32IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint32IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint32, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shl<PT_Uint32, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48091,8 +46775,7 @@ static bool Interp_ShlUint32IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint64Sint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint64, PT_Sint8>(S, PC))
-    return false;
+  if (!Shl<PT_Sint64, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48101,8 +46784,7 @@ static bool Interp_ShlSint64Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint64Uint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint64, PT_Uint8>(S, PC))
-    return false;
+  if (!Shl<PT_Sint64, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48111,8 +46793,7 @@ static bool Interp_ShlSint64Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint64Sint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint64, PT_Sint16>(S, PC))
-    return false;
+  if (!Shl<PT_Sint64, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48121,8 +46802,7 @@ static bool Interp_ShlSint64Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint64Uint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint64, PT_Uint16>(S, PC))
-    return false;
+  if (!Shl<PT_Sint64, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48131,8 +46811,7 @@ static bool Interp_ShlSint64Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint64Sint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint64, PT_Sint32>(S, PC))
-    return false;
+  if (!Shl<PT_Sint64, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48141,8 +46820,7 @@ static bool Interp_ShlSint64Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint64Uint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint64, PT_Uint32>(S, PC))
-    return false;
+  if (!Shl<PT_Sint64, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48151,8 +46829,7 @@ static bool Interp_ShlSint64Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint64Sint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint64, PT_Sint64>(S, PC))
-    return false;
+  if (!Shl<PT_Sint64, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48161,8 +46838,7 @@ static bool Interp_ShlSint64Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint64Uint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint64, PT_Uint64>(S, PC))
-    return false;
+  if (!Shl<PT_Sint64, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48171,8 +46847,7 @@ static bool Interp_ShlSint64Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint64IntAP(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint64, PT_IntAP>(S, PC))
-    return false;
+  if (!Shl<PT_Sint64, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48181,8 +46856,7 @@ static bool Interp_ShlSint64IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlSint64IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Sint64, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shl<PT_Sint64, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48191,8 +46865,7 @@ static bool Interp_ShlSint64IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint64Sint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint64, PT_Sint8>(S, PC))
-    return false;
+  if (!Shl<PT_Uint64, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48201,8 +46874,7 @@ static bool Interp_ShlUint64Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint64Uint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint64, PT_Uint8>(S, PC))
-    return false;
+  if (!Shl<PT_Uint64, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48211,8 +46883,7 @@ static bool Interp_ShlUint64Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint64Sint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint64, PT_Sint16>(S, PC))
-    return false;
+  if (!Shl<PT_Uint64, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48221,8 +46892,7 @@ static bool Interp_ShlUint64Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint64Uint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint64, PT_Uint16>(S, PC))
-    return false;
+  if (!Shl<PT_Uint64, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48231,8 +46901,7 @@ static bool Interp_ShlUint64Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint64Sint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint64, PT_Sint32>(S, PC))
-    return false;
+  if (!Shl<PT_Uint64, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48241,8 +46910,7 @@ static bool Interp_ShlUint64Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint64Uint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint64, PT_Uint32>(S, PC))
-    return false;
+  if (!Shl<PT_Uint64, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48251,8 +46919,7 @@ static bool Interp_ShlUint64Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint64Sint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint64, PT_Sint64>(S, PC))
-    return false;
+  if (!Shl<PT_Uint64, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48261,8 +46928,7 @@ static bool Interp_ShlUint64Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint64Uint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint64, PT_Uint64>(S, PC))
-    return false;
+  if (!Shl<PT_Uint64, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48271,8 +46937,7 @@ static bool Interp_ShlUint64Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint64IntAP(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint64, PT_IntAP>(S, PC))
-    return false;
+  if (!Shl<PT_Uint64, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48281,8 +46946,7 @@ static bool Interp_ShlUint64IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlUint64IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_Uint64, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shl<PT_Uint64, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48291,8 +46955,7 @@ static bool Interp_ShlUint64IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPSint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAP, PT_Sint8>(S, PC))
-    return false;
+  if (!Shl<PT_IntAP, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48301,8 +46964,7 @@ static bool Interp_ShlIntAPSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPUint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAP, PT_Uint8>(S, PC))
-    return false;
+  if (!Shl<PT_IntAP, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48311,8 +46973,7 @@ static bool Interp_ShlIntAPUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPSint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAP, PT_Sint16>(S, PC))
-    return false;
+  if (!Shl<PT_IntAP, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48321,8 +46982,7 @@ static bool Interp_ShlIntAPSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPUint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAP, PT_Uint16>(S, PC))
-    return false;
+  if (!Shl<PT_IntAP, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48331,8 +46991,7 @@ static bool Interp_ShlIntAPUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPSint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAP, PT_Sint32>(S, PC))
-    return false;
+  if (!Shl<PT_IntAP, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48341,8 +47000,7 @@ static bool Interp_ShlIntAPSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPUint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAP, PT_Uint32>(S, PC))
-    return false;
+  if (!Shl<PT_IntAP, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48351,8 +47009,7 @@ static bool Interp_ShlIntAPUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPSint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAP, PT_Sint64>(S, PC))
-    return false;
+  if (!Shl<PT_IntAP, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48361,8 +47018,7 @@ static bool Interp_ShlIntAPSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPUint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAP, PT_Uint64>(S, PC))
-    return false;
+  if (!Shl<PT_IntAP, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48371,8 +47027,7 @@ static bool Interp_ShlIntAPUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPIntAP(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAP, PT_IntAP>(S, PC))
-    return false;
+  if (!Shl<PT_IntAP, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48381,8 +47036,7 @@ static bool Interp_ShlIntAPIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAP, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shl<PT_IntAP, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48391,8 +47045,7 @@ static bool Interp_ShlIntAPIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPSSint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAPS, PT_Sint8>(S, PC))
-    return false;
+  if (!Shl<PT_IntAPS, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48401,8 +47054,7 @@ static bool Interp_ShlIntAPSSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPSUint8(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAPS, PT_Uint8>(S, PC))
-    return false;
+  if (!Shl<PT_IntAPS, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48411,8 +47063,7 @@ static bool Interp_ShlIntAPSUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPSSint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAPS, PT_Sint16>(S, PC))
-    return false;
+  if (!Shl<PT_IntAPS, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48421,8 +47072,7 @@ static bool Interp_ShlIntAPSSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPSUint16(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAPS, PT_Uint16>(S, PC))
-    return false;
+  if (!Shl<PT_IntAPS, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48431,8 +47081,7 @@ static bool Interp_ShlIntAPSUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPSSint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAPS, PT_Sint32>(S, PC))
-    return false;
+  if (!Shl<PT_IntAPS, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48441,8 +47090,7 @@ static bool Interp_ShlIntAPSSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPSUint32(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAPS, PT_Uint32>(S, PC))
-    return false;
+  if (!Shl<PT_IntAPS, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48451,8 +47099,7 @@ static bool Interp_ShlIntAPSUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPSSint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAPS, PT_Sint64>(S, PC))
-    return false;
+  if (!Shl<PT_IntAPS, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48461,8 +47108,7 @@ static bool Interp_ShlIntAPSSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPSUint64(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAPS, PT_Uint64>(S, PC))
-    return false;
+  if (!Shl<PT_IntAPS, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48471,8 +47117,7 @@ static bool Interp_ShlIntAPSUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPSIntAP(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAPS, PT_IntAP>(S, PC))
-    return false;
+  if (!Shl<PT_IntAPS, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -48481,8 +47126,7 @@ static bool Interp_ShlIntAPSIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShlIntAPSIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shl<PT_IntAPS, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shl<PT_IntAPS, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50172,8 +48816,7 @@ OP_ShrIntAPSIntAPS,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_ShrSint8Sint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint8, PT_Sint8>(S, PC))
-    return false;
+  if (!Shr<PT_Sint8, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50182,8 +48825,7 @@ static bool Interp_ShrSint8Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint8Uint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint8, PT_Uint8>(S, PC))
-    return false;
+  if (!Shr<PT_Sint8, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50192,8 +48834,7 @@ static bool Interp_ShrSint8Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint8Sint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint8, PT_Sint16>(S, PC))
-    return false;
+  if (!Shr<PT_Sint8, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50202,8 +48843,7 @@ static bool Interp_ShrSint8Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint8Uint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint8, PT_Uint16>(S, PC))
-    return false;
+  if (!Shr<PT_Sint8, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50212,8 +48852,7 @@ static bool Interp_ShrSint8Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint8Sint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint8, PT_Sint32>(S, PC))
-    return false;
+  if (!Shr<PT_Sint8, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50222,8 +48861,7 @@ static bool Interp_ShrSint8Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint8Uint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint8, PT_Uint32>(S, PC))
-    return false;
+  if (!Shr<PT_Sint8, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50232,8 +48870,7 @@ static bool Interp_ShrSint8Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint8Sint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint8, PT_Sint64>(S, PC))
-    return false;
+  if (!Shr<PT_Sint8, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50242,8 +48879,7 @@ static bool Interp_ShrSint8Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint8Uint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint8, PT_Uint64>(S, PC))
-    return false;
+  if (!Shr<PT_Sint8, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50252,8 +48888,7 @@ static bool Interp_ShrSint8Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint8IntAP(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint8, PT_IntAP>(S, PC))
-    return false;
+  if (!Shr<PT_Sint8, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50262,8 +48897,7 @@ static bool Interp_ShrSint8IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint8IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint8, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shr<PT_Sint8, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50272,8 +48906,7 @@ static bool Interp_ShrSint8IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint8Sint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint8, PT_Sint8>(S, PC))
-    return false;
+  if (!Shr<PT_Uint8, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50282,8 +48915,7 @@ static bool Interp_ShrUint8Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint8Uint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint8, PT_Uint8>(S, PC))
-    return false;
+  if (!Shr<PT_Uint8, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50292,8 +48924,7 @@ static bool Interp_ShrUint8Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint8Sint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint8, PT_Sint16>(S, PC))
-    return false;
+  if (!Shr<PT_Uint8, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50302,8 +48933,7 @@ static bool Interp_ShrUint8Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint8Uint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint8, PT_Uint16>(S, PC))
-    return false;
+  if (!Shr<PT_Uint8, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50312,8 +48942,7 @@ static bool Interp_ShrUint8Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint8Sint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint8, PT_Sint32>(S, PC))
-    return false;
+  if (!Shr<PT_Uint8, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50322,8 +48951,7 @@ static bool Interp_ShrUint8Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint8Uint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint8, PT_Uint32>(S, PC))
-    return false;
+  if (!Shr<PT_Uint8, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50332,8 +48960,7 @@ static bool Interp_ShrUint8Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint8Sint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint8, PT_Sint64>(S, PC))
-    return false;
+  if (!Shr<PT_Uint8, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50342,8 +48969,7 @@ static bool Interp_ShrUint8Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint8Uint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint8, PT_Uint64>(S, PC))
-    return false;
+  if (!Shr<PT_Uint8, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50352,8 +48978,7 @@ static bool Interp_ShrUint8Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint8IntAP(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint8, PT_IntAP>(S, PC))
-    return false;
+  if (!Shr<PT_Uint8, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50362,8 +48987,7 @@ static bool Interp_ShrUint8IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint8IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint8, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shr<PT_Uint8, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50372,8 +48996,7 @@ static bool Interp_ShrUint8IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint16Sint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint16, PT_Sint8>(S, PC))
-    return false;
+  if (!Shr<PT_Sint16, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50382,8 +49005,7 @@ static bool Interp_ShrSint16Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint16Uint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint16, PT_Uint8>(S, PC))
-    return false;
+  if (!Shr<PT_Sint16, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50392,8 +49014,7 @@ static bool Interp_ShrSint16Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint16Sint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint16, PT_Sint16>(S, PC))
-    return false;
+  if (!Shr<PT_Sint16, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50402,8 +49023,7 @@ static bool Interp_ShrSint16Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint16Uint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint16, PT_Uint16>(S, PC))
-    return false;
+  if (!Shr<PT_Sint16, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50412,8 +49032,7 @@ static bool Interp_ShrSint16Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint16Sint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint16, PT_Sint32>(S, PC))
-    return false;
+  if (!Shr<PT_Sint16, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50422,8 +49041,7 @@ static bool Interp_ShrSint16Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint16Uint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint16, PT_Uint32>(S, PC))
-    return false;
+  if (!Shr<PT_Sint16, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50432,8 +49050,7 @@ static bool Interp_ShrSint16Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint16Sint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint16, PT_Sint64>(S, PC))
-    return false;
+  if (!Shr<PT_Sint16, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50442,8 +49059,7 @@ static bool Interp_ShrSint16Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint16Uint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint16, PT_Uint64>(S, PC))
-    return false;
+  if (!Shr<PT_Sint16, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50452,8 +49068,7 @@ static bool Interp_ShrSint16Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint16IntAP(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint16, PT_IntAP>(S, PC))
-    return false;
+  if (!Shr<PT_Sint16, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50462,8 +49077,7 @@ static bool Interp_ShrSint16IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint16IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint16, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shr<PT_Sint16, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50472,8 +49086,7 @@ static bool Interp_ShrSint16IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint16Sint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint16, PT_Sint8>(S, PC))
-    return false;
+  if (!Shr<PT_Uint16, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50482,8 +49095,7 @@ static bool Interp_ShrUint16Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint16Uint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint16, PT_Uint8>(S, PC))
-    return false;
+  if (!Shr<PT_Uint16, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50492,8 +49104,7 @@ static bool Interp_ShrUint16Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint16Sint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint16, PT_Sint16>(S, PC))
-    return false;
+  if (!Shr<PT_Uint16, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50502,8 +49113,7 @@ static bool Interp_ShrUint16Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint16Uint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint16, PT_Uint16>(S, PC))
-    return false;
+  if (!Shr<PT_Uint16, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50512,8 +49122,7 @@ static bool Interp_ShrUint16Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint16Sint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint16, PT_Sint32>(S, PC))
-    return false;
+  if (!Shr<PT_Uint16, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50522,8 +49131,7 @@ static bool Interp_ShrUint16Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint16Uint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint16, PT_Uint32>(S, PC))
-    return false;
+  if (!Shr<PT_Uint16, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50532,8 +49140,7 @@ static bool Interp_ShrUint16Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint16Sint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint16, PT_Sint64>(S, PC))
-    return false;
+  if (!Shr<PT_Uint16, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50542,8 +49149,7 @@ static bool Interp_ShrUint16Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint16Uint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint16, PT_Uint64>(S, PC))
-    return false;
+  if (!Shr<PT_Uint16, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50552,8 +49158,7 @@ static bool Interp_ShrUint16Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint16IntAP(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint16, PT_IntAP>(S, PC))
-    return false;
+  if (!Shr<PT_Uint16, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50562,8 +49167,7 @@ static bool Interp_ShrUint16IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint16IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint16, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shr<PT_Uint16, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50572,8 +49176,7 @@ static bool Interp_ShrUint16IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint32Sint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint32, PT_Sint8>(S, PC))
-    return false;
+  if (!Shr<PT_Sint32, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50582,8 +49185,7 @@ static bool Interp_ShrSint32Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint32Uint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint32, PT_Uint8>(S, PC))
-    return false;
+  if (!Shr<PT_Sint32, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50592,8 +49194,7 @@ static bool Interp_ShrSint32Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint32Sint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint32, PT_Sint16>(S, PC))
-    return false;
+  if (!Shr<PT_Sint32, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50602,8 +49203,7 @@ static bool Interp_ShrSint32Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint32Uint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint32, PT_Uint16>(S, PC))
-    return false;
+  if (!Shr<PT_Sint32, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50612,8 +49212,7 @@ static bool Interp_ShrSint32Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint32Sint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint32, PT_Sint32>(S, PC))
-    return false;
+  if (!Shr<PT_Sint32, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50622,8 +49221,7 @@ static bool Interp_ShrSint32Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint32Uint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint32, PT_Uint32>(S, PC))
-    return false;
+  if (!Shr<PT_Sint32, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50632,8 +49230,7 @@ static bool Interp_ShrSint32Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint32Sint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint32, PT_Sint64>(S, PC))
-    return false;
+  if (!Shr<PT_Sint32, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50642,8 +49239,7 @@ static bool Interp_ShrSint32Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint32Uint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint32, PT_Uint64>(S, PC))
-    return false;
+  if (!Shr<PT_Sint32, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50652,8 +49248,7 @@ static bool Interp_ShrSint32Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint32IntAP(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint32, PT_IntAP>(S, PC))
-    return false;
+  if (!Shr<PT_Sint32, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50662,8 +49257,7 @@ static bool Interp_ShrSint32IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint32IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint32, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shr<PT_Sint32, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50672,8 +49266,7 @@ static bool Interp_ShrSint32IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint32Sint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint32, PT_Sint8>(S, PC))
-    return false;
+  if (!Shr<PT_Uint32, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50682,8 +49275,7 @@ static bool Interp_ShrUint32Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint32Uint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint32, PT_Uint8>(S, PC))
-    return false;
+  if (!Shr<PT_Uint32, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50692,8 +49284,7 @@ static bool Interp_ShrUint32Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint32Sint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint32, PT_Sint16>(S, PC))
-    return false;
+  if (!Shr<PT_Uint32, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50702,8 +49293,7 @@ static bool Interp_ShrUint32Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint32Uint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint32, PT_Uint16>(S, PC))
-    return false;
+  if (!Shr<PT_Uint32, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50712,8 +49302,7 @@ static bool Interp_ShrUint32Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint32Sint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint32, PT_Sint32>(S, PC))
-    return false;
+  if (!Shr<PT_Uint32, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50722,8 +49311,7 @@ static bool Interp_ShrUint32Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint32Uint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint32, PT_Uint32>(S, PC))
-    return false;
+  if (!Shr<PT_Uint32, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50732,8 +49320,7 @@ static bool Interp_ShrUint32Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint32Sint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint32, PT_Sint64>(S, PC))
-    return false;
+  if (!Shr<PT_Uint32, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50742,8 +49329,7 @@ static bool Interp_ShrUint32Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint32Uint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint32, PT_Uint64>(S, PC))
-    return false;
+  if (!Shr<PT_Uint32, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50752,8 +49338,7 @@ static bool Interp_ShrUint32Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint32IntAP(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint32, PT_IntAP>(S, PC))
-    return false;
+  if (!Shr<PT_Uint32, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50762,8 +49347,7 @@ static bool Interp_ShrUint32IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint32IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint32, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shr<PT_Uint32, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50772,8 +49356,7 @@ static bool Interp_ShrUint32IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint64Sint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint64, PT_Sint8>(S, PC))
-    return false;
+  if (!Shr<PT_Sint64, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50782,8 +49365,7 @@ static bool Interp_ShrSint64Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint64Uint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint64, PT_Uint8>(S, PC))
-    return false;
+  if (!Shr<PT_Sint64, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50792,8 +49374,7 @@ static bool Interp_ShrSint64Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint64Sint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint64, PT_Sint16>(S, PC))
-    return false;
+  if (!Shr<PT_Sint64, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50802,8 +49383,7 @@ static bool Interp_ShrSint64Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint64Uint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint64, PT_Uint16>(S, PC))
-    return false;
+  if (!Shr<PT_Sint64, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50812,8 +49392,7 @@ static bool Interp_ShrSint64Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint64Sint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint64, PT_Sint32>(S, PC))
-    return false;
+  if (!Shr<PT_Sint64, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50822,8 +49401,7 @@ static bool Interp_ShrSint64Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint64Uint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint64, PT_Uint32>(S, PC))
-    return false;
+  if (!Shr<PT_Sint64, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50832,8 +49410,7 @@ static bool Interp_ShrSint64Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint64Sint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint64, PT_Sint64>(S, PC))
-    return false;
+  if (!Shr<PT_Sint64, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50842,8 +49419,7 @@ static bool Interp_ShrSint64Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint64Uint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint64, PT_Uint64>(S, PC))
-    return false;
+  if (!Shr<PT_Sint64, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50852,8 +49428,7 @@ static bool Interp_ShrSint64Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint64IntAP(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint64, PT_IntAP>(S, PC))
-    return false;
+  if (!Shr<PT_Sint64, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50862,8 +49437,7 @@ static bool Interp_ShrSint64IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrSint64IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Sint64, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shr<PT_Sint64, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50872,8 +49446,7 @@ static bool Interp_ShrSint64IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint64Sint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint64, PT_Sint8>(S, PC))
-    return false;
+  if (!Shr<PT_Uint64, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50882,8 +49455,7 @@ static bool Interp_ShrUint64Sint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint64Uint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint64, PT_Uint8>(S, PC))
-    return false;
+  if (!Shr<PT_Uint64, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50892,8 +49464,7 @@ static bool Interp_ShrUint64Uint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint64Sint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint64, PT_Sint16>(S, PC))
-    return false;
+  if (!Shr<PT_Uint64, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50902,8 +49473,7 @@ static bool Interp_ShrUint64Sint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint64Uint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint64, PT_Uint16>(S, PC))
-    return false;
+  if (!Shr<PT_Uint64, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50912,8 +49482,7 @@ static bool Interp_ShrUint64Uint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint64Sint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint64, PT_Sint32>(S, PC))
-    return false;
+  if (!Shr<PT_Uint64, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50922,8 +49491,7 @@ static bool Interp_ShrUint64Sint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint64Uint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint64, PT_Uint32>(S, PC))
-    return false;
+  if (!Shr<PT_Uint64, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50932,8 +49500,7 @@ static bool Interp_ShrUint64Uint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint64Sint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint64, PT_Sint64>(S, PC))
-    return false;
+  if (!Shr<PT_Uint64, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50942,8 +49509,7 @@ static bool Interp_ShrUint64Sint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint64Uint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint64, PT_Uint64>(S, PC))
-    return false;
+  if (!Shr<PT_Uint64, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50952,8 +49518,7 @@ static bool Interp_ShrUint64Uint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint64IntAP(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint64, PT_IntAP>(S, PC))
-    return false;
+  if (!Shr<PT_Uint64, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50962,8 +49527,7 @@ static bool Interp_ShrUint64IntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrUint64IntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_Uint64, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shr<PT_Uint64, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50972,8 +49536,7 @@ static bool Interp_ShrUint64IntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPSint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAP, PT_Sint8>(S, PC))
-    return false;
+  if (!Shr<PT_IntAP, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50982,8 +49545,7 @@ static bool Interp_ShrIntAPSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPUint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAP, PT_Uint8>(S, PC))
-    return false;
+  if (!Shr<PT_IntAP, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -50992,8 +49554,7 @@ static bool Interp_ShrIntAPUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPSint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAP, PT_Sint16>(S, PC))
-    return false;
+  if (!Shr<PT_IntAP, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -51002,8 +49563,7 @@ static bool Interp_ShrIntAPSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPUint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAP, PT_Uint16>(S, PC))
-    return false;
+  if (!Shr<PT_IntAP, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -51012,8 +49572,7 @@ static bool Interp_ShrIntAPUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPSint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAP, PT_Sint32>(S, PC))
-    return false;
+  if (!Shr<PT_IntAP, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -51022,8 +49581,7 @@ static bool Interp_ShrIntAPSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPUint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAP, PT_Uint32>(S, PC))
-    return false;
+  if (!Shr<PT_IntAP, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -51032,8 +49590,7 @@ static bool Interp_ShrIntAPUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPSint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAP, PT_Sint64>(S, PC))
-    return false;
+  if (!Shr<PT_IntAP, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -51042,8 +49599,7 @@ static bool Interp_ShrIntAPSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPUint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAP, PT_Uint64>(S, PC))
-    return false;
+  if (!Shr<PT_IntAP, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -51052,8 +49608,7 @@ static bool Interp_ShrIntAPUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPIntAP(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAP, PT_IntAP>(S, PC))
-    return false;
+  if (!Shr<PT_IntAP, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -51062,8 +49617,7 @@ static bool Interp_ShrIntAPIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAP, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shr<PT_IntAP, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -51072,8 +49626,7 @@ static bool Interp_ShrIntAPIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPSSint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAPS, PT_Sint8>(S, PC))
-    return false;
+  if (!Shr<PT_IntAPS, PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -51082,8 +49635,7 @@ static bool Interp_ShrIntAPSSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPSUint8(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAPS, PT_Uint8>(S, PC))
-    return false;
+  if (!Shr<PT_IntAPS, PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -51092,8 +49644,7 @@ static bool Interp_ShrIntAPSUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPSSint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAPS, PT_Sint16>(S, PC))
-    return false;
+  if (!Shr<PT_IntAPS, PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -51102,8 +49653,7 @@ static bool Interp_ShrIntAPSSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPSUint16(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAPS, PT_Uint16>(S, PC))
-    return false;
+  if (!Shr<PT_IntAPS, PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -51112,8 +49662,7 @@ static bool Interp_ShrIntAPSUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPSSint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAPS, PT_Sint32>(S, PC))
-    return false;
+  if (!Shr<PT_IntAPS, PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -51122,8 +49671,7 @@ static bool Interp_ShrIntAPSSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPSUint32(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAPS, PT_Uint32>(S, PC))
-    return false;
+  if (!Shr<PT_IntAPS, PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -51132,8 +49680,7 @@ static bool Interp_ShrIntAPSUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPSSint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAPS, PT_Sint64>(S, PC))
-    return false;
+  if (!Shr<PT_IntAPS, PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -51142,8 +49689,7 @@ static bool Interp_ShrIntAPSSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPSUint64(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAPS, PT_Uint64>(S, PC))
-    return false;
+  if (!Shr<PT_IntAPS, PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -51152,8 +49698,7 @@ static bool Interp_ShrIntAPSUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPSIntAP(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAPS, PT_IntAP>(S, PC))
-    return false;
+  if (!Shr<PT_IntAPS, PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -51162,8 +49707,7 @@ static bool Interp_ShrIntAPSIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ShrIntAPSIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Shr<PT_IntAPS, PT_IntAPS>(S, PC))
-    return false;
+  if (!Shr<PT_IntAPS, PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52655,8 +51199,7 @@ OP_SideEffect,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_SideEffect(InterpState &S, CodePtr &PC) {
-  if (!SideEffect(S, PC))
-    return false;
+  if (!SideEffect(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52693,8 +51236,7 @@ OP_SizelessVectorElementSize,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_SizelessVectorElementSize(InterpState &S, CodePtr &PC) {
-  if (!SizelessVectorElementSize(S, PC))
-    return false;
+  if (!SizelessVectorElementSize(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52723,6 +51265,43 @@ bool EvalEmitter::emitSizelessVectorElementSize(SourceInfo L) {
 }
 #endif
 #ifdef GET_OPCODE_NAMES
+OP_StartInit,
+#endif
+#ifdef GET_INTERPFN_LIST
+&Interp_StartInit,
+#endif
+#ifdef GET_INTERPFN_DISPATCHERS
+PRESERVE_NONE
+static bool Interp_StartInit(InterpState &S, CodePtr &PC) {
+  StartInit(S, PC);
+#if USE_TAILCALLS
+  MUSTTAIL return InterpNext(S, PC);
+#else
+  return true;
+#endif
+}
+#endif
+#ifdef GET_DISASM
+case OP_StartInit:
+  Text.Op = PrintName("StartInit");
+  break;
+#endif
+#if defined(GET_EVAL_PROTO) || defined(GET_LINK_PROTO)
+bool emitStartInit(SourceInfo);
+#endif
+#ifdef GET_LINK_IMPL
+bool ByteCodeEmitter::emitStartInit(SourceInfo L) {
+  return emitOp<>(OP_StartInit, L);
+}
+#endif
+#ifdef GET_EVAL_IMPL
+bool EvalEmitter::emitStartInit(SourceInfo L) {
+  if (!isActive()) return true;
+  CurrentSource = L;
+  return StartInit(S, OpPC);
+}
+#endif
+#ifdef GET_OPCODE_NAMES
 OP_StartSpeculation,
 #endif
 #ifdef GET_INTERPFN_LIST
@@ -52731,8 +51310,7 @@ OP_StartSpeculation,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_StartSpeculation(InterpState &S, CodePtr &PC) {
-  if (!StartSpeculation(S, PC))
-    return false;
+  StartSpeculation(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52769,8 +51347,7 @@ OP_StartThisLifetime,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_StartThisLifetime(InterpState &S, CodePtr &PC) {
-  if (!StartThisLifetime(S, PC))
-    return false;
+  if (!StartThisLifetime(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52807,8 +51384,7 @@ OP_StartThisLifetime1,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_StartThisLifetime1(InterpState &S, CodePtr &PC) {
-  if (!StartThisLifetime1(S, PC))
-    return false;
+  if (!StartThisLifetime1(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52873,8 +51449,7 @@ OP_StoreFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_StoreSint8(InterpState &S, CodePtr &PC) {
-  if (!Store<PT_Sint8>(S, PC))
-    return false;
+  if (!Store<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52883,8 +51458,7 @@ static bool Interp_StoreSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreUint8(InterpState &S, CodePtr &PC) {
-  if (!Store<PT_Uint8>(S, PC))
-    return false;
+  if (!Store<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52893,8 +51467,7 @@ static bool Interp_StoreUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreSint16(InterpState &S, CodePtr &PC) {
-  if (!Store<PT_Sint16>(S, PC))
-    return false;
+  if (!Store<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52903,8 +51476,7 @@ static bool Interp_StoreSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreUint16(InterpState &S, CodePtr &PC) {
-  if (!Store<PT_Uint16>(S, PC))
-    return false;
+  if (!Store<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52913,8 +51485,7 @@ static bool Interp_StoreUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreSint32(InterpState &S, CodePtr &PC) {
-  if (!Store<PT_Sint32>(S, PC))
-    return false;
+  if (!Store<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52923,8 +51494,7 @@ static bool Interp_StoreSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreUint32(InterpState &S, CodePtr &PC) {
-  if (!Store<PT_Uint32>(S, PC))
-    return false;
+  if (!Store<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52933,8 +51503,7 @@ static bool Interp_StoreUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreSint64(InterpState &S, CodePtr &PC) {
-  if (!Store<PT_Sint64>(S, PC))
-    return false;
+  if (!Store<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52943,8 +51512,7 @@ static bool Interp_StoreSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreUint64(InterpState &S, CodePtr &PC) {
-  if (!Store<PT_Uint64>(S, PC))
-    return false;
+  if (!Store<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52953,8 +51521,7 @@ static bool Interp_StoreUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreIntAP(InterpState &S, CodePtr &PC) {
-  if (!Store<PT_IntAP>(S, PC))
-    return false;
+  if (!Store<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52963,8 +51530,7 @@ static bool Interp_StoreIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Store<PT_IntAPS>(S, PC))
-    return false;
+  if (!Store<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52973,8 +51539,7 @@ static bool Interp_StoreIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBool(InterpState &S, CodePtr &PC) {
-  if (!Store<PT_Bool>(S, PC))
-    return false;
+  if (!Store<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52983,8 +51548,7 @@ static bool Interp_StoreBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Store<PT_FixedPoint>(S, PC))
-    return false;
+  if (!Store<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -52993,8 +51557,7 @@ static bool Interp_StoreFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StorePtr(InterpState &S, CodePtr &PC) {
-  if (!Store<PT_Ptr>(S, PC))
-    return false;
+  if (!Store<PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53003,8 +51566,7 @@ static bool Interp_StorePtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!Store<PT_MemberPtr>(S, PC))
-    return false;
+  if (!Store<PT_MemberPtr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53013,8 +51575,7 @@ static bool Interp_StoreMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreFloat(InterpState &S, CodePtr &PC) {
-  if (!Store<PT_Float>(S, PC))
-    return false;
+  if (!Store<PT_Float>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53293,8 +51854,7 @@ OP_StoreActivateFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_StoreActivateSint8(InterpState &S, CodePtr &PC) {
-  if (!StoreActivate<PT_Sint8>(S, PC))
-    return false;
+  if (!StoreActivate<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53303,8 +51863,7 @@ static bool Interp_StoreActivateSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivateUint8(InterpState &S, CodePtr &PC) {
-  if (!StoreActivate<PT_Uint8>(S, PC))
-    return false;
+  if (!StoreActivate<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53313,8 +51872,7 @@ static bool Interp_StoreActivateUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivateSint16(InterpState &S, CodePtr &PC) {
-  if (!StoreActivate<PT_Sint16>(S, PC))
-    return false;
+  if (!StoreActivate<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53323,8 +51881,7 @@ static bool Interp_StoreActivateSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivateUint16(InterpState &S, CodePtr &PC) {
-  if (!StoreActivate<PT_Uint16>(S, PC))
-    return false;
+  if (!StoreActivate<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53333,8 +51890,7 @@ static bool Interp_StoreActivateUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivateSint32(InterpState &S, CodePtr &PC) {
-  if (!StoreActivate<PT_Sint32>(S, PC))
-    return false;
+  if (!StoreActivate<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53343,8 +51899,7 @@ static bool Interp_StoreActivateSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivateUint32(InterpState &S, CodePtr &PC) {
-  if (!StoreActivate<PT_Uint32>(S, PC))
-    return false;
+  if (!StoreActivate<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53353,8 +51908,7 @@ static bool Interp_StoreActivateUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivateSint64(InterpState &S, CodePtr &PC) {
-  if (!StoreActivate<PT_Sint64>(S, PC))
-    return false;
+  if (!StoreActivate<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53363,8 +51917,7 @@ static bool Interp_StoreActivateSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivateUint64(InterpState &S, CodePtr &PC) {
-  if (!StoreActivate<PT_Uint64>(S, PC))
-    return false;
+  if (!StoreActivate<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53373,8 +51926,7 @@ static bool Interp_StoreActivateUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivateIntAP(InterpState &S, CodePtr &PC) {
-  if (!StoreActivate<PT_IntAP>(S, PC))
-    return false;
+  if (!StoreActivate<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53383,8 +51935,7 @@ static bool Interp_StoreActivateIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivateIntAPS(InterpState &S, CodePtr &PC) {
-  if (!StoreActivate<PT_IntAPS>(S, PC))
-    return false;
+  if (!StoreActivate<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53393,8 +51944,7 @@ static bool Interp_StoreActivateIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivateBool(InterpState &S, CodePtr &PC) {
-  if (!StoreActivate<PT_Bool>(S, PC))
-    return false;
+  if (!StoreActivate<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53403,8 +51953,7 @@ static bool Interp_StoreActivateBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivateFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!StoreActivate<PT_FixedPoint>(S, PC))
-    return false;
+  if (!StoreActivate<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53413,8 +51962,7 @@ static bool Interp_StoreActivateFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivatePtr(InterpState &S, CodePtr &PC) {
-  if (!StoreActivate<PT_Ptr>(S, PC))
-    return false;
+  if (!StoreActivate<PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53423,8 +51971,7 @@ static bool Interp_StoreActivatePtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivateMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!StoreActivate<PT_MemberPtr>(S, PC))
-    return false;
+  if (!StoreActivate<PT_MemberPtr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53433,8 +51980,7 @@ static bool Interp_StoreActivateMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivateFloat(InterpState &S, CodePtr &PC) {
-  if (!StoreActivate<PT_Float>(S, PC))
-    return false;
+  if (!StoreActivate<PT_Float>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53713,8 +52259,7 @@ OP_StoreActivatePopFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_StoreActivatePopSint8(InterpState &S, CodePtr &PC) {
-  if (!StoreActivatePop<PT_Sint8>(S, PC))
-    return false;
+  if (!StoreActivatePop<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53723,8 +52268,7 @@ static bool Interp_StoreActivatePopSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivatePopUint8(InterpState &S, CodePtr &PC) {
-  if (!StoreActivatePop<PT_Uint8>(S, PC))
-    return false;
+  if (!StoreActivatePop<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53733,8 +52277,7 @@ static bool Interp_StoreActivatePopUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivatePopSint16(InterpState &S, CodePtr &PC) {
-  if (!StoreActivatePop<PT_Sint16>(S, PC))
-    return false;
+  if (!StoreActivatePop<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53743,8 +52286,7 @@ static bool Interp_StoreActivatePopSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivatePopUint16(InterpState &S, CodePtr &PC) {
-  if (!StoreActivatePop<PT_Uint16>(S, PC))
-    return false;
+  if (!StoreActivatePop<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53753,8 +52295,7 @@ static bool Interp_StoreActivatePopUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivatePopSint32(InterpState &S, CodePtr &PC) {
-  if (!StoreActivatePop<PT_Sint32>(S, PC))
-    return false;
+  if (!StoreActivatePop<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53763,8 +52304,7 @@ static bool Interp_StoreActivatePopSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivatePopUint32(InterpState &S, CodePtr &PC) {
-  if (!StoreActivatePop<PT_Uint32>(S, PC))
-    return false;
+  if (!StoreActivatePop<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53773,8 +52313,7 @@ static bool Interp_StoreActivatePopUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivatePopSint64(InterpState &S, CodePtr &PC) {
-  if (!StoreActivatePop<PT_Sint64>(S, PC))
-    return false;
+  if (!StoreActivatePop<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53783,8 +52322,7 @@ static bool Interp_StoreActivatePopSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivatePopUint64(InterpState &S, CodePtr &PC) {
-  if (!StoreActivatePop<PT_Uint64>(S, PC))
-    return false;
+  if (!StoreActivatePop<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53793,8 +52331,7 @@ static bool Interp_StoreActivatePopUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivatePopIntAP(InterpState &S, CodePtr &PC) {
-  if (!StoreActivatePop<PT_IntAP>(S, PC))
-    return false;
+  if (!StoreActivatePop<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53803,8 +52340,7 @@ static bool Interp_StoreActivatePopIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivatePopIntAPS(InterpState &S, CodePtr &PC) {
-  if (!StoreActivatePop<PT_IntAPS>(S, PC))
-    return false;
+  if (!StoreActivatePop<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53813,8 +52349,7 @@ static bool Interp_StoreActivatePopIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivatePopBool(InterpState &S, CodePtr &PC) {
-  if (!StoreActivatePop<PT_Bool>(S, PC))
-    return false;
+  if (!StoreActivatePop<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53823,8 +52358,7 @@ static bool Interp_StoreActivatePopBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivatePopFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!StoreActivatePop<PT_FixedPoint>(S, PC))
-    return false;
+  if (!StoreActivatePop<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53833,8 +52367,7 @@ static bool Interp_StoreActivatePopFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivatePopPtr(InterpState &S, CodePtr &PC) {
-  if (!StoreActivatePop<PT_Ptr>(S, PC))
-    return false;
+  if (!StoreActivatePop<PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53843,8 +52376,7 @@ static bool Interp_StoreActivatePopPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivatePopMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!StoreActivatePop<PT_MemberPtr>(S, PC))
-    return false;
+  if (!StoreActivatePop<PT_MemberPtr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -53853,8 +52385,7 @@ static bool Interp_StoreActivatePopMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreActivatePopFloat(InterpState &S, CodePtr &PC) {
-  if (!StoreActivatePop<PT_Float>(S, PC))
-    return false;
+  if (!StoreActivatePop<PT_Float>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54127,8 +52658,7 @@ OP_StoreBitFieldFixedPoint,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_StoreBitFieldSint8(InterpState &S, CodePtr &PC) {
-  if (!StoreBitField<PT_Sint8>(S, PC))
-    return false;
+  if (!StoreBitField<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54137,8 +52667,7 @@ static bool Interp_StoreBitFieldSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldUint8(InterpState &S, CodePtr &PC) {
-  if (!StoreBitField<PT_Uint8>(S, PC))
-    return false;
+  if (!StoreBitField<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54147,8 +52676,7 @@ static bool Interp_StoreBitFieldUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldSint16(InterpState &S, CodePtr &PC) {
-  if (!StoreBitField<PT_Sint16>(S, PC))
-    return false;
+  if (!StoreBitField<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54157,8 +52685,7 @@ static bool Interp_StoreBitFieldSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldUint16(InterpState &S, CodePtr &PC) {
-  if (!StoreBitField<PT_Uint16>(S, PC))
-    return false;
+  if (!StoreBitField<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54167,8 +52694,7 @@ static bool Interp_StoreBitFieldUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldSint32(InterpState &S, CodePtr &PC) {
-  if (!StoreBitField<PT_Sint32>(S, PC))
-    return false;
+  if (!StoreBitField<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54177,8 +52703,7 @@ static bool Interp_StoreBitFieldSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldUint32(InterpState &S, CodePtr &PC) {
-  if (!StoreBitField<PT_Uint32>(S, PC))
-    return false;
+  if (!StoreBitField<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54187,8 +52712,7 @@ static bool Interp_StoreBitFieldUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldSint64(InterpState &S, CodePtr &PC) {
-  if (!StoreBitField<PT_Sint64>(S, PC))
-    return false;
+  if (!StoreBitField<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54197,8 +52721,7 @@ static bool Interp_StoreBitFieldSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldUint64(InterpState &S, CodePtr &PC) {
-  if (!StoreBitField<PT_Uint64>(S, PC))
-    return false;
+  if (!StoreBitField<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54207,8 +52730,7 @@ static bool Interp_StoreBitFieldUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldIntAP(InterpState &S, CodePtr &PC) {
-  if (!StoreBitField<PT_IntAP>(S, PC))
-    return false;
+  if (!StoreBitField<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54217,8 +52739,7 @@ static bool Interp_StoreBitFieldIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldIntAPS(InterpState &S, CodePtr &PC) {
-  if (!StoreBitField<PT_IntAPS>(S, PC))
-    return false;
+  if (!StoreBitField<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54227,8 +52748,7 @@ static bool Interp_StoreBitFieldIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldBool(InterpState &S, CodePtr &PC) {
-  if (!StoreBitField<PT_Bool>(S, PC))
-    return false;
+  if (!StoreBitField<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54237,8 +52757,7 @@ static bool Interp_StoreBitFieldBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!StoreBitField<PT_FixedPoint>(S, PC))
-    return false;
+  if (!StoreBitField<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54470,8 +52989,7 @@ OP_StoreBitFieldActivateFixedPoint,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivateSint8(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivate<PT_Sint8>(S, PC))
-    return false;
+  if (!StoreBitFieldActivate<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54480,8 +52998,7 @@ static bool Interp_StoreBitFieldActivateSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivateUint8(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivate<PT_Uint8>(S, PC))
-    return false;
+  if (!StoreBitFieldActivate<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54490,8 +53007,7 @@ static bool Interp_StoreBitFieldActivateUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivateSint16(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivate<PT_Sint16>(S, PC))
-    return false;
+  if (!StoreBitFieldActivate<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54500,8 +53016,7 @@ static bool Interp_StoreBitFieldActivateSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivateUint16(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivate<PT_Uint16>(S, PC))
-    return false;
+  if (!StoreBitFieldActivate<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54510,8 +53025,7 @@ static bool Interp_StoreBitFieldActivateUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivateSint32(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivate<PT_Sint32>(S, PC))
-    return false;
+  if (!StoreBitFieldActivate<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54520,8 +53034,7 @@ static bool Interp_StoreBitFieldActivateSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivateUint32(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivate<PT_Uint32>(S, PC))
-    return false;
+  if (!StoreBitFieldActivate<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54530,8 +53043,7 @@ static bool Interp_StoreBitFieldActivateUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivateSint64(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivate<PT_Sint64>(S, PC))
-    return false;
+  if (!StoreBitFieldActivate<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54540,8 +53052,7 @@ static bool Interp_StoreBitFieldActivateSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivateUint64(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivate<PT_Uint64>(S, PC))
-    return false;
+  if (!StoreBitFieldActivate<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54550,8 +53061,7 @@ static bool Interp_StoreBitFieldActivateUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivateIntAP(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivate<PT_IntAP>(S, PC))
-    return false;
+  if (!StoreBitFieldActivate<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54560,8 +53070,7 @@ static bool Interp_StoreBitFieldActivateIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivateIntAPS(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivate<PT_IntAPS>(S, PC))
-    return false;
+  if (!StoreBitFieldActivate<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54570,8 +53079,7 @@ static bool Interp_StoreBitFieldActivateIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivateBool(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivate<PT_Bool>(S, PC))
-    return false;
+  if (!StoreBitFieldActivate<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54580,8 +53088,7 @@ static bool Interp_StoreBitFieldActivateBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivateFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivate<PT_FixedPoint>(S, PC))
-    return false;
+  if (!StoreBitFieldActivate<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54813,8 +53320,7 @@ OP_StoreBitFieldActivatePopFixedPoint,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivatePopSint8(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivatePop<PT_Sint8>(S, PC))
-    return false;
+  if (!StoreBitFieldActivatePop<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54823,8 +53329,7 @@ static bool Interp_StoreBitFieldActivatePopSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivatePopUint8(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivatePop<PT_Uint8>(S, PC))
-    return false;
+  if (!StoreBitFieldActivatePop<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54833,8 +53338,7 @@ static bool Interp_StoreBitFieldActivatePopUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivatePopSint16(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivatePop<PT_Sint16>(S, PC))
-    return false;
+  if (!StoreBitFieldActivatePop<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54843,8 +53347,7 @@ static bool Interp_StoreBitFieldActivatePopSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivatePopUint16(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivatePop<PT_Uint16>(S, PC))
-    return false;
+  if (!StoreBitFieldActivatePop<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54853,8 +53356,7 @@ static bool Interp_StoreBitFieldActivatePopUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivatePopSint32(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivatePop<PT_Sint32>(S, PC))
-    return false;
+  if (!StoreBitFieldActivatePop<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54863,8 +53365,7 @@ static bool Interp_StoreBitFieldActivatePopSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivatePopUint32(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivatePop<PT_Uint32>(S, PC))
-    return false;
+  if (!StoreBitFieldActivatePop<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54873,8 +53374,7 @@ static bool Interp_StoreBitFieldActivatePopUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivatePopSint64(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivatePop<PT_Sint64>(S, PC))
-    return false;
+  if (!StoreBitFieldActivatePop<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54883,8 +53383,7 @@ static bool Interp_StoreBitFieldActivatePopSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivatePopUint64(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivatePop<PT_Uint64>(S, PC))
-    return false;
+  if (!StoreBitFieldActivatePop<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54893,8 +53392,7 @@ static bool Interp_StoreBitFieldActivatePopUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivatePopIntAP(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivatePop<PT_IntAP>(S, PC))
-    return false;
+  if (!StoreBitFieldActivatePop<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54903,8 +53401,7 @@ static bool Interp_StoreBitFieldActivatePopIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivatePopIntAPS(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivatePop<PT_IntAPS>(S, PC))
-    return false;
+  if (!StoreBitFieldActivatePop<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54913,8 +53410,7 @@ static bool Interp_StoreBitFieldActivatePopIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivatePopBool(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivatePop<PT_Bool>(S, PC))
-    return false;
+  if (!StoreBitFieldActivatePop<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -54923,8 +53419,7 @@ static bool Interp_StoreBitFieldActivatePopBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldActivatePopFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldActivatePop<PT_FixedPoint>(S, PC))
-    return false;
+  if (!StoreBitFieldActivatePop<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55156,8 +53651,7 @@ OP_StoreBitFieldPopFixedPoint,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_StoreBitFieldPopSint8(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldPop<PT_Sint8>(S, PC))
-    return false;
+  if (!StoreBitFieldPop<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55166,8 +53660,7 @@ static bool Interp_StoreBitFieldPopSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldPopUint8(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldPop<PT_Uint8>(S, PC))
-    return false;
+  if (!StoreBitFieldPop<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55176,8 +53669,7 @@ static bool Interp_StoreBitFieldPopUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldPopSint16(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldPop<PT_Sint16>(S, PC))
-    return false;
+  if (!StoreBitFieldPop<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55186,8 +53678,7 @@ static bool Interp_StoreBitFieldPopSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldPopUint16(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldPop<PT_Uint16>(S, PC))
-    return false;
+  if (!StoreBitFieldPop<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55196,8 +53687,7 @@ static bool Interp_StoreBitFieldPopUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldPopSint32(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldPop<PT_Sint32>(S, PC))
-    return false;
+  if (!StoreBitFieldPop<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55206,8 +53696,7 @@ static bool Interp_StoreBitFieldPopSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldPopUint32(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldPop<PT_Uint32>(S, PC))
-    return false;
+  if (!StoreBitFieldPop<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55216,8 +53705,7 @@ static bool Interp_StoreBitFieldPopUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldPopSint64(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldPop<PT_Sint64>(S, PC))
-    return false;
+  if (!StoreBitFieldPop<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55226,8 +53714,7 @@ static bool Interp_StoreBitFieldPopSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldPopUint64(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldPop<PT_Uint64>(S, PC))
-    return false;
+  if (!StoreBitFieldPop<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55236,8 +53723,7 @@ static bool Interp_StoreBitFieldPopUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldPopIntAP(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldPop<PT_IntAP>(S, PC))
-    return false;
+  if (!StoreBitFieldPop<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55246,8 +53732,7 @@ static bool Interp_StoreBitFieldPopIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldPopIntAPS(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldPop<PT_IntAPS>(S, PC))
-    return false;
+  if (!StoreBitFieldPop<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55256,8 +53741,7 @@ static bool Interp_StoreBitFieldPopIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldPopBool(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldPop<PT_Bool>(S, PC))
-    return false;
+  if (!StoreBitFieldPop<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55266,8 +53750,7 @@ static bool Interp_StoreBitFieldPopBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StoreBitFieldPopFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!StoreBitFieldPop<PT_FixedPoint>(S, PC))
-    return false;
+  if (!StoreBitFieldPop<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55505,8 +53988,7 @@ OP_StorePopFloat,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_StorePopSint8(InterpState &S, CodePtr &PC) {
-  if (!StorePop<PT_Sint8>(S, PC))
-    return false;
+  if (!StorePop<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55515,8 +53997,7 @@ static bool Interp_StorePopSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StorePopUint8(InterpState &S, CodePtr &PC) {
-  if (!StorePop<PT_Uint8>(S, PC))
-    return false;
+  if (!StorePop<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55525,8 +54006,7 @@ static bool Interp_StorePopUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StorePopSint16(InterpState &S, CodePtr &PC) {
-  if (!StorePop<PT_Sint16>(S, PC))
-    return false;
+  if (!StorePop<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55535,8 +54015,7 @@ static bool Interp_StorePopSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StorePopUint16(InterpState &S, CodePtr &PC) {
-  if (!StorePop<PT_Uint16>(S, PC))
-    return false;
+  if (!StorePop<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55545,8 +54024,7 @@ static bool Interp_StorePopUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StorePopSint32(InterpState &S, CodePtr &PC) {
-  if (!StorePop<PT_Sint32>(S, PC))
-    return false;
+  if (!StorePop<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55555,8 +54033,7 @@ static bool Interp_StorePopSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StorePopUint32(InterpState &S, CodePtr &PC) {
-  if (!StorePop<PT_Uint32>(S, PC))
-    return false;
+  if (!StorePop<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55565,8 +54042,7 @@ static bool Interp_StorePopUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StorePopSint64(InterpState &S, CodePtr &PC) {
-  if (!StorePop<PT_Sint64>(S, PC))
-    return false;
+  if (!StorePop<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55575,8 +54051,7 @@ static bool Interp_StorePopSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StorePopUint64(InterpState &S, CodePtr &PC) {
-  if (!StorePop<PT_Uint64>(S, PC))
-    return false;
+  if (!StorePop<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55585,8 +54060,7 @@ static bool Interp_StorePopUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StorePopIntAP(InterpState &S, CodePtr &PC) {
-  if (!StorePop<PT_IntAP>(S, PC))
-    return false;
+  if (!StorePop<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55595,8 +54069,7 @@ static bool Interp_StorePopIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StorePopIntAPS(InterpState &S, CodePtr &PC) {
-  if (!StorePop<PT_IntAPS>(S, PC))
-    return false;
+  if (!StorePop<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55605,8 +54078,7 @@ static bool Interp_StorePopIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StorePopBool(InterpState &S, CodePtr &PC) {
-  if (!StorePop<PT_Bool>(S, PC))
-    return false;
+  if (!StorePop<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55615,8 +54087,7 @@ static bool Interp_StorePopBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StorePopFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!StorePop<PT_FixedPoint>(S, PC))
-    return false;
+  if (!StorePop<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55625,8 +54096,7 @@ static bool Interp_StorePopFixedPoint(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StorePopPtr(InterpState &S, CodePtr &PC) {
-  if (!StorePop<PT_Ptr>(S, PC))
-    return false;
+  if (!StorePop<PT_Ptr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55635,8 +54105,7 @@ static bool Interp_StorePopPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StorePopMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!StorePop<PT_MemberPtr>(S, PC))
-    return false;
+  if (!StorePop<PT_MemberPtr>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55645,8 +54114,7 @@ static bool Interp_StorePopMemberPtr(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_StorePopFloat(InterpState &S, CodePtr &PC) {
-  if (!StorePop<PT_Float>(S, PC))
-    return false;
+  if (!StorePop<PT_Float>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55919,8 +54387,7 @@ OP_SubFixedPoint,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_SubSint8(InterpState &S, CodePtr &PC) {
-  if (!Sub<PT_Sint8>(S, PC))
-    return false;
+  if (!Sub<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55929,8 +54396,7 @@ static bool Interp_SubSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubUint8(InterpState &S, CodePtr &PC) {
-  if (!Sub<PT_Uint8>(S, PC))
-    return false;
+  if (!Sub<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55939,8 +54405,7 @@ static bool Interp_SubUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubSint16(InterpState &S, CodePtr &PC) {
-  if (!Sub<PT_Sint16>(S, PC))
-    return false;
+  if (!Sub<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55949,8 +54414,7 @@ static bool Interp_SubSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubUint16(InterpState &S, CodePtr &PC) {
-  if (!Sub<PT_Uint16>(S, PC))
-    return false;
+  if (!Sub<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55959,8 +54423,7 @@ static bool Interp_SubUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubSint32(InterpState &S, CodePtr &PC) {
-  if (!Sub<PT_Sint32>(S, PC))
-    return false;
+  if (!Sub<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55969,8 +54432,7 @@ static bool Interp_SubSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubUint32(InterpState &S, CodePtr &PC) {
-  if (!Sub<PT_Uint32>(S, PC))
-    return false;
+  if (!Sub<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55979,8 +54441,7 @@ static bool Interp_SubUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubSint64(InterpState &S, CodePtr &PC) {
-  if (!Sub<PT_Sint64>(S, PC))
-    return false;
+  if (!Sub<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55989,8 +54450,7 @@ static bool Interp_SubSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubUint64(InterpState &S, CodePtr &PC) {
-  if (!Sub<PT_Uint64>(S, PC))
-    return false;
+  if (!Sub<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -55999,8 +54459,7 @@ static bool Interp_SubUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubIntAP(InterpState &S, CodePtr &PC) {
-  if (!Sub<PT_IntAP>(S, PC))
-    return false;
+  if (!Sub<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -56009,8 +54468,7 @@ static bool Interp_SubIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubIntAPS(InterpState &S, CodePtr &PC) {
-  if (!Sub<PT_IntAPS>(S, PC))
-    return false;
+  if (!Sub<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -56019,8 +54477,7 @@ static bool Interp_SubIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubBool(InterpState &S, CodePtr &PC) {
-  if (!Sub<PT_Bool>(S, PC))
-    return false;
+  if (!Sub<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -56029,8 +54486,7 @@ static bool Interp_SubBool(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubFixedPoint(InterpState &S, CodePtr &PC) {
-  if (!Sub<PT_FixedPoint>(S, PC))
-    return false;
+  if (!Sub<PT_FixedPoint>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -56260,8 +54716,7 @@ OP_SubOffsetBool,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_SubOffsetSint8(InterpState &S, CodePtr &PC) {
-  if (!SubOffset<PT_Sint8>(S, PC))
-    return false;
+  if (!SubOffset<PT_Sint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -56270,8 +54725,7 @@ static bool Interp_SubOffsetSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubOffsetUint8(InterpState &S, CodePtr &PC) {
-  if (!SubOffset<PT_Uint8>(S, PC))
-    return false;
+  if (!SubOffset<PT_Uint8>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -56280,8 +54734,7 @@ static bool Interp_SubOffsetUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubOffsetSint16(InterpState &S, CodePtr &PC) {
-  if (!SubOffset<PT_Sint16>(S, PC))
-    return false;
+  if (!SubOffset<PT_Sint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -56290,8 +54743,7 @@ static bool Interp_SubOffsetSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubOffsetUint16(InterpState &S, CodePtr &PC) {
-  if (!SubOffset<PT_Uint16>(S, PC))
-    return false;
+  if (!SubOffset<PT_Uint16>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -56300,8 +54752,7 @@ static bool Interp_SubOffsetUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubOffsetSint32(InterpState &S, CodePtr &PC) {
-  if (!SubOffset<PT_Sint32>(S, PC))
-    return false;
+  if (!SubOffset<PT_Sint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -56310,8 +54761,7 @@ static bool Interp_SubOffsetSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubOffsetUint32(InterpState &S, CodePtr &PC) {
-  if (!SubOffset<PT_Uint32>(S, PC))
-    return false;
+  if (!SubOffset<PT_Uint32>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -56320,8 +54770,7 @@ static bool Interp_SubOffsetUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubOffsetSint64(InterpState &S, CodePtr &PC) {
-  if (!SubOffset<PT_Sint64>(S, PC))
-    return false;
+  if (!SubOffset<PT_Sint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -56330,8 +54779,7 @@ static bool Interp_SubOffsetSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubOffsetUint64(InterpState &S, CodePtr &PC) {
-  if (!SubOffset<PT_Uint64>(S, PC))
-    return false;
+  if (!SubOffset<PT_Uint64>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -56340,8 +54788,7 @@ static bool Interp_SubOffsetUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubOffsetIntAP(InterpState &S, CodePtr &PC) {
-  if (!SubOffset<PT_IntAP>(S, PC))
-    return false;
+  if (!SubOffset<PT_IntAP>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -56350,8 +54797,7 @@ static bool Interp_SubOffsetIntAP(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubOffsetIntAPS(InterpState &S, CodePtr &PC) {
-  if (!SubOffset<PT_IntAPS>(S, PC))
-    return false;
+  if (!SubOffset<PT_IntAPS>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -56360,8 +54806,7 @@ static bool Interp_SubOffsetIntAPS(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_SubOffsetBool(InterpState &S, CodePtr &PC) {
-  if (!SubOffset<PT_Bool>(S, PC))
-    return false;
+  if (!SubOffset<PT_Bool>(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -56578,8 +55023,7 @@ static bool Interp_SubPtrSint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!SubPtr<PT_Sint8>(S, OpPC, V0))
-      return false;
+    if (!SubPtr<PT_Sint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -56592,8 +55036,7 @@ static bool Interp_SubPtrUint8(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!SubPtr<PT_Uint8>(S, OpPC, V0))
-      return false;
+    if (!SubPtr<PT_Uint8>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -56606,8 +55049,7 @@ static bool Interp_SubPtrSint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!SubPtr<PT_Sint16>(S, OpPC, V0))
-      return false;
+    if (!SubPtr<PT_Sint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -56620,8 +55062,7 @@ static bool Interp_SubPtrUint16(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!SubPtr<PT_Uint16>(S, OpPC, V0))
-      return false;
+    if (!SubPtr<PT_Uint16>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -56634,8 +55075,7 @@ static bool Interp_SubPtrSint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!SubPtr<PT_Sint32>(S, OpPC, V0))
-      return false;
+    if (!SubPtr<PT_Sint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -56648,8 +55088,7 @@ static bool Interp_SubPtrUint32(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!SubPtr<PT_Uint32>(S, OpPC, V0))
-      return false;
+    if (!SubPtr<PT_Uint32>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -56662,8 +55101,7 @@ static bool Interp_SubPtrSint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!SubPtr<PT_Sint64>(S, OpPC, V0))
-      return false;
+    if (!SubPtr<PT_Sint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -56676,8 +55114,7 @@ static bool Interp_SubPtrUint64(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!SubPtr<PT_Uint64>(S, OpPC, V0))
-      return false;
+    if (!SubPtr<PT_Uint64>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -56690,8 +55127,7 @@ static bool Interp_SubPtrIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!SubPtr<PT_IntAP>(S, OpPC, V0))
-      return false;
+    if (!SubPtr<PT_IntAP>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -56704,8 +55140,7 @@ static bool Interp_SubPtrIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<bool>(S, PC);
-    if (!SubPtr<PT_IntAPS>(S, OpPC, V0))
-      return false;
+    if (!SubPtr<PT_IntAPS>(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -56901,8 +55336,7 @@ static bool Interp_Subf(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!Subf(S, OpPC, V0))
-      return false;
+    if (!Subf(S, OpPC, V0)) return false;
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -56941,8 +55375,7 @@ OP_This,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_This(InterpState &S, CodePtr &PC) {
-  if (!This(S, PC))
-    return false;
+  if (!This(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -56979,8 +55412,7 @@ OP_ToMemberPtr,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_ToMemberPtr(InterpState &S, CodePtr &PC) {
-  if (!ToMemberPtr(S, PC))
-    return false;
+  if (!ToMemberPtr(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -57017,8 +55449,7 @@ OP_Unsupported,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_Unsupported(InterpState &S, CodePtr &PC) {
-  if (!Unsupported(S, PC))
-    return false;
+  if (!Unsupported(S, PC)) return false;
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -57071,8 +55502,7 @@ OP_ZeroBool,
 #ifdef GET_INTERPFN_DISPATCHERS
 PRESERVE_NONE
 static bool Interp_ZeroSint8(InterpState &S, CodePtr &PC) {
-  if (!Zero<PT_Sint8>(S, PC))
-    return false;
+  Zero<PT_Sint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -57081,8 +55511,7 @@ static bool Interp_ZeroSint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ZeroUint8(InterpState &S, CodePtr &PC) {
-  if (!Zero<PT_Uint8>(S, PC))
-    return false;
+  Zero<PT_Uint8>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -57091,8 +55520,7 @@ static bool Interp_ZeroUint8(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ZeroSint16(InterpState &S, CodePtr &PC) {
-  if (!Zero<PT_Sint16>(S, PC))
-    return false;
+  Zero<PT_Sint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -57101,8 +55529,7 @@ static bool Interp_ZeroSint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ZeroUint16(InterpState &S, CodePtr &PC) {
-  if (!Zero<PT_Uint16>(S, PC))
-    return false;
+  Zero<PT_Uint16>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -57111,8 +55538,7 @@ static bool Interp_ZeroUint16(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ZeroSint32(InterpState &S, CodePtr &PC) {
-  if (!Zero<PT_Sint32>(S, PC))
-    return false;
+  Zero<PT_Sint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -57121,8 +55547,7 @@ static bool Interp_ZeroSint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ZeroUint32(InterpState &S, CodePtr &PC) {
-  if (!Zero<PT_Uint32>(S, PC))
-    return false;
+  Zero<PT_Uint32>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -57131,8 +55556,7 @@ static bool Interp_ZeroUint32(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ZeroSint64(InterpState &S, CodePtr &PC) {
-  if (!Zero<PT_Sint64>(S, PC))
-    return false;
+  Zero<PT_Sint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -57141,8 +55565,7 @@ static bool Interp_ZeroSint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ZeroUint64(InterpState &S, CodePtr &PC) {
-  if (!Zero<PT_Uint64>(S, PC))
-    return false;
+  Zero<PT_Uint64>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -57151,8 +55574,7 @@ static bool Interp_ZeroUint64(InterpState &S, CodePtr &PC) {
 }
 PRESERVE_NONE
 static bool Interp_ZeroBool(InterpState &S, CodePtr &PC) {
-  if (!Zero<PT_Bool>(S, PC))
-    return false;
+  Zero<PT_Bool>(S, PC);
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
 #else
@@ -57323,8 +55745,7 @@ static bool Interp_ZeroIntAP(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ZeroIntAP(S, OpPC, V0))
-      return false;
+    ZeroIntAP(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);
@@ -57366,8 +55787,7 @@ static bool Interp_ZeroIntAPS(InterpState &S, CodePtr &PC) {
   {
     CodePtr OpPC = PC;
     const auto V0 = ReadArg<uint32_t>(S, PC);
-    if (!ZeroIntAPS(S, OpPC, V0))
-      return false;
+    ZeroIntAPS(S, OpPC, V0);
   }
 #if USE_TAILCALLS
   MUSTTAIL return InterpNext(S, PC);

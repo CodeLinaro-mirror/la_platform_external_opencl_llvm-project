@@ -1268,6 +1268,10 @@
     return 0;
     break;
   }
+  case AT_HLSLColumnMajor: {
+    return 0;
+    break;
+  }
   case AT_HLSLContainedType: {
     return 0;
     break;
@@ -1283,6 +1287,10 @@
     return 0;
     break;
   }
+  case AT_HLSLIsArray: {
+    return 0;
+    break;
+  }
   case AT_HLSLIsCounter: {
     return 0;
     break;
@@ -1291,13 +1299,6 @@
     if (Name.size() == 6 && getSyntax() == AttributeCommonInfo::AS_Microsoft && ComputedScope == AttributeCommonInfo::Scope::NONE)
       return 0;
     if (Name.size() == 4 && getSyntax() == AttributeCommonInfo::AS_Microsoft && ComputedScope == AttributeCommonInfo::Scope::NONE)
-      return 1;
-    break;
-  }
-  case AT_HLSLMatrixLayout: {
-    if (Name.size() == 9 && getSyntax() == AttributeCommonInfo::AS_Keyword && ComputedScope == AttributeCommonInfo::Scope::NONE)
-      return 0;
-    if (Name.size() == 12 && getSyntax() == AttributeCommonInfo::AS_Keyword && ComputedScope == AttributeCommonInfo::Scope::NONE)
       return 1;
     break;
   }
@@ -1339,6 +1340,10 @@
     break;
   }
   case AT_HLSLResourceDimension: {
+    return 0;
+    break;
+  }
+  case AT_HLSLRowMajor: {
     return 0;
     break;
   }
@@ -1484,6 +1489,8 @@
       return 0;
     if (getSyntax() == AttributeCommonInfo::AS_CXX11 && ComputedScope == AttributeCommonInfo::Scope::CLANG)
       return 1;
+    if (getSyntax() == AttributeCommonInfo::AS_C23 && ComputedScope == AttributeCommonInfo::Scope::CLANG)
+      return 2;
     break;
   }
   case AT_LifetimeCaptureBy: {
@@ -1491,6 +1498,8 @@
       return 0;
     if (getSyntax() == AttributeCommonInfo::AS_CXX11 && ComputedScope == AttributeCommonInfo::Scope::CLANG)
       return 1;
+    if (getSyntax() == AttributeCommonInfo::AS_C23 && ComputedScope == AttributeCommonInfo::Scope::CLANG)
+      return 2;
     break;
   }
   case AT_Likely: {

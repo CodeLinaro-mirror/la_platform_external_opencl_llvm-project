@@ -91,4 +91,8 @@
 /* Policy to use for xcselect */
 /* #undef CLANG_XCSELECT_HOST_SDK_POLICY */
 
+
+/* Enable the experimental new constant interpreter by default */
+#define CLANG_USE_EXPERIMENTAL_CONST_INTERP 0
+
 #endif

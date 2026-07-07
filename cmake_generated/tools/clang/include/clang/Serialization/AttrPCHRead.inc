@@ -1811,6 +1811,14 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::HLSLColumnMajor: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) HLSLColumnMajorAttr(Context, Info);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::HLSLContainedType: {
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
@@ -1836,6 +1844,14 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::HLSLIsArray: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) HLSLIsArrayAttr(Context, Info);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::HLSLIsCounter: {
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
@@ -1849,16 +1865,6 @@
     bool isPackExpansion = Record.readInt();
     unsigned directive = Record.readInt();
     New = new (Context) HLSLLoopHintAttr(Context, Info, directive);
-    New->setImplicit(isImplicit);
-    New->setPackExpansion(isPackExpansion);
-    break;
-  }
-  case attr::HLSLMatrixLayout: {
-    bool isInherited = Record.readInt();
-    bool isImplicit = Record.readInt();
-    bool isPackExpansion = Record.readInt();
-    New = new (Context) HLSLMatrixLayoutAttr(Context, Info);
-    cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
     break;
@@ -1953,6 +1959,14 @@
     bool isPackExpansion = Record.readInt();
     llvm::hlsl::ResourceDimension dimension(static_cast<llvm::hlsl::ResourceDimension>(Record.readInt()));
     New = new (Context) HLSLResourceDimensionAttr(Context, Info, dimension);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::HLSLRowMajor: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) HLSLRowMajorAttr(Context, Info);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
     break;

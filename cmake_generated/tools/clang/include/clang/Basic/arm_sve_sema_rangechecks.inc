@@ -247,6 +247,9 @@ ImmChecks.emplace_back(3, 16, 0);
 case SVE::BI__builtin_sve_svdot_lane_f32_mf8_fpm:
 ImmChecks.emplace_back(3, 16, 0);
   break;
+case SVE::BI__builtin_sve_svdot_lane_s16_s8:
+ImmChecks.emplace_back(3, 6, 0);
+  break;
 case SVE::BI__builtin_sve_svdot_lane_s32:
 ImmChecks.emplace_back(3, 10, 8);
   break;
@@ -255,6 +258,9 @@ ImmChecks.emplace_back(3, 16, 0);
   break;
 case SVE::BI__builtin_sve_svdot_lane_s64:
 ImmChecks.emplace_back(3, 10, 16);
+  break;
+case SVE::BI__builtin_sve_svdot_lane_u16_u8:
+ImmChecks.emplace_back(3, 6, 0);
   break;
 case SVE::BI__builtin_sve_svdot_lane_u32:
 ImmChecks.emplace_back(3, 10, 8);
@@ -548,6 +554,42 @@ case SVE::BI__builtin_sve_svluti4_lane_u16_x2:
 ImmChecks.emplace_back(2, 16, 0);
   break;
 case SVE::BI__builtin_sve_svluti4_lane_u8:
+ImmChecks.emplace_back(2, 14, 0);
+  break;
+case SVE::BI__builtin_sve_svluti6_lane_bf16_x2:
+ImmChecks.emplace_back(2, 14, 0);
+  break;
+case SVE::BI__builtin_sve_svluti6_lane_bf16_x4_bf16_x2_u8_x2:
+ImmChecks.emplace_back(2, 14, 0);
+  break;
+case SVE::BI__builtin_sve_svluti6_lane_bf16_x4_bf16_x2_u8_x3:
+ImmChecks.emplace_back(2, 14, 0);
+  break;
+case SVE::BI__builtin_sve_svluti6_lane_f16_x2:
+ImmChecks.emplace_back(2, 14, 0);
+  break;
+case SVE::BI__builtin_sve_svluti6_lane_f16_x4_f16_x2_u8_x2:
+ImmChecks.emplace_back(2, 14, 0);
+  break;
+case SVE::BI__builtin_sve_svluti6_lane_f16_x4_f16_x2_u8_x3:
+ImmChecks.emplace_back(2, 14, 0);
+  break;
+case SVE::BI__builtin_sve_svluti6_lane_s16_x2:
+ImmChecks.emplace_back(2, 14, 0);
+  break;
+case SVE::BI__builtin_sve_svluti6_lane_s16_x4_s16_x2_u8_x2:
+ImmChecks.emplace_back(2, 14, 0);
+  break;
+case SVE::BI__builtin_sve_svluti6_lane_s16_x4_s16_x2_u8_x3:
+ImmChecks.emplace_back(2, 14, 0);
+  break;
+case SVE::BI__builtin_sve_svluti6_lane_u16_x2:
+ImmChecks.emplace_back(2, 14, 0);
+  break;
+case SVE::BI__builtin_sve_svluti6_lane_u16_x4_u16_x2_u8_x2:
+ImmChecks.emplace_back(2, 14, 0);
+  break;
+case SVE::BI__builtin_sve_svluti6_lane_u16_x4_u16_x2_u8_x3:
 ImmChecks.emplace_back(2, 14, 0);
   break;
 case SVE::BI__builtin_sve_svmla_lane_bf16:

@@ -7618,6 +7618,35 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoHLSLAssociatedResourceDecl Instance;
 };
 const ParsedAttrInfoHLSLAssociatedResourceDecl ParsedAttrInfoHLSLAssociatedResourceDecl::Instance;
+static constexpr ParsedAttrInfo::Spelling HLSLColumnMajorSpellings[] = {
+  {AttributeCommonInfo::AS_Keyword, "column_major"},
+};
+struct ParsedAttrInfoHLSLColumnMajor final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoHLSLColumnMajor() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_HLSLColumnMajor,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/1,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/HLSLColumnMajorSpellings,
+    /*ArgNames=*/{}) {}
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.HLSL;
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoHLSLColumnMajor Instance;
+};
+const ParsedAttrInfoHLSLColumnMajor ParsedAttrInfoHLSLColumnMajor::Instance;
 static constexpr ParsedAttrInfo::Spelling HLSLContainedTypeSpellings[] = {
   {AttributeCommonInfo::AS_CXX11, "hlsl::contained_type"},
 };
@@ -7750,6 +7779,35 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoHLSLGroupSharedAddressSpace Instance;
 };
 const ParsedAttrInfoHLSLGroupSharedAddressSpace ParsedAttrInfoHLSLGroupSharedAddressSpace::Instance;
+static constexpr ParsedAttrInfo::Spelling HLSLIsArraySpellings[] = {
+  {AttributeCommonInfo::AS_CXX11, "hlsl::is_array"},
+};
+struct ParsedAttrInfoHLSLIsArray final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoHLSLIsArray() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_HLSLIsArray,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/1,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/HLSLIsArraySpellings,
+    /*ArgNames=*/{}) {}
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.HLSL;
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoHLSLIsArray Instance;
+};
+const ParsedAttrInfoHLSLIsArray ParsedAttrInfoHLSLIsArray::Instance;
 static constexpr ParsedAttrInfo::Spelling HLSLIsCounterSpellings[] = {
   {AttributeCommonInfo::AS_CXX11, "hlsl::is_counter"},
 };
@@ -7842,67 +7900,6 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoHLSLLoopHint Instance;
 };
 const ParsedAttrInfoHLSLLoopHint ParsedAttrInfoHLSLLoopHint::Instance;
-static constexpr ParsedAttrInfo::Spelling HLSLMatrixLayoutSpellings[] = {
-  {AttributeCommonInfo::AS_Keyword, "row_major"},
-  {AttributeCommonInfo::AS_Keyword, "column_major"},
-};
-struct ParsedAttrInfoHLSLMatrixLayout final : public ParsedAttrInfo {
-  constexpr ParsedAttrInfoHLSLMatrixLayout() : ParsedAttrInfo(
-    /*AttrKind=*/ParsedAttr::AT_HLSLMatrixLayout,
-    /*NumArgs=*/0,
-    /*OptArgs=*/0,
-    /*NumArgMembers=*/0,
-    /*HasCustomParsing=*/0,
-    /*AcceptsExprPack=*/0,
-    /*IsTargetSpecific=*/0,
-    /*IsType=*/0,
-    /*IsStmt=*/0,
-    /*IsKnownToGCC=*/0,
-    /*IsSupportedByPragmaAttribute=*/0,
-    /*Spellings=*/HLSLMatrixLayoutSpellings,
-    /*ArgNames=*/{}) {}
-bool diagAppertainsToDecl(Sema &S, const ParsedAttr &Attr, const Decl *D) const override {
-  if (!isa<VarDecl>(D) && !isa<TypedefNameDecl>(D) && !isa<FieldDecl>(D) && !isa<FunctionDecl>(D)) {
-    S.Diag(Attr.getLoc(), diag::warn_attribute_wrong_decl_type_str)
-      << Attr << Attr.isRegularKeywordAttribute() << "variables, typedefs, non-static data members, and functions";
-    return false;
-  }
-  return true;
-}
-
-bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const override {
-  S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
-    << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
-  return false;
-}
-
-bool acceptsLangOpts(const LangOptions &LangOpts) const override {
-  return LangOpts.HLSL;
-}
-
-unsigned spellingIndexToSemanticSpelling(const ParsedAttr &Attr) const override {
-  enum Spelling {
-    Keyword_row_major = 0,
-    Keyword_column_major = 1,
-  SpellingNotCalculated = 15
-
-  };
-
-  unsigned Idx = Attr.getAttributeSpellingListIndex();
-  switch (Idx) {
-    default: llvm_unreachable("Unknown spelling list index");
-    case 0: return Keyword_row_major;
-    case 1: return Keyword_column_major;
-  }
-}
-
-bool isParamExpr(size_t N) const override {
-  return false;
-}
-
-static const ParsedAttrInfoHLSLMatrixLayout Instance;
-};
-const ParsedAttrInfoHLSLMatrixLayout ParsedAttrInfoHLSLMatrixLayout::Instance;
 static constexpr ParsedAttrInfo::Spelling HLSLNumThreadsSpellings[] = {
   {AttributeCommonInfo::AS_Microsoft, "numthreads"},
 };
@@ -8249,6 +8246,35 @@ bool isParamExpr(size_t N) const override {
 static const ParsedAttrInfoHLSLResourceDimension Instance;
 };
 const ParsedAttrInfoHLSLResourceDimension ParsedAttrInfoHLSLResourceDimension::Instance;
+static constexpr ParsedAttrInfo::Spelling HLSLRowMajorSpellings[] = {
+  {AttributeCommonInfo::AS_Keyword, "row_major"},
+};
+struct ParsedAttrInfoHLSLRowMajor final : public ParsedAttrInfo {
+  constexpr ParsedAttrInfoHLSLRowMajor() : ParsedAttrInfo(
+    /*AttrKind=*/ParsedAttr::AT_HLSLRowMajor,
+    /*NumArgs=*/0,
+    /*OptArgs=*/0,
+    /*NumArgMembers=*/0,
+    /*HasCustomParsing=*/0,
+    /*AcceptsExprPack=*/0,
+    /*IsTargetSpecific=*/0,
+    /*IsType=*/1,
+    /*IsStmt=*/0,
+    /*IsKnownToGCC=*/0,
+    /*IsSupportedByPragmaAttribute=*/0,
+    /*Spellings=*/HLSLRowMajorSpellings,
+    /*ArgNames=*/{}) {}
+bool acceptsLangOpts(const LangOptions &LangOpts) const override {
+  return LangOpts.HLSL;
+}
+
+bool isParamExpr(size_t N) const override {
+  return false;
+}
+
+static const ParsedAttrInfoHLSLRowMajor Instance;
+};
+const ParsedAttrInfoHLSLRowMajor ParsedAttrInfoHLSLRowMajor::Instance;
 static constexpr ParsedAttrInfo::Spelling HLSLShaderSpellings[] = {
   {AttributeCommonInfo::AS_Microsoft, "shader"},
 };
@@ -8956,7 +8982,7 @@ struct ParsedAttrInfoInitPriority final : public ParsedAttrInfo {
     /*NumArgMembers=*/1,
     /*HasCustomParsing=*/0,
     /*AcceptsExprPack=*/0,
-    /*IsTargetSpecific=*/1,
+    /*IsTargetSpecific=*/0,
     /*IsType=*/0,
     /*IsStmt=*/0,
     /*IsKnownToGCC=*/1,
@@ -8976,11 +9002,6 @@ bool diagAppertainsToStmt(Sema &S, const ParsedAttr &AL, const Stmt *St) const o
   S.Diag(AL.getLoc(), diag::err_decl_attribute_invalid_on_stmt)
     << AL << AL.isRegularKeywordAttribute() << St->getBeginLoc();
   return false;
-}
-
-bool existsInTarget(const TargetInfo &Target) const override {
-  const llvm::Triple &T = Target.getTriple(); (void)T;
-  return true && ( !Target.getTriple().isOSzOS() );
 }
 
 void getPragmaAttributeMatchRules(llvm::SmallVectorImpl<std::pair<attr::SubjectMatchRule, bool>> &MatchRules, const LangOptions &LangOpts) const override {
@@ -9231,6 +9252,7 @@ const ParsedAttrInfoLeaf ParsedAttrInfoLeaf::Instance;
 static constexpr ParsedAttrInfo::Spelling LifetimeBoundSpellings[] = {
   {AttributeCommonInfo::AS_GNU, "lifetimebound"},
   {AttributeCommonInfo::AS_CXX11, "clang::lifetimebound"},
+  {AttributeCommonInfo::AS_C23, "clang::lifetimebound"},
 };
 struct ParsedAttrInfoLifetimeBound final : public ParsedAttrInfo {
   constexpr ParsedAttrInfoLifetimeBound() : ParsedAttrInfo(
@@ -9277,6 +9299,7 @@ const ParsedAttrInfoLifetimeBound ParsedAttrInfoLifetimeBound::Instance;
 static constexpr ParsedAttrInfo::Spelling LifetimeCaptureBySpellings[] = {
   {AttributeCommonInfo::AS_GNU, "lifetime_capture_by"},
   {AttributeCommonInfo::AS_CXX11, "clang::lifetime_capture_by"},
+  {AttributeCommonInfo::AS_C23, "clang::lifetime_capture_by"},
 };
 static constexpr const char *LifetimeCaptureByArgNames[] = {
 "Params...",};
@@ -21058,12 +21081,13 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoHIPManaged::Instance,
 &ParsedAttrInfoHLSLAppliedSemantic::Instance,
 &ParsedAttrInfoHLSLAssociatedResourceDecl::Instance,
+&ParsedAttrInfoHLSLColumnMajor::Instance,
 &ParsedAttrInfoHLSLContainedType::Instance,
 &ParsedAttrInfoHLSLControlFlowHint::Instance,
 &ParsedAttrInfoHLSLGroupSharedAddressSpace::Instance,
+&ParsedAttrInfoHLSLIsArray::Instance,
 &ParsedAttrInfoHLSLIsCounter::Instance,
 &ParsedAttrInfoHLSLLoopHint::Instance,
-&ParsedAttrInfoHLSLMatrixLayout::Instance,
 &ParsedAttrInfoHLSLNumThreads::Instance,
 &ParsedAttrInfoHLSLPackOffset::Instance,
 &ParsedAttrInfoHLSLParamModifier::Instance,
@@ -21073,6 +21097,7 @@ static const ParsedAttrInfo *AttrInfoMap[] = {
 &ParsedAttrInfoHLSLResourceBinding::Instance,
 &ParsedAttrInfoHLSLResourceClass::Instance,
 &ParsedAttrInfoHLSLResourceDimension::Instance,
+&ParsedAttrInfoHLSLRowMajor::Instance,
 &ParsedAttrInfoHLSLShader::Instance,
 &ParsedAttrInfoHLSLUnparsedSemantic::Instance,
 &ParsedAttrInfoHLSLVkBinding::Instance,

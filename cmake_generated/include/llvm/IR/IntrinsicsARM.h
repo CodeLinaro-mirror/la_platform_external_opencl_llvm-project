@@ -13,7 +13,7 @@ namespace llvm::Intrinsic {
 
 enum ARMIntrinsics : unsigned {
 // Enum values for intrinsics.
-    arm_cde_cx1 = 3710,                               // llvm.arm.cde.cx1 (IntrinsicsARM.td:1432)
+    arm_cde_cx1 = 3730,                               // llvm.arm.cde.cx1 (IntrinsicsARM.td:1432)
     arm_cde_cx1a,                              // llvm.arm.cde.cx1a (IntrinsicsARM.td:1436)
     arm_cde_cx1d,                              // llvm.arm.cde.cx1d (IntrinsicsARM.td:1442)
     arm_cde_cx1da,                             // llvm.arm.cde.cx1da (IntrinsicsARM.td:1446)

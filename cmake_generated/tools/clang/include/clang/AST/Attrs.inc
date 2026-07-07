@@ -41,6 +41,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const AArch64SVEPcsAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AArch64SVEPcs; }
@@ -71,6 +72,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const AArch64VectorPcsAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AArch64VectorPcs; }
@@ -114,6 +116,7 @@ public:
   }
 
   bool isEquivalent(const AMDGPUFlatWorkGroupSizeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AMDGPUFlatWorkGroupSize; }
@@ -167,6 +170,7 @@ public:
   }
 
   bool isEquivalent(const AMDGPUMaxNumWorkGroupsAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AMDGPUMaxNumWorkGroups; }
@@ -203,6 +207,7 @@ public:
   }
 
   bool isEquivalent(const AMDGPUNumSGPRAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AMDGPUNumSGPR; }
@@ -239,6 +244,7 @@ public:
   }
 
   bool isEquivalent(const AMDGPUNumVGPRAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AMDGPUNumVGPR; }
@@ -285,6 +291,7 @@ public:
   }
 
   bool isEquivalent(const AMDGPUWavesPerEUAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AMDGPUWavesPerEU; }
@@ -336,6 +343,7 @@ public:
   static bool ConvertStrToInterruptType(StringRef Val, ARMInterruptAttr::InterruptType &Out);
   static const char *ConvertInterruptTypeToStr(ARMInterruptAttr::InterruptType Val);
   bool isEquivalent(const ARMInterruptAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ARMInterrupt; }
@@ -379,6 +387,7 @@ public:
   static bool ConvertStrToInterruptType(StringRef Val, ARMInterruptSaveFPAttr::InterruptType &Out);
   static const char *ConvertInterruptTypeToStr(ARMInterruptSaveFPAttr::InterruptType Val);
   bool isEquivalent(const ARMInterruptSaveFPAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ARMInterruptSaveFP; }
@@ -401,6 +410,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ARMSaveFPAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ARMSaveFP; }
@@ -431,6 +441,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const AVRInterruptAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AVRInterrupt; }
@@ -461,6 +472,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const AVRSignalAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AVRSignal; }
@@ -503,6 +515,7 @@ public:
 
 
   bool isEquivalent(const AbiTagAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AbiTag; }
@@ -560,6 +573,7 @@ public:
 
 
   bool isEquivalent(const AcquireCapabilityAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
   typedef Expr ** delayedArgs_iterator;
   delayedArgs_iterator delayedArgs_begin() const { return delayedArgs_; }
   delayedArgs_iterator delayedArgs_end() const { return delayedArgs_ + delayedArgs_Size; }
@@ -617,6 +631,7 @@ public:
   }
 
   bool isEquivalent(const AcquireHandleAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AcquireHandle; }
@@ -659,6 +674,7 @@ public:
 
 
   bool isEquivalent(const AcquiredAfterAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
   typedef Expr ** delayedArgs_iterator;
   delayedArgs_iterator delayedArgs_begin() const { return delayedArgs_; }
   delayedArgs_iterator delayedArgs_end() const { return delayedArgs_ + delayedArgs_Size; }
@@ -711,6 +727,7 @@ public:
 
 
   bool isEquivalent(const AcquiredBeforeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
   typedef Expr ** delayedArgs_iterator;
   delayedArgs_iterator delayedArgs_begin() const { return delayedArgs_; }
   delayedArgs_iterator delayedArgs_end() const { return delayedArgs_ + delayedArgs_Size; }
@@ -758,6 +775,7 @@ public:
   }
 
   bool isEquivalent(const AddressSpaceAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AddressSpace; }
@@ -805,6 +823,7 @@ public:
   }
 
   bool isEquivalent(const AliasAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Alias; }
@@ -827,6 +846,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const AlignMac68kAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AlignMac68k; }
@@ -849,6 +869,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const AlignNaturalAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AlignNatural; }
@@ -878,6 +899,7 @@ public:
   }
 
   bool isEquivalent(const AlignValueAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AlignValue; }
@@ -949,6 +971,7 @@ public:
   }
 
   bool isEquivalent(const AlignedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Aligned; }
@@ -986,6 +1009,7 @@ public:
   }
 
   bool isEquivalent(const AllocAlignAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AllocAlign; }
@@ -1033,6 +1057,7 @@ public:
   }
 
   bool isEquivalent(const AllocSizeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AllocSize; }
@@ -1063,6 +1088,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const AllocatingAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Allocating; }
@@ -1092,6 +1118,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const AlwaysDestroyAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AlwaysDestroy; }
@@ -1136,6 +1163,7 @@ public:
   bool isMSVCForceInlineCalls() const { return getAttributeSpellingListIndex() == 8 ||
     getAttributeSpellingListIndex() == 9; }
   bool isEquivalent(const AlwaysInlineAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AlwaysInline; }
@@ -1158,6 +1186,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const AnalyzerNoReturnAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AnalyzerNoReturn; }
@@ -1228,6 +1257,7 @@ public:
 
 
   bool isEquivalent(const AnnotateAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
   typedef Expr ** delayedArgs_iterator;
   delayedArgs_iterator delayedArgs_begin() const { return delayedArgs_; }
   delayedArgs_iterator delayedArgs_end() const { return delayedArgs_ + delayedArgs_Size; }
@@ -1316,6 +1346,7 @@ public:
 
 
   bool isEquivalent(const AnnotateTypeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
   typedef Expr ** delayedArgs_iterator;
   delayedArgs_iterator delayedArgs_begin() const { return delayedArgs_; }
   delayedArgs_iterator delayedArgs_end() const { return delayedArgs_ + delayedArgs_Size; }
@@ -1356,6 +1387,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const AnyX86InterruptAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AnyX86Interrupt; }
@@ -1386,6 +1418,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const AnyX86NoCallerSavedRegistersAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AnyX86NoCallerSavedRegisters; }
@@ -1416,6 +1449,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const AnyX86NoCfCheckAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AnyX86NoCfCheck; }
@@ -1446,6 +1480,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ArcWeakrefUnavailableAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ArcWeakrefUnavailable; }
@@ -1517,6 +1552,7 @@ public:
   }
 
   bool isEquivalent(const ArgumentWithTypeTagAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ArgumentWithTypeTag; }
@@ -1552,6 +1588,7 @@ public:
 
 
   bool isEquivalent(const ArmAgnosticAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ArmAgnostic; }
@@ -1589,6 +1626,7 @@ public:
   }
 
   bool isEquivalent(const ArmBuiltinAliasAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ArmBuiltinAlias; }
@@ -1624,6 +1662,7 @@ public:
 
 
   bool isEquivalent(const ArmInAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ArmIn; }
@@ -1659,6 +1698,7 @@ public:
 
 
   bool isEquivalent(const ArmInOutAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ArmInOut; }
@@ -1681,6 +1721,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ArmLocallyStreamingAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ArmLocallyStreaming; }
@@ -1711,6 +1752,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ArmMveStrictPolymorphismAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ArmMveStrictPolymorphism; }
@@ -1746,6 +1788,7 @@ public:
 
 
   bool isEquivalent(const ArmNewAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     bool isNewZA() const {
       return llvm::is_contained(newArgs(), "za");
@@ -1788,6 +1831,7 @@ public:
 
 
   bool isEquivalent(const ArmOutAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ArmOut; }
@@ -1823,6 +1867,7 @@ public:
 
 
   bool isEquivalent(const ArmPreservesAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ArmPreserves; }
@@ -1845,6 +1890,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ArmStreamingAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ArmStreaming; }
@@ -1867,6 +1913,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ArmStreamingCompatibleAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ArmStreamingCompatible; }
@@ -1897,6 +1944,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ArtificialAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Artificial; }
@@ -1942,6 +1990,7 @@ public:
   }
 
   bool isEquivalent(const AsmLabelAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 bool isEquivalent(AsmLabelAttr *Other) const {
   return getLabel() == Other->getLabel();
@@ -2003,6 +2052,7 @@ public:
 
 
   bool isEquivalent(const AssertCapabilityAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
   typedef Expr ** delayedArgs_iterator;
   delayedArgs_iterator delayedArgs_begin() const { return delayedArgs_; }
   delayedArgs_iterator delayedArgs_end() const { return delayedArgs_ + delayedArgs_Size; }
@@ -2060,6 +2110,7 @@ public:
   }
 
   bool isEquivalent(const AssumeAlignedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AssumeAligned; }
@@ -2115,6 +2166,7 @@ public:
   static bool ConvertStrToConsumedOption(StringRef Val, AtomicAttr::ConsumedOption &Out);
   static const char *ConvertConsumedOptionToStr(AtomicAttr::ConsumedOption Val);
   bool isEquivalent(const AtomicAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Atomic; }
@@ -2275,6 +2327,7 @@ public:
   }
 
   bool isEquivalent(const AvailabilityAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 static llvm::StringRef getPrettyPlatformName(llvm::StringRef Platform) {
     return llvm::StringSwitch<llvm::StringRef>(Platform)
              .Case("android", "Android")
@@ -2325,6 +2378,7 @@ static llvm::StringRef canonicalizePlatformName(llvm::StringRef Platform) {
              .Case("macosx", "macos")
              .Case("tvOS", "tvos")
              .Case("watchOS", "watchos")
+             .Case("DriverKit", "driverkit")
              .Case("iOSApplicationExtension", "ios_app_extension")
              .Case("macOSApplicationExtension", "macos_app_extension")
              .Case("tvOSApplicationExtension", "tvos_app_extension")
@@ -2401,6 +2455,7 @@ static llvm::Triple::OSType getOSType(llvm::StringRef Platform) {
              .Case("tvos", OSType::TvOS)
              .Case("watchos", OSType::WatchOS)
              .Case("bridgeos", OSType::BridgeOS)
+             .Case("driverkit", OSType::DriverKit)
              .Case("ios_app_extension", OSType::IOS)
              .Case("maccatalyst_app_extension", OSType::IOS)
              .Case("macos_app_extension", OSType::MacOSX)
@@ -2455,6 +2510,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const AvailableOnlyInDefaultEvalMethodAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::AvailableOnlyInDefaultEvalMethod; }
@@ -2485,6 +2541,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const BPFFastCallAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::BPFFastCall; }
@@ -2515,6 +2572,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const BPFPreserveAccessIndexAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::BPFPreserveAccessIndex; }
@@ -2545,6 +2603,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const BPFPreserveStaticOffsetAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::BPFPreserveStaticOffset; }
@@ -2592,6 +2651,7 @@ public:
   }
 
   bool isEquivalent(const BTFDeclTagAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::BTFDeclTag; }
@@ -2639,6 +2699,7 @@ public:
   }
 
   bool isEquivalent(const BTFTypeTagAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::BTFTypeTag; }
@@ -2669,6 +2730,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const BlockingAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Blocking; }
@@ -2713,6 +2775,7 @@ public:
   static bool ConvertStrToBlockType(StringRef Val, BlocksAttr::BlockType &Out);
   static const char *ConvertBlockTypeToStr(BlocksAttr::BlockType Val);
   bool isEquivalent(const BlocksAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Blocks; }
@@ -2742,6 +2805,7 @@ public:
   }
 
   bool isEquivalent(const BuiltinAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Builtin; }
@@ -2780,6 +2844,7 @@ public:
   }
 
   bool isEquivalent(const BuiltinAliasAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::BuiltinAlias; }
@@ -2802,6 +2867,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const C11NoReturnAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::C11NoReturn; }
@@ -2833,6 +2899,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CDeclAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CDecl; }
@@ -2863,6 +2930,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CFAuditedTransferAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CFAuditedTransfer; }
@@ -2893,6 +2961,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CFConsumedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CFConsumed; }
@@ -2938,6 +3007,7 @@ public:
   static bool ConvertStrToGuardArg(StringRef Val, CFGuardAttr::GuardArg &Out);
   static const char *ConvertGuardArgToStr(CFGuardAttr::GuardArg Val);
   bool isEquivalent(const CFGuardAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CFGuard; }
@@ -2968,6 +3038,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CFICanonicalJumpTableAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CFICanonicalJumpTable; }
@@ -3015,6 +3086,7 @@ public:
   }
 
   bool isEquivalent(const CFISaltAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CFISalt; }
@@ -3045,6 +3117,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CFIUncheckedCalleeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CFIUncheckedCallee; }
@@ -3075,6 +3148,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CFReturnsNotRetainedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CFReturnsNotRetained; }
@@ -3105,6 +3179,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CFReturnsRetainedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CFReturnsRetained; }
@@ -3135,6 +3210,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CFUnknownTransferAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CFUnknownTransfer; }
@@ -3179,6 +3255,7 @@ public:
 
 
   bool isEquivalent(const CPUDispatchAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CPUDispatch; }
@@ -3223,6 +3300,7 @@ public:
 
 
   bool isEquivalent(const CPUSpecificAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     const IdentifierInfo *getCPUName(unsigned Index) const {
       return *(cpus_begin() + Index);
@@ -3273,6 +3351,7 @@ public:
   }
 
   bool isEquivalent(const CUDAClusterDimsAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDAClusterDims; }
@@ -3302,6 +3381,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CUDAConstantAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDAConstant; }
@@ -3331,6 +3411,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CUDADeviceAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDADevice; }
@@ -3360,6 +3441,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CUDADeviceBuiltinSurfaceTypeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDADeviceBuiltinSurfaceType; }
@@ -3389,6 +3471,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CUDADeviceBuiltinTextureTypeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDADeviceBuiltinTextureType; }
@@ -3418,6 +3501,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CUDAGlobalAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDAGlobal; }
@@ -3447,6 +3531,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CUDAGridConstantAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDAGridConstant; }
@@ -3476,6 +3561,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CUDAHostAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDAHost; }
@@ -3498,6 +3584,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CUDAInvalidTargetAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDAInvalidTarget; }
@@ -3551,6 +3638,7 @@ public:
   }
 
   bool isEquivalent(const CUDALaunchBoundsAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDALaunchBounds; }
@@ -3573,6 +3661,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CUDANoClusterAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDANoCluster; }
@@ -3602,6 +3691,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CUDASharedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDAShared; }
@@ -3633,6 +3723,7 @@ public:
   const char *getSpelling() const;
   Spelling getSemanticSpelling() const;
   bool isEquivalent(const CXX11NoReturnAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CXX11NoReturn; }
@@ -3671,6 +3762,7 @@ public:
   }
 
   bool isEquivalent(const CXXAssumeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CXXAssume; }
@@ -3722,6 +3814,7 @@ public:
   static bool ConvertStrToConsumedState(StringRef Val, CallableWhenAttr::ConsumedState &Out);
   static const char *ConvertConsumedStateToStr(CallableWhenAttr::ConsumedState Val);
   bool isEquivalent(const CallableWhenAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CallableWhen; }
@@ -3765,6 +3858,7 @@ public:
 
 
   bool isEquivalent(const CallbackAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Callback; }
@@ -3795,6 +3889,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CalledOnceAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CalledOnce; }
@@ -3846,6 +3941,7 @@ public:
   }
 
   bool isEquivalent(const CapabilityAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Capability; }
@@ -3868,6 +3964,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CapturedRecordAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CapturedRecord; }
@@ -3897,6 +3994,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CarriesDependencyAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CarriesDependency; }
@@ -3934,6 +4032,7 @@ public:
   }
 
   bool isEquivalent(const CleanupAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 private:
     SourceLocation ArgLoc;
@@ -3971,6 +4070,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ClspvLibclcBuiltinAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ClspvLibclcBuiltin; }
@@ -3993,6 +4093,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CmseNSCallAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CmseNSCall; }
@@ -4015,6 +4116,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CmseNSEntryAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CmseNSEntry; }
@@ -4052,6 +4154,7 @@ public:
   }
 
   bool isEquivalent(const CodeAlignAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     static constexpr int MinimumAlignment = 1;
     static constexpr int MaximumAlignment = 4096;
@@ -4095,6 +4198,7 @@ public:
   static bool ConvertStrToModel(StringRef Val, llvm::CodeModel::Model &Out);
   static const char *ConvertModelToStr(llvm::CodeModel::Model Val);
   bool isEquivalent(const CodeModelAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CodeModel; }
@@ -4134,6 +4238,7 @@ public:
   }
 
   bool isEquivalent(const CodeSegAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CodeSeg; }
@@ -4164,6 +4269,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ColdAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Cold; }
@@ -4194,6 +4300,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CommonAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Common; }
@@ -4224,6 +4331,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ConstAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Const; }
@@ -4256,6 +4364,7 @@ public:
   Spelling getSemanticSpelling() const;
   bool isConstinit() const { return getAttributeSpellingListIndex() == 0; }
   bool isEquivalent(const ConstInitAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ConstInit; }
@@ -4295,6 +4404,7 @@ public:
   }
 
   bool isEquivalent(const ConstructorAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     static constexpr unsigned DefaultPriority = 65535;
   
@@ -4342,6 +4452,7 @@ public:
   static bool ConvertStrToConsumedState(StringRef Val, ConsumableAttr::ConsumedState &Out);
   static const char *ConvertConsumedStateToStr(ConsumableAttr::ConsumedState Val);
   bool isEquivalent(const ConsumableAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Consumable; }
@@ -4371,6 +4482,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ConsumableAutoCastAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ConsumableAutoCast; }
@@ -4400,6 +4512,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ConsumableSetOnReadAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ConsumableSetOnRead; }
@@ -4430,6 +4543,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ConvergentAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Convergent; }
@@ -4460,6 +4574,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CoroAwaitElidableAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CoroAwaitElidable; }
@@ -4490,6 +4605,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CoroAwaitElidableArgumentAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CoroAwaitElidableArgument; }
@@ -4520,6 +4636,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CoroDisableLifetimeBoundAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CoroDisableLifetimeBound; }
@@ -4550,6 +4667,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CoroLifetimeBoundAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CoroLifetimeBound; }
@@ -4580,6 +4698,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CoroOnlyDestroyWhenCompleteAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CoroOnlyDestroyWhenComplete; }
@@ -4610,6 +4729,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CoroReturnTypeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CoroReturnType; }
@@ -4640,6 +4760,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const CoroWrapperAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CoroWrapper; }
@@ -4687,6 +4808,7 @@ public:
   }
 
   bool isEquivalent(const CountedByAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CountedBy; }
@@ -4734,6 +4856,7 @@ public:
   }
 
   bool isEquivalent(const CountedByOrNullAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CountedByOrNull; }
@@ -4765,6 +4888,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const DLLExportAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::DLLExport; }
@@ -4787,6 +4911,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const DLLExportOnDeclAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::DLLExportOnDecl; }
@@ -4809,6 +4934,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const DLLExportStaticLocalAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::DLLExportStaticLocal; }
@@ -4840,6 +4966,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const DLLImportAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 private:
   bool PropagatedToBaseTemplate = false;
@@ -4869,6 +4996,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const DLLImportStaticLocalAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::DLLImportStaticLocal; }
@@ -4938,6 +5066,7 @@ public:
   }
 
   bool isEquivalent(const DeprecatedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Deprecated; }
@@ -4977,6 +5106,7 @@ public:
   }
 
   bool isEquivalent(const DestructorAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     static constexpr unsigned int DefaultPriority = 65535;
   
@@ -5017,6 +5147,7 @@ public:
   const char *getSpelling() const;
   Spelling getSemanticSpelling() const;
   bool isEquivalent(const DeviceKernelAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     static inline bool isAMDGPUSpelling(const AttributeCommonInfo& A) {
       return A.getAttributeSpellingListIndex() == GNU_amdgpu_kernel ||
@@ -5098,6 +5229,7 @@ public:
 
 
   bool isEquivalent(const DiagnoseAsBuiltinAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::DiagnoseAsBuiltin; }
@@ -5205,6 +5337,7 @@ public:
   }
 
   bool isEquivalent(const DiagnoseIfAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::DiagnoseIf; }
@@ -5235,6 +5368,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const DisableSanitizerInstrumentationAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::DisableSanitizerInstrumentation; }
@@ -5265,6 +5399,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const DisableTailCallsAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::DisableTailCalls; }
@@ -5287,6 +5422,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const EmptyBasesAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::EmptyBases; }
@@ -5333,6 +5469,7 @@ public:
   }
 
   bool isEquivalent(const EnableIfAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::EnableIf; }
@@ -5380,6 +5517,7 @@ public:
   }
 
   bool isEquivalent(const EnforceTCBAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::EnforceTCB; }
@@ -5427,6 +5565,7 @@ public:
   }
 
   bool isEquivalent(const EnforceTCBLeafAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::EnforceTCBLeaf; }
@@ -5472,6 +5611,7 @@ public:
   static bool ConvertStrToKind(StringRef Val, EnumExtensibilityAttr::Kind &Out);
   static const char *ConvertKindToStr(EnumExtensibilityAttr::Kind Val);
   bool isEquivalent(const EnumExtensibilityAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::EnumExtensibility; }
@@ -5529,6 +5669,7 @@ public:
   }
 
   bool isEquivalent(const ErrorAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Error; }
@@ -5559,6 +5700,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ExcludeFromExplicitInstantiationAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ExcludeFromExplicitInstantiation; }
@@ -5589,6 +5731,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ExplicitInitAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ExplicitInit; }
@@ -5626,6 +5769,7 @@ public:
   }
 
   bool isEquivalent(const ExtVectorTypeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ExtVectorType; }
@@ -5716,6 +5860,7 @@ public:
   }
 
   bool isEquivalent(const ExternalSourceSymbolAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ExternalSourceSymbol; }
@@ -5749,6 +5894,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const FallThroughAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::FallThrough; }
@@ -5780,6 +5926,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const FastCallAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::FastCall; }
@@ -5811,6 +5958,7 @@ public:
   Spelling getSemanticSpelling() const;
   bool isSpelledAsSealed() const { return getAttributeSpellingListIndex() == 1; }
   bool isEquivalent(const FinalAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Final; }
@@ -5841,6 +5989,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const FlagEnumAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::FlagEnum; }
@@ -5871,6 +6020,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const FlattenAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Flatten; }
@@ -5922,6 +6072,7 @@ public:
   }
 
   bool isEquivalent(const FormatAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Format; }
@@ -5959,6 +6110,7 @@ public:
   }
 
   bool isEquivalent(const FormatArgAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::FormatArg; }
@@ -6010,6 +6162,7 @@ public:
   }
 
   bool isEquivalent(const FormatMatchesAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     StringLiteral *getFormatString() const;
   
@@ -6057,6 +6210,7 @@ public:
   static bool ConvertStrToKind(StringRef Val, FunctionReturnThunksAttr::Kind &Out);
   static const char *ConvertKindToStr(FunctionReturnThunksAttr::Kind Val);
   bool isEquivalent(const FunctionReturnThunksAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::FunctionReturnThunks; }
@@ -6087,6 +6241,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const GCCStructAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::GCCStruct; }
@@ -6117,6 +6272,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const GNUInlineAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::GNUInline; }
@@ -6152,6 +6308,7 @@ public:
 
 
   bool isEquivalent(const GuardedByAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::GuardedBy; }
@@ -6181,6 +6338,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const GuardedVarAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::GuardedVar; }
@@ -6210,6 +6368,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const HIPManagedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HIPManaged; }
@@ -6256,6 +6415,7 @@ public:
   }
 
   bool isEquivalent(const HLSLAppliedSemanticAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLAppliedSemantic; }
@@ -6285,9 +6445,33 @@ public:
   }
 
   bool isEquivalent(const HLSLAssociatedResourceDeclAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLAssociatedResourceDecl; }
+};
+
+class CLANG_ABI HLSLColumnMajorAttr : public TypeAttr {
+public:
+  // Factory methods
+  static HLSLColumnMajorAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLColumnMajorAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLColumnMajorAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {});
+  static HLSLColumnMajorAttr *Create(ASTContext &Ctx, SourceRange Range = {});
+
+  // Constructors
+  HLSLColumnMajorAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  HLSLColumnMajorAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  bool isEquivalent(const HLSLColumnMajorAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::HLSLColumnMajor; }
 };
 
 class CLANG_ABI HLSLContainedTypeAttr : public TypeAttr {
@@ -6316,6 +6500,7 @@ public:
   }
 
   bool isEquivalent(const HLSLContainedTypeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLContainedType; }
@@ -6346,6 +6531,7 @@ public:
   const char *getSpelling() const;
   Spelling getSemanticSpelling() const;
   bool isEquivalent(const HLSLControlFlowHintAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLControlFlowHint; }
@@ -6368,9 +6554,33 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const HLSLGroupSharedAddressSpaceAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLGroupSharedAddressSpace; }
+};
+
+class CLANG_ABI HLSLIsArrayAttr : public TypeAttr {
+public:
+  // Factory methods
+  static HLSLIsArrayAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLIsArrayAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLIsArrayAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {});
+  static HLSLIsArrayAttr *Create(ASTContext &Ctx, SourceRange Range = {});
+
+  // Constructors
+  HLSLIsArrayAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  HLSLIsArrayAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  bool isEquivalent(const HLSLIsArrayAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::HLSLIsArray; }
 };
 
 class CLANG_ABI HLSLIsCounterAttr : public TypeAttr {
@@ -6390,6 +6600,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const HLSLIsCounterAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLIsCounter; }
@@ -6429,39 +6640,10 @@ public:
   }
 
   bool isEquivalent(const HLSLLoopHintAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLLoopHint; }
-};
-
-class CLANG_ABI HLSLMatrixLayoutAttr : public InheritableAttr {
-public:
-  enum Spelling {
-    Keyword_row_major = 0,
-    Keyword_column_major = 1,
-  SpellingNotCalculated = 15
-
-  };
-
-  // Factory methods
-  static HLSLMatrixLayoutAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
-  static HLSLMatrixLayoutAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
-  static HLSLMatrixLayoutAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = Keyword_row_major);
-  static HLSLMatrixLayoutAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = Keyword_row_major);
-
-  // Constructors
-  HLSLMatrixLayoutAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-             );
-
-  HLSLMatrixLayoutAttr *clone(ASTContext &C) const;
-  void printPretty(raw_ostream &OS,
-                   const PrintingPolicy &Policy) const;
-  const char *getSpelling() const;
-  Spelling getSemanticSpelling() const;
-  bool isEquivalent(const HLSLMatrixLayoutAttr &Other, StructuralEquivalenceContext &Context) const;
-
-
-  static bool classof(const Attr *A) { return A->getKind() == attr::HLSLMatrixLayout; }
 };
 
 class CLANG_ABI HLSLNumThreadsAttr : public InheritableAttr {
@@ -6502,6 +6684,7 @@ public:
   }
 
   bool isEquivalent(const HLSLNumThreadsAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLNumThreads; }
@@ -6538,6 +6721,7 @@ public:
   }
 
   bool isEquivalent(const HLSLPackOffsetAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
   unsigned getOffsetInBytes() {
     return subcomponent * 16 + component * 4;
@@ -6595,6 +6779,7 @@ public:
   static const bool DefaultMergedSpelling = false;
 
   bool isEquivalent(const HLSLParamModifierAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLParamModifier; }
@@ -6641,6 +6826,7 @@ public:
   }
 
   bool isEquivalent(const HLSLParsedSemanticAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLParsedSemantic; }
@@ -6663,6 +6849,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const HLSLROVAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLROV; }
@@ -6685,6 +6872,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const HLSLRawBufferAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLRawBuffer; }
@@ -6744,6 +6932,7 @@ public:
   }
 
   bool isEquivalent(const HLSLResourceBindingAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
   public:
       enum class RegisterType : unsigned { SRV, UAV, CBuffer, Sampler, C, I };
@@ -6829,6 +7018,7 @@ public:
   static bool ConvertStrToResourceClass(StringRef Val, llvm::hlsl::ResourceClass &Out);
   static const char *ConvertResourceClassToStr(llvm::hlsl::ResourceClass Val);
   bool isEquivalent(const HLSLResourceClassAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLResourceClass; }
@@ -6861,9 +7051,33 @@ public:
   static bool ConvertStrToResourceDimension(StringRef Val, llvm::hlsl::ResourceDimension &Out);
   static const char *ConvertResourceDimensionToStr(llvm::hlsl::ResourceDimension Val);
   bool isEquivalent(const HLSLResourceDimensionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLResourceDimension; }
+};
+
+class CLANG_ABI HLSLRowMajorAttr : public TypeAttr {
+public:
+  // Factory methods
+  static HLSLRowMajorAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLRowMajorAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLRowMajorAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {});
+  static HLSLRowMajorAttr *Create(ASTContext &Ctx, SourceRange Range = {});
+
+  // Constructors
+  HLSLRowMajorAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  HLSLRowMajorAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  bool isEquivalent(const HLSLRowMajorAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::HLSLRowMajor; }
 };
 
 class CLANG_ABI HLSLShaderAttr : public InheritableAttr {
@@ -6893,6 +7107,7 @@ public:
   static bool ConvertStrToEnvironmentType(StringRef Val, llvm::Triple::EnvironmentType &Out);
   static const char *ConvertEnvironmentTypeToStr(llvm::Triple::EnvironmentType Val);
   bool isEquivalent(const HLSLShaderAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
   static bool isValidShaderType(llvm::Triple::EnvironmentType ShaderType) {
     return ShaderType >= llvm::Triple::Pixel && ShaderType <= llvm::Triple::Amplification;
@@ -6939,6 +7154,7 @@ public:
   static const bool DefaultExplicitIndex = false;
 
   bool isEquivalent(const HLSLUnparsedSemanticAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLUnparsedSemantic; }
@@ -6978,6 +7194,7 @@ public:
   }
 
   bool isEquivalent(const HLSLVkBindingAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLVkBinding; }
@@ -7007,6 +7224,7 @@ public:
   }
 
   bool isEquivalent(const HLSLVkConstantIdAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLVkConstantId; }
@@ -7036,6 +7254,7 @@ public:
   }
 
   bool isEquivalent(const HLSLVkExtBuiltinInputAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLVkExtBuiltinInput; }
@@ -7065,6 +7284,7 @@ public:
   }
 
   bool isEquivalent(const HLSLVkExtBuiltinOutputAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLVkExtBuiltinOutput; }
@@ -7094,6 +7314,7 @@ public:
   }
 
   bool isEquivalent(const HLSLVkLocationAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLVkLocation; }
@@ -7116,6 +7337,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const HLSLVkPushConstantAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLVkPushConstant; }
@@ -7166,6 +7388,7 @@ public:
   static const int DefaultPreferred = 0;
 
   bool isEquivalent(const HLSLWaveSizeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     private:
       int SpelledArgsCount = 0;
@@ -7203,6 +7426,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const HotAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Hot; }
@@ -7234,6 +7458,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const HybridPatchableAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HybridPatchable; }
@@ -7264,6 +7489,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const IBActionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::IBAction; }
@@ -7294,6 +7520,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const IBOutletAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::IBOutlet; }
@@ -7335,6 +7562,7 @@ public:
   }
 
   bool isEquivalent(const IBOutletCollectionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::IBOutletCollection; }
@@ -7382,6 +7610,7 @@ public:
   }
 
   bool isEquivalent(const IFuncAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::IFunc; }
@@ -7404,6 +7633,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const InferredNoReturnAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::InferredNoReturn; }
@@ -7440,6 +7670,7 @@ public:
   }
 
   bool isEquivalent(const InitPriorityAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::InitPriority; }
@@ -7479,6 +7710,7 @@ public:
   }
 
   bool isEquivalent(const InitSegAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
   void printPrettyPragma(raw_ostream &OS, const PrintingPolicy &Policy) const {
     OS << " (" << getSection() << ')';
@@ -7512,6 +7744,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const IntelOclBiccAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::IntelOclBicc; }
@@ -7542,6 +7775,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const InternalLinkageAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::InternalLinkage; }
@@ -7572,6 +7806,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const LTOVisibilityPublicAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::LTOVisibilityPublic; }
@@ -7601,6 +7836,7 @@ public:
   }
 
   bool isEquivalent(const LayoutVersionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::LayoutVersion; }
@@ -7631,6 +7867,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const LeafAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Leaf; }
@@ -7641,6 +7878,7 @@ public:
   enum Spelling {
     GNU_lifetimebound = 0,
     CXX11_clang_lifetimebound = 1,
+    C23_clang_lifetimebound = 2,
   SpellingNotCalculated = 15
 
   };
@@ -7660,6 +7898,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const LifetimeBoundAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::LifetimeBound; }
@@ -7673,6 +7912,7 @@ public:
   enum Spelling {
     GNU_lifetime_capture_by = 0,
     CXX11_clang_lifetime_capture_by = 1,
+    C23_clang_lifetime_capture_by = 2,
   SpellingNotCalculated = 15
 
   };
@@ -7702,6 +7942,7 @@ public:
 
 
   bool isEquivalent(const LifetimeCaptureByAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 private:
   ArrayRef<IdentifierInfo*> ArgIdents;
@@ -7756,6 +7997,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const LikelyAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Likely; }
@@ -7786,6 +8028,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const LoaderUninitializedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::LoaderUninitialized; }
@@ -7815,6 +8058,7 @@ public:
   }
 
   bool isEquivalent(const LockReturnedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::LockReturned; }
@@ -7857,6 +8101,7 @@ public:
 
 
   bool isEquivalent(const LocksExcludedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
   typedef Expr ** delayedArgs_iterator;
   delayedArgs_iterator delayedArgs_begin() const { return delayedArgs_; }
   delayedArgs_iterator delayedArgs_end() const { return delayedArgs_ + delayedArgs_Size; }
@@ -7953,6 +8198,7 @@ public:
   }
 
   bool isEquivalent(const LoopHintAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
   static const char *getOptionName(int Option) {
     switch(Option) {
@@ -8010,6 +8256,7 @@ public:
   }
 
   bool isEquivalent(const M68kInterruptAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::M68kInterrupt; }
@@ -8040,6 +8287,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const M68kRTDAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::M68kRTD; }
@@ -8070,6 +8318,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const MIGServerRoutineAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MIGServerRoutine; }
@@ -8100,6 +8349,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const MSABIAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MSABI; }
@@ -8122,6 +8372,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const MSAllocatorAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MSAllocator; }
@@ -8144,6 +8395,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const MSConstexprAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MSConstexpr; }
@@ -8191,6 +8443,7 @@ public:
   static const bool DefaultBestCase = true;
 
   bool isEquivalent(const MSInheritanceAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
   MSInheritanceModel getInheritanceModel() const {
     // The spelling enum should agree with MSInheritanceModel.
@@ -8218,6 +8471,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const MSNoVTableAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MSNoVTable; }
@@ -8255,6 +8509,7 @@ public:
   }
 
   bool isEquivalent(const MSP430InterruptAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MSP430Interrupt; }
@@ -8285,6 +8540,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const MSStructAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MSStruct; }
@@ -8314,6 +8570,7 @@ public:
   }
 
   bool isEquivalent(const MSVtorDispAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
   MSVtorDispMode getVtorDispMode() const { return MSVtorDispMode(vdm); }
   
@@ -8346,6 +8603,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const MallocSpanAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MallocSpan; }
@@ -8375,6 +8633,7 @@ public:
   }
 
   bool isEquivalent(const MaxFieldAlignmentAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MaxFieldAlignment; }
@@ -8405,6 +8664,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const MayAliasAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MayAlias; }
@@ -8435,6 +8695,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const MaybeUndefAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MaybeUndef; }
@@ -8465,6 +8726,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const MicroMipsAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MicroMips; }
@@ -8495,6 +8757,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const MinSizeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MinSize; }
@@ -8532,6 +8795,7 @@ public:
   }
 
   bool isEquivalent(const MinVectorWidthAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MinVectorWidth; }
@@ -8562,6 +8826,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const Mips16Attr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Mips16; }
@@ -8614,6 +8879,7 @@ public:
   static bool ConvertStrToInterruptType(StringRef Val, MipsInterruptAttr::InterruptType &Out);
   static const char *ConvertInterruptTypeToStr(MipsInterruptAttr::InterruptType Val);
   bool isEquivalent(const MipsInterruptAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MipsInterrupt; }
@@ -8648,6 +8914,7 @@ public:
   const char *getSpelling() const;
   Spelling getSemanticSpelling() const;
   bool isEquivalent(const MipsLongCallAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MipsLongCall; }
@@ -8682,6 +8949,7 @@ public:
   const char *getSpelling() const;
   Spelling getSemanticSpelling() const;
   bool isEquivalent(const MipsShortCallAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MipsShortCall; }
@@ -8719,6 +8987,7 @@ public:
   }
 
   bool isEquivalent(const ModeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Mode; }
@@ -8788,6 +9057,7 @@ public:
 
 
   bool isEquivalent(const ModularFormatAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ModularFormat; }
@@ -8818,6 +9088,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const MustTailAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MustTail; }
@@ -8848,6 +9119,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NSConsumedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NSConsumed; }
@@ -8878,6 +9150,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NSConsumesSelfAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NSConsumesSelf; }
@@ -8907,6 +9180,7 @@ public:
   }
 
   bool isEquivalent(const NSErrorDomainAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NSErrorDomain; }
@@ -8937,6 +9211,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NSReturnsAutoreleasedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NSReturnsAutoreleased; }
@@ -8967,6 +9242,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NSReturnsNotRetainedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NSReturnsNotRetained; }
@@ -8997,6 +9273,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NSReturnsRetainedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NSReturnsRetained; }
@@ -9028,6 +9305,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NakedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Naked; }
@@ -9050,6 +9328,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoAliasAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoAlias; }
@@ -9093,6 +9372,7 @@ public:
 
 
   bool isEquivalent(const NoBuiltinAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoBuiltin; }
@@ -9123,6 +9403,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoCommonAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoCommon; }
@@ -9154,6 +9435,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoConvergentAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoConvergent; }
@@ -9184,6 +9466,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoDebugAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoDebug; }
@@ -9214,6 +9497,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoDerefAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoDeref; }
@@ -9243,6 +9527,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoDestroyAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoDestroy; }
@@ -9273,6 +9558,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoDuplicateAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoDuplicate; }
@@ -9303,6 +9589,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoEscapeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoEscape; }
@@ -9333,6 +9620,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoFieldProtectionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoFieldProtection; }
@@ -9373,6 +9661,7 @@ public:
     getAttributeSpellingListIndex() == 6 ||
     getAttributeSpellingListIndex() == 7; }
   bool isEquivalent(const NoInlineAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoInline; }
@@ -9403,6 +9692,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoInstrumentFunctionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoInstrumentFunction; }
@@ -9433,6 +9723,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoMergeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoMerge; }
@@ -9463,6 +9754,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoMicroMipsAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoMicroMips; }
@@ -9493,6 +9785,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoMips16Attr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoMips16; }
@@ -9523,6 +9816,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoOutlineAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoOutline; }
@@ -9553,6 +9847,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoProfileFunctionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoProfileFunction; }
@@ -9583,6 +9878,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoRandomizeLayoutAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoRandomizeLayout; }
@@ -9614,6 +9910,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoReturnAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoReturn; }
@@ -9659,6 +9956,7 @@ public:
 
 
   bool isEquivalent(const NoSanitizeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     SanitizerMask getMask() const {
       SanitizerMask Mask;
@@ -9721,6 +10019,7 @@ public:
   }
 
   bool isEquivalent(const NoSpecializationsAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoSpecializations; }
@@ -9751,6 +10050,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoSpeculativeLoadHardeningAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoSpeculativeLoadHardening; }
@@ -9781,6 +10081,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoSplitStackAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoSplitStack; }
@@ -9815,6 +10116,7 @@ public:
   const char *getSpelling() const;
   Spelling getSemanticSpelling() const;
   bool isEquivalent(const NoStackProtectorAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoStackProtector; }
@@ -9845,6 +10147,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoThreadSafetyAnalysisAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoThreadSafetyAnalysis; }
@@ -9876,6 +10179,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoThrowAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoThrow; }
@@ -9898,6 +10202,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoTrivialAutoVarInitAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoTrivialAutoVarInit; }
@@ -9927,6 +10232,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoUniqueAddressAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoUniqueAddress; }
@@ -9957,6 +10263,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NoUwtableAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoUwtable; }
@@ -9996,6 +10303,7 @@ public:
   }
 
   bool isEquivalent(const NonAllocatingAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NonAllocating; }
@@ -10035,6 +10343,7 @@ public:
   }
 
   bool isEquivalent(const NonBlockingAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NonBlocking; }
@@ -10078,6 +10387,7 @@ public:
 
 
   bool isEquivalent(const NonNullAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     bool isNonNull(unsigned IdxAST) const {
       if (!args_size())
@@ -10116,6 +10426,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NonStringAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NonString; }
@@ -10146,6 +10457,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const NotTailCalledAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NotTailCalled; }
@@ -10205,6 +10517,7 @@ public:
   }
 
   bool isEquivalent(const OMPAllocateDeclAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OMPAllocateDecl; }
@@ -10244,6 +10557,7 @@ public:
   }
 
   bool isEquivalent(const OMPAssumeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OMPAssume; }
@@ -10273,6 +10587,7 @@ public:
   }
 
   bool isEquivalent(const OMPCaptureKindAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     llvm::omp::Clause getCaptureKind() const {
       return static_cast<llvm::omp::Clause>(getCaptureKindVal());
@@ -10299,6 +10614,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const OMPCaptureNoInitAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OMPCaptureNoInit; }
@@ -10414,6 +10730,7 @@ public:
 
 
   bool isEquivalent(const OMPDeclareSimdDeclAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     void printPrettyPragma(raw_ostream & OS, const PrintingPolicy &Policy)
         const;
@@ -10493,6 +10810,7 @@ public:
   }
 
   bool isEquivalent(const OMPDeclareTargetDeclAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     void printPrettyPragma(raw_ostream &OS, const PrintingPolicy &Policy) const;
     static std::optional<MapTypeTy>
@@ -10585,6 +10903,7 @@ public:
 
 
   bool isEquivalent(const OMPDeclareVariantAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     OMPTraitInfo &getTraitInfo() { return *traitInfos; }
     void printPrettyPragma(raw_ostream & OS, const PrintingPolicy &Policy)
@@ -10618,6 +10937,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const OMPGroupPrivateDeclAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OMPGroupPrivateDecl; }
@@ -10647,6 +10967,7 @@ public:
   }
 
   bool isEquivalent(const OMPReferencedVarAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OMPReferencedVar; }
@@ -10669,6 +10990,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const OMPTargetIndirectCallAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OMPTargetIndirectCall; }
@@ -10691,6 +11013,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const OMPThreadPrivateDeclAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OMPThreadPrivateDecl; }
@@ -10721,6 +11044,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const OSConsumedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OSConsumed; }
@@ -10751,6 +11075,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const OSConsumesThisAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OSConsumesThis; }
@@ -10781,6 +11106,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const OSReturnsNotRetainedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OSReturnsNotRetained; }
@@ -10811,6 +11137,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const OSReturnsRetainedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OSReturnsRetained; }
@@ -10841,6 +11168,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const OSReturnsRetainedOnNonZeroAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OSReturnsRetainedOnNonZero; }
@@ -10871,6 +11199,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const OSReturnsRetainedOnZeroAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OSReturnsRetainedOnZero; }
@@ -10901,6 +11230,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCBoxableAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCBoxable; }
@@ -10938,6 +11268,7 @@ public:
   }
 
   bool isEquivalent(const ObjCBridgeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCBridge; }
@@ -10975,6 +11306,7 @@ public:
   }
 
   bool isEquivalent(const ObjCBridgeMutableAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCBridgeMutable; }
@@ -11026,6 +11358,7 @@ public:
   }
 
   bool isEquivalent(const ObjCBridgeRelatedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCBridgeRelated; }
@@ -11056,6 +11389,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCClassStubAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCClassStub; }
@@ -11086,6 +11420,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCDesignatedInitializerAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCDesignatedInitializer; }
@@ -11116,6 +11451,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCDirectAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCDirect; }
@@ -11146,6 +11482,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCDirectMembersAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCDirectMembers; }
@@ -11176,6 +11513,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCExceptionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCException; }
@@ -11206,6 +11544,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCExplicitProtocolImplAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCExplicitProtocolImpl; }
@@ -11236,6 +11575,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCExternallyRetainedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCExternallyRetained; }
@@ -11273,6 +11613,7 @@ public:
   }
 
   bool isEquivalent(const ObjCGCAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCGC; }
@@ -11303,6 +11644,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCIndependentClassAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCIndependentClass; }
@@ -11325,6 +11667,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCInertUnsafeUnretainedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCInertUnsafeUnretained; }
@@ -11347,6 +11690,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCKindOfAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCKindOf; }
@@ -11396,6 +11740,7 @@ public:
   static bool ConvertStrToFamilyKind(StringRef Val, ObjCMethodFamilyAttr::FamilyKind &Out);
   static const char *ConvertFamilyKindToStr(ObjCMethodFamilyAttr::FamilyKind Val);
   bool isEquivalent(const ObjCMethodFamilyAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCMethodFamily; }
@@ -11426,6 +11771,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCNSObjectAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCNSObject; }
@@ -11456,6 +11802,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCNonLazyClassAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCNonLazyClass; }
@@ -11486,6 +11833,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCNonRuntimeProtocolAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCNonRuntimeProtocol; }
@@ -11523,6 +11871,7 @@ public:
   }
 
   bool isEquivalent(const ObjCOwnershipAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCOwnership; }
@@ -11553,6 +11902,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCPreciseLifetimeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCPreciseLifetime; }
@@ -11583,6 +11933,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCRequiresPropertyDefsAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCRequiresPropertyDefs; }
@@ -11613,6 +11964,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCRequiresSuperAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCRequiresSuper; }
@@ -11643,6 +11995,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCReturnsInnerPointerAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCReturnsInnerPointer; }
@@ -11673,6 +12026,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCRootClassAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCRootClass; }
@@ -11720,6 +12074,7 @@ public:
   }
 
   bool isEquivalent(const ObjCRuntimeNameAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCRuntimeName; }
@@ -11750,6 +12105,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCRuntimeVisibleAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCRuntimeVisible; }
@@ -11780,6 +12136,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ObjCSubclassingRestrictedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCSubclassingRestricted; }
@@ -11802,6 +12159,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const OpenACCRoutineAnnotAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenACCRoutineAnnot; }
@@ -11824,6 +12182,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const OpenACCRoutineDeclAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     llvm::SmallVector<const OpenACCClause *> Clauses;
     void printPrettyPragma(raw_ostream &OS, const PrintingPolicy &Policy) const;
@@ -11864,6 +12223,7 @@ public:
   bool isWriteOnly() const { return getAttributeSpellingListIndex() == 2 ||
     getAttributeSpellingListIndex() == 3; }
   bool isEquivalent(const OpenCLAccessAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLAccess; }
@@ -11896,6 +12256,7 @@ public:
   const char *getSpelling() const;
   Spelling getSemanticSpelling() const;
   bool isEquivalent(const OpenCLConstantAddressSpaceAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLConstantAddressSpace; }
@@ -11928,6 +12289,7 @@ public:
   const char *getSpelling() const;
   Spelling getSemanticSpelling() const;
   bool isEquivalent(const OpenCLGenericAddressSpaceAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLGenericAddressSpace; }
@@ -11960,6 +12322,7 @@ public:
   const char *getSpelling() const;
   Spelling getSemanticSpelling() const;
   bool isEquivalent(const OpenCLGlobalAddressSpaceAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLGlobalAddressSpace; }
@@ -11990,6 +12353,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const OpenCLGlobalDeviceAddressSpaceAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLGlobalDeviceAddressSpace; }
@@ -12020,6 +12384,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const OpenCLGlobalHostAddressSpaceAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLGlobalHostAddressSpace; }
@@ -12049,6 +12414,7 @@ public:
   }
 
   bool isEquivalent(const OpenCLIntelReqdSubGroupSizeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLIntelReqdSubGroupSize; }
@@ -12081,6 +12447,7 @@ public:
   const char *getSpelling() const;
   Spelling getSemanticSpelling() const;
   bool isEquivalent(const OpenCLLocalAddressSpaceAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLLocalAddressSpace; }
@@ -12113,6 +12480,7 @@ public:
   const char *getSpelling() const;
   Spelling getSemanticSpelling() const;
   bool isEquivalent(const OpenCLPrivateAddressSpaceAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLPrivateAddressSpace; }
@@ -12144,6 +12512,7 @@ public:
   }
 
   bool isEquivalent(const OpenCLUnrollHintAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLUnrollHint; }
@@ -12174,6 +12543,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const OptimizeNoneAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OptimizeNone; }
@@ -12211,6 +12581,7 @@ public:
   }
 
   bool isEquivalent(const OverflowBehaviorAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::OverflowBehavior; }
@@ -12241,6 +12612,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const OverloadableAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Overloadable; }
@@ -12263,6 +12635,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const OverrideAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Override; }
@@ -12296,6 +12669,7 @@ public:
   }
 
   bool isEquivalent(const OwnerAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Owner; }
@@ -12363,6 +12737,7 @@ public:
 
 
   bool isEquivalent(const OwnershipAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     enum OwnershipKind { Holds, Returns, Takes };
     OwnershipKind getOwnKind() const {
@@ -12400,6 +12775,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const PackedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Packed; }
@@ -12445,6 +12821,7 @@ public:
   static bool ConvertStrToConsumedState(StringRef Val, ParamTypestateAttr::ConsumedState &Out);
   static const char *ConvertConsumedStateToStr(ParamTypestateAttr::ConsumedState Val);
   bool isEquivalent(const ParamTypestateAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ParamTypestate; }
@@ -12476,6 +12853,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const PascalAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Pascal; }
@@ -12520,6 +12898,7 @@ public:
   }
 
   bool isEquivalent(const PassObjectSizeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::PassObjectSize; }
@@ -12586,6 +12965,7 @@ public:
   }
 
   bool isEquivalent(const PatchableFunctionEntryAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::PatchableFunctionEntry; }
@@ -12631,6 +13011,7 @@ public:
   static bool ConvertStrToPCSType(StringRef Val, PcsAttr::PCSType &Out);
   static const char *ConvertPCSTypeToStr(PcsAttr::PCSType Val);
   bool isEquivalent(const PcsAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Pcs; }
@@ -12668,6 +13049,7 @@ public:
   }
 
   bool isEquivalent(const PersonalityAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Personality; }
@@ -12701,6 +13083,7 @@ public:
   }
 
   bool isEquivalent(const PointerAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Pointer; }
@@ -12747,6 +13130,7 @@ public:
   }
 
   bool isEquivalent(const PointerAuthAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::PointerAuth; }
@@ -12777,6 +13161,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const PointerFieldProtectionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::PointerFieldProtection; }
@@ -12816,6 +13201,7 @@ public:
   }
 
   bool isEquivalent(const PragmaClangBSSSectionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::PragmaClangBSSSection; }
@@ -12855,6 +13241,7 @@ public:
   }
 
   bool isEquivalent(const PragmaClangDataSectionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::PragmaClangDataSection; }
@@ -12894,6 +13281,7 @@ public:
   }
 
   bool isEquivalent(const PragmaClangRelroSectionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::PragmaClangRelroSection; }
@@ -12933,6 +13321,7 @@ public:
   }
 
   bool isEquivalent(const PragmaClangRodataSectionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::PragmaClangRodataSection; }
@@ -12972,6 +13361,7 @@ public:
   }
 
   bool isEquivalent(const PragmaClangTextSectionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::PragmaClangTextSection; }
@@ -13010,6 +13400,7 @@ public:
   }
 
   bool isEquivalent(const PreferredNameAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::PreferredName; }
@@ -13051,6 +13442,7 @@ public:
   }
 
   bool isEquivalent(const PreferredTypeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::PreferredType; }
@@ -13081,6 +13473,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const PreserveAllAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::PreserveAll; }
@@ -13111,6 +13504,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const PreserveMostAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::PreserveMost; }
@@ -13141,6 +13535,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const PreserveNoneAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::PreserveNone; }
@@ -13176,6 +13571,7 @@ public:
 
 
   bool isEquivalent(const PtGuardedByAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::PtGuardedBy; }
@@ -13205,6 +13601,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const PtGuardedVarAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::PtGuardedVar; }
@@ -13227,6 +13624,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const Ptr32Attr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Ptr32; }
@@ -13249,6 +13647,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const Ptr64Attr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Ptr64; }
@@ -13279,6 +13678,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const PureAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Pure; }
@@ -13335,6 +13735,7 @@ public:
   static bool ConvertStrToInterruptType(StringRef Val, RISCVInterruptAttr::InterruptType &Out);
   static const char *ConvertInterruptTypeToStr(RISCVInterruptAttr::InterruptType Val);
   bool isEquivalent(const RISCVInterruptAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::RISCVInterrupt; }
@@ -13377,6 +13778,7 @@ public:
   }
 
   bool isEquivalent(const RISCVVLSCCAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::RISCVVLSCC; }
@@ -13410,6 +13812,7 @@ public:
   const char *getSpelling() const;
   Spelling getSemanticSpelling() const;
   bool isEquivalent(const RISCVVectorCCAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::RISCVVectorCC; }
@@ -13440,6 +13843,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const RandomizeLayoutAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::RandomizeLayout; }
@@ -13470,6 +13874,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ReadOnlyPlacementAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ReadOnlyPlacement; }
@@ -13500,6 +13905,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ReentrantCapabilityAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ReentrantCapability; }
@@ -13531,6 +13937,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const RegCallAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::RegCall; }
@@ -13560,6 +13967,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ReinitializesAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Reinitializes; }
@@ -13622,6 +14030,7 @@ public:
 
 
   bool isEquivalent(const ReleaseCapabilityAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
   typedef Expr ** delayedArgs_iterator;
   delayedArgs_iterator delayedArgs_begin() const { return delayedArgs_; }
   delayedArgs_iterator delayedArgs_end() const { return delayedArgs_ + delayedArgs_Size; }
@@ -13679,6 +14088,7 @@ public:
   }
 
   bool isEquivalent(const ReleaseHandleAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ReleaseHandle; }
@@ -13722,6 +14132,7 @@ public:
   }
 
   bool isEquivalent(const ReqdWorkGroupSizeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ReqdWorkGroupSize; }
@@ -13782,6 +14193,7 @@ public:
 
 
   bool isEquivalent(const RequiresCapabilityAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
   typedef Expr ** delayedArgs_iterator;
   delayedArgs_iterator delayedArgs_begin() const { return delayedArgs_; }
   delayedArgs_iterator delayedArgs_end() const { return delayedArgs_ + delayedArgs_Size; }
@@ -13840,6 +14252,7 @@ public:
   }
 
   bool isEquivalent(const RestrictAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Restrict; }
@@ -13870,6 +14283,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const RetainAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Retain; }
@@ -13915,6 +14329,7 @@ public:
   static bool ConvertStrToConsumedState(StringRef Val, ReturnTypestateAttr::ConsumedState &Out);
   static const char *ConvertConsumedStateToStr(ReturnTypestateAttr::ConsumedState Val);
   bool isEquivalent(const ReturnTypestateAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ReturnTypestate; }
@@ -13945,6 +14360,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ReturnsNonNullAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ReturnsNonNull; }
@@ -13975,6 +14391,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ReturnsTwiceAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ReturnsTwice; }
@@ -14018,6 +14435,7 @@ public:
   }
 
   bool isEquivalent(const RootSignatureAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::RootSignature; }
@@ -14040,6 +14458,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SPtrAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SPtr; }
@@ -14062,6 +14481,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SYCLExternalAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SYCLExternal; }
@@ -14092,6 +14512,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SYCLKernelAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SYCLKernel; }
@@ -14139,6 +14560,7 @@ public:
   static const bool DefaultInvalid = false;
 
   bool isEquivalent(const SYCLKernelEntryPointAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     void setInvalidAttr() { invalid = true; }
     bool isInvalidAttr() const { return invalid; }
@@ -14172,6 +14594,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SYCLSpecialClassAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SYCLSpecialClass; }
@@ -14201,6 +14624,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ScopedLockableAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ScopedLockable; }
@@ -14250,6 +14674,7 @@ public:
   }
 
   bool isEquivalent(const SectionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Section; }
@@ -14281,6 +14706,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SelectAnyAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SelectAny; }
@@ -14331,6 +14757,7 @@ public:
   static const int DefaultNullPos = 0;
 
   bool isEquivalent(const SentinelAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Sentinel; }
@@ -14376,6 +14803,7 @@ public:
   static bool ConvertStrToConsumedState(StringRef Val, SetTypestateAttr::ConsumedState &Out);
   static const char *ConvertConsumedStateToStr(SetTypestateAttr::ConsumedState Val);
   bool isEquivalent(const SetTypestateAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SetTypestate; }
@@ -14423,6 +14851,7 @@ public:
   }
 
   bool isEquivalent(const SizedByAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SizedBy; }
@@ -14470,6 +14899,7 @@ public:
   }
 
   bool isEquivalent(const SizedByOrNullAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SizedByOrNull; }
@@ -14500,6 +14930,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SpeculativeLoadHardeningAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SpeculativeLoadHardening; }
@@ -14530,6 +14961,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const StackProtectorIgnoreAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::StackProtectorIgnore; }
@@ -14559,6 +14991,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const StandaloneDebugAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::StandaloneDebug; }
@@ -14590,6 +15023,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const StdCallAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::StdCall; }
@@ -14612,6 +15046,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const StrictFPAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::StrictFP; }
@@ -14634,6 +15069,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const StrictGuardStackCheckAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::StrictGuardStackCheck; }
@@ -14679,6 +15115,7 @@ public:
 
 
   bool isEquivalent(const SuppressAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Suppress; }
@@ -14735,6 +15172,7 @@ public:
   }
 
   bool isEquivalent(const SwiftAsyncAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftAsync; }
@@ -14765,6 +15203,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SwiftAsyncCallAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftAsyncCall; }
@@ -14795,6 +15234,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SwiftAsyncContextAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftAsyncContext; }
@@ -14852,6 +15292,7 @@ public:
   }
 
   bool isEquivalent(const SwiftAsyncErrorAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftAsyncError; }
@@ -14891,6 +15332,7 @@ public:
   }
 
   bool isEquivalent(const SwiftAsyncNameAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftAsyncName; }
@@ -14930,6 +15372,7 @@ public:
   }
 
   bool isEquivalent(const SwiftAttrAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftAttr; }
@@ -14969,6 +15412,7 @@ public:
   }
 
   bool isEquivalent(const SwiftBridgeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftBridge; }
@@ -14991,6 +15435,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SwiftBridgedTypedefAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftBridgedTypedef; }
@@ -15021,6 +15466,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SwiftCallAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftCall; }
@@ -15051,6 +15497,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SwiftContextAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftContext; }
@@ -15091,6 +15538,7 @@ public:
   static bool ConvertStrToConventionKind(StringRef Val, SwiftErrorAttr::ConventionKind &Out);
   static const char *ConvertConventionKindToStr(SwiftErrorAttr::ConventionKind Val);
   bool isEquivalent(const SwiftErrorAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftError; }
@@ -15121,6 +15569,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SwiftErrorResultAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftErrorResult; }
@@ -15143,6 +15592,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SwiftImportAsNonGenericAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftImportAsNonGeneric; }
@@ -15165,6 +15615,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SwiftImportPropertyAsAccessorsAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftImportPropertyAsAccessors; }
@@ -15195,6 +15646,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SwiftIndirectResultAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftIndirectResult; }
@@ -15234,6 +15686,7 @@ public:
   }
 
   bool isEquivalent(const SwiftNameAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftName; }
@@ -15279,6 +15732,7 @@ public:
   static bool ConvertStrToNewtypeKind(StringRef Val, SwiftNewTypeAttr::NewtypeKind &Out);
   static const char *ConvertNewtypeKindToStr(SwiftNewTypeAttr::NewtypeKind Val);
   bool isEquivalent(const SwiftNewTypeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftNewType; }
@@ -15318,6 +15772,7 @@ public:
   static bool ConvertStrToKind(StringRef Val, SwiftNullabilityAttr::Kind &Out);
   static const char *ConvertKindToStr(SwiftNullabilityAttr::Kind Val);
   bool isEquivalent(const SwiftNullabilityAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftNullability; }
@@ -15340,6 +15795,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SwiftObjCMembersAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftObjCMembers; }
@@ -15362,6 +15818,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SwiftPrivateAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftPrivate; }
@@ -15401,6 +15858,7 @@ public:
   }
 
   bool isEquivalent(const SwiftTypeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftType; }
@@ -15451,6 +15909,7 @@ public:
   }
 
   bool isEquivalent(const SwiftVersionedAdditionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftVersionedAddition; }
@@ -15498,6 +15957,7 @@ public:
   }
 
   bool isEquivalent(const SwiftVersionedRemovalAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     attr::Kind getAttrKindToRemove() const {
       return static_cast<attr::Kind>(getRawKind());
@@ -15532,6 +15992,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const SysVABIAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SysVABI; }
@@ -15579,6 +16040,7 @@ public:
   }
 
   bool isEquivalent(const TLSModelAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::TLSModel; }
@@ -15626,6 +16088,7 @@ public:
   }
 
   bool isEquivalent(const TargetAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     std::optional<StringRef> getX86Architecture() const {
       StringRef Features = getFeaturesStr();
@@ -15699,6 +16162,7 @@ public:
 
 
   bool isEquivalent(const TargetClonesAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     StringRef getFeatureStr(unsigned Index) const {
       return *(featuresStrs_begin() + Index);
@@ -15810,6 +16274,7 @@ public:
   }
 
   bool isEquivalent(const TargetVersionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     StringRef getName() const { return getNamesStr().trim(); }
 
@@ -15871,6 +16336,7 @@ public:
   static bool ConvertStrToConsumedState(StringRef Val, TestTypestateAttr::ConsumedState &Out);
   static const char *ConvertConsumedStateToStr(TestTypestateAttr::ConsumedState Val);
   bool isEquivalent(const TestTypestateAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::TestTypestate; }
@@ -15902,6 +16368,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ThisCallAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ThisCall; }
@@ -15924,6 +16391,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const ThreadAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Thread; }
@@ -15954,6 +16422,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const TransparentUnionAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::TransparentUnion; }
@@ -15983,6 +16452,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const TrivialABIAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::TrivialABI; }
@@ -16050,6 +16520,7 @@ public:
 
 
   bool isEquivalent(const TryAcquireCapabilityAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
   typedef Expr ** delayedArgs_iterator;
   delayedArgs_iterator delayedArgs_begin() const { return delayedArgs_; }
   delayedArgs_iterator delayedArgs_end() const { return delayedArgs_ + delayedArgs_Size; }
@@ -16082,6 +16553,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const TypeNonNullAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::TypeNonNull; }
@@ -16104,6 +16576,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const TypeNullUnspecifiedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::TypeNullUnspecified; }
@@ -16126,6 +16599,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const TypeNullableAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::TypeNullable; }
@@ -16148,6 +16622,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const TypeNullableResultAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::TypeNullableResult; }
@@ -16208,6 +16683,7 @@ public:
   }
 
   bool isEquivalent(const TypeTagForDatatypeAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::TypeTagForDatatype; }
@@ -16254,6 +16730,7 @@ public:
   static bool ConvertStrToVisibilityType(StringRef Val, TypeVisibilityAttr::VisibilityType &Out);
   static const char *ConvertVisibilityTypeToStr(TypeVisibilityAttr::VisibilityType Val);
   bool isEquivalent(const TypeVisibilityAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::TypeVisibility; }
@@ -16276,6 +16753,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const UPtrAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::UPtr; }
@@ -16349,6 +16827,7 @@ public:
   }
 
   bool isEquivalent(const UnavailableAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Unavailable; }
@@ -16378,6 +16857,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const UninitializedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Uninitialized; }
@@ -16407,6 +16887,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const UnlikelyAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Unlikely; }
@@ -16437,6 +16918,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const UnsafeBufferUsageAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::UnsafeBufferUsage; }
@@ -16470,6 +16952,7 @@ public:
   const char *getSpelling() const;
   Spelling getSemanticSpelling() const;
   bool isEquivalent(const UnusedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Unused; }
@@ -16517,6 +17000,7 @@ public:
   }
 
   bool isEquivalent(const UseHandleAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::UseHandle; }
@@ -16547,6 +17031,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const UsedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Used; }
@@ -16576,6 +17061,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const UsingIfExistsAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::UsingIfExists; }
@@ -16636,6 +17122,7 @@ public:
   }
 
   bool isEquivalent(const UuidAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Uuid; }
@@ -16728,6 +17215,7 @@ public:
   }
 
   bool isEquivalent(const VTablePointerAuthenticationAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::VTablePointerAuthentication; }
@@ -16757,6 +17245,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const VecReturnAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::VecReturn; }
@@ -16788,6 +17277,7 @@ public:
   }
 
   bool isEquivalent(const VecTypeHintAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::VecTypeHint; }
@@ -16819,6 +17309,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const VectorCallAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::VectorCall; }
@@ -16865,6 +17356,7 @@ public:
   static bool ConvertStrToVisibilityType(StringRef Val, VisibilityAttr::VisibilityType &Out);
   static const char *ConvertVisibilityTypeToStr(VisibilityAttr::VisibilityType Val);
   bool isEquivalent(const VisibilityAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Visibility; }
@@ -16895,6 +17387,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const WarnUnusedAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::WarnUnused; }
@@ -16948,6 +17441,7 @@ public:
   }
 
   bool isEquivalent(const WarnUnusedResultAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
     // Check whether this the C++11 nodiscard version, even in non C++11
     // spellings.
@@ -16984,6 +17478,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const WeakAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Weak; }
@@ -17014,6 +17509,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const WeakImportAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::WeakImport; }
@@ -17063,6 +17559,7 @@ public:
   }
 
   bool isEquivalent(const WeakRefAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::WeakRef; }
@@ -17110,6 +17607,7 @@ public:
   }
 
   bool isEquivalent(const WebAssemblyExportNameAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::WebAssemblyExportName; }
@@ -17132,6 +17630,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const WebAssemblyFuncrefAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::WebAssemblyFuncref; }
@@ -17179,6 +17678,7 @@ public:
   }
 
   bool isEquivalent(const WebAssemblyImportModuleAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::WebAssemblyImportModule; }
@@ -17226,6 +17726,7 @@ public:
   }
 
   bool isEquivalent(const WebAssemblyImportNameAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::WebAssemblyImportName; }
@@ -17269,6 +17770,7 @@ public:
   }
 
   bool isEquivalent(const WorkGroupSizeHintAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::WorkGroupSizeHint; }
@@ -17299,6 +17801,7 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   bool isEquivalent(const X86ForceAlignArgPointerAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::X86ForceAlignArgPointer; }
@@ -17339,6 +17842,7 @@ public:
     getAttributeSpellingListIndex() == 4 ||
     getAttributeSpellingListIndex() == 5; }
   bool isEquivalent(const XRayInstrumentAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::XRayInstrument; }
@@ -17376,6 +17880,7 @@ public:
   }
 
   bool isEquivalent(const XRayLogArgsAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::XRayLogArgs; }
@@ -17428,6 +17933,7 @@ public:
   static bool ConvertStrToZeroCallUsedRegsKind(StringRef Val, ZeroCallUsedRegsAttr::ZeroCallUsedRegsKind &Out);
   static const char *ConvertZeroCallUsedRegsKindToStr(ZeroCallUsedRegsAttr::ZeroCallUsedRegsKind Val);
   bool isEquivalent(const ZeroCallUsedRegsAttr &Other, StructuralEquivalenceContext &Context) const;
+  void Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const;
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ZeroCallUsedRegs; }
