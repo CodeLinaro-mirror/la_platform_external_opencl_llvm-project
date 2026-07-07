@@ -64,6 +64,26 @@
     BI__builtin_riscv_ntl_store,
     BI__builtin_riscv_orc_b_32,
     BI__builtin_riscv_orc_b_64,
+    BI__builtin_riscv_paadd_i8x4,
+    BI__builtin_riscv_paadd_i8x8,
+    BI__builtin_riscv_paadd_i16x2,
+    BI__builtin_riscv_paadd_i16x4,
+    BI__builtin_riscv_paadd_i32x2,
+    BI__builtin_riscv_paaddu_u8x4,
+    BI__builtin_riscv_paaddu_u8x8,
+    BI__builtin_riscv_paaddu_u16x2,
+    BI__builtin_riscv_paaddu_u16x4,
+    BI__builtin_riscv_paaddu_u32x2,
+    BI__builtin_riscv_pasub_i8x4,
+    BI__builtin_riscv_pasub_i8x8,
+    BI__builtin_riscv_pasub_i16x2,
+    BI__builtin_riscv_pasub_i16x4,
+    BI__builtin_riscv_pasub_i32x2,
+    BI__builtin_riscv_pasubu_u8x4,
+    BI__builtin_riscv_pasubu_u8x8,
+    BI__builtin_riscv_pasubu_u16x2,
+    BI__builtin_riscv_pasubu_u16x4,
+    BI__builtin_riscv_pasubu_u32x2,
     BI__builtin_riscv_pause,
     BI__builtin_riscv_sha256sig0,
     BI__builtin_riscv_sha256sig1,
@@ -198,6 +218,37 @@ static constexpr char BuiltinStringsStorage[] =
   "__builtin_riscv_ntl_store\0"
   "__builtin_riscv_orc_b_32\0"
   "__builtin_riscv_orc_b_64\0"
+  "__builtin_riscv_paadd_i8x4\0"
+  "V4ScV4ScV4Sc\0"
+  "experimental-p\0"
+  "__builtin_riscv_paadd_i8x8\0"
+  "V8ScV8ScV8Sc\0"
+  "__builtin_riscv_paadd_i16x2\0"
+  "V2sV2sV2s\0"
+  "__builtin_riscv_paadd_i16x4\0"
+  "V4sV4sV4s\0"
+  "__builtin_riscv_paadd_i32x2\0"
+  "V2iV2iV2i\0"
+  "__builtin_riscv_paaddu_u8x4\0"
+  "V4UcV4UcV4Uc\0"
+  "__builtin_riscv_paaddu_u8x8\0"
+  "V8UcV8UcV8Uc\0"
+  "__builtin_riscv_paaddu_u16x2\0"
+  "V2UsV2UsV2Us\0"
+  "__builtin_riscv_paaddu_u16x4\0"
+  "V4UsV4UsV4Us\0"
+  "__builtin_riscv_paaddu_u32x2\0"
+  "V2UiV2UiV2Ui\0"
+  "__builtin_riscv_pasub_i8x4\0"
+  "__builtin_riscv_pasub_i8x8\0"
+  "__builtin_riscv_pasub_i16x2\0"
+  "__builtin_riscv_pasub_i16x4\0"
+  "__builtin_riscv_pasub_i32x2\0"
+  "__builtin_riscv_pasubu_u8x4\0"
+  "__builtin_riscv_pasubu_u8x8\0"
+  "__builtin_riscv_pasubu_u16x2\0"
+  "__builtin_riscv_pasubu_u16x4\0"
+  "__builtin_riscv_pasubu_u32x2\0"
   "__builtin_riscv_pause\0"
   "n\0"
   "zihintpause\0"
@@ -300,31 +351,51 @@ BuiltinStrings = BuiltinStringsStorage;
     Builtin::Info{Builtin::Info::StrOffsets{1808 /* __builtin_riscv_ntl_store */, 1793 /* v. */, 1796 /* t */, 1798 /* zihintntl */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1834 /* __builtin_riscv_orc_b_32 */, 643 /* UiUi */, 36 /* nc */, 1269 /* zbb */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{1859 /* __builtin_riscv_orc_b_64 */, 292 /* UWiUWi */, 36 /* nc */, 1296 /* zbb,64bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{1884 /* __builtin_riscv_pause */, 1702 /* v */, 1906 /* n */, 1908 /* zihintpause */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{1920 /* __builtin_riscv_sha256sig0 */, 643 /* UiUi */, 36 /* nc */, 1947 /* zknh */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{1952 /* __builtin_riscv_sha256sig1 */, 643 /* UiUi */, 36 /* nc */, 1947 /* zknh */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{1979 /* __builtin_riscv_sha256sum0 */, 643 /* UiUi */, 36 /* nc */, 1947 /* zknh */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2006 /* __builtin_riscv_sha256sum1 */, 643 /* UiUi */, 36 /* nc */, 1947 /* zknh */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2033 /* __builtin_riscv_sha512sig0 */, 292 /* UWiUWi */, 36 /* nc */, 2060 /* zknh,64bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2071 /* __builtin_riscv_sha512sig0h */, 575 /* UiUiUi */, 36 /* nc */, 2099 /* zknh,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2110 /* __builtin_riscv_sha512sig0l */, 575 /* UiUiUi */, 36 /* nc */, 2099 /* zknh,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2138 /* __builtin_riscv_sha512sig1 */, 292 /* UWiUWi */, 36 /* nc */, 2060 /* zknh,64bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2165 /* __builtin_riscv_sha512sig1h */, 575 /* UiUiUi */, 36 /* nc */, 2099 /* zknh,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2193 /* __builtin_riscv_sha512sig1l */, 575 /* UiUiUi */, 36 /* nc */, 2099 /* zknh,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2221 /* __builtin_riscv_sha512sum0 */, 292 /* UWiUWi */, 36 /* nc */, 2060 /* zknh,64bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2248 /* __builtin_riscv_sha512sum0r */, 575 /* UiUiUi */, 36 /* nc */, 2099 /* zknh,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2276 /* __builtin_riscv_sha512sum1 */, 292 /* UWiUWi */, 36 /* nc */, 2060 /* zknh,64bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2303 /* __builtin_riscv_sha512sum1r */, 575 /* UiUiUi */, 36 /* nc */, 2099 /* zknh,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2331 /* __builtin_riscv_sm3p0 */, 643 /* UiUi */, 36 /* nc */, 2353 /* zksh */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2358 /* __builtin_riscv_sm3p1 */, 643 /* UiUi */, 36 /* nc */, 2353 /* zksh */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2380 /* __builtin_riscv_sm4ed */, 26 /* UiUiUiIUi */, 36 /* nc */, 2402 /* zksed */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2408 /* __builtin_riscv_sm4ks */, 26 /* UiUiUiIUi */, 36 /* nc */, 2402 /* zksed */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2430 /* __builtin_riscv_unzip_32 */, 643 /* UiUi */, 36 /* nc */, 2455 /* zbkb,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2466 /* __builtin_riscv_xperm4_32 */, 575 /* UiUiUi */, 36 /* nc */, 2492 /* zbkx,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2503 /* __builtin_riscv_xperm4_64 */, 162 /* UWiUWiUWi */, 36 /* nc */, 2529 /* zbkx,64bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2540 /* __builtin_riscv_xperm8_32 */, 575 /* UiUiUi */, 36 /* nc */, 2492 /* zbkx,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2566 /* __builtin_riscv_xperm8_64 */, 162 /* UWiUWiUWi */, 36 /* nc */, 2529 /* zbkx,64bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{2592 /* __builtin_riscv_zip_32 */, 643 /* UiUi */, 36 /* nc */, 2455 /* zbkb,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{1884 /* __builtin_riscv_paadd_i8x4 */, 1911 /* V4ScV4ScV4Sc */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{1939 /* __builtin_riscv_paadd_i8x8 */, 1966 /* V8ScV8ScV8Sc */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{1979 /* __builtin_riscv_paadd_i16x2 */, 2007 /* V2sV2sV2s */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2017 /* __builtin_riscv_paadd_i16x4 */, 2045 /* V4sV4sV4s */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2055 /* __builtin_riscv_paadd_i32x2 */, 2083 /* V2iV2iV2i */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2093 /* __builtin_riscv_paaddu_u8x4 */, 2121 /* V4UcV4UcV4Uc */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2134 /* __builtin_riscv_paaddu_u8x8 */, 2162 /* V8UcV8UcV8Uc */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2175 /* __builtin_riscv_paaddu_u16x2 */, 2204 /* V2UsV2UsV2Us */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2217 /* __builtin_riscv_paaddu_u16x4 */, 2246 /* V4UsV4UsV4Us */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2259 /* __builtin_riscv_paaddu_u32x2 */, 2288 /* V2UiV2UiV2Ui */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2301 /* __builtin_riscv_pasub_i8x4 */, 1911 /* V4ScV4ScV4Sc */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2328 /* __builtin_riscv_pasub_i8x8 */, 1966 /* V8ScV8ScV8Sc */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2355 /* __builtin_riscv_pasub_i16x2 */, 2007 /* V2sV2sV2s */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2383 /* __builtin_riscv_pasub_i16x4 */, 2045 /* V4sV4sV4s */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2411 /* __builtin_riscv_pasub_i32x2 */, 2083 /* V2iV2iV2i */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2439 /* __builtin_riscv_pasubu_u8x4 */, 2121 /* V4UcV4UcV4Uc */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2467 /* __builtin_riscv_pasubu_u8x8 */, 2162 /* V8UcV8UcV8Uc */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2495 /* __builtin_riscv_pasubu_u16x2 */, 2204 /* V2UsV2UsV2Us */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2524 /* __builtin_riscv_pasubu_u16x4 */, 2246 /* V4UsV4UsV4Us */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2553 /* __builtin_riscv_pasubu_u32x2 */, 2288 /* V2UiV2UiV2Ui */, 36 /* nc */, 1924 /* experimental-p */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2582 /* __builtin_riscv_pause */, 1702 /* v */, 2604 /* n */, 2606 /* zihintpause */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2618 /* __builtin_riscv_sha256sig0 */, 643 /* UiUi */, 36 /* nc */, 2645 /* zknh */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2650 /* __builtin_riscv_sha256sig1 */, 643 /* UiUi */, 36 /* nc */, 2645 /* zknh */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2677 /* __builtin_riscv_sha256sum0 */, 643 /* UiUi */, 36 /* nc */, 2645 /* zknh */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2704 /* __builtin_riscv_sha256sum1 */, 643 /* UiUi */, 36 /* nc */, 2645 /* zknh */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2731 /* __builtin_riscv_sha512sig0 */, 292 /* UWiUWi */, 36 /* nc */, 2758 /* zknh,64bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2769 /* __builtin_riscv_sha512sig0h */, 575 /* UiUiUi */, 36 /* nc */, 2797 /* zknh,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2808 /* __builtin_riscv_sha512sig0l */, 575 /* UiUiUi */, 36 /* nc */, 2797 /* zknh,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2836 /* __builtin_riscv_sha512sig1 */, 292 /* UWiUWi */, 36 /* nc */, 2758 /* zknh,64bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2863 /* __builtin_riscv_sha512sig1h */, 575 /* UiUiUi */, 36 /* nc */, 2797 /* zknh,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2891 /* __builtin_riscv_sha512sig1l */, 575 /* UiUiUi */, 36 /* nc */, 2797 /* zknh,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2919 /* __builtin_riscv_sha512sum0 */, 292 /* UWiUWi */, 36 /* nc */, 2758 /* zknh,64bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2946 /* __builtin_riscv_sha512sum0r */, 575 /* UiUiUi */, 36 /* nc */, 2797 /* zknh,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{2974 /* __builtin_riscv_sha512sum1 */, 292 /* UWiUWi */, 36 /* nc */, 2758 /* zknh,64bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{3001 /* __builtin_riscv_sha512sum1r */, 575 /* UiUiUi */, 36 /* nc */, 2797 /* zknh,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{3029 /* __builtin_riscv_sm3p0 */, 643 /* UiUi */, 36 /* nc */, 3051 /* zksh */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{3056 /* __builtin_riscv_sm3p1 */, 643 /* UiUi */, 36 /* nc */, 3051 /* zksh */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{3078 /* __builtin_riscv_sm4ed */, 26 /* UiUiUiIUi */, 36 /* nc */, 3100 /* zksed */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{3106 /* __builtin_riscv_sm4ks */, 26 /* UiUiUiIUi */, 36 /* nc */, 3100 /* zksed */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{3128 /* __builtin_riscv_unzip_32 */, 643 /* UiUi */, 36 /* nc */, 3153 /* zbkb,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{3164 /* __builtin_riscv_xperm4_32 */, 575 /* UiUiUi */, 36 /* nc */, 3190 /* zbkx,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{3201 /* __builtin_riscv_xperm4_64 */, 162 /* UWiUWiUWi */, 36 /* nc */, 3227 /* zbkx,64bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{3238 /* __builtin_riscv_xperm8_32 */, 575 /* UiUiUi */, 36 /* nc */, 3190 /* zbkx,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{3264 /* __builtin_riscv_xperm8_64 */, 162 /* UWiUWiUWi */, 36 /* nc */, 3227 /* zbkx,64bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{3290 /* __builtin_riscv_zip_32 */, 643 /* UiUi */, 36 /* nc */, 3153 /* zbkb,32bit */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
 
 #endif // GET_BUILTIN_INFOS
 

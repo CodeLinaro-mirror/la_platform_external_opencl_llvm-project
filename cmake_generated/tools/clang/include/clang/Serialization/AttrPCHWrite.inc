@@ -1264,6 +1264,11 @@ Record.push_back(static_cast<uint64_t>(SA->getThunkType()));
     Record.AddDeclRef(SA->getResDecl());
     break;
   }
+  case attr::HLSLColumnMajor: {
+    Record.push_back(A->isImplicit());
+    Record.push_back(A->isPackExpansion());
+    break;
+  }
   case attr::HLSLContainedType: {
     const auto *SA = cast<HLSLContainedTypeAttr>(A);
     Record.push_back(A->isImplicit());
@@ -1281,6 +1286,11 @@ Record.push_back(static_cast<uint64_t>(SA->getThunkType()));
     Record.push_back(A->isPackExpansion());
     break;
   }
+  case attr::HLSLIsArray: {
+    Record.push_back(A->isImplicit());
+    Record.push_back(A->isPackExpansion());
+    break;
+  }
   case attr::HLSLIsCounter: {
     Record.push_back(A->isImplicit());
     Record.push_back(A->isPackExpansion());
@@ -1291,13 +1301,6 @@ Record.push_back(static_cast<uint64_t>(SA->getThunkType()));
     Record.push_back(A->isImplicit());
     Record.push_back(A->isPackExpansion());
     Record.push_back(SA->getDirective());
-    break;
-  }
-  case attr::HLSLMatrixLayout: {
-    const auto *SA = cast<HLSLMatrixLayoutAttr>(A);
-    Record.push_back(SA->isInherited());
-    Record.push_back(A->isImplicit());
-    Record.push_back(A->isPackExpansion());
     break;
   }
   case attr::HLSLNumThreads: {
@@ -1367,6 +1370,11 @@ Record.push_back(static_cast<uint64_t>(SA->getResourceClass()));
     Record.push_back(A->isImplicit());
     Record.push_back(A->isPackExpansion());
 Record.push_back(static_cast<uint64_t>(SA->getDimension()));
+    break;
+  }
+  case attr::HLSLRowMajor: {
+    Record.push_back(A->isImplicit());
+    Record.push_back(A->isPackExpansion());
     break;
   }
   case attr::HLSLShader: {

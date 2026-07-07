@@ -486,11 +486,12 @@ public:
     bool isCounter = R.find("isCounter").readBool();
     QualType wrappedTy = R.find("wrappedTy").readQualType();
     QualType containedTy = R.find("containedTy").readQualType();
+    bool isArray = R.find("isArray").readBool();
     
     HLSLAttributedResourceType::Attributes attrs(
         static_cast<llvm::dxil::ResourceClass>(resClass),
         static_cast<llvm::dxil::ResourceDimension>(resDimension), isROV,
-        rawBuffer, isCounter);
+        rawBuffer, isCounter, isArray);
     return ctx.getHLSLAttributedResourceType(wrappedTy, containedTy, attrs);
   
   }

@@ -447,9 +447,6 @@
     OS << " " << A->getSpelling();
     OS << " " << SA->getDirective();
   }
-  void VisitHLSLMatrixLayoutAttr(const HLSLMatrixLayoutAttr *A) {
-    OS << " " << A->getSpelling();
-  }
   void VisitHLSLNumThreadsAttr(const HLSLNumThreadsAttr *A) {
     const auto *SA = cast<HLSLNumThreadsAttr>(A); (void)SA;
     OS << " " << SA->getX();

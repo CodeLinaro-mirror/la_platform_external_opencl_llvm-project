@@ -425,6 +425,8 @@ public:
     W.find("wrappedTy").writeQualType(wrappedTy);
     QualType containedTy = ( node->getContainedType() );
     W.find("containedTy").writeQualType(containedTy);
+    bool isArray = ( node->getAttrs().IsArray );
+    W.find("isArray").writeBool(isArray);
   }
 
   void writeHLSLInlineSpirvType(const HLSLInlineSpirvType *node) {

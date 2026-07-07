@@ -3302,48 +3302,48 @@
   BI__builtin_rvv_vsm3c_vi_tu,
   BI__builtin_rvv_vsm3me_vv,
   BI__builtin_rvv_vsm3me_vv_tu,
-  BI__builtin_rvv_vdota4_vv,
-  BI__builtin_rvv_vdota4_vv_tu,
-  BI__builtin_rvv_vdota4_vv_m,
-  BI__builtin_rvv_vdota4_vv_tum,
-  BI__builtin_rvv_vdota4_vv_tumu,
-  BI__builtin_rvv_vdota4_vv_mu,
-  BI__builtin_rvv_vdota4_vx,
-  BI__builtin_rvv_vdota4_vx_tu,
-  BI__builtin_rvv_vdota4_vx_m,
-  BI__builtin_rvv_vdota4_vx_tum,
-  BI__builtin_rvv_vdota4_vx_tumu,
-  BI__builtin_rvv_vdota4_vx_mu,
-  BI__builtin_rvv_vdota4u_vv,
-  BI__builtin_rvv_vdota4u_vv_tu,
-  BI__builtin_rvv_vdota4u_vv_m,
-  BI__builtin_rvv_vdota4u_vv_tum,
-  BI__builtin_rvv_vdota4u_vv_tumu,
-  BI__builtin_rvv_vdota4u_vv_mu,
-  BI__builtin_rvv_vdota4u_vx,
-  BI__builtin_rvv_vdota4u_vx_tu,
-  BI__builtin_rvv_vdota4u_vx_m,
-  BI__builtin_rvv_vdota4u_vx_tum,
-  BI__builtin_rvv_vdota4u_vx_tumu,
-  BI__builtin_rvv_vdota4u_vx_mu,
-  BI__builtin_rvv_vdota4su_vv,
-  BI__builtin_rvv_vdota4su_vv_tu,
-  BI__builtin_rvv_vdota4su_vv_m,
-  BI__builtin_rvv_vdota4su_vv_tum,
-  BI__builtin_rvv_vdota4su_vv_tumu,
-  BI__builtin_rvv_vdota4su_vv_mu,
-  BI__builtin_rvv_vdota4su_vx,
-  BI__builtin_rvv_vdota4su_vx_tu,
-  BI__builtin_rvv_vdota4su_vx_m,
-  BI__builtin_rvv_vdota4su_vx_tum,
-  BI__builtin_rvv_vdota4su_vx_tumu,
-  BI__builtin_rvv_vdota4su_vx_mu,
-  BI__builtin_rvv_vdota4us_vx,
-  BI__builtin_rvv_vdota4us_vx_tu,
-  BI__builtin_rvv_vdota4us_vx_m,
-  BI__builtin_rvv_vdota4us_vx_tum,
-  BI__builtin_rvv_vdota4us_vx_tumu,
-  BI__builtin_rvv_vdota4us_vx_mu,
+  BI__builtin_rvv_vdot4a_vv,
+  BI__builtin_rvv_vdot4a_vv_tu,
+  BI__builtin_rvv_vdot4a_vv_m,
+  BI__builtin_rvv_vdot4a_vv_tum,
+  BI__builtin_rvv_vdot4a_vv_tumu,
+  BI__builtin_rvv_vdot4a_vv_mu,
+  BI__builtin_rvv_vdot4a_vx,
+  BI__builtin_rvv_vdot4a_vx_tu,
+  BI__builtin_rvv_vdot4a_vx_m,
+  BI__builtin_rvv_vdot4a_vx_tum,
+  BI__builtin_rvv_vdot4a_vx_tumu,
+  BI__builtin_rvv_vdot4a_vx_mu,
+  BI__builtin_rvv_vdot4au_vv,
+  BI__builtin_rvv_vdot4au_vv_tu,
+  BI__builtin_rvv_vdot4au_vv_m,
+  BI__builtin_rvv_vdot4au_vv_tum,
+  BI__builtin_rvv_vdot4au_vv_tumu,
+  BI__builtin_rvv_vdot4au_vv_mu,
+  BI__builtin_rvv_vdot4au_vx,
+  BI__builtin_rvv_vdot4au_vx_tu,
+  BI__builtin_rvv_vdot4au_vx_m,
+  BI__builtin_rvv_vdot4au_vx_tum,
+  BI__builtin_rvv_vdot4au_vx_tumu,
+  BI__builtin_rvv_vdot4au_vx_mu,
+  BI__builtin_rvv_vdot4asu_vv,
+  BI__builtin_rvv_vdot4asu_vv_tu,
+  BI__builtin_rvv_vdot4asu_vv_m,
+  BI__builtin_rvv_vdot4asu_vv_tum,
+  BI__builtin_rvv_vdot4asu_vv_tumu,
+  BI__builtin_rvv_vdot4asu_vv_mu,
+  BI__builtin_rvv_vdot4asu_vx,
+  BI__builtin_rvv_vdot4asu_vx_tu,
+  BI__builtin_rvv_vdot4asu_vx_m,
+  BI__builtin_rvv_vdot4asu_vx_tum,
+  BI__builtin_rvv_vdot4asu_vx_tumu,
+  BI__builtin_rvv_vdot4asu_vx_mu,
+  BI__builtin_rvv_vdot4aus_vx,
+  BI__builtin_rvv_vdot4aus_vx_tu,
+  BI__builtin_rvv_vdot4aus_vx_m,
+  BI__builtin_rvv_vdot4aus_vx_tum,
+  BI__builtin_rvv_vdot4aus_vx_tumu,
+  BI__builtin_rvv_vdot4aus_vx_mu,
   BI__builtin_rvv_vzip_vv,
   BI__builtin_rvv_vzip_vv_tu,
   BI__builtin_rvv_vzip_vv_m,
@@ -6774,48 +6774,48 @@ static constexpr char BuiltinStringsStorage[] =
   "vsm3c_vi_tu\0"
   "vsm3me_vv\0"
   "vsm3me_vv_tu\0"
-  "vdota4_vv\0"
-  "vdota4_vv_tu\0"
-  "vdota4_vv_m\0"
-  "vdota4_vv_tum\0"
-  "vdota4_vv_tumu\0"
-  "vdota4_vv_mu\0"
-  "vdota4_vx\0"
-  "vdota4_vx_tu\0"
-  "vdota4_vx_m\0"
-  "vdota4_vx_tum\0"
-  "vdota4_vx_tumu\0"
-  "vdota4_vx_mu\0"
-  "vdota4u_vv\0"
-  "vdota4u_vv_tu\0"
-  "vdota4u_vv_m\0"
-  "vdota4u_vv_tum\0"
-  "vdota4u_vv_tumu\0"
-  "vdota4u_vv_mu\0"
-  "vdota4u_vx\0"
-  "vdota4u_vx_tu\0"
-  "vdota4u_vx_m\0"
-  "vdota4u_vx_tum\0"
-  "vdota4u_vx_tumu\0"
-  "vdota4u_vx_mu\0"
-  "vdota4su_vv\0"
-  "vdota4su_vv_tu\0"
-  "vdota4su_vv_m\0"
-  "vdota4su_vv_tum\0"
-  "vdota4su_vv_tumu\0"
-  "vdota4su_vv_mu\0"
-  "vdota4su_vx\0"
-  "vdota4su_vx_tu\0"
-  "vdota4su_vx_m\0"
-  "vdota4su_vx_tum\0"
-  "vdota4su_vx_tumu\0"
-  "vdota4su_vx_mu\0"
-  "vdota4us_vx\0"
-  "vdota4us_vx_tu\0"
-  "vdota4us_vx_m\0"
-  "vdota4us_vx_tum\0"
-  "vdota4us_vx_tumu\0"
-  "vdota4us_vx_mu\0"
+  "vdot4a_vv\0"
+  "vdot4a_vv_tu\0"
+  "vdot4a_vv_m\0"
+  "vdot4a_vv_tum\0"
+  "vdot4a_vv_tumu\0"
+  "vdot4a_vv_mu\0"
+  "vdot4a_vx\0"
+  "vdot4a_vx_tu\0"
+  "vdot4a_vx_m\0"
+  "vdot4a_vx_tum\0"
+  "vdot4a_vx_tumu\0"
+  "vdot4a_vx_mu\0"
+  "vdot4au_vv\0"
+  "vdot4au_vv_tu\0"
+  "vdot4au_vv_m\0"
+  "vdot4au_vv_tum\0"
+  "vdot4au_vv_tumu\0"
+  "vdot4au_vv_mu\0"
+  "vdot4au_vx\0"
+  "vdot4au_vx_tu\0"
+  "vdot4au_vx_m\0"
+  "vdot4au_vx_tum\0"
+  "vdot4au_vx_tumu\0"
+  "vdot4au_vx_mu\0"
+  "vdot4asu_vv\0"
+  "vdot4asu_vv_tu\0"
+  "vdot4asu_vv_m\0"
+  "vdot4asu_vv_tum\0"
+  "vdot4asu_vv_tumu\0"
+  "vdot4asu_vv_mu\0"
+  "vdot4asu_vx\0"
+  "vdot4asu_vx_tu\0"
+  "vdot4asu_vx_m\0"
+  "vdot4asu_vx_tum\0"
+  "vdot4asu_vx_tumu\0"
+  "vdot4asu_vx_mu\0"
+  "vdot4aus_vx\0"
+  "vdot4aus_vx_tu\0"
+  "vdot4aus_vx_m\0"
+  "vdot4aus_vx_tum\0"
+  "vdot4aus_vx_tumu\0"
+  "vdot4aus_vx_mu\0"
   "vzip_vv\0"
   "vzip_vv_tu\0"
   "vzip_vv_m\0"
@@ -10247,48 +10247,48 @@ BuiltinStrings = BuiltinStringsStorage;
     Builtin::Info{Builtin::Info::StrOffsets{47893 /* vsm3c_vi_tu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{47905 /* vsm3me_vv */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{47915 /* vsm3me_vv_tu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{47928 /* vdota4_vv */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{47938 /* vdota4_vv_tu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{47951 /* vdota4_vv_m */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{47963 /* vdota4_vv_tum */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{47977 /* vdota4_vv_tumu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{47992 /* vdota4_vv_mu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48005 /* vdota4_vx */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48015 /* vdota4_vx_tu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48028 /* vdota4_vx_m */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48040 /* vdota4_vx_tum */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48054 /* vdota4_vx_tumu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48069 /* vdota4_vx_mu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48082 /* vdota4u_vv */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48093 /* vdota4u_vv_tu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48107 /* vdota4u_vv_m */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48120 /* vdota4u_vv_tum */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48135 /* vdota4u_vv_tumu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48151 /* vdota4u_vv_mu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48165 /* vdota4u_vx */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48176 /* vdota4u_vx_tu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48190 /* vdota4u_vx_m */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48203 /* vdota4u_vx_tum */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48218 /* vdota4u_vx_tumu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48234 /* vdota4u_vx_mu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48248 /* vdota4su_vv */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48260 /* vdota4su_vv_tu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48275 /* vdota4su_vv_m */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48289 /* vdota4su_vv_tum */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48305 /* vdota4su_vv_tumu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48322 /* vdota4su_vv_mu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48337 /* vdota4su_vx */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48349 /* vdota4su_vx_tu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48364 /* vdota4su_vx_m */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48378 /* vdota4su_vx_tum */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48394 /* vdota4su_vx_tumu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48411 /* vdota4su_vx_mu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48426 /* vdota4us_vx */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48438 /* vdota4us_vx_tu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48453 /* vdota4us_vx_m */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48467 /* vdota4us_vx_tum */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48483 /* vdota4us_vx_tumu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
-    Builtin::Info{Builtin::Info::StrOffsets{48500 /* vdota4us_vx_mu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{47928 /* vdot4a_vv */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{47938 /* vdot4a_vv_tu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{47951 /* vdot4a_vv_m */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{47963 /* vdot4a_vv_tum */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{47977 /* vdot4a_vv_tumu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{47992 /* vdot4a_vv_mu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48005 /* vdot4a_vx */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48015 /* vdot4a_vx_tu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48028 /* vdot4a_vx_m */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48040 /* vdot4a_vx_tum */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48054 /* vdot4a_vx_tumu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48069 /* vdot4a_vx_mu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48082 /* vdot4au_vv */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48093 /* vdot4au_vv_tu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48107 /* vdot4au_vv_m */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48120 /* vdot4au_vv_tum */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48135 /* vdot4au_vv_tumu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48151 /* vdot4au_vv_mu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48165 /* vdot4au_vx */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48176 /* vdot4au_vx_tu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48190 /* vdot4au_vx_m */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48203 /* vdot4au_vx_tum */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48218 /* vdot4au_vx_tumu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48234 /* vdot4au_vx_mu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48248 /* vdot4asu_vv */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48260 /* vdot4asu_vv_tu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48275 /* vdot4asu_vv_m */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48289 /* vdot4asu_vv_tum */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48305 /* vdot4asu_vv_tumu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48322 /* vdot4asu_vv_mu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48337 /* vdot4asu_vx */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48349 /* vdot4asu_vx_tu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48364 /* vdot4asu_vx_m */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48378 /* vdot4asu_vx_tum */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48394 /* vdot4asu_vx_tumu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48411 /* vdot4asu_vx_mu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48426 /* vdot4aus_vx */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48438 /* vdot4aus_vx_tu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48453 /* vdot4aus_vx_m */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48467 /* vdot4aus_vx_tum */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48483 /* vdot4aus_vx_tumu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
+    Builtin::Info{Builtin::Info::StrOffsets{48500 /* vdot4aus_vx_mu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{48515 /* vzip_vv */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{48523 /* vzip_vv_tu */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},
     Builtin::Info{Builtin::Info::StrOffsets{48534 /* vzip_vv_m */, 0, 1 /* n */, 3 /* zve32x */}, HeaderDesc::NO_HEADER, ALL_LANGUAGES},

@@ -4137,7 +4137,7 @@ EMPTY_CLASS(NoOpenmpRoutines);
 EMPTY_CLASS(NoParallelism);
 EMPTY_CLASS(Nowait);
 WRAPPER_CLASS(Nocontext, ScalarLogicalExpr);
-WRAPPER_CLASS(Nontemporal, std::list<Name>);
+WRAPPER_CLASS(Nontemporal, OmpObjectList);
 EMPTY_CLASS(Notinbranch);
 WRAPPER_CLASS(Novariants, ScalarLogicalExpr);
 WRAPPER_CLASS(NumTasks, OmpNumTasksClause);
@@ -4843,7 +4843,7 @@ void Unparse(const OmpClause::Nocontext &x) {
 void Unparse(const OmpClause::Nontemporal &x) {
   Word("NONTEMPORAL");
   Put("(");
-  Walk(x.v, ",");
+  Walk(x.v);
   Put(")");
 }
 void Before(const OmpClause::Notinbranch &) { Word("NOTINBRANCH"); }
@@ -5542,7 +5542,7 @@ TYPE_PARSER(
   "nowait" >> construct<OmpClause>(construct<OmpClause::Nowait>()) ||
   "novariants" >> construct<OmpClause>(construct<OmpClause::Novariants>(parenthesized(scalarLogicalExpr))) ||
   "notinbranch" >> construct<OmpClause>(construct<OmpClause::Notinbranch>()) ||
-  "nontemporal" >> construct<OmpClause>(construct<OmpClause::Nontemporal>(parenthesized(nonemptyList(name)))) ||
+  "nontemporal" >> construct<OmpClause>(construct<OmpClause::Nontemporal>(parenthesized(Parser<OmpObjectList>{}))) ||
   "nogroup" >> construct<OmpClause>(construct<OmpClause::Nogroup>()) ||
   "nocontext" >> construct<OmpClause>(construct<OmpClause::Nocontext>(parenthesized(scalarLogicalExpr))) ||
   "no_parallelism" >> construct<OmpClause>(construct<OmpClause::NoParallelism>()) ||

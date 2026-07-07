@@ -13,7 +13,7 @@ namespace llvm::Intrinsic {
 
 enum X86Intrinsics : unsigned {
 // Enum values for intrinsics.
-    x86_aadd32 = 14639,                                // llvm.x86.aadd32 (IntrinsicsX86.td:5830)
+    x86_aadd32 = 14662,                                // llvm.x86.aadd32 (IntrinsicsX86.td:5830)
     x86_aadd64,                                // llvm.x86.aadd64 (IntrinsicsX86.td:5833)
     x86_aand32,                                // llvm.x86.aand32 (IntrinsicsX86.td:5836)
     x86_aand64,                                // llvm.x86.aand64 (IntrinsicsX86.td:5839)

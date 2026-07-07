@@ -76,6 +76,9 @@ bool AArch64SVEPcsAttr::isEquivalent(const AArch64SVEPcsAttr &Other, StructuralE
   return true;
 }
 
+void AArch64SVEPcsAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 AArch64SVEPcsAttr *AArch64SVEPcsAttr::clone(ASTContext &C) const {
   auto *A = new (C) AArch64SVEPcsAttr(C, *this);
   A->Inherited = Inherited;
@@ -183,6 +186,9 @@ AArch64VectorPcsAttr::AArch64VectorPcsAttr(ASTContext &Ctx, const AttributeCommo
 
 bool AArch64VectorPcsAttr::isEquivalent(const AArch64VectorPcsAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void AArch64VectorPcsAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 AArch64VectorPcsAttr *AArch64VectorPcsAttr::clone(ASTContext &C) const {
@@ -300,6 +306,11 @@ bool AMDGPUFlatWorkGroupSizeAttr::isEquivalent(const AMDGPUFlatWorkGroupSizeAttr
   if (!equalAttrArgs(getMax(), Other.getMax(), Context))
     return false;
   return true;
+}
+
+void AMDGPUFlatWorkGroupSizeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getMin());
+  profileAttrArg(ID, Ctx, getMax());
 }
 
 AMDGPUFlatWorkGroupSizeAttr *AMDGPUFlatWorkGroupSizeAttr::clone(ASTContext &C) const {
@@ -446,6 +457,12 @@ bool AMDGPUMaxNumWorkGroupsAttr::isEquivalent(const AMDGPUMaxNumWorkGroupsAttr &
   if (!equalAttrArgs(getMaxNumWorkGroupsZ(), Other.getMaxNumWorkGroupsZ(), Context))
     return false;
   return true;
+}
+
+void AMDGPUMaxNumWorkGroupsAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getMaxNumWorkGroupsX());
+  profileAttrArg(ID, Ctx, getMaxNumWorkGroupsY());
+  profileAttrArg(ID, Ctx, getMaxNumWorkGroupsZ());
 }
 
 AMDGPUMaxNumWorkGroupsAttr *AMDGPUMaxNumWorkGroupsAttr::clone(ASTContext &C) const {
@@ -596,6 +613,10 @@ bool AMDGPUNumSGPRAttr::isEquivalent(const AMDGPUNumSGPRAttr &Other, StructuralE
   return true;
 }
 
+void AMDGPUNumSGPRAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getNumSGPR());
+}
+
 AMDGPUNumSGPRAttr *AMDGPUNumSGPRAttr::clone(ASTContext &C) const {
   auto *A = new (C) AMDGPUNumSGPRAttr(C, *this, numSGPR);
   A->Inherited = Inherited;
@@ -706,6 +727,10 @@ bool AMDGPUNumVGPRAttr::isEquivalent(const AMDGPUNumVGPRAttr &Other, StructuralE
   if (!equalAttrArgs(getNumVGPR(), Other.getNumVGPR(), Context))
     return false;
   return true;
+}
+
+void AMDGPUNumVGPRAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getNumVGPR());
 }
 
 AMDGPUNumVGPRAttr *AMDGPUNumVGPRAttr::clone(ASTContext &C) const {
@@ -833,6 +858,11 @@ bool AMDGPUWavesPerEUAttr::isEquivalent(const AMDGPUWavesPerEUAttr &Other, Struc
   if (!equalAttrArgs(getMax(), Other.getMax(), Context))
     return false;
   return true;
+}
+
+void AMDGPUWavesPerEUAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getMin());
+  profileAttrArg(ID, Ctx, getMax());
 }
 
 AMDGPUWavesPerEUAttr *AMDGPUWavesPerEUAttr::clone(ASTContext &C) const {
@@ -1005,6 +1035,10 @@ bool ARMInterruptAttr::isEquivalent(const ARMInterruptAttr &Other, StructuralEqu
   return true;
 }
 
+void ARMInterruptAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getInterrupt());
+}
+
 ARMInterruptAttr *ARMInterruptAttr::clone(ASTContext &C) const {
   auto *A = new (C) ARMInterruptAttr(C, *this, interrupt);
   A->Inherited = Inherited;
@@ -1142,6 +1176,10 @@ bool ARMInterruptSaveFPAttr::isEquivalent(const ARMInterruptSaveFPAttr &Other, S
   return true;
 }
 
+void ARMInterruptSaveFPAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getInterrupt());
+}
+
 ARMInterruptSaveFPAttr *ARMInterruptSaveFPAttr::clone(ASTContext &C) const {
   auto *A = new (C) ARMInterruptSaveFPAttr(C, *this, interrupt);
   A->Inherited = Inherited;
@@ -1215,6 +1253,9 @@ ARMSaveFPAttr::ARMSaveFPAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonI
 
 bool ARMSaveFPAttr::isEquivalent(const ARMSaveFPAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ARMSaveFPAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ARMSaveFPAttr *ARMSaveFPAttr::clone(ASTContext &C) const {
@@ -1292,6 +1333,9 @@ AVRInterruptAttr::AVRInterruptAttr(ASTContext &Ctx, const AttributeCommonInfo &C
 
 bool AVRInterruptAttr::isEquivalent(const AVRInterruptAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void AVRInterruptAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 AVRInterruptAttr *AVRInterruptAttr::clone(ASTContext &C) const {
@@ -1401,6 +1445,9 @@ AVRSignalAttr::AVRSignalAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonI
 
 bool AVRSignalAttr::isEquivalent(const AVRSignalAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void AVRSignalAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 AVRSignalAttr *AVRSignalAttr::clone(ASTContext &C) const {
@@ -1528,6 +1575,10 @@ bool AbiTagAttr::isEquivalent(const AbiTagAttr &Other, StructuralEquivalenceCont
   if (!equalAttrArgs(tags_begin(), tags_end(), Other.tags_begin(), Other.tags_end(), Context))
     return false;
   return true;
+}
+
+void AbiTagAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, tags_begin(), tags_end());
 }
 
 AbiTagAttr *AbiTagAttr::clone(ASTContext &C) const {
@@ -1748,6 +1799,10 @@ bool AcquireCapabilityAttr::isEquivalent(const AcquireCapabilityAttr &Other, Str
   return true;
 }
 
+void AcquireCapabilityAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, args_begin(), args_end());
+}
+
 AcquireCapabilityAttr *AcquireCapabilityAttr::clone(ASTContext &C) const {
   auto *A = new (C) AcquireCapabilityAttr(C, *this, args_, args_Size);
   A->Inherited = Inherited;
@@ -1935,6 +1990,10 @@ bool AcquireHandleAttr::isEquivalent(const AcquireHandleAttr &Other, StructuralE
   return true;
 }
 
+void AcquireHandleAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getHandleType());
+}
+
 AcquireHandleAttr *AcquireHandleAttr::clone(ASTContext &C) const {
   auto *A = new (C) AcquireHandleAttr(C, *this, getHandleType());
   A->Inherited = Inherited;
@@ -2075,6 +2134,10 @@ bool AcquiredAfterAttr::isEquivalent(const AcquiredAfterAttr &Other, StructuralE
   return true;
 }
 
+void AcquiredAfterAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, args_begin(), args_end());
+}
+
 AcquiredAfterAttr *AcquiredAfterAttr::clone(ASTContext &C) const {
   auto *A = new (C) AcquiredAfterAttr(C, *this, args_, args_Size);
   A->Inherited = Inherited;
@@ -2198,6 +2261,10 @@ bool AcquiredBeforeAttr::isEquivalent(const AcquiredBeforeAttr &Other, Structura
   return true;
 }
 
+void AcquiredBeforeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, args_begin(), args_end());
+}
+
 AcquiredBeforeAttr *AcquiredBeforeAttr::clone(ASTContext &C) const {
   auto *A = new (C) AcquiredBeforeAttr(C, *this, args_, args_Size);
   A->Inherited = Inherited;
@@ -2306,6 +2373,10 @@ bool AddressSpaceAttr::isEquivalent(const AddressSpaceAttr &Other, StructuralEqu
   if (!equalAttrArgs(getAddressSpace(), Other.getAddressSpace(), Context))
     return false;
   return true;
+}
+
+void AddressSpaceAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getAddressSpace());
 }
 
 AddressSpaceAttr *AddressSpaceAttr::clone(ASTContext &C) const {
@@ -2437,6 +2508,10 @@ bool AliasAttr::isEquivalent(const AliasAttr &Other, StructuralEquivalenceContex
   return true;
 }
 
+void AliasAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getAliasee());
+}
+
 AliasAttr *AliasAttr::clone(ASTContext &C) const {
   auto *A = new (C) AliasAttr(C, *this, getAliasee());
   A->Inherited = Inherited;
@@ -2534,6 +2609,9 @@ bool AlignMac68kAttr::isEquivalent(const AlignMac68kAttr &Other, StructuralEquiv
   return true;
 }
 
+void AlignMac68kAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 AlignMac68kAttr *AlignMac68kAttr::clone(ASTContext &C) const {
   auto *A = new (C) AlignMac68kAttr(C, *this);
   A->Inherited = Inherited;
@@ -2585,6 +2663,9 @@ AlignNaturalAttr::AlignNaturalAttr(ASTContext &Ctx, const AttributeCommonInfo &C
 
 bool AlignNaturalAttr::isEquivalent(const AlignNaturalAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void AlignNaturalAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 AlignNaturalAttr *AlignNaturalAttr::clone(ASTContext &C) const {
@@ -2644,6 +2725,10 @@ bool AlignValueAttr::isEquivalent(const AlignValueAttr &Other, StructuralEquival
   if (!equalAttrArgs(getAlignment(), Other.getAlignment(), Context))
     return false;
   return true;
+}
+
+void AlignValueAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getAlignment());
 }
 
 AlignValueAttr *AlignValueAttr::clone(ASTContext &C) const {
@@ -2792,6 +2877,10 @@ bool AlignedAttr::isAlignmentErrorDependent() const {
 
 bool AlignedAttr::isEquivalent(const AlignedAttr &Other, StructuralEquivalenceContext &Context) const {
   return areAlignedAttrsEqual(*this, Other, Context);
+}
+
+void AlignedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAlignedAttr(*this, ID, Ctx);
 }
 
 AlignedAttr *AlignedAttr::clone(ASTContext &C) const {
@@ -2996,6 +3085,10 @@ bool AllocAlignAttr::isEquivalent(const AllocAlignAttr &Other, StructuralEquival
   return true;
 }
 
+void AllocAlignAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getParamIndex());
+}
+
 AllocAlignAttr *AllocAlignAttr::clone(ASTContext &C) const {
   auto *A = new (C) AllocAlignAttr(C, *this, paramIndex);
   A->Inherited = Inherited;
@@ -3138,6 +3231,11 @@ bool AllocSizeAttr::isEquivalent(const AllocSizeAttr &Other, StructuralEquivalen
   return true;
 }
 
+void AllocSizeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getElemSizeParam());
+  profileAttrArg(ID, Ctx, getNumElemsParam());
+}
+
 AllocSizeAttr *AllocSizeAttr::clone(ASTContext &C) const {
   auto *A = new (C) AllocSizeAttr(C, *this, elemSizeParam, numElemsParam);
   A->Inherited = Inherited;
@@ -3277,6 +3375,9 @@ bool AllocatingAttr::isEquivalent(const AllocatingAttr &Other, StructuralEquival
   return true;
 }
 
+void AllocatingAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 AllocatingAttr *AllocatingAttr::clone(ASTContext &C) const {
   auto *A = new (C) AllocatingAttr(C, *this);
   A->Inherited = Inherited;
@@ -3380,6 +3481,9 @@ AlwaysDestroyAttr::AlwaysDestroyAttr(ASTContext &Ctx, const AttributeCommonInfo 
 
 bool AlwaysDestroyAttr::isEquivalent(const AlwaysDestroyAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void AlwaysDestroyAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 AlwaysDestroyAttr *AlwaysDestroyAttr::clone(ASTContext &C) const {
@@ -3527,6 +3631,9 @@ bool AlwaysInlineAttr::isEquivalent(const AlwaysInlineAttr &Other, StructuralEqu
   return true;
 }
 
+void AlwaysInlineAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 AlwaysInlineAttr *AlwaysInlineAttr::clone(ASTContext &C) const {
   auto *A = new (C) AlwaysInlineAttr(C, *this);
   A->Inherited = Inherited;
@@ -3659,6 +3766,9 @@ AnalyzerNoReturnAttr::AnalyzerNoReturnAttr(ASTContext &Ctx, const AttributeCommo
 
 bool AnalyzerNoReturnAttr::isEquivalent(const AnalyzerNoReturnAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void AnalyzerNoReturnAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 AnalyzerNoReturnAttr *AnalyzerNoReturnAttr::clone(ASTContext &C) const {
@@ -3842,6 +3952,11 @@ bool AnnotateAttr::isEquivalent(const AnnotateAttr &Other, StructuralEquivalence
   if (!equalAttrArgs(args_begin(), args_end(), Other.args_begin(), Other.args_end(), Context))
     return false;
   return true;
+}
+
+void AnnotateAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getAnnotation());
+  profileAttrArg(ID, Ctx, args_begin(), args_end());
 }
 
 AnnotateAttr *AnnotateAttr::clone(ASTContext &C) const {
@@ -4064,6 +4179,11 @@ bool AnnotateTypeAttr::isEquivalent(const AnnotateTypeAttr &Other, StructuralEqu
   return true;
 }
 
+void AnnotateTypeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getAnnotation());
+  profileAttrArg(ID, Ctx, args_begin(), args_end());
+}
+
 AnnotateTypeAttr *AnnotateTypeAttr::clone(ASTContext &C) const {
   auto *A = new (C) AnnotateTypeAttr(C, *this, getAnnotation(), args_, args_Size);
   A->Inherited = Inherited;
@@ -4187,6 +4307,9 @@ bool AnyX86InterruptAttr::isEquivalent(const AnyX86InterruptAttr &Other, Structu
   return true;
 }
 
+void AnyX86InterruptAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 AnyX86InterruptAttr *AnyX86InterruptAttr::clone(ASTContext &C) const {
   auto *A = new (C) AnyX86InterruptAttr(C, *this);
   A->Inherited = Inherited;
@@ -4294,6 +4417,9 @@ AnyX86NoCallerSavedRegistersAttr::AnyX86NoCallerSavedRegistersAttr(ASTContext &C
 
 bool AnyX86NoCallerSavedRegistersAttr::isEquivalent(const AnyX86NoCallerSavedRegistersAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void AnyX86NoCallerSavedRegistersAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 AnyX86NoCallerSavedRegistersAttr *AnyX86NoCallerSavedRegistersAttr::clone(ASTContext &C) const {
@@ -4405,6 +4531,9 @@ bool AnyX86NoCfCheckAttr::isEquivalent(const AnyX86NoCfCheckAttr &Other, Structu
   return true;
 }
 
+void AnyX86NoCfCheckAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 AnyX86NoCfCheckAttr *AnyX86NoCfCheckAttr::clone(ASTContext &C) const {
   auto *A = new (C) AnyX86NoCfCheckAttr(C, *this);
   A->Inherited = Inherited;
@@ -4512,6 +4641,9 @@ ArcWeakrefUnavailableAttr::ArcWeakrefUnavailableAttr(ASTContext &Ctx, const Attr
 
 bool ArcWeakrefUnavailableAttr::isEquivalent(const ArcWeakrefUnavailableAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ArcWeakrefUnavailableAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ArcWeakrefUnavailableAttr *ArcWeakrefUnavailableAttr::clone(ASTContext &C) const {
@@ -4742,6 +4874,13 @@ bool ArgumentWithTypeTagAttr::isEquivalent(const ArgumentWithTypeTagAttr &Other,
   return true;
 }
 
+void ArgumentWithTypeTagAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getArgumentKind());
+  profileAttrArg(ID, Ctx, getArgumentIdx());
+  profileAttrArg(ID, Ctx, getTypeTagIdx());
+  profileAttrArg(ID, Ctx, getIsPointer());
+}
+
 ArgumentWithTypeTagAttr *ArgumentWithTypeTagAttr::clone(ASTContext &C) const {
   auto *A = new (C) ArgumentWithTypeTagAttr(C, *this, argumentKind, argumentIdx, typeTagIdx, isPointer);
   A->Inherited = Inherited;
@@ -4918,6 +5057,10 @@ bool ArmAgnosticAttr::isEquivalent(const ArmAgnosticAttr &Other, StructuralEquiv
   return true;
 }
 
+void ArmAgnosticAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, agnosticArgs_begin(), agnosticArgs_end());
+}
+
 ArmAgnosticAttr *ArmAgnosticAttr::clone(ASTContext &C) const {
   auto *A = new (C) ArmAgnosticAttr(C, *this, agnosticArgs_, agnosticArgs_Size);
   A->Inherited = Inherited;
@@ -5025,6 +5168,10 @@ bool ArmBuiltinAliasAttr::isEquivalent(const ArmBuiltinAliasAttr &Other, Structu
   if (!equalAttrArgs(getBuiltinName(), Other.getBuiltinName(), Context))
     return false;
   return true;
+}
+
+void ArmBuiltinAliasAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getBuiltinName());
 }
 
 ArmBuiltinAliasAttr *ArmBuiltinAliasAttr::clone(ASTContext &C) const {
@@ -5146,6 +5293,10 @@ bool ArmInAttr::isEquivalent(const ArmInAttr &Other, StructuralEquivalenceContex
   return true;
 }
 
+void ArmInAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, inArgs_begin(), inArgs_end());
+}
+
 ArmInAttr *ArmInAttr::clone(ASTContext &C) const {
   auto *A = new (C) ArmInAttr(C, *this, inArgs_, inArgs_Size);
   A->Inherited = Inherited;
@@ -5247,6 +5398,10 @@ bool ArmInOutAttr::isEquivalent(const ArmInOutAttr &Other, StructuralEquivalence
   return true;
 }
 
+void ArmInOutAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, inOutArgs_begin(), inOutArgs_end());
+}
+
 ArmInOutAttr *ArmInOutAttr::clone(ASTContext &C) const {
   auto *A = new (C) ArmInOutAttr(C, *this, inOutArgs_, inOutArgs_Size);
   A->Inherited = Inherited;
@@ -5324,6 +5479,9 @@ ArmLocallyStreamingAttr::ArmLocallyStreamingAttr(ASTContext &Ctx, const Attribut
 
 bool ArmLocallyStreamingAttr::isEquivalent(const ArmLocallyStreamingAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ArmLocallyStreamingAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ArmLocallyStreamingAttr *ArmLocallyStreamingAttr::clone(ASTContext &C) const {
@@ -5419,6 +5577,9 @@ ArmMveStrictPolymorphismAttr::ArmMveStrictPolymorphismAttr(ASTContext &Ctx, cons
 
 bool ArmMveStrictPolymorphismAttr::isEquivalent(const ArmMveStrictPolymorphismAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ArmMveStrictPolymorphismAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ArmMveStrictPolymorphismAttr *ArmMveStrictPolymorphismAttr::clone(ASTContext &C) const {
@@ -5528,6 +5689,10 @@ bool ArmNewAttr::isEquivalent(const ArmNewAttr &Other, StructuralEquivalenceCont
   return true;
 }
 
+void ArmNewAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, newArgs_begin(), newArgs_end());
+}
+
 ArmNewAttr *ArmNewAttr::clone(ASTContext &C) const {
   auto *A = new (C) ArmNewAttr(C, *this, newArgs_, newArgs_Size);
   A->Inherited = Inherited;
@@ -5627,6 +5792,10 @@ bool ArmOutAttr::isEquivalent(const ArmOutAttr &Other, StructuralEquivalenceCont
   if (!equalAttrArgs(outArgs_begin(), outArgs_end(), Other.outArgs_begin(), Other.outArgs_end(), Context))
     return false;
   return true;
+}
+
+void ArmOutAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, outArgs_begin(), outArgs_end());
 }
 
 ArmOutAttr *ArmOutAttr::clone(ASTContext &C) const {
@@ -5730,6 +5899,10 @@ bool ArmPreservesAttr::isEquivalent(const ArmPreservesAttr &Other, StructuralEqu
   return true;
 }
 
+void ArmPreservesAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, preserveArgs_begin(), preserveArgs_end());
+}
+
 ArmPreservesAttr *ArmPreservesAttr::clone(ASTContext &C) const {
   auto *A = new (C) ArmPreservesAttr(C, *this, preserveArgs_, preserveArgs_Size);
   A->Inherited = Inherited;
@@ -5809,6 +5982,9 @@ bool ArmStreamingAttr::isEquivalent(const ArmStreamingAttr &Other, StructuralEqu
   return true;
 }
 
+void ArmStreamingAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ArmStreamingAttr *ArmStreamingAttr::clone(ASTContext &C) const {
   auto *A = new (C) ArmStreamingAttr(C, *this);
   A->Inherited = Inherited;
@@ -5878,6 +6054,9 @@ ArmStreamingCompatibleAttr::ArmStreamingCompatibleAttr(ASTContext &Ctx, const At
 
 bool ArmStreamingCompatibleAttr::isEquivalent(const ArmStreamingCompatibleAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ArmStreamingCompatibleAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ArmStreamingCompatibleAttr *ArmStreamingCompatibleAttr::clone(ASTContext &C) const {
@@ -5973,6 +6152,9 @@ ArtificialAttr::ArtificialAttr(ASTContext &Ctx, const AttributeCommonInfo &Commo
 
 bool ArtificialAttr::isEquivalent(const ArtificialAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ArtificialAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ArtificialAttr *ArtificialAttr::clone(ASTContext &C) const {
@@ -6082,6 +6264,10 @@ bool AsmLabelAttr::isEquivalent(const AsmLabelAttr &Other, StructuralEquivalence
   if (!equalAttrArgs(getLabel(), Other.getLabel(), Context))
     return false;
   return true;
+}
+
+void AsmLabelAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getLabel());
 }
 
 AsmLabelAttr *AsmLabelAttr::clone(ASTContext &C) const {
@@ -6305,6 +6491,10 @@ bool AssertCapabilityAttr::isEquivalent(const AssertCapabilityAttr &Other, Struc
   return true;
 }
 
+void AssertCapabilityAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, args_begin(), args_end());
+}
+
 AssertCapabilityAttr *AssertCapabilityAttr::clone(ASTContext &C) const {
   auto *A = new (C) AssertCapabilityAttr(C, *this, args_, args_Size);
   A->Inherited = Inherited;
@@ -6505,6 +6695,11 @@ bool AssumeAlignedAttr::isEquivalent(const AssumeAlignedAttr &Other, StructuralE
   return true;
 }
 
+void AssumeAlignedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getAlignment());
+  profileAttrArg(ID, Ctx, getOffset());
+}
+
 AssumeAlignedAttr *AssumeAlignedAttr::clone(ASTContext &C) const {
   auto *A = new (C) AssumeAlignedAttr(C, *this, alignment, offset);
   A->Inherited = Inherited;
@@ -6695,6 +6890,10 @@ bool AtomicAttr::isEquivalent(const AtomicAttr &Other, StructuralEquivalenceCont
   if (!equalAttrArgs(atomicOptions_begin(), atomicOptions_end(), Other.atomicOptions_begin(), Other.atomicOptions_end(), Context))
     return false;
   return true;
+}
+
+void AtomicAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, atomicOptions_begin(), atomicOptions_end());
 }
 
 AtomicAttr *AtomicAttr::clone(ASTContext &C) const {
@@ -6931,6 +7130,20 @@ bool AvailabilityAttr::isEquivalent(const AvailabilityAttr &Other, StructuralEqu
   return true;
 }
 
+void AvailabilityAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getPlatform());
+  profileAttrArg(ID, Ctx, getIntroduced());
+  profileAttrArg(ID, Ctx, getDeprecated());
+  profileAttrArg(ID, Ctx, getObsoleted());
+  profileAttrArg(ID, Ctx, getUnavailable());
+  profileAttrArg(ID, Ctx, getMessage());
+  profileAttrArg(ID, Ctx, getStrict());
+  profileAttrArg(ID, Ctx, getReplacement());
+  profileAttrArg(ID, Ctx, getPriority());
+  profileAttrArg(ID, Ctx, getEnvironment());
+  profileAttrArg(ID, Ctx, getInferredAttr());
+}
+
 AvailabilityAttr *AvailabilityAttr::clone(ASTContext &C) const {
   auto *A = new (C) AvailabilityAttr(C, *this, platform, getIntroduced(), getDeprecated(), getObsoleted(), unavailable, getMessage(), strict, getReplacement(), priority, environment, inferredAttr);
   A->Inherited = Inherited;
@@ -7103,6 +7316,9 @@ bool AvailableOnlyInDefaultEvalMethodAttr::isEquivalent(const AvailableOnlyInDef
   return true;
 }
 
+void AvailableOnlyInDefaultEvalMethodAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 AvailableOnlyInDefaultEvalMethodAttr *AvailableOnlyInDefaultEvalMethodAttr::clone(ASTContext &C) const {
   auto *A = new (C) AvailableOnlyInDefaultEvalMethodAttr(C, *this);
   A->Inherited = Inherited;
@@ -7210,6 +7426,9 @@ BPFFastCallAttr::BPFFastCallAttr(ASTContext &Ctx, const AttributeCommonInfo &Com
 
 bool BPFFastCallAttr::isEquivalent(const BPFFastCallAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void BPFFastCallAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 BPFFastCallAttr *BPFFastCallAttr::clone(ASTContext &C) const {
@@ -7321,6 +7540,9 @@ bool BPFPreserveAccessIndexAttr::isEquivalent(const BPFPreserveAccessIndexAttr &
   return true;
 }
 
+void BPFPreserveAccessIndexAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 BPFPreserveAccessIndexAttr *BPFPreserveAccessIndexAttr::clone(ASTContext &C) const {
   auto *A = new (C) BPFPreserveAccessIndexAttr(C, *this);
   A->Inherited = Inherited;
@@ -7428,6 +7650,9 @@ BPFPreserveStaticOffsetAttr::BPFPreserveStaticOffsetAttr(ASTContext &Ctx, const 
 
 bool BPFPreserveStaticOffsetAttr::isEquivalent(const BPFPreserveStaticOffsetAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void BPFPreserveStaticOffsetAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 BPFPreserveStaticOffsetAttr *BPFPreserveStaticOffsetAttr::clone(ASTContext &C) const {
@@ -7545,6 +7770,10 @@ bool BTFDeclTagAttr::isEquivalent(const BTFDeclTagAttr &Other, StructuralEquival
   if (!equalAttrArgs(getBTFDeclTag(), Other.getBTFDeclTag(), Context))
     return false;
   return true;
+}
+
+void BTFDeclTagAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getBTFDeclTag());
 }
 
 BTFDeclTagAttr *BTFDeclTagAttr::clone(ASTContext &C) const {
@@ -7676,6 +7905,10 @@ bool BTFTypeTagAttr::isEquivalent(const BTFTypeTagAttr &Other, StructuralEquival
   return true;
 }
 
+void BTFTypeTagAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getBTFTypeTag());
+}
+
 BTFTypeTagAttr *BTFTypeTagAttr::clone(ASTContext &C) const {
   auto *A = new (C) BTFTypeTagAttr(C, *this, getBTFTypeTag());
   A->Inherited = Inherited;
@@ -7795,6 +8028,9 @@ BlockingAttr::BlockingAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInf
 
 bool BlockingAttr::isEquivalent(const BlockingAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void BlockingAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 BlockingAttr *BlockingAttr::clone(ASTContext &C) const {
@@ -7929,6 +8165,10 @@ bool BlocksAttr::isEquivalent(const BlocksAttr &Other, StructuralEquivalenceCont
   return true;
 }
 
+void BlocksAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getType());
+}
+
 BlocksAttr *BlocksAttr::clone(ASTContext &C) const {
   auto *A = new (C) BlocksAttr(C, *this, type);
   A->Inherited = Inherited;
@@ -8032,6 +8272,10 @@ bool BuiltinAttr::isEquivalent(const BuiltinAttr &Other, StructuralEquivalenceCo
   return true;
 }
 
+void BuiltinAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getID());
+}
+
 BuiltinAttr *BuiltinAttr::clone(ASTContext &C) const {
   auto *A = new (C) BuiltinAttr(C, *this, iD);
   A->Inherited = Inherited;
@@ -8121,6 +8365,10 @@ bool BuiltinAliasAttr::isEquivalent(const BuiltinAliasAttr &Other, StructuralEqu
   if (!equalAttrArgs(getBuiltinName(), Other.getBuiltinName(), Context))
     return false;
   return true;
+}
+
+void BuiltinAliasAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getBuiltinName());
 }
 
 BuiltinAliasAttr *BuiltinAliasAttr::clone(ASTContext &C) const {
@@ -8220,6 +8468,9 @@ bool C11NoReturnAttr::isEquivalent(const C11NoReturnAttr &Other, StructuralEquiv
   return true;
 }
 
+void C11NoReturnAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 C11NoReturnAttr *C11NoReturnAttr::clone(ASTContext &C) const {
   auto *A = new (C) C11NoReturnAttr(C, *this);
   A->Inherited = Inherited;
@@ -8317,6 +8568,9 @@ CDeclAttr::CDeclAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
 
 bool CDeclAttr::isEquivalent(const CDeclAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void CDeclAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 CDeclAttr *CDeclAttr::clone(ASTContext &C) const {
@@ -8442,6 +8696,9 @@ bool CFAuditedTransferAttr::isEquivalent(const CFAuditedTransferAttr &Other, Str
   return true;
 }
 
+void CFAuditedTransferAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 CFAuditedTransferAttr *CFAuditedTransferAttr::clone(ASTContext &C) const {
   auto *A = new (C) CFAuditedTransferAttr(C, *this);
   A->Inherited = Inherited;
@@ -8549,6 +8806,9 @@ CFConsumedAttr::CFConsumedAttr(ASTContext &Ctx, const AttributeCommonInfo &Commo
 
 bool CFConsumedAttr::isEquivalent(const CFConsumedAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void CFConsumedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 CFConsumedAttr *CFConsumedAttr::clone(ASTContext &C) const {
@@ -8687,6 +8947,10 @@ bool CFGuardAttr::isEquivalent(const CFGuardAttr &Other, StructuralEquivalenceCo
   return true;
 }
 
+void CFGuardAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getGuard());
+}
+
 CFGuardAttr *CFGuardAttr::clone(ASTContext &C) const {
   auto *A = new (C) CFGuardAttr(C, *this, guard);
   A->Inherited = Inherited;
@@ -8819,6 +9083,9 @@ bool CFICanonicalJumpTableAttr::isEquivalent(const CFICanonicalJumpTableAttr &Ot
   return true;
 }
 
+void CFICanonicalJumpTableAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 CFICanonicalJumpTableAttr *CFICanonicalJumpTableAttr::clone(ASTContext &C) const {
   auto *A = new (C) CFICanonicalJumpTableAttr(C, *this);
   A->Inherited = Inherited;
@@ -8934,6 +9201,10 @@ bool CFISaltAttr::isEquivalent(const CFISaltAttr &Other, StructuralEquivalenceCo
   if (!equalAttrArgs(getSalt(), Other.getSalt(), Context))
     return false;
   return true;
+}
+
+void CFISaltAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getSalt());
 }
 
 CFISaltAttr *CFISaltAttr::clone(ASTContext &C) const {
@@ -9057,6 +9328,9 @@ bool CFIUncheckedCalleeAttr::isEquivalent(const CFIUncheckedCalleeAttr &Other, S
   return true;
 }
 
+void CFIUncheckedCalleeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 CFIUncheckedCalleeAttr *CFIUncheckedCalleeAttr::clone(ASTContext &C) const {
   auto *A = new (C) CFIUncheckedCalleeAttr(C, *this);
   A->Inherited = Inherited;
@@ -9164,6 +9438,9 @@ CFReturnsNotRetainedAttr::CFReturnsNotRetainedAttr(ASTContext &Ctx, const Attrib
 
 bool CFReturnsNotRetainedAttr::isEquivalent(const CFReturnsNotRetainedAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void CFReturnsNotRetainedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 CFReturnsNotRetainedAttr *CFReturnsNotRetainedAttr::clone(ASTContext &C) const {
@@ -9275,6 +9552,9 @@ bool CFReturnsRetainedAttr::isEquivalent(const CFReturnsRetainedAttr &Other, Str
   return true;
 }
 
+void CFReturnsRetainedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 CFReturnsRetainedAttr *CFReturnsRetainedAttr::clone(ASTContext &C) const {
   auto *A = new (C) CFReturnsRetainedAttr(C, *this);
   A->Inherited = Inherited;
@@ -9382,6 +9662,9 @@ CFUnknownTransferAttr::CFUnknownTransferAttr(ASTContext &Ctx, const AttributeCom
 
 bool CFUnknownTransferAttr::isEquivalent(const CFUnknownTransferAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void CFUnknownTransferAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 CFUnknownTransferAttr *CFUnknownTransferAttr::clone(ASTContext &C) const {
@@ -9509,6 +9792,10 @@ bool CPUDispatchAttr::isEquivalent(const CPUDispatchAttr &Other, StructuralEquiv
   if (!equalAttrArgs(cpus_begin(), cpus_end(), Other.cpus_begin(), Other.cpus_end(), Context))
     return false;
   return true;
+}
+
+void CPUDispatchAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, cpus_begin(), cpus_end());
 }
 
 CPUDispatchAttr *CPUDispatchAttr::clone(ASTContext &C) const {
@@ -9677,6 +9964,10 @@ bool CPUSpecificAttr::isEquivalent(const CPUSpecificAttr &Other, StructuralEquiv
   return true;
 }
 
+void CPUSpecificAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, cpus_begin(), cpus_end());
+}
+
 CPUSpecificAttr *CPUSpecificAttr::clone(ASTContext &C) const {
   auto *A = new (C) CPUSpecificAttr(C, *this, cpus_, cpus_Size);
   A->Inherited = Inherited;
@@ -9829,6 +10120,12 @@ bool CUDAClusterDimsAttr::isEquivalent(const CUDAClusterDimsAttr &Other, Structu
   return true;
 }
 
+void CUDAClusterDimsAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getX());
+  profileAttrArg(ID, Ctx, getY());
+  profileAttrArg(ID, Ctx, getZ());
+}
+
 CUDAClusterDimsAttr *CUDAClusterDimsAttr::clone(ASTContext &C) const {
   auto *A = new (C) CUDAClusterDimsAttr(C, *this, x, y, z);
   A->Inherited = Inherited;
@@ -9942,6 +10239,9 @@ bool CUDAConstantAttr::isEquivalent(const CUDAConstantAttr &Other, StructuralEqu
   return true;
 }
 
+void CUDAConstantAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 CUDAConstantAttr *CUDAConstantAttr::clone(ASTContext &C) const {
   auto *A = new (C) CUDAConstantAttr(C, *this);
   A->Inherited = Inherited;
@@ -10038,6 +10338,9 @@ CUDADeviceAttr::CUDADeviceAttr(ASTContext &Ctx, const AttributeCommonInfo &Commo
 
 bool CUDADeviceAttr::isEquivalent(const CUDADeviceAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void CUDADeviceAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 CUDADeviceAttr *CUDADeviceAttr::clone(ASTContext &C) const {
@@ -10138,6 +10441,9 @@ bool CUDADeviceBuiltinSurfaceTypeAttr::isEquivalent(const CUDADeviceBuiltinSurfa
   return true;
 }
 
+void CUDADeviceBuiltinSurfaceTypeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 CUDADeviceBuiltinSurfaceTypeAttr *CUDADeviceBuiltinSurfaceTypeAttr::clone(ASTContext &C) const {
   auto *A = new (C) CUDADeviceBuiltinSurfaceTypeAttr(C, *this);
   A->Inherited = Inherited;
@@ -10234,6 +10540,9 @@ CUDADeviceBuiltinTextureTypeAttr::CUDADeviceBuiltinTextureTypeAttr(ASTContext &C
 
 bool CUDADeviceBuiltinTextureTypeAttr::isEquivalent(const CUDADeviceBuiltinTextureTypeAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void CUDADeviceBuiltinTextureTypeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 CUDADeviceBuiltinTextureTypeAttr *CUDADeviceBuiltinTextureTypeAttr::clone(ASTContext &C) const {
@@ -10334,6 +10643,9 @@ bool CUDAGlobalAttr::isEquivalent(const CUDAGlobalAttr &Other, StructuralEquival
   return true;
 }
 
+void CUDAGlobalAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 CUDAGlobalAttr *CUDAGlobalAttr::clone(ASTContext &C) const {
   auto *A = new (C) CUDAGlobalAttr(C, *this);
   A->Inherited = Inherited;
@@ -10430,6 +10742,9 @@ CUDAGridConstantAttr::CUDAGridConstantAttr(ASTContext &Ctx, const AttributeCommo
 
 bool CUDAGridConstantAttr::isEquivalent(const CUDAGridConstantAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void CUDAGridConstantAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 CUDAGridConstantAttr *CUDAGridConstantAttr::clone(ASTContext &C) const {
@@ -10530,6 +10845,9 @@ bool CUDAHostAttr::isEquivalent(const CUDAHostAttr &Other, StructuralEquivalence
   return true;
 }
 
+void CUDAHostAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 CUDAHostAttr *CUDAHostAttr::clone(ASTContext &C) const {
   auto *A = new (C) CUDAHostAttr(C, *this);
   A->Inherited = Inherited;
@@ -10606,6 +10924,9 @@ CUDAInvalidTargetAttr::CUDAInvalidTargetAttr(ASTContext &Ctx, const AttributeCom
 
 bool CUDAInvalidTargetAttr::isEquivalent(const CUDAInvalidTargetAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void CUDAInvalidTargetAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 CUDAInvalidTargetAttr *CUDAInvalidTargetAttr::clone(ASTContext &C) const {
@@ -10707,6 +11028,12 @@ bool CUDALaunchBoundsAttr::isEquivalent(const CUDALaunchBoundsAttr &Other, Struc
   if (!equalAttrArgs(getMaxBlocks(), Other.getMaxBlocks(), Context))
     return false;
   return true;
+}
+
+void CUDALaunchBoundsAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getMaxThreads());
+  profileAttrArg(ID, Ctx, getMinBlocks());
+  profileAttrArg(ID, Ctx, getMaxBlocks());
 }
 
 CUDALaunchBoundsAttr *CUDALaunchBoundsAttr::clone(ASTContext &C) const {
@@ -10831,6 +11158,9 @@ bool CUDANoClusterAttr::isEquivalent(const CUDANoClusterAttr &Other, StructuralE
   return true;
 }
 
+void CUDANoClusterAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 CUDANoClusterAttr *CUDANoClusterAttr::clone(ASTContext &C) const {
   auto *A = new (C) CUDANoClusterAttr(C, *this);
   A->Inherited = Inherited;
@@ -10920,6 +11250,9 @@ CUDASharedAttr::CUDASharedAttr(ASTContext &Ctx, const AttributeCommonInfo &Commo
 
 bool CUDASharedAttr::isEquivalent(const CUDASharedAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void CUDASharedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 CUDASharedAttr *CUDASharedAttr::clone(ASTContext &C) const {
@@ -11030,6 +11363,9 @@ bool CXX11NoReturnAttr::isEquivalent(const CXX11NoReturnAttr &Other, StructuralE
   if (getSpelling() != Other.getSpelling()) return false;
 
   return true;
+}
+
+void CXX11NoReturnAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 CXX11NoReturnAttr *CXX11NoReturnAttr::clone(ASTContext &C) const {
@@ -11149,6 +11485,10 @@ bool CXXAssumeAttr::isEquivalent(const CXXAssumeAttr &Other, StructuralEquivalen
   if (!equalAttrArgs(getAssumption(), Other.getAssumption(), Context))
     return false;
   return true;
+}
+
+void CXXAssumeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getAssumption());
 }
 
 CXXAssumeAttr *CXXAssumeAttr::clone(ASTContext &C) const {
@@ -11322,6 +11662,10 @@ bool CallableWhenAttr::isEquivalent(const CallableWhenAttr &Other, StructuralEqu
   return true;
 }
 
+void CallableWhenAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, callableStates_begin(), callableStates_end());
+}
+
 CallableWhenAttr *CallableWhenAttr::clone(ASTContext &C) const {
   auto *A = new (C) CallableWhenAttr(C, *this, callableStates_, callableStates_Size);
   A->Inherited = Inherited;
@@ -11452,6 +11796,10 @@ bool CallbackAttr::isEquivalent(const CallbackAttr &Other, StructuralEquivalence
   if (!equalAttrArgs(encoding_begin(), encoding_end(), Other.encoding_begin(), Other.encoding_end(), Context))
     return false;
   return true;
+}
+
+void CallbackAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, encoding_begin(), encoding_end());
 }
 
 CallbackAttr *CallbackAttr::clone(ASTContext &C) const {
@@ -11587,6 +11935,9 @@ bool CalledOnceAttr::isEquivalent(const CalledOnceAttr &Other, StructuralEquival
   return true;
 }
 
+void CalledOnceAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 CalledOnceAttr *CalledOnceAttr::clone(ASTContext &C) const {
   auto *A = new (C) CalledOnceAttr(C, *this);
   A->Inherited = Inherited;
@@ -11717,6 +12068,10 @@ bool CapabilityAttr::isEquivalent(const CapabilityAttr &Other, StructuralEquival
   return true;
 }
 
+void CapabilityAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getName());
+}
+
 CapabilityAttr *CapabilityAttr::clone(ASTContext &C) const {
   auto *A = new (C) CapabilityAttr(C, *this, getName());
   A->Inherited = Inherited;
@@ -11825,6 +12180,9 @@ bool CapturedRecordAttr::isEquivalent(const CapturedRecordAttr &Other, Structura
   return true;
 }
 
+void CapturedRecordAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 CapturedRecordAttr *CapturedRecordAttr::clone(ASTContext &C) const {
   auto *A = new (C) CapturedRecordAttr(C, *this);
   A->Inherited = Inherited;
@@ -11896,6 +12254,9 @@ CarriesDependencyAttr::CarriesDependencyAttr(ASTContext &Ctx, const AttributeCom
 
 bool CarriesDependencyAttr::isEquivalent(const CarriesDependencyAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void CarriesDependencyAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 CarriesDependencyAttr *CarriesDependencyAttr::clone(ASTContext &C) const {
@@ -12004,6 +12365,10 @@ bool CleanupAttr::isEquivalent(const CleanupAttr &Other, StructuralEquivalenceCo
   if (!equalAttrArgs(getFunctionDecl(), Other.getFunctionDecl(), Context))
     return false;
   return true;
+}
+
+void CleanupAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getFunctionDecl());
 }
 
 CleanupAttr *CleanupAttr::clone(ASTContext &C) const {
@@ -12127,6 +12492,9 @@ bool ClspvLibclcBuiltinAttr::isEquivalent(const ClspvLibclcBuiltinAttr &Other, S
   return true;
 }
 
+void ClspvLibclcBuiltinAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ClspvLibclcBuiltinAttr *ClspvLibclcBuiltinAttr::clone(ASTContext &C) const {
   auto *A = new (C) ClspvLibclcBuiltinAttr(C, *this);
   A->Inherited = Inherited;
@@ -12212,6 +12580,9 @@ bool CmseNSCallAttr::isEquivalent(const CmseNSCallAttr &Other, StructuralEquival
   return true;
 }
 
+void CmseNSCallAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 CmseNSCallAttr *CmseNSCallAttr::clone(ASTContext &C) const {
   auto *A = new (C) CmseNSCallAttr(C, *this);
   A->Inherited = Inherited;
@@ -12281,6 +12652,9 @@ CmseNSEntryAttr::CmseNSEntryAttr(ASTContext &Ctx, const AttributeCommonInfo &Com
 
 bool CmseNSEntryAttr::isEquivalent(const CmseNSEntryAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void CmseNSEntryAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 CmseNSEntryAttr *CmseNSEntryAttr::clone(ASTContext &C) const {
@@ -12382,6 +12756,10 @@ bool CodeAlignAttr::isEquivalent(const CodeAlignAttr &Other, StructuralEquivalen
   if (!equalAttrArgs(getAlignment(), Other.getAlignment(), Context))
     return false;
   return true;
+}
+
+void CodeAlignAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getAlignment());
 }
 
 CodeAlignAttr *CodeAlignAttr::clone(ASTContext &C) const {
@@ -12541,6 +12919,10 @@ bool CodeModelAttr::isEquivalent(const CodeModelAttr &Other, StructuralEquivalen
   return true;
 }
 
+void CodeModelAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getModel());
+}
+
 CodeModelAttr *CodeModelAttr::clone(ASTContext &C) const {
   auto *A = new (C) CodeModelAttr(C, *this, model);
   A->Inherited = Inherited;
@@ -12646,6 +13028,10 @@ bool CodeSegAttr::isEquivalent(const CodeSegAttr &Other, StructuralEquivalenceCo
   return true;
 }
 
+void CodeSegAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getName());
+}
+
 CodeSegAttr *CodeSegAttr::clone(ASTContext &C) const {
   auto *A = new (C) CodeSegAttr(C, *this, getName());
   A->Inherited = Inherited;
@@ -12743,6 +13129,9 @@ ColdAttr::ColdAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
 
 bool ColdAttr::isEquivalent(const ColdAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ColdAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ColdAttr *ColdAttr::clone(ASTContext &C) const {
@@ -12854,6 +13243,9 @@ bool CommonAttr::isEquivalent(const CommonAttr &Other, StructuralEquivalenceCont
   return true;
 }
 
+void CommonAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 CommonAttr *CommonAttr::clone(ASTContext &C) const {
   auto *A = new (C) CommonAttr(C, *this);
   A->Inherited = Inherited;
@@ -12961,6 +13353,9 @@ ConstAttr::ConstAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
 
 bool ConstAttr::isEquivalent(const ConstAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ConstAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ConstAttr *ConstAttr::clone(ASTContext &C) const {
@@ -13101,6 +13496,9 @@ bool ConstInitAttr::isEquivalent(const ConstInitAttr &Other, StructuralEquivalen
   return true;
 }
 
+void ConstInitAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ConstInitAttr *ConstInitAttr::clone(ASTContext &C) const {
   auto *A = new (C) ConstInitAttr(C, *this);
   A->Inherited = Inherited;
@@ -13221,6 +13619,10 @@ bool ConstructorAttr::isEquivalent(const ConstructorAttr &Other, StructuralEquiv
   if (!equalAttrArgs(getPriority(), Other.getPriority(), Context))
     return false;
   return true;
+}
+
+void ConstructorAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getPriority());
 }
 
 ConstructorAttr *ConstructorAttr::clone(ASTContext &C) const {
@@ -13385,6 +13787,10 @@ bool ConsumableAttr::isEquivalent(const ConsumableAttr &Other, StructuralEquival
   return true;
 }
 
+void ConsumableAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getDefaultState());
+}
+
 ConsumableAttr *ConsumableAttr::clone(ASTContext &C) const {
   auto *A = new (C) ConsumableAttr(C, *this, defaultState);
   A->Inherited = Inherited;
@@ -13491,6 +13897,9 @@ bool ConsumableAutoCastAttr::isEquivalent(const ConsumableAutoCastAttr &Other, S
   return true;
 }
 
+void ConsumableAutoCastAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ConsumableAutoCastAttr *ConsumableAutoCastAttr::clone(ASTContext &C) const {
   auto *A = new (C) ConsumableAutoCastAttr(C, *this);
   A->Inherited = Inherited;
@@ -13587,6 +13996,9 @@ ConsumableSetOnReadAttr::ConsumableSetOnReadAttr(ASTContext &Ctx, const Attribut
 
 bool ConsumableSetOnReadAttr::isEquivalent(const ConsumableSetOnReadAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ConsumableSetOnReadAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ConsumableSetOnReadAttr *ConsumableSetOnReadAttr::clone(ASTContext &C) const {
@@ -13689,6 +14101,9 @@ ConvergentAttr::ConvergentAttr(ASTContext &Ctx, const AttributeCommonInfo &Commo
 
 bool ConvergentAttr::isEquivalent(const ConvergentAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ConvergentAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ConvergentAttr *ConvergentAttr::clone(ASTContext &C) const {
@@ -13800,6 +14215,9 @@ bool CoroAwaitElidableAttr::isEquivalent(const CoroAwaitElidableAttr &Other, Str
   return true;
 }
 
+void CoroAwaitElidableAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 CoroAwaitElidableAttr *CoroAwaitElidableAttr::clone(ASTContext &C) const {
   auto *A = new (C) CoroAwaitElidableAttr(C, *this);
   A->Inherited = Inherited;
@@ -13907,6 +14325,9 @@ CoroAwaitElidableArgumentAttr::CoroAwaitElidableArgumentAttr(ASTContext &Ctx, co
 
 bool CoroAwaitElidableArgumentAttr::isEquivalent(const CoroAwaitElidableArgumentAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void CoroAwaitElidableArgumentAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 CoroAwaitElidableArgumentAttr *CoroAwaitElidableArgumentAttr::clone(ASTContext &C) const {
@@ -14018,6 +14439,9 @@ bool CoroDisableLifetimeBoundAttr::isEquivalent(const CoroDisableLifetimeBoundAt
   return true;
 }
 
+void CoroDisableLifetimeBoundAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 CoroDisableLifetimeBoundAttr *CoroDisableLifetimeBoundAttr::clone(ASTContext &C) const {
   auto *A = new (C) CoroDisableLifetimeBoundAttr(C, *this);
   A->Inherited = Inherited;
@@ -14125,6 +14549,9 @@ CoroLifetimeBoundAttr::CoroLifetimeBoundAttr(ASTContext &Ctx, const AttributeCom
 
 bool CoroLifetimeBoundAttr::isEquivalent(const CoroLifetimeBoundAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void CoroLifetimeBoundAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 CoroLifetimeBoundAttr *CoroLifetimeBoundAttr::clone(ASTContext &C) const {
@@ -14236,6 +14663,9 @@ bool CoroOnlyDestroyWhenCompleteAttr::isEquivalent(const CoroOnlyDestroyWhenComp
   return true;
 }
 
+void CoroOnlyDestroyWhenCompleteAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 CoroOnlyDestroyWhenCompleteAttr *CoroOnlyDestroyWhenCompleteAttr::clone(ASTContext &C) const {
   auto *A = new (C) CoroOnlyDestroyWhenCompleteAttr(C, *this);
   A->Inherited = Inherited;
@@ -14345,6 +14775,9 @@ bool CoroReturnTypeAttr::isEquivalent(const CoroReturnTypeAttr &Other, Structura
   return true;
 }
 
+void CoroReturnTypeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 CoroReturnTypeAttr *CoroReturnTypeAttr::clone(ASTContext &C) const {
   auto *A = new (C) CoroReturnTypeAttr(C, *this);
   A->Inherited = Inherited;
@@ -14452,6 +14885,9 @@ CoroWrapperAttr::CoroWrapperAttr(ASTContext &Ctx, const AttributeCommonInfo &Com
 
 bool CoroWrapperAttr::isEquivalent(const CoroWrapperAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void CoroWrapperAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 CoroWrapperAttr *CoroWrapperAttr::clone(ASTContext &C) const {
@@ -14582,6 +15018,11 @@ bool CountedByAttr::isEquivalent(const CountedByAttr &Other, StructuralEquivalen
   if (!equalAttrArgs(getNestedLevel(), Other.getNestedLevel(), Context))
     return false;
   return true;
+}
+
+void CountedByAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getCount());
+  profileAttrArg(ID, Ctx, getNestedLevel());
 }
 
 CountedByAttr *CountedByAttr::clone(ASTContext &C) const {
@@ -14738,6 +15179,11 @@ bool CountedByOrNullAttr::isEquivalent(const CountedByOrNullAttr &Other, Structu
   return true;
 }
 
+void CountedByOrNullAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getCount());
+  profileAttrArg(ID, Ctx, getNestedLevel());
+}
+
 CountedByOrNullAttr *CountedByOrNullAttr::clone(ASTContext &C) const {
   auto *A = new (C) CountedByOrNullAttr(C, *this, count, nestedLevel);
   A->Inherited = Inherited;
@@ -14875,6 +15321,9 @@ bool DLLExportAttr::isEquivalent(const DLLExportAttr &Other, StructuralEquivalen
   return true;
 }
 
+void DLLExportAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 DLLExportAttr *DLLExportAttr::clone(ASTContext &C) const {
   auto *A = new (C) DLLExportAttr(C, *this);
   A->Inherited = Inherited;
@@ -14967,6 +15416,9 @@ bool DLLExportOnDeclAttr::isEquivalent(const DLLExportOnDeclAttr &Other, Structu
   return true;
 }
 
+void DLLExportOnDeclAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 DLLExportOnDeclAttr *DLLExportOnDeclAttr::clone(ASTContext &C) const {
   auto *A = new (C) DLLExportOnDeclAttr(C, *this);
   A->Inherited = Inherited;
@@ -15018,6 +15470,9 @@ DLLExportStaticLocalAttr::DLLExportStaticLocalAttr(ASTContext &Ctx, const Attrib
 
 bool DLLExportStaticLocalAttr::isEquivalent(const DLLExportStaticLocalAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void DLLExportStaticLocalAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 DLLExportStaticLocalAttr *DLLExportStaticLocalAttr::clone(ASTContext &C) const {
@@ -15099,6 +15554,9 @@ DLLImportAttr::DLLImportAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonI
 
 bool DLLImportAttr::isEquivalent(const DLLImportAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void DLLImportAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 DLLImportAttr *DLLImportAttr::clone(ASTContext &C) const {
@@ -15191,6 +15649,9 @@ DLLImportStaticLocalAttr::DLLImportStaticLocalAttr(ASTContext &Ctx, const Attrib
 
 bool DLLImportStaticLocalAttr::isEquivalent(const DLLImportStaticLocalAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void DLLImportStaticLocalAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 DLLImportStaticLocalAttr *DLLImportStaticLocalAttr::clone(ASTContext &C) const {
@@ -15304,6 +15765,11 @@ bool DeprecatedAttr::isEquivalent(const DeprecatedAttr &Other, StructuralEquival
   if (!equalAttrArgs(getReplacement(), Other.getReplacement(), Context))
     return false;
   return true;
+}
+
+void DeprecatedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getMessage());
+  profileAttrArg(ID, Ctx, getReplacement());
 }
 
 DeprecatedAttr *DeprecatedAttr::clone(ASTContext &C) const {
@@ -15460,6 +15926,10 @@ bool DestructorAttr::isEquivalent(const DestructorAttr &Other, StructuralEquival
   if (!equalAttrArgs(getPriority(), Other.getPriority(), Context))
     return false;
   return true;
+}
+
+void DestructorAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getPriority());
 }
 
 DestructorAttr *DestructorAttr::clone(ASTContext &C) const {
@@ -15643,6 +16113,9 @@ bool DeviceKernelAttr::isEquivalent(const DeviceKernelAttr &Other, StructuralEqu
   if (getSpelling() != Other.getSpelling()) return false;
 
   return true;
+}
+
+void DeviceKernelAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 DeviceKernelAttr *DeviceKernelAttr::clone(ASTContext &C) const {
@@ -15830,6 +16303,11 @@ bool DiagnoseAsBuiltinAttr::isEquivalent(const DiagnoseAsBuiltinAttr &Other, Str
   if (!equalAttrArgs(argIndices_begin(), argIndices_end(), Other.argIndices_begin(), Other.argIndices_end(), Context))
     return false;
   return true;
+}
+
+void DiagnoseAsBuiltinAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getFunction());
+  profileAttrArg(ID, Ctx, argIndices_begin(), argIndices_end());
 }
 
 DiagnoseAsBuiltinAttr *DiagnoseAsBuiltinAttr::clone(ASTContext &C) const {
@@ -16068,6 +16546,15 @@ bool DiagnoseIfAttr::isEquivalent(const DiagnoseIfAttr &Other, StructuralEquival
   return true;
 }
 
+void DiagnoseIfAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getCond());
+  profileAttrArg(ID, Ctx, getMessage());
+  profileAttrArg(ID, Ctx, getDefaultSeverity());
+  profileAttrArg(ID, Ctx, getWarningGroup());
+  profileAttrArg(ID, Ctx, getArgDependent());
+  profileAttrArg(ID, Ctx, getParent());
+}
+
 DiagnoseIfAttr *DiagnoseIfAttr::clone(ASTContext &C) const {
   auto *A = new (C) DiagnoseIfAttr(C, *this, cond, getMessage(), defaultSeverity, getWarningGroup(), argDependent, parent);
   A->Inherited = Inherited;
@@ -16173,6 +16660,9 @@ DisableSanitizerInstrumentationAttr::DisableSanitizerInstrumentationAttr(ASTCont
 
 bool DisableSanitizerInstrumentationAttr::isEquivalent(const DisableSanitizerInstrumentationAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void DisableSanitizerInstrumentationAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 DisableSanitizerInstrumentationAttr *DisableSanitizerInstrumentationAttr::clone(ASTContext &C) const {
@@ -16284,6 +16774,9 @@ bool DisableTailCallsAttr::isEquivalent(const DisableTailCallsAttr &Other, Struc
   return true;
 }
 
+void DisableTailCallsAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 DisableTailCallsAttr *DisableTailCallsAttr::clone(ASTContext &C) const {
   auto *A = new (C) DisableTailCallsAttr(C, *this);
   A->Inherited = Inherited;
@@ -16369,6 +16862,9 @@ bool EmptyBasesAttr::isEquivalent(const EmptyBasesAttr &Other, StructuralEquival
   return true;
 }
 
+void EmptyBasesAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 EmptyBasesAttr *EmptyBasesAttr::clone(ASTContext &C) const {
   auto *A = new (C) EmptyBasesAttr(C, *this);
   A->Inherited = Inherited;
@@ -16452,6 +16948,11 @@ bool EnableIfAttr::isEquivalent(const EnableIfAttr &Other, StructuralEquivalence
   if (!equalAttrArgs(getMessage(), Other.getMessage(), Context))
     return false;
   return true;
+}
+
+void EnableIfAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getCond());
+  profileAttrArg(ID, Ctx, getMessage());
 }
 
 EnableIfAttr *EnableIfAttr::clone(ASTContext &C) const {
@@ -16563,6 +17064,10 @@ bool EnforceTCBAttr::isEquivalent(const EnforceTCBAttr &Other, StructuralEquival
   if (!equalAttrArgs(getTCBName(), Other.getTCBName(), Context))
     return false;
   return true;
+}
+
+void EnforceTCBAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getTCBName());
 }
 
 EnforceTCBAttr *EnforceTCBAttr::clone(ASTContext &C) const {
@@ -16692,6 +17197,10 @@ bool EnforceTCBLeafAttr::isEquivalent(const EnforceTCBLeafAttr &Other, Structura
   if (!equalAttrArgs(getTCBName(), Other.getTCBName(), Context))
     return false;
   return true;
+}
+
+void EnforceTCBLeafAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getTCBName());
 }
 
 EnforceTCBLeafAttr *EnforceTCBLeafAttr::clone(ASTContext &C) const {
@@ -16838,6 +17347,10 @@ bool EnumExtensibilityAttr::isEquivalent(const EnumExtensibilityAttr &Other, Str
   if (!equalAttrArgs(getExtensibility(), Other.getExtensibility(), Context))
     return false;
   return true;
+}
+
+void EnumExtensibilityAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getExtensibility());
 }
 
 EnumExtensibilityAttr *EnumExtensibilityAttr::clone(ASTContext &C) const {
@@ -16990,6 +17503,10 @@ bool ErrorAttr::isEquivalent(const ErrorAttr &Other, StructuralEquivalenceContex
   if (!equalAttrArgs(getUserDiagnostic(), Other.getUserDiagnostic(), Context))
     return false;
   return true;
+}
+
+void ErrorAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getUserDiagnostic());
 }
 
 ErrorAttr *ErrorAttr::clone(ASTContext &C) const {
@@ -17146,6 +17663,9 @@ bool ExcludeFromExplicitInstantiationAttr::isEquivalent(const ExcludeFromExplici
   return true;
 }
 
+void ExcludeFromExplicitInstantiationAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ExcludeFromExplicitInstantiationAttr *ExcludeFromExplicitInstantiationAttr::clone(ASTContext &C) const {
   auto *A = new (C) ExcludeFromExplicitInstantiationAttr(C, *this);
   A->Inherited = Inherited;
@@ -17253,6 +17773,9 @@ ExplicitInitAttr::ExplicitInitAttr(ASTContext &Ctx, const AttributeCommonInfo &C
 
 bool ExplicitInitAttr::isEquivalent(const ExplicitInitAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ExplicitInitAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ExplicitInitAttr *ExplicitInitAttr::clone(ASTContext &C) const {
@@ -17368,6 +17891,10 @@ bool ExtVectorTypeAttr::isEquivalent(const ExtVectorTypeAttr &Other, StructuralE
   if (!equalAttrArgs(getNumElements(), Other.getNumElements(), Context))
     return false;
   return true;
+}
+
+void ExtVectorTypeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getNumElements());
 }
 
 ExtVectorTypeAttr *ExtVectorTypeAttr::clone(ASTContext &C) const {
@@ -17537,6 +18064,13 @@ bool ExternalSourceSymbolAttr::isEquivalent(const ExternalSourceSymbolAttr &Othe
   return true;
 }
 
+void ExternalSourceSymbolAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getLanguage());
+  profileAttrArg(ID, Ctx, getDefinedIn());
+  profileAttrArg(ID, Ctx, getGeneratedDeclaration());
+  profileAttrArg(ID, Ctx, getUSR());
+}
+
 ExternalSourceSymbolAttr *ExternalSourceSymbolAttr::clone(ASTContext &C) const {
   auto *A = new (C) ExternalSourceSymbolAttr(C, *this, getLanguage(), getDefinedIn(), generatedDeclaration, getUSR());
   A->Inherited = Inherited;
@@ -17688,6 +18222,9 @@ bool FallThroughAttr::isEquivalent(const FallThroughAttr &Other, StructuralEquiv
   return true;
 }
 
+void FallThroughAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 FallThroughAttr *FallThroughAttr::clone(ASTContext &C) const {
   auto *A = new (C) FallThroughAttr(C, *this);
   A->Inherited = Inherited;
@@ -17822,6 +18359,9 @@ bool FastCallAttr::isEquivalent(const FastCallAttr &Other, StructuralEquivalence
   return true;
 }
 
+void FastCallAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 FastCallAttr *FastCallAttr::clone(ASTContext &C) const {
   auto *A = new (C) FastCallAttr(C, *this);
   A->Inherited = Inherited;
@@ -17948,6 +18488,9 @@ bool FinalAttr::isEquivalent(const FinalAttr &Other, StructuralEquivalenceContex
   return true;
 }
 
+void FinalAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 FinalAttr *FinalAttr::clone(ASTContext &C) const {
   auto *A = new (C) FinalAttr(C, *this);
   A->Inherited = Inherited;
@@ -18048,6 +18591,9 @@ FlagEnumAttr::FlagEnumAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInf
 
 bool FlagEnumAttr::isEquivalent(const FlagEnumAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void FlagEnumAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 FlagEnumAttr *FlagEnumAttr::clone(ASTContext &C) const {
@@ -18157,6 +18703,9 @@ FlattenAttr::FlattenAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
 
 bool FlattenAttr::isEquivalent(const FlattenAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void FlattenAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 FlattenAttr *FlattenAttr::clone(ASTContext &C) const {
@@ -18284,6 +18833,12 @@ bool FormatAttr::isEquivalent(const FormatAttr &Other, StructuralEquivalenceCont
   if (!equalAttrArgs(getFirstArg(), Other.getFirstArg(), Context))
     return false;
   return true;
+}
+
+void FormatAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getType());
+  profileAttrArg(ID, Ctx, getFormatIdx());
+  profileAttrArg(ID, Ctx, getFirstArg());
 }
 
 FormatAttr *FormatAttr::clone(ASTContext &C) const {
@@ -18425,6 +18980,10 @@ bool FormatArgAttr::isEquivalent(const FormatArgAttr &Other, StructuralEquivalen
   return true;
 }
 
+void FormatArgAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getFormatIdx());
+}
+
 FormatArgAttr *FormatArgAttr::clone(ASTContext &C) const {
   auto *A = new (C) FormatArgAttr(C, *this, formatIdx);
   A->Inherited = Inherited;
@@ -18562,6 +19121,12 @@ bool FormatMatchesAttr::isEquivalent(const FormatMatchesAttr &Other, StructuralE
   if (!equalAttrArgs(getExpectedFormat(), Other.getExpectedFormat(), Context))
     return false;
   return true;
+}
+
+void FormatMatchesAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getType());
+  profileAttrArg(ID, Ctx, getFormatIdx());
+  profileAttrArg(ID, Ctx, getExpectedFormat());
 }
 
 FormatMatchesAttr *FormatMatchesAttr::clone(ASTContext &C) const {
@@ -18728,6 +19293,10 @@ bool FunctionReturnThunksAttr::isEquivalent(const FunctionReturnThunksAttr &Othe
   return true;
 }
 
+void FunctionReturnThunksAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getThunkType());
+}
+
 FunctionReturnThunksAttr *FunctionReturnThunksAttr::clone(ASTContext &C) const {
   auto *A = new (C) FunctionReturnThunksAttr(C, *this, thunkType);
   A->Inherited = Inherited;
@@ -18849,6 +19418,9 @@ bool GCCStructAttr::isEquivalent(const GCCStructAttr &Other, StructuralEquivalen
   return true;
 }
 
+void GCCStructAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 GCCStructAttr *GCCStructAttr::clone(ASTContext &C) const {
   auto *A = new (C) GCCStructAttr(C, *this);
   A->Inherited = Inherited;
@@ -18958,6 +19530,9 @@ bool GNUInlineAttr::isEquivalent(const GNUInlineAttr &Other, StructuralEquivalen
   return true;
 }
 
+void GNUInlineAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 GNUInlineAttr *GNUInlineAttr::clone(ASTContext &C) const {
   auto *A = new (C) GNUInlineAttr(C, *this);
   A->Inherited = Inherited;
@@ -19055,6 +19630,10 @@ bool GuardedByAttr::isEquivalent(const GuardedByAttr &Other, StructuralEquivalen
   if (!equalAttrArgs(args_begin(), args_end(), Other.args_begin(), Other.args_end(), Context))
     return false;
   return true;
+}
+
+void GuardedByAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, args_begin(), args_end());
 }
 
 GuardedByAttr *GuardedByAttr::clone(ASTContext &C) const {
@@ -19156,6 +19735,9 @@ bool GuardedVarAttr::isEquivalent(const GuardedVarAttr &Other, StructuralEquival
   return true;
 }
 
+void GuardedVarAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 GuardedVarAttr *GuardedVarAttr::clone(ASTContext &C) const {
   auto *A = new (C) GuardedVarAttr(C, *this);
   A->Inherited = Inherited;
@@ -19254,6 +19836,9 @@ bool HIPManagedAttr::isEquivalent(const HIPManagedAttr &Other, StructuralEquival
   return true;
 }
 
+void HIPManagedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 HIPManagedAttr *HIPManagedAttr::clone(ASTContext &C) const {
   auto *A = new (C) HIPManagedAttr(C, *this);
   A->Inherited = Inherited;
@@ -19346,6 +19931,11 @@ bool HLSLAppliedSemanticAttr::isEquivalent(const HLSLAppliedSemanticAttr &Other,
   return true;
 }
 
+void HLSLAppliedSemanticAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getSemanticName());
+  profileAttrArg(ID, Ctx, getSemanticIndex());
+}
+
 HLSLAppliedSemanticAttr *HLSLAppliedSemanticAttr::clone(ASTContext &C) const {
   auto *A = new (C) HLSLAppliedSemanticAttr(C, *this, getSemanticName(), semanticIndex);
   A->Inherited = Inherited;
@@ -19405,6 +19995,10 @@ bool HLSLAssociatedResourceDeclAttr::isEquivalent(const HLSLAssociatedResourceDe
   return true;
 }
 
+void HLSLAssociatedResourceDeclAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getResDecl());
+}
+
 HLSLAssociatedResourceDeclAttr *HLSLAssociatedResourceDeclAttr::clone(ASTContext &C) const {
   auto *A = new (C) HLSLAssociatedResourceDeclAttr(C, *this, resDecl);
   A->Inherited = Inherited;
@@ -19418,6 +20012,80 @@ void HLSLAssociatedResourceDeclAttr::printPretty(raw_ostream &OS, const Printing
 
 const char *HLSLAssociatedResourceDeclAttr::getSpelling() const {
   return "(No spelling)";
+}
+
+
+// HLSLColumnMajorAttr implementation
+
+HLSLColumnMajorAttr *HLSLColumnMajorAttr::CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo) {
+  auto *A = new (Ctx) HLSLColumnMajorAttr(Ctx, CommonInfo);
+  A->setImplicit(true);
+  if (!A->isAttributeSpellingListCalculated() && !A->getAttrName())
+    A->setAttributeSpellingListIndex(0);
+  return A;
+}
+
+HLSLColumnMajorAttr *HLSLColumnMajorAttr::Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo) {
+  auto *A = new (Ctx) HLSLColumnMajorAttr(Ctx, CommonInfo);
+  if (!A->isAttributeSpellingListCalculated() && !A->getAttrName())
+    A->setAttributeSpellingListIndex(0);
+  return A;
+}
+
+HLSLColumnMajorAttr *HLSLColumnMajorAttr::CreateImplicit(ASTContext &Ctx, SourceRange Range) {
+  AttributeCommonInfo I(Range, NoSemaHandlerAttribute, {AttributeCommonInfo::AS_Keyword, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/});
+  return CreateImplicit(Ctx, I);
+}
+
+HLSLColumnMajorAttr *HLSLColumnMajorAttr::Create(ASTContext &Ctx, SourceRange Range) {
+  AttributeCommonInfo I(Range, NoSemaHandlerAttribute, {AttributeCommonInfo::AS_Keyword, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/});
+  return Create(Ctx, I);
+}
+
+HLSLColumnMajorAttr::HLSLColumnMajorAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             )
+  : TypeAttr(Ctx, CommonInfo, attr::HLSLColumnMajor, /*IsLateParsed=*/false)
+  {
+}
+
+bool HLSLColumnMajorAttr::isEquivalent(const HLSLColumnMajorAttr &Other, StructuralEquivalenceContext &Context) const {
+  return true;
+}
+
+void HLSLColumnMajorAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
+HLSLColumnMajorAttr *HLSLColumnMajorAttr::clone(ASTContext &C) const {
+  auto *A = new (C) HLSLColumnMajorAttr(C, *this);
+  A->Inherited = Inherited;
+  A->IsPackExpansion = IsPackExpansion;
+  A->setImplicit(Implicit);
+  return A;
+}
+
+void HLSLColumnMajorAttr::printPretty(raw_ostream &OS, const PrintingPolicy &Policy) const {
+  bool IsFirstArgument = true; (void)IsFirstArgument;
+  unsigned TrailingOmittedArgs = 0; (void)TrailingOmittedArgs;
+  switch (getAttributeSpellingListIndex()) {
+  default:
+    llvm_unreachable("Unknown attribute spelling!");
+    break;
+  case 0 : {
+    OS << "column_major";
+    OS << "";
+    break;
+  }
+}
+}
+
+const char *HLSLColumnMajorAttr::getSpelling() const {
+  switch (getAttributeSpellingListIndex()) {
+  default:
+    llvm_unreachable("Unknown attribute spelling!");
+    return "(No spelling)";
+  case 0:
+    return "column_major";
+  }
 }
 
 
@@ -19462,6 +20130,10 @@ bool HLSLContainedTypeAttr::isEquivalent(const HLSLContainedTypeAttr &Other, Str
   if (!equalAttrArgs(getType(), Other.getType(), Context))
     return false;
   return true;
+}
+
+void HLSLContainedTypeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getType());
 }
 
 HLSLContainedTypeAttr *HLSLContainedTypeAttr::clone(ASTContext &C) const {
@@ -19566,6 +20238,9 @@ bool HLSLControlFlowHintAttr::isEquivalent(const HLSLControlFlowHintAttr &Other,
   return true;
 }
 
+void HLSLControlFlowHintAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 HLSLControlFlowHintAttr *HLSLControlFlowHintAttr::clone(ASTContext &C) const {
   auto *A = new (C) HLSLControlFlowHintAttr(C, *this);
   A->Inherited = Inherited;
@@ -19644,6 +20319,9 @@ bool HLSLGroupSharedAddressSpaceAttr::isEquivalent(const HLSLGroupSharedAddressS
   return true;
 }
 
+void HLSLGroupSharedAddressSpaceAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 HLSLGroupSharedAddressSpaceAttr *HLSLGroupSharedAddressSpaceAttr::clone(ASTContext &C) const {
   auto *A = new (C) HLSLGroupSharedAddressSpaceAttr(C, *this);
   A->Inherited = Inherited;
@@ -19674,6 +20352,80 @@ const char *HLSLGroupSharedAddressSpaceAttr::getSpelling() const {
     return "(No spelling)";
   case 0:
     return "groupshared";
+  }
+}
+
+
+// HLSLIsArrayAttr implementation
+
+HLSLIsArrayAttr *HLSLIsArrayAttr::CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo) {
+  auto *A = new (Ctx) HLSLIsArrayAttr(Ctx, CommonInfo);
+  A->setImplicit(true);
+  if (!A->isAttributeSpellingListCalculated() && !A->getAttrName())
+    A->setAttributeSpellingListIndex(0);
+  return A;
+}
+
+HLSLIsArrayAttr *HLSLIsArrayAttr::Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo) {
+  auto *A = new (Ctx) HLSLIsArrayAttr(Ctx, CommonInfo);
+  if (!A->isAttributeSpellingListCalculated() && !A->getAttrName())
+    A->setAttributeSpellingListIndex(0);
+  return A;
+}
+
+HLSLIsArrayAttr *HLSLIsArrayAttr::CreateImplicit(ASTContext &Ctx, SourceRange Range) {
+  AttributeCommonInfo I(Range, NoSemaHandlerAttribute, {AttributeCommonInfo::AS_CXX11, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/});
+  return CreateImplicit(Ctx, I);
+}
+
+HLSLIsArrayAttr *HLSLIsArrayAttr::Create(ASTContext &Ctx, SourceRange Range) {
+  AttributeCommonInfo I(Range, NoSemaHandlerAttribute, {AttributeCommonInfo::AS_CXX11, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/});
+  return Create(Ctx, I);
+}
+
+HLSLIsArrayAttr::HLSLIsArrayAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             )
+  : TypeAttr(Ctx, CommonInfo, attr::HLSLIsArray, /*IsLateParsed=*/false)
+  {
+}
+
+bool HLSLIsArrayAttr::isEquivalent(const HLSLIsArrayAttr &Other, StructuralEquivalenceContext &Context) const {
+  return true;
+}
+
+void HLSLIsArrayAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
+HLSLIsArrayAttr *HLSLIsArrayAttr::clone(ASTContext &C) const {
+  auto *A = new (C) HLSLIsArrayAttr(C, *this);
+  A->Inherited = Inherited;
+  A->IsPackExpansion = IsPackExpansion;
+  A->setImplicit(Implicit);
+  return A;
+}
+
+void HLSLIsArrayAttr::printPretty(raw_ostream &OS, const PrintingPolicy &Policy) const {
+  bool IsFirstArgument = true; (void)IsFirstArgument;
+  unsigned TrailingOmittedArgs = 0; (void)TrailingOmittedArgs;
+  switch (getAttributeSpellingListIndex()) {
+  default:
+    llvm_unreachable("Unknown attribute spelling!");
+    break;
+  case 0 : {
+    OS << "[[hlsl::is_array";
+    OS << "]]";
+    break;
+  }
+}
+}
+
+const char *HLSLIsArrayAttr::getSpelling() const {
+  switch (getAttributeSpellingListIndex()) {
+  default:
+    llvm_unreachable("Unknown attribute spelling!");
+    return "(No spelling)";
+  case 0:
+    return "is_array";
   }
 }
 
@@ -19713,6 +20465,9 @@ HLSLIsCounterAttr::HLSLIsCounterAttr(ASTContext &Ctx, const AttributeCommonInfo 
 
 bool HLSLIsCounterAttr::isEquivalent(const HLSLIsCounterAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void HLSLIsCounterAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 HLSLIsCounterAttr *HLSLIsCounterAttr::clone(ASTContext &C) const {
@@ -19826,6 +20581,10 @@ bool HLSLLoopHintAttr::isEquivalent(const HLSLLoopHintAttr &Other, StructuralEqu
   return true;
 }
 
+void HLSLLoopHintAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getDirective());
+}
+
 HLSLLoopHintAttr *HLSLLoopHintAttr::clone(ASTContext &C) const {
   auto *A = new (C) HLSLLoopHintAttr(C, *this, directive);
   A->Inherited = Inherited;
@@ -19871,111 +20630,6 @@ const char *HLSLLoopHintAttr::getSpelling() const {
     return "unroll";
   case 1:
     return "loop";
-  }
-}
-
-
-// HLSLMatrixLayoutAttr implementation
-
-HLSLMatrixLayoutAttr *HLSLMatrixLayoutAttr::CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo) {
-  auto *A = new (Ctx) HLSLMatrixLayoutAttr(Ctx, CommonInfo);
-  A->setImplicit(true);
-  if (!A->isAttributeSpellingListCalculated() && !A->getAttrName())
-    A->setAttributeSpellingListIndex(0);
-  return A;
-}
-
-HLSLMatrixLayoutAttr *HLSLMatrixLayoutAttr::Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo) {
-  auto *A = new (Ctx) HLSLMatrixLayoutAttr(Ctx, CommonInfo);
-  return A;
-}
-
-HLSLMatrixLayoutAttr *HLSLMatrixLayoutAttr::CreateImplicit(ASTContext &Ctx, SourceRange Range, Spelling S) {
-  AttributeCommonInfo I(Range, NoSemaHandlerAttribute, [&]() {
-    switch (S) {
-    case Keyword_row_major:
-      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_Keyword, Keyword_row_major, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
-    case Keyword_column_major:
-      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_Keyword, Keyword_column_major, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
-    default:
-      llvm_unreachable("Unknown attribute spelling!");
-      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_Keyword, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
-    }
-  }());
-  return CreateImplicit(Ctx, I);
-}
-
-HLSLMatrixLayoutAttr *HLSLMatrixLayoutAttr::Create(ASTContext &Ctx, SourceRange Range, Spelling S) {
-  AttributeCommonInfo I(Range, NoSemaHandlerAttribute, [&]() {
-    switch (S) {
-    case Keyword_row_major:
-      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_Keyword, Keyword_row_major, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
-    case Keyword_column_major:
-      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_Keyword, Keyword_column_major, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
-    default:
-      llvm_unreachable("Unknown attribute spelling!");
-      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_Keyword, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
-    }
-  }());
-  return Create(Ctx, I);
-}
-
-HLSLMatrixLayoutAttr::HLSLMatrixLayoutAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-             )
-  : InheritableAttr(Ctx, CommonInfo, attr::HLSLMatrixLayout, /*IsLateParsed=*/false, false)
-  {
-}
-
-HLSLMatrixLayoutAttr::Spelling HLSLMatrixLayoutAttr::getSemanticSpelling() const {
-  switch (getAttributeSpellingListIndex()) {
-    default: llvm_unreachable("Unknown spelling list index");
-    case 0: return Keyword_row_major;
-    case 1: return Keyword_column_major;
-  }
-}
-bool HLSLMatrixLayoutAttr::isEquivalent(const HLSLMatrixLayoutAttr &Other, StructuralEquivalenceContext &Context) const {
-  if (getSpelling() != Other.getSpelling()) return false;
-
-  return true;
-}
-
-HLSLMatrixLayoutAttr *HLSLMatrixLayoutAttr::clone(ASTContext &C) const {
-  auto *A = new (C) HLSLMatrixLayoutAttr(C, *this);
-  A->Inherited = Inherited;
-  A->IsPackExpansion = IsPackExpansion;
-  A->setImplicit(Implicit);
-  return A;
-}
-
-void HLSLMatrixLayoutAttr::printPretty(raw_ostream &OS, const PrintingPolicy &Policy) const {
-  bool IsFirstArgument = true; (void)IsFirstArgument;
-  unsigned TrailingOmittedArgs = 0; (void)TrailingOmittedArgs;
-  switch (getAttributeSpellingListIndex()) {
-  default:
-    llvm_unreachable("Unknown attribute spelling!");
-    break;
-  case 0 : {
-    OS << "row_major";
-    OS << "";
-    break;
-  }
-  case 1 : {
-    OS << "column_major";
-    OS << "";
-    break;
-  }
-}
-}
-
-const char *HLSLMatrixLayoutAttr::getSpelling() const {
-  switch (getAttributeSpellingListIndex()) {
-  default:
-    llvm_unreachable("Unknown attribute spelling!");
-    return "(No spelling)";
-  case 0:
-    return "row_major";
-  case 1:
-    return "column_major";
   }
 }
 
@@ -20033,6 +20687,12 @@ bool HLSLNumThreadsAttr::isEquivalent(const HLSLNumThreadsAttr &Other, Structura
   if (!equalAttrArgs(getZ(), Other.getZ(), Context))
     return false;
   return true;
+}
+
+void HLSLNumThreadsAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getX());
+  profileAttrArg(ID, Ctx, getY());
+  profileAttrArg(ID, Ctx, getZ());
 }
 
 HLSLNumThreadsAttr *HLSLNumThreadsAttr::clone(ASTContext &C) const {
@@ -20124,6 +20784,11 @@ bool HLSLPackOffsetAttr::isEquivalent(const HLSLPackOffsetAttr &Other, Structura
   if (!equalAttrArgs(getComponent(), Other.getComponent(), Context))
     return false;
   return true;
+}
+
+void HLSLPackOffsetAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getSubcomponent());
+  profileAttrArg(ID, Ctx, getComponent());
 }
 
 HLSLPackOffsetAttr *HLSLPackOffsetAttr::clone(ASTContext &C) const {
@@ -20295,6 +20960,10 @@ bool HLSLParamModifierAttr::isEquivalent(const HLSLParamModifierAttr &Other, Str
   return true;
 }
 
+void HLSLParamModifierAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getMergedSpelling());
+}
+
 HLSLParamModifierAttr *HLSLParamModifierAttr::clone(ASTContext &C) const {
   auto *A = new (C) HLSLParamModifierAttr(C, *this, mergedSpelling);
   A->Inherited = Inherited;
@@ -20394,6 +21063,11 @@ bool HLSLParsedSemanticAttr::isEquivalent(const HLSLParsedSemanticAttr &Other, S
   return true;
 }
 
+void HLSLParsedSemanticAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getSemanticName());
+  profileAttrArg(ID, Ctx, getSemanticIndex());
+}
+
 HLSLParsedSemanticAttr *HLSLParsedSemanticAttr::clone(ASTContext &C) const {
   auto *A = new (C) HLSLParsedSemanticAttr(C, *this, getSemanticName(), semanticIndex);
   A->Inherited = Inherited;
@@ -20445,6 +21119,9 @@ HLSLROVAttr::HLSLROVAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
 
 bool HLSLROVAttr::isEquivalent(const HLSLROVAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void HLSLROVAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 HLSLROVAttr *HLSLROVAttr::clone(ASTContext &C) const {
@@ -20516,6 +21193,9 @@ HLSLRawBufferAttr::HLSLRawBufferAttr(ASTContext &Ctx, const AttributeCommonInfo 
 
 bool HLSLRawBufferAttr::isEquivalent(const HLSLRawBufferAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void HLSLRawBufferAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 HLSLRawBufferAttr *HLSLRawBufferAttr::clone(ASTContext &C) const {
@@ -20614,6 +21294,11 @@ bool HLSLResourceBindingAttr::isEquivalent(const HLSLResourceBindingAttr &Other,
   if (!equalAttrArgs(getSpace(), Other.getSpace(), Context))
     return false;
   return true;
+}
+
+void HLSLResourceBindingAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getSlot());
+  profileAttrArg(ID, Ctx, getSpace());
 }
 
 HLSLResourceBindingAttr *HLSLResourceBindingAttr::clone(ASTContext &C) const {
@@ -20722,6 +21407,10 @@ bool HLSLResourceClassAttr::isEquivalent(const HLSLResourceClassAttr &Other, Str
   return true;
 }
 
+void HLSLResourceClassAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getResourceClass());
+}
+
 HLSLResourceClassAttr *HLSLResourceClassAttr::clone(ASTContext &C) const {
   auto *A = new (C) HLSLResourceClassAttr(C, *this, resourceClass);
   A->Inherited = Inherited;
@@ -20828,6 +21517,10 @@ bool HLSLResourceDimensionAttr::isEquivalent(const HLSLResourceDimensionAttr &Ot
   return true;
 }
 
+void HLSLResourceDimensionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getDimension());
+}
+
 HLSLResourceDimensionAttr *HLSLResourceDimensionAttr::clone(ASTContext &C) const {
   auto *A = new (C) HLSLResourceDimensionAttr(C, *this, dimension);
   A->Inherited = Inherited;
@@ -20862,6 +21555,80 @@ const char *HLSLResourceDimensionAttr::getSpelling() const {
     return "(No spelling)";
   case 0:
     return "dimension";
+  }
+}
+
+
+// HLSLRowMajorAttr implementation
+
+HLSLRowMajorAttr *HLSLRowMajorAttr::CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo) {
+  auto *A = new (Ctx) HLSLRowMajorAttr(Ctx, CommonInfo);
+  A->setImplicit(true);
+  if (!A->isAttributeSpellingListCalculated() && !A->getAttrName())
+    A->setAttributeSpellingListIndex(0);
+  return A;
+}
+
+HLSLRowMajorAttr *HLSLRowMajorAttr::Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo) {
+  auto *A = new (Ctx) HLSLRowMajorAttr(Ctx, CommonInfo);
+  if (!A->isAttributeSpellingListCalculated() && !A->getAttrName())
+    A->setAttributeSpellingListIndex(0);
+  return A;
+}
+
+HLSLRowMajorAttr *HLSLRowMajorAttr::CreateImplicit(ASTContext &Ctx, SourceRange Range) {
+  AttributeCommonInfo I(Range, NoSemaHandlerAttribute, {AttributeCommonInfo::AS_Keyword, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/});
+  return CreateImplicit(Ctx, I);
+}
+
+HLSLRowMajorAttr *HLSLRowMajorAttr::Create(ASTContext &Ctx, SourceRange Range) {
+  AttributeCommonInfo I(Range, NoSemaHandlerAttribute, {AttributeCommonInfo::AS_Keyword, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/});
+  return Create(Ctx, I);
+}
+
+HLSLRowMajorAttr::HLSLRowMajorAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             )
+  : TypeAttr(Ctx, CommonInfo, attr::HLSLRowMajor, /*IsLateParsed=*/false)
+  {
+}
+
+bool HLSLRowMajorAttr::isEquivalent(const HLSLRowMajorAttr &Other, StructuralEquivalenceContext &Context) const {
+  return true;
+}
+
+void HLSLRowMajorAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
+HLSLRowMajorAttr *HLSLRowMajorAttr::clone(ASTContext &C) const {
+  auto *A = new (C) HLSLRowMajorAttr(C, *this);
+  A->Inherited = Inherited;
+  A->IsPackExpansion = IsPackExpansion;
+  A->setImplicit(Implicit);
+  return A;
+}
+
+void HLSLRowMajorAttr::printPretty(raw_ostream &OS, const PrintingPolicy &Policy) const {
+  bool IsFirstArgument = true; (void)IsFirstArgument;
+  unsigned TrailingOmittedArgs = 0; (void)TrailingOmittedArgs;
+  switch (getAttributeSpellingListIndex()) {
+  default:
+    llvm_unreachable("Unknown attribute spelling!");
+    break;
+  case 0 : {
+    OS << "row_major";
+    OS << "";
+    break;
+  }
+}
+}
+
+const char *HLSLRowMajorAttr::getSpelling() const {
+  switch (getAttributeSpellingListIndex()) {
+  default:
+    llvm_unreachable("Unknown attribute spelling!");
+    return "(No spelling)";
+  case 0:
+    return "row_major";
   }
 }
 
@@ -20951,6 +21718,10 @@ bool HLSLShaderAttr::isEquivalent(const HLSLShaderAttr &Other, StructuralEquival
   if (!equalAttrArgs(getType(), Other.getType(), Context))
     return false;
   return true;
+}
+
+void HLSLShaderAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getType());
 }
 
 HLSLShaderAttr *HLSLShaderAttr::clone(ASTContext &C) const {
@@ -21048,6 +21819,11 @@ bool HLSLUnparsedSemanticAttr::isEquivalent(const HLSLUnparsedSemanticAttr &Othe
   return true;
 }
 
+void HLSLUnparsedSemanticAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getIndex());
+  profileAttrArg(ID, Ctx, getExplicitIndex());
+}
+
 HLSLUnparsedSemanticAttr *HLSLUnparsedSemanticAttr::clone(ASTContext &C) const {
   auto *A = new (C) HLSLUnparsedSemanticAttr(C, *this, index, explicitIndex);
   A->Inherited = Inherited;
@@ -21120,6 +21896,11 @@ bool HLSLVkBindingAttr::isEquivalent(const HLSLVkBindingAttr &Other, StructuralE
   if (!equalAttrArgs(getSet(), Other.getSet(), Context))
     return false;
   return true;
+}
+
+void HLSLVkBindingAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getBinding());
+  profileAttrArg(ID, Ctx, getSet());
 }
 
 HLSLVkBindingAttr *HLSLVkBindingAttr::clone(ASTContext &C) const {
@@ -21205,6 +21986,10 @@ bool HLSLVkConstantIdAttr::isEquivalent(const HLSLVkConstantIdAttr &Other, Struc
   return true;
 }
 
+void HLSLVkConstantIdAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getId());
+}
+
 HLSLVkConstantIdAttr *HLSLVkConstantIdAttr::clone(ASTContext &C) const {
   auto *A = new (C) HLSLVkConstantIdAttr(C, *this, id);
   A->Inherited = Inherited;
@@ -21284,6 +22069,10 @@ bool HLSLVkExtBuiltinInputAttr::isEquivalent(const HLSLVkExtBuiltinInputAttr &Ot
   if (!equalAttrArgs(getBuiltIn(), Other.getBuiltIn(), Context))
     return false;
   return true;
+}
+
+void HLSLVkExtBuiltinInputAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getBuiltIn());
 }
 
 HLSLVkExtBuiltinInputAttr *HLSLVkExtBuiltinInputAttr::clone(ASTContext &C) const {
@@ -21367,6 +22156,10 @@ bool HLSLVkExtBuiltinOutputAttr::isEquivalent(const HLSLVkExtBuiltinOutputAttr &
   return true;
 }
 
+void HLSLVkExtBuiltinOutputAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getBuiltIn());
+}
+
 HLSLVkExtBuiltinOutputAttr *HLSLVkExtBuiltinOutputAttr::clone(ASTContext &C) const {
   auto *A = new (C) HLSLVkExtBuiltinOutputAttr(C, *this, builtIn);
   A->Inherited = Inherited;
@@ -21448,6 +22241,10 @@ bool HLSLVkLocationAttr::isEquivalent(const HLSLVkLocationAttr &Other, Structura
   return true;
 }
 
+void HLSLVkLocationAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getLocation());
+}
+
 HLSLVkLocationAttr *HLSLVkLocationAttr::clone(ASTContext &C) const {
   auto *A = new (C) HLSLVkLocationAttr(C, *this, location);
   A->Inherited = Inherited;
@@ -21521,6 +22318,9 @@ HLSLVkPushConstantAttr::HLSLVkPushConstantAttr(ASTContext &Ctx, const AttributeC
 
 bool HLSLVkPushConstantAttr::isEquivalent(const HLSLVkPushConstantAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void HLSLVkPushConstantAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 HLSLVkPushConstantAttr *HLSLVkPushConstantAttr::clone(ASTContext &C) const {
@@ -21620,6 +22420,12 @@ bool HLSLWaveSizeAttr::isEquivalent(const HLSLWaveSizeAttr &Other, StructuralEqu
   if (!equalAttrArgs(getPreferred(), Other.getPreferred(), Context))
     return false;
   return true;
+}
+
+void HLSLWaveSizeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getMin());
+  profileAttrArg(ID, Ctx, getMax());
+  profileAttrArg(ID, Ctx, getPreferred());
 }
 
 HLSLWaveSizeAttr *HLSLWaveSizeAttr::clone(ASTContext &C) const {
@@ -21723,6 +22529,9 @@ HotAttr::HotAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
 
 bool HotAttr::isEquivalent(const HotAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void HotAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 HotAttr *HotAttr::clone(ASTContext &C) const {
@@ -21836,6 +22645,9 @@ HybridPatchableAttr::HybridPatchableAttr(ASTContext &Ctx, const AttributeCommonI
 
 bool HybridPatchableAttr::isEquivalent(const HybridPatchableAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void HybridPatchableAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 HybridPatchableAttr *HybridPatchableAttr::clone(ASTContext &C) const {
@@ -21954,6 +22766,9 @@ bool IBActionAttr::isEquivalent(const IBActionAttr &Other, StructuralEquivalence
   return true;
 }
 
+void IBActionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 IBActionAttr *IBActionAttr::clone(ASTContext &C) const {
   auto *A = new (C) IBActionAttr(C, *this);
   A->Inherited = Inherited;
@@ -22061,6 +22876,9 @@ IBOutletAttr::IBOutletAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInf
 
 bool IBOutletAttr::isEquivalent(const IBOutletAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void IBOutletAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 IBOutletAttr *IBOutletAttr::clone(ASTContext &C) const {
@@ -22183,6 +23001,10 @@ bool IBOutletCollectionAttr::isEquivalent(const IBOutletCollectionAttr &Other, S
   if (!equalAttrArgs(getInterface(), Other.getInterface(), Context))
     return false;
   return true;
+}
+
+void IBOutletCollectionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getInterface());
 }
 
 IBOutletCollectionAttr *IBOutletCollectionAttr::clone(ASTContext &C) const {
@@ -22326,6 +23148,10 @@ bool IFuncAttr::isEquivalent(const IFuncAttr &Other, StructuralEquivalenceContex
   return true;
 }
 
+void IFuncAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getResolver());
+}
+
 IFuncAttr *IFuncAttr::clone(ASTContext &C) const {
   auto *A = new (C) IFuncAttr(C, *this, getResolver());
   A->Inherited = Inherited;
@@ -22423,6 +23249,9 @@ bool InferredNoReturnAttr::isEquivalent(const InferredNoReturnAttr &Other, Struc
   return true;
 }
 
+void InferredNoReturnAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 InferredNoReturnAttr *InferredNoReturnAttr::clone(ASTContext &C) const {
   auto *A = new (C) InferredNoReturnAttr(C, *this);
   A->Inherited = Inherited;
@@ -22500,6 +23329,10 @@ bool InitPriorityAttr::isEquivalent(const InitPriorityAttr &Other, StructuralEqu
   if (!equalAttrArgs(getPriority(), Other.getPriority(), Context))
     return false;
   return true;
+}
+
+void InitPriorityAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getPriority());
 }
 
 InitPriorityAttr *InitPriorityAttr::clone(ASTContext &C) const {
@@ -22596,6 +23429,10 @@ bool InitSegAttr::isEquivalent(const InitSegAttr &Other, StructuralEquivalenceCo
   return true;
 }
 
+void InitSegAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getSection());
+}
+
 InitSegAttr *InitSegAttr::clone(ASTContext &C) const {
   auto *A = new (C) InitSegAttr(C, *this, getSection());
   A->Inherited = Inherited;
@@ -22685,6 +23522,9 @@ IntelOclBiccAttr::IntelOclBiccAttr(ASTContext &Ctx, const AttributeCommonInfo &C
 
 bool IntelOclBiccAttr::isEquivalent(const IntelOclBiccAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void IntelOclBiccAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 IntelOclBiccAttr *IntelOclBiccAttr::clone(ASTContext &C) const {
@@ -22787,6 +23627,9 @@ InternalLinkageAttr::InternalLinkageAttr(ASTContext &Ctx, const AttributeCommonI
 
 bool InternalLinkageAttr::isEquivalent(const InternalLinkageAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void InternalLinkageAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 InternalLinkageAttr *InternalLinkageAttr::clone(ASTContext &C) const {
@@ -22898,6 +23741,9 @@ bool LTOVisibilityPublicAttr::isEquivalent(const LTOVisibilityPublicAttr &Other,
   return true;
 }
 
+void LTOVisibilityPublicAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 LTOVisibilityPublicAttr *LTOVisibilityPublicAttr::clone(ASTContext &C) const {
   auto *A = new (C) LTOVisibilityPublicAttr(C, *this);
   A->Inherited = Inherited;
@@ -22987,6 +23833,10 @@ bool LayoutVersionAttr::isEquivalent(const LayoutVersionAttr &Other, StructuralE
   if (!equalAttrArgs(getVersion(), Other.getVersion(), Context))
     return false;
   return true;
+}
+
+void LayoutVersionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getVersion());
 }
 
 LayoutVersionAttr *LayoutVersionAttr::clone(ASTContext &C) const {
@@ -23088,6 +23938,9 @@ bool LeafAttr::isEquivalent(const LeafAttr &Other, StructuralEquivalenceContext 
   return true;
 }
 
+void LeafAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 LeafAttr *LeafAttr::clone(ASTContext &C) const {
   auto *A = new (C) LeafAttr(C, *this);
   A->Inherited = Inherited;
@@ -23160,6 +24013,8 @@ LifetimeBoundAttr *LifetimeBoundAttr::CreateImplicit(ASTContext &Ctx, SourceRang
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_GNU, GNU_lifetimebound, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
     case CXX11_clang_lifetimebound:
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_CXX11, CXX11_clang_lifetimebound, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    case C23_clang_lifetimebound:
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_C23, C23_clang_lifetimebound, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
     default:
       llvm_unreachable("Unknown attribute spelling!");
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_GNU, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
@@ -23175,6 +24030,8 @@ LifetimeBoundAttr *LifetimeBoundAttr::Create(ASTContext &Ctx, SourceRange Range,
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_GNU, GNU_lifetimebound, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
     case CXX11_clang_lifetimebound:
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_CXX11, CXX11_clang_lifetimebound, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    case C23_clang_lifetimebound:
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_C23, C23_clang_lifetimebound, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
     default:
       llvm_unreachable("Unknown attribute spelling!");
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_GNU, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
@@ -23191,6 +24048,9 @@ LifetimeBoundAttr::LifetimeBoundAttr(ASTContext &Ctx, const AttributeCommonInfo 
 
 bool LifetimeBoundAttr::isEquivalent(const LifetimeBoundAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void LifetimeBoundAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 LifetimeBoundAttr *LifetimeBoundAttr::clone(ASTContext &C) const {
@@ -23218,6 +24078,11 @@ void LifetimeBoundAttr::printPretty(raw_ostream &OS, const PrintingPolicy &Polic
     OS << "]]";
     break;
   }
+  case 2 : {
+    OS << "[[clang::lifetimebound";
+    OS << "]]";
+    break;
+  }
 }
 }
 
@@ -23229,6 +24094,8 @@ const char *LifetimeBoundAttr::getSpelling() const {
   case 0:
     return "lifetimebound";
   case 1:
+    return "lifetimebound";
+  case 2:
     return "lifetimebound";
   }
 }
@@ -23258,6 +24125,8 @@ LifetimeCaptureByAttr *LifetimeCaptureByAttr::CreateImplicit(ASTContext &Ctx, in
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_GNU, GNU_lifetime_capture_by, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
     case CXX11_clang_lifetime_capture_by:
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_CXX11, CXX11_clang_lifetime_capture_by, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    case C23_clang_lifetime_capture_by:
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_C23, C23_clang_lifetime_capture_by, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
     default:
       llvm_unreachable("Unknown attribute spelling!");
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_GNU, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
@@ -23273,6 +24142,8 @@ LifetimeCaptureByAttr *LifetimeCaptureByAttr::Create(ASTContext &Ctx, int *Param
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_GNU, GNU_lifetime_capture_by, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
     case CXX11_clang_lifetime_capture_by:
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_CXX11, CXX11_clang_lifetime_capture_by, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
+    case C23_clang_lifetime_capture_by:
+      return AttributeCommonInfo::Form{AttributeCommonInfo::AS_C23, C23_clang_lifetime_capture_by, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
     default:
       llvm_unreachable("Unknown attribute spelling!");
       return AttributeCommonInfo::Form{AttributeCommonInfo::AS_GNU, 0, false /*IsAlignas*/, false /*IsRegularKeywordAttribute*/};
@@ -23303,6 +24174,10 @@ bool LifetimeCaptureByAttr::isEquivalent(const LifetimeCaptureByAttr &Other, Str
   if (!equalAttrArgs(params_begin(), params_end(), Other.params_begin(), Other.params_end(), Context))
     return false;
   return true;
+}
+
+void LifetimeCaptureByAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, params_begin(), params_end());
 }
 
 LifetimeCaptureByAttr *LifetimeCaptureByAttr::clone(ASTContext &C) const {
@@ -23346,6 +24221,19 @@ void LifetimeCaptureByAttr::printPretty(raw_ostream &OS, const PrintingPolicy &P
     OS << "]]";
     break;
   }
+  case 2 : {
+    OS << "[[clang::lifetime_capture_by";
+    OS << "";
+  for (const auto &Val : params()) {
+    DelimitAttributeArgument(OS, IsFirstArgument);
+    OS << Val;
+  }
+  OS << "";
+    if (!IsFirstArgument)
+      OS << ")";
+    OS << "]]";
+    break;
+  }
 }
 }
 
@@ -23357,6 +24245,8 @@ const char *LifetimeCaptureByAttr::getSpelling() const {
   case 0:
     return "lifetime_capture_by";
   case 1:
+    return "lifetime_capture_by";
+  case 2:
     return "lifetime_capture_by";
   }
 }
@@ -23417,6 +24307,9 @@ LikelyAttr::LikelyAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
 
 bool LikelyAttr::isEquivalent(const LikelyAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void LikelyAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 LikelyAttr *LikelyAttr::clone(ASTContext &C) const {
@@ -23521,6 +24414,9 @@ bool LoaderUninitializedAttr::isEquivalent(const LoaderUninitializedAttr &Other,
   return true;
 }
 
+void LoaderUninitializedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 LoaderUninitializedAttr *LoaderUninitializedAttr::clone(ASTContext &C) const {
   auto *A = new (C) LoaderUninitializedAttr(C, *this);
   A->Inherited = Inherited;
@@ -23610,6 +24506,10 @@ bool LockReturnedAttr::isEquivalent(const LockReturnedAttr &Other, StructuralEqu
   if (!equalAttrArgs(getArg(), Other.getArg(), Context))
     return false;
   return true;
+}
+
+void LockReturnedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getArg());
 }
 
 LockReturnedAttr *LockReturnedAttr::clone(ASTContext &C) const {
@@ -23730,6 +24630,10 @@ bool LocksExcludedAttr::isEquivalent(const LocksExcludedAttr &Other, StructuralE
   if (!equalAttrArgs(args_begin(), args_end(), Other.args_begin(), Other.args_end(), Context))
     return false;
   return true;
+}
+
+void LocksExcludedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, args_begin(), args_end());
 }
 
 LocksExcludedAttr *LocksExcludedAttr::clone(ASTContext &C) const {
@@ -23942,6 +24846,12 @@ bool LoopHintAttr::isEquivalent(const LoopHintAttr &Other, StructuralEquivalence
   return true;
 }
 
+void LoopHintAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getOption());
+  profileAttrArg(ID, Ctx, getState());
+  profileAttrArg(ID, Ctx, getValue());
+}
+
 LoopHintAttr *LoopHintAttr::clone(ASTContext &C) const {
   auto *A = new (C) LoopHintAttr(C, *this, option, state, value);
   A->Inherited = Inherited;
@@ -24047,6 +24957,10 @@ bool M68kInterruptAttr::isEquivalent(const M68kInterruptAttr &Other, StructuralE
   return true;
 }
 
+void M68kInterruptAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getNumber());
+}
+
 M68kInterruptAttr *M68kInterruptAttr::clone(ASTContext &C) const {
   auto *A = new (C) M68kInterruptAttr(C, *this, number);
   A->Inherited = Inherited;
@@ -24144,6 +25058,9 @@ M68kRTDAttr::M68kRTDAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
 
 bool M68kRTDAttr::isEquivalent(const M68kRTDAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void M68kRTDAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 M68kRTDAttr *M68kRTDAttr::clone(ASTContext &C) const {
@@ -24255,6 +25172,9 @@ bool MIGServerRoutineAttr::isEquivalent(const MIGServerRoutineAttr &Other, Struc
   return true;
 }
 
+void MIGServerRoutineAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 MIGServerRoutineAttr *MIGServerRoutineAttr::clone(ASTContext &C) const {
   auto *A = new (C) MIGServerRoutineAttr(C, *this);
   A->Inherited = Inherited;
@@ -24364,6 +25284,9 @@ bool MSABIAttr::isEquivalent(const MSABIAttr &Other, StructuralEquivalenceContex
   return true;
 }
 
+void MSABIAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 MSABIAttr *MSABIAttr::clone(ASTContext &C) const {
   auto *A = new (C) MSABIAttr(C, *this);
   A->Inherited = Inherited;
@@ -24449,6 +25372,9 @@ bool MSAllocatorAttr::isEquivalent(const MSAllocatorAttr &Other, StructuralEquiv
   return true;
 }
 
+void MSAllocatorAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 MSAllocatorAttr *MSAllocatorAttr::clone(ASTContext &C) const {
   auto *A = new (C) MSAllocatorAttr(C, *this);
   A->Inherited = Inherited;
@@ -24518,6 +25444,9 @@ MSConstexprAttr::MSConstexprAttr(ASTContext &Ctx, const AttributeCommonInfo &Com
 
 bool MSConstexprAttr::isEquivalent(const MSConstexprAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void MSConstexprAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 MSConstexprAttr *MSConstexprAttr::clone(ASTContext &C) const {
@@ -24692,6 +25621,10 @@ bool MSInheritanceAttr::isEquivalent(const MSInheritanceAttr &Other, StructuralE
   return true;
 }
 
+void MSInheritanceAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getBestCase());
+}
+
 MSInheritanceAttr *MSInheritanceAttr::clone(ASTContext &C) const {
   auto *A = new (C) MSInheritanceAttr(C, *this, bestCase);
   A->Inherited = Inherited;
@@ -24782,6 +25715,9 @@ MSNoVTableAttr::MSNoVTableAttr(ASTContext &Ctx, const AttributeCommonInfo &Commo
 
 bool MSNoVTableAttr::isEquivalent(const MSNoVTableAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void MSNoVTableAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 MSNoVTableAttr *MSNoVTableAttr::clone(ASTContext &C) const {
@@ -24883,6 +25819,10 @@ bool MSP430InterruptAttr::isEquivalent(const MSP430InterruptAttr &Other, Structu
   if (!equalAttrArgs(getNumber(), Other.getNumber(), Context))
     return false;
   return true;
+}
+
+void MSP430InterruptAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getNumber());
 }
 
 MSP430InterruptAttr *MSP430InterruptAttr::clone(ASTContext &C) const {
@@ -25006,6 +25946,9 @@ bool MSStructAttr::isEquivalent(const MSStructAttr &Other, StructuralEquivalence
   return true;
 }
 
+void MSStructAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 MSStructAttr *MSStructAttr::clone(ASTContext &C) const {
   auto *A = new (C) MSStructAttr(C, *this);
   A->Inherited = Inherited;
@@ -25097,6 +26040,10 @@ bool MSVtorDispAttr::isEquivalent(const MSVtorDispAttr &Other, StructuralEquival
   return true;
 }
 
+void MSVtorDispAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getVdm());
+}
+
 MSVtorDispAttr *MSVtorDispAttr::clone(ASTContext &C) const {
   auto *A = new (C) MSVtorDispAttr(C, *this, vdm);
   A->Inherited = Inherited;
@@ -25172,6 +26119,9 @@ MallocSpanAttr::MallocSpanAttr(ASTContext &Ctx, const AttributeCommonInfo &Commo
 
 bool MallocSpanAttr::isEquivalent(const MallocSpanAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void MallocSpanAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 MallocSpanAttr *MallocSpanAttr::clone(ASTContext &C) const {
@@ -25265,6 +26215,10 @@ bool MaxFieldAlignmentAttr::isEquivalent(const MaxFieldAlignmentAttr &Other, Str
   return true;
 }
 
+void MaxFieldAlignmentAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getAlignment());
+}
+
 MaxFieldAlignmentAttr *MaxFieldAlignmentAttr::clone(ASTContext &C) const {
   auto *A = new (C) MaxFieldAlignmentAttr(C, *this, alignment);
   A->Inherited = Inherited;
@@ -25340,6 +26294,9 @@ MayAliasAttr::MayAliasAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInf
 
 bool MayAliasAttr::isEquivalent(const MayAliasAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void MayAliasAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 MayAliasAttr *MayAliasAttr::clone(ASTContext &C) const {
@@ -25451,6 +26408,9 @@ bool MaybeUndefAttr::isEquivalent(const MaybeUndefAttr &Other, StructuralEquival
   return true;
 }
 
+void MaybeUndefAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 MaybeUndefAttr *MaybeUndefAttr::clone(ASTContext &C) const {
   auto *A = new (C) MaybeUndefAttr(C, *this);
   A->Inherited = Inherited;
@@ -25560,6 +26520,9 @@ bool MicroMipsAttr::isEquivalent(const MicroMipsAttr &Other, StructuralEquivalen
   return true;
 }
 
+void MicroMipsAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 MicroMipsAttr *MicroMipsAttr::clone(ASTContext &C) const {
   auto *A = new (C) MicroMipsAttr(C, *this);
   A->Inherited = Inherited;
@@ -25667,6 +26630,9 @@ MinSizeAttr::MinSizeAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
 
 bool MinSizeAttr::isEquivalent(const MinSizeAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void MinSizeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 MinSizeAttr *MinSizeAttr::clone(ASTContext &C) const {
@@ -25782,6 +26748,10 @@ bool MinVectorWidthAttr::isEquivalent(const MinVectorWidthAttr &Other, Structura
   if (!equalAttrArgs(getVectorWidth(), Other.getVectorWidth(), Context))
     return false;
   return true;
+}
+
+void MinVectorWidthAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getVectorWidth());
 }
 
 MinVectorWidthAttr *MinVectorWidthAttr::clone(ASTContext &C) const {
@@ -25903,6 +26873,9 @@ Mips16Attr::Mips16Attr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
 
 bool Mips16Attr::isEquivalent(const Mips16Attr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void Mips16Attr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 Mips16Attr *Mips16Attr::clone(ASTContext &C) const {
@@ -26054,6 +27027,10 @@ bool MipsInterruptAttr::isEquivalent(const MipsInterruptAttr &Other, StructuralE
   return true;
 }
 
+void MipsInterruptAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getInterrupt());
+}
+
 MipsInterruptAttr *MipsInterruptAttr::clone(ASTContext &C) const {
   auto *A = new (C) MipsInterruptAttr(C, *this, interrupt);
   A->Inherited = Inherited;
@@ -26196,6 +27173,9 @@ bool MipsLongCallAttr::isEquivalent(const MipsLongCallAttr &Other, StructuralEqu
   if (getSpelling() != Other.getSpelling()) return false;
 
   return true;
+}
+
+void MipsLongCallAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 MipsLongCallAttr *MipsLongCallAttr::clone(ASTContext &C) const {
@@ -26351,6 +27331,9 @@ bool MipsShortCallAttr::isEquivalent(const MipsShortCallAttr &Other, StructuralE
   return true;
 }
 
+void MipsShortCallAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 MipsShortCallAttr *MipsShortCallAttr::clone(ASTContext &C) const {
   auto *A = new (C) MipsShortCallAttr(C, *this);
   A->Inherited = Inherited;
@@ -26485,6 +27468,10 @@ bool ModeAttr::isEquivalent(const ModeAttr &Other, StructuralEquivalenceContext 
   if (!equalAttrArgs(getMode(), Other.getMode(), Context))
     return false;
   return true;
+}
+
+void ModeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getMode());
 }
 
 ModeAttr *ModeAttr::clone(ASTContext &C) const {
@@ -26650,6 +27637,12 @@ bool ModularFormatAttr::isEquivalent(const ModularFormatAttr &Other, StructuralE
   return true;
 }
 
+void ModularFormatAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getModularImplFn());
+  profileAttrArg(ID, Ctx, getImplName());
+  profileAttrArg(ID, Ctx, aspects_begin(), aspects_end());
+}
+
 ModularFormatAttr *ModularFormatAttr::clone(ASTContext &C) const {
   auto *A = new (C) ModularFormatAttr(C, *this, modularImplFn, getImplName(), aspects_, aspects_Size);
   A->Inherited = Inherited;
@@ -26795,6 +27788,9 @@ bool MustTailAttr::isEquivalent(const MustTailAttr &Other, StructuralEquivalence
   return true;
 }
 
+void MustTailAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 MustTailAttr *MustTailAttr::clone(ASTContext &C) const {
   auto *A = new (C) MustTailAttr(C, *this);
   A->Inherited = Inherited;
@@ -26902,6 +27898,9 @@ NSConsumedAttr::NSConsumedAttr(ASTContext &Ctx, const AttributeCommonInfo &Commo
 
 bool NSConsumedAttr::isEquivalent(const NSConsumedAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void NSConsumedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 NSConsumedAttr *NSConsumedAttr::clone(ASTContext &C) const {
@@ -27013,6 +28012,9 @@ bool NSConsumesSelfAttr::isEquivalent(const NSConsumesSelfAttr &Other, Structura
   return true;
 }
 
+void NSConsumesSelfAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NSConsumesSelfAttr *NSConsumesSelfAttr::clone(ASTContext &C) const {
   auto *A = new (C) NSConsumesSelfAttr(C, *this);
   A->Inherited = Inherited;
@@ -27102,6 +28104,10 @@ bool NSErrorDomainAttr::isEquivalent(const NSErrorDomainAttr &Other, StructuralE
   if (!equalAttrArgs(getErrorDomain(), Other.getErrorDomain(), Context))
     return false;
   return true;
+}
+
+void NSErrorDomainAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getErrorDomain());
 }
 
 NSErrorDomainAttr *NSErrorDomainAttr::clone(ASTContext &C) const {
@@ -27201,6 +28207,9 @@ NSReturnsAutoreleasedAttr::NSReturnsAutoreleasedAttr(ASTContext &Ctx, const Attr
 
 bool NSReturnsAutoreleasedAttr::isEquivalent(const NSReturnsAutoreleasedAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void NSReturnsAutoreleasedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 NSReturnsAutoreleasedAttr *NSReturnsAutoreleasedAttr::clone(ASTContext &C) const {
@@ -27312,6 +28321,9 @@ bool NSReturnsNotRetainedAttr::isEquivalent(const NSReturnsNotRetainedAttr &Othe
   return true;
 }
 
+void NSReturnsNotRetainedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NSReturnsNotRetainedAttr *NSReturnsNotRetainedAttr::clone(ASTContext &C) const {
   auto *A = new (C) NSReturnsNotRetainedAttr(C, *this);
   A->Inherited = Inherited;
@@ -27419,6 +28431,9 @@ NSReturnsRetainedAttr::NSReturnsRetainedAttr(ASTContext &Ctx, const AttributeCom
 
 bool NSReturnsRetainedAttr::isEquivalent(const NSReturnsRetainedAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void NSReturnsRetainedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 NSReturnsRetainedAttr *NSReturnsRetainedAttr::clone(ASTContext &C) const {
@@ -27534,6 +28549,9 @@ bool NakedAttr::isEquivalent(const NakedAttr &Other, StructuralEquivalenceContex
   return true;
 }
 
+void NakedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NakedAttr *NakedAttr::clone(ASTContext &C) const {
   auto *A = new (C) NakedAttr(C, *this);
   A->Inherited = Inherited;
@@ -27624,6 +28642,9 @@ NoAliasAttr::NoAliasAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
 
 bool NoAliasAttr::isEquivalent(const NoAliasAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void NoAliasAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 NoAliasAttr *NoAliasAttr::clone(ASTContext &C) const {
@@ -27741,6 +28762,10 @@ bool NoBuiltinAttr::isEquivalent(const NoBuiltinAttr &Other, StructuralEquivalen
   if (!equalAttrArgs(builtinNames_begin(), builtinNames_end(), Other.builtinNames_begin(), Other.builtinNames_end(), Context))
     return false;
   return true;
+}
+
+void NoBuiltinAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, builtinNames_begin(), builtinNames_end());
 }
 
 NoBuiltinAttr *NoBuiltinAttr::clone(ASTContext &C) const {
@@ -27876,6 +28901,9 @@ bool NoCommonAttr::isEquivalent(const NoCommonAttr &Other, StructuralEquivalence
   return true;
 }
 
+void NoCommonAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NoCommonAttr *NoCommonAttr::clone(ASTContext &C) const {
   auto *A = new (C) NoCommonAttr(C, *this);
   A->Inherited = Inherited;
@@ -27987,6 +29015,9 @@ NoConvergentAttr::NoConvergentAttr(ASTContext &Ctx, const AttributeCommonInfo &C
 
 bool NoConvergentAttr::isEquivalent(const NoConvergentAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void NoConvergentAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 NoConvergentAttr *NoConvergentAttr::clone(ASTContext &C) const {
@@ -28105,6 +29136,9 @@ bool NoDebugAttr::isEquivalent(const NoDebugAttr &Other, StructuralEquivalenceCo
   return true;
 }
 
+void NoDebugAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NoDebugAttr *NoDebugAttr::clone(ASTContext &C) const {
   auto *A = new (C) NoDebugAttr(C, *this);
   A->Inherited = Inherited;
@@ -28214,6 +29248,9 @@ bool NoDerefAttr::isEquivalent(const NoDerefAttr &Other, StructuralEquivalenceCo
   return true;
 }
 
+void NoDerefAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NoDerefAttr *NoDerefAttr::clone(ASTContext &C) const {
   auto *A = new (C) NoDerefAttr(C, *this);
   A->Inherited = Inherited;
@@ -28319,6 +29356,9 @@ bool NoDestroyAttr::isEquivalent(const NoDestroyAttr &Other, StructuralEquivalen
   return true;
 }
 
+void NoDestroyAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NoDestroyAttr *NoDestroyAttr::clone(ASTContext &C) const {
   auto *A = new (C) NoDestroyAttr(C, *this);
   A->Inherited = Inherited;
@@ -28419,6 +29459,9 @@ NoDuplicateAttr::NoDuplicateAttr(ASTContext &Ctx, const AttributeCommonInfo &Com
 
 bool NoDuplicateAttr::isEquivalent(const NoDuplicateAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void NoDuplicateAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 NoDuplicateAttr *NoDuplicateAttr::clone(ASTContext &C) const {
@@ -28530,6 +29573,9 @@ bool NoEscapeAttr::isEquivalent(const NoEscapeAttr &Other, StructuralEquivalence
   return true;
 }
 
+void NoEscapeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NoEscapeAttr *NoEscapeAttr::clone(ASTContext &C) const {
   auto *A = new (C) NoEscapeAttr(C, *this);
   A->Inherited = Inherited;
@@ -28637,6 +29683,9 @@ NoFieldProtectionAttr::NoFieldProtectionAttr(ASTContext &Ctx, const AttributeCom
 
 bool NoFieldProtectionAttr::isEquivalent(const NoFieldProtectionAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void NoFieldProtectionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 NoFieldProtectionAttr *NoFieldProtectionAttr::clone(ASTContext &C) const {
@@ -28770,6 +29819,9 @@ NoInlineAttr::NoInlineAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInf
 
 bool NoInlineAttr::isEquivalent(const NoInlineAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void NoInlineAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 NoInlineAttr *NoInlineAttr::clone(ASTContext &C) const {
@@ -28923,6 +29975,9 @@ bool NoInstrumentFunctionAttr::isEquivalent(const NoInstrumentFunctionAttr &Othe
   return true;
 }
 
+void NoInstrumentFunctionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NoInstrumentFunctionAttr *NoInstrumentFunctionAttr::clone(ASTContext &C) const {
   auto *A = new (C) NoInstrumentFunctionAttr(C, *this);
   A->Inherited = Inherited;
@@ -29030,6 +30085,9 @@ NoMergeAttr::NoMergeAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
 
 bool NoMergeAttr::isEquivalent(const NoMergeAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void NoMergeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 NoMergeAttr *NoMergeAttr::clone(ASTContext &C) const {
@@ -29141,6 +30199,9 @@ bool NoMicroMipsAttr::isEquivalent(const NoMicroMipsAttr &Other, StructuralEquiv
   return true;
 }
 
+void NoMicroMipsAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NoMicroMipsAttr *NoMicroMipsAttr::clone(ASTContext &C) const {
   auto *A = new (C) NoMicroMipsAttr(C, *this);
   A->Inherited = Inherited;
@@ -29248,6 +30309,9 @@ NoMips16Attr::NoMips16Attr(ASTContext &Ctx, const AttributeCommonInfo &CommonInf
 
 bool NoMips16Attr::isEquivalent(const NoMips16Attr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void NoMips16Attr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 NoMips16Attr *NoMips16Attr::clone(ASTContext &C) const {
@@ -29359,6 +30423,9 @@ bool NoOutlineAttr::isEquivalent(const NoOutlineAttr &Other, StructuralEquivalen
   return true;
 }
 
+void NoOutlineAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NoOutlineAttr *NoOutlineAttr::clone(ASTContext &C) const {
   auto *A = new (C) NoOutlineAttr(C, *this);
   A->Inherited = Inherited;
@@ -29468,6 +30535,9 @@ bool NoProfileFunctionAttr::isEquivalent(const NoProfileFunctionAttr &Other, Str
   return true;
 }
 
+void NoProfileFunctionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NoProfileFunctionAttr *NoProfileFunctionAttr::clone(ASTContext &C) const {
   auto *A = new (C) NoProfileFunctionAttr(C, *this);
   A->Inherited = Inherited;
@@ -29575,6 +30645,9 @@ NoRandomizeLayoutAttr::NoRandomizeLayoutAttr(ASTContext &Ctx, const AttributeCom
 
 bool NoRandomizeLayoutAttr::isEquivalent(const NoRandomizeLayoutAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void NoRandomizeLayoutAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 NoRandomizeLayoutAttr *NoRandomizeLayoutAttr::clone(ASTContext &C) const {
@@ -29688,6 +30761,9 @@ NoReturnAttr::NoReturnAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInf
 
 bool NoReturnAttr::isEquivalent(const NoReturnAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void NoReturnAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 NoReturnAttr *NoReturnAttr::clone(ASTContext &C) const {
@@ -29834,6 +30910,10 @@ bool NoSanitizeAttr::isEquivalent(const NoSanitizeAttr &Other, StructuralEquival
   if (!equalAttrArgs(sanitizers_begin(), sanitizers_end(), Other.sanitizers_begin(), Other.sanitizers_end(), Context))
     return false;
   return true;
+}
+
+void NoSanitizeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, sanitizers_begin(), sanitizers_end());
 }
 
 NoSanitizeAttr *NoSanitizeAttr::clone(ASTContext &C) const {
@@ -30010,6 +31090,10 @@ bool NoSpecializationsAttr::isEquivalent(const NoSpecializationsAttr &Other, Str
   return true;
 }
 
+void NoSpecializationsAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getMessage());
+}
+
 NoSpecializationsAttr *NoSpecializationsAttr::clone(ASTContext &C) const {
   auto *A = new (C) NoSpecializationsAttr(C, *this, getMessage());
   A->Inherited = Inherited;
@@ -30120,6 +31204,9 @@ bool NoSpeculativeLoadHardeningAttr::isEquivalent(const NoSpeculativeLoadHardeni
   return true;
 }
 
+void NoSpeculativeLoadHardeningAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NoSpeculativeLoadHardeningAttr *NoSpeculativeLoadHardeningAttr::clone(ASTContext &C) const {
   auto *A = new (C) NoSpeculativeLoadHardeningAttr(C, *this);
   A->Inherited = Inherited;
@@ -30227,6 +31314,9 @@ NoSplitStackAttr::NoSplitStackAttr(ASTContext &Ctx, const AttributeCommonInfo &C
 
 bool NoSplitStackAttr::isEquivalent(const NoSplitStackAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void NoSplitStackAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 NoSplitStackAttr *NoSplitStackAttr::clone(ASTContext &C) const {
@@ -30361,6 +31451,9 @@ bool NoStackProtectorAttr::isEquivalent(const NoStackProtectorAttr &Other, Struc
   return true;
 }
 
+void NoStackProtectorAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NoStackProtectorAttr *NoStackProtectorAttr::clone(ASTContext &C) const {
   auto *A = new (C) NoStackProtectorAttr(C, *this);
   A->Inherited = Inherited;
@@ -30491,6 +31584,9 @@ bool NoThreadSafetyAnalysisAttr::isEquivalent(const NoThreadSafetyAnalysisAttr &
   return true;
 }
 
+void NoThreadSafetyAnalysisAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NoThreadSafetyAnalysisAttr *NoThreadSafetyAnalysisAttr::clone(ASTContext &C) const {
   auto *A = new (C) NoThreadSafetyAnalysisAttr(C, *this);
   A->Inherited = Inherited;
@@ -30604,6 +31700,9 @@ bool NoThrowAttr::isEquivalent(const NoThrowAttr &Other, StructuralEquivalenceCo
   return true;
 }
 
+void NoThrowAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NoThrowAttr *NoThrowAttr::clone(ASTContext &C) const {
   auto *A = new (C) NoThrowAttr(C, *this);
   A->Inherited = Inherited;
@@ -30696,6 +31795,9 @@ bool NoTrivialAutoVarInitAttr::isEquivalent(const NoTrivialAutoVarInitAttr &Othe
   return true;
 }
 
+void NoTrivialAutoVarInitAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NoTrivialAutoVarInitAttr *NoTrivialAutoVarInitAttr::clone(ASTContext &C) const {
   auto *A = new (C) NoTrivialAutoVarInitAttr(C, *this);
   A->Inherited = Inherited;
@@ -30785,6 +31887,9 @@ NoUniqueAddressAttr::NoUniqueAddressAttr(ASTContext &Ctx, const AttributeCommonI
 
 bool NoUniqueAddressAttr::isEquivalent(const NoUniqueAddressAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void NoUniqueAddressAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 NoUniqueAddressAttr *NoUniqueAddressAttr::clone(ASTContext &C) const {
@@ -30887,6 +31992,9 @@ NoUwtableAttr::NoUwtableAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonI
 
 bool NoUwtableAttr::isEquivalent(const NoUwtableAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void NoUwtableAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 NoUwtableAttr *NoUwtableAttr::clone(ASTContext &C) const {
@@ -31009,6 +32117,10 @@ bool NonAllocatingAttr::isEquivalent(const NonAllocatingAttr &Other, StructuralE
   if (!equalAttrArgs(getCond(), Other.getCond(), Context))
     return false;
   return true;
+}
+
+void NonAllocatingAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getCond());
 }
 
 NonAllocatingAttr *NonAllocatingAttr::clone(ASTContext &C) const {
@@ -31161,6 +32273,10 @@ bool NonBlockingAttr::isEquivalent(const NonBlockingAttr &Other, StructuralEquiv
   if (!equalAttrArgs(getCond(), Other.getCond(), Context))
     return false;
   return true;
+}
+
+void NonBlockingAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getCond());
 }
 
 NonBlockingAttr *NonBlockingAttr::clone(ASTContext &C) const {
@@ -31316,6 +32432,10 @@ bool NonNullAttr::isEquivalent(const NonNullAttr &Other, StructuralEquivalenceCo
   return true;
 }
 
+void NonNullAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, args_begin(), args_end());
+}
+
 NonNullAttr *NonNullAttr::clone(ASTContext &C) const {
   auto *A = new (C) NonNullAttr(C, *this, args_, args_Size);
   A->Inherited = Inherited;
@@ -31449,6 +32569,9 @@ bool NonStringAttr::isEquivalent(const NonStringAttr &Other, StructuralEquivalen
   return true;
 }
 
+void NonStringAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 NonStringAttr *NonStringAttr::clone(ASTContext &C) const {
   auto *A = new (C) NonStringAttr(C, *this);
   A->Inherited = Inherited;
@@ -31556,6 +32679,9 @@ NotTailCalledAttr::NotTailCalledAttr(ASTContext &Ctx, const AttributeCommonInfo 
 
 bool NotTailCalledAttr::isEquivalent(const NotTailCalledAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void NotTailCalledAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 NotTailCalledAttr *NotTailCalledAttr::clone(ASTContext &C) const {
@@ -31696,6 +32822,12 @@ bool OMPAllocateDeclAttr::isEquivalent(const OMPAllocateDeclAttr &Other, Structu
   return true;
 }
 
+void OMPAllocateDeclAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getAllocatorType());
+  profileAttrArg(ID, Ctx, getAllocator());
+  profileAttrArg(ID, Ctx, getAlignment());
+}
+
 OMPAllocateDeclAttr *OMPAllocateDeclAttr::clone(ASTContext &C) const {
   auto *A = new (C) OMPAllocateDeclAttr(C, *this, allocatorType, allocator, alignment);
   A->Inherited = Inherited;
@@ -31755,6 +32887,10 @@ bool OMPAssumeAttr::isEquivalent(const OMPAssumeAttr &Other, StructuralEquivalen
   if (!equalAttrArgs(getAssumption(), Other.getAssumption(), Context))
     return false;
   return true;
+}
+
+void OMPAssumeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getAssumption());
 }
 
 OMPAssumeAttr *OMPAssumeAttr::clone(ASTContext &C) const {
@@ -31838,6 +32974,10 @@ bool OMPCaptureKindAttr::isEquivalent(const OMPCaptureKindAttr &Other, Structura
   return true;
 }
 
+void OMPCaptureKindAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getCaptureKindVal());
+}
+
 OMPCaptureKindAttr *OMPCaptureKindAttr::clone(ASTContext &C) const {
   auto *A = new (C) OMPCaptureKindAttr(C, *this, captureKindVal);
   A->Inherited = Inherited;
@@ -31889,6 +33029,9 @@ OMPCaptureNoInitAttr::OMPCaptureNoInitAttr(ASTContext &Ctx, const AttributeCommo
 
 bool OMPCaptureNoInitAttr::isEquivalent(const OMPCaptureNoInitAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void OMPCaptureNoInitAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 OMPCaptureNoInitAttr *OMPCaptureNoInitAttr::clone(ASTContext &C) const {
@@ -32033,6 +33176,17 @@ bool OMPDeclareSimdDeclAttr::isEquivalent(const OMPDeclareSimdDeclAttr &Other, S
   if (!equalAttrArgs(steps_begin(), steps_end(), Other.steps_begin(), Other.steps_end(), Context))
     return false;
   return true;
+}
+
+void OMPDeclareSimdDeclAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getBranchState());
+  profileAttrArg(ID, Ctx, getSimdlen());
+  profileAttrArg(ID, Ctx, uniforms_begin(), uniforms_end());
+  profileAttrArg(ID, Ctx, aligneds_begin(), aligneds_end());
+  profileAttrArg(ID, Ctx, alignments_begin(), alignments_end());
+  profileAttrArg(ID, Ctx, linears_begin(), linears_end());
+  profileAttrArg(ID, Ctx, modifiers_begin(), modifiers_end());
+  profileAttrArg(ID, Ctx, steps_begin(), steps_end());
 }
 
 OMPDeclareSimdDeclAttr *OMPDeclareSimdDeclAttr::clone(ASTContext &C) const {
@@ -32180,6 +33334,14 @@ bool OMPDeclareTargetDeclAttr::isEquivalent(const OMPDeclareTargetDeclAttr &Othe
   return true;
 }
 
+void OMPDeclareTargetDeclAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getMapType());
+  profileAttrArg(ID, Ctx, getDevType());
+  profileAttrArg(ID, Ctx, getIndirectExpr());
+  profileAttrArg(ID, Ctx, getIndirect());
+  profileAttrArg(ID, Ctx, getLevel());
+}
+
 OMPDeclareTargetDeclAttr *OMPDeclareTargetDeclAttr::clone(ASTContext &C) const {
   auto *A = new (C) OMPDeclareTargetDeclAttr(C, *this, mapType, devType, indirectExpr, indirect, level);
   A->Inherited = Inherited;
@@ -32307,6 +33469,15 @@ bool OMPDeclareVariantAttr::isEquivalent(const OMPDeclareVariantAttr &Other, Str
   return true;
 }
 
+void OMPDeclareVariantAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getVariantFuncRef());
+  profileAttrArg(ID, Ctx, getTraitInfos());
+  profileAttrArg(ID, Ctx, adjustArgsNothing_begin(), adjustArgsNothing_end());
+  profileAttrArg(ID, Ctx, adjustArgsNeedDevicePtr_begin(), adjustArgsNeedDevicePtr_end());
+  profileAttrArg(ID, Ctx, adjustArgsNeedDeviceAddr_begin(), adjustArgsNeedDeviceAddr_end());
+  profileAttrArg(ID, Ctx, appendArgs_begin(), appendArgs_end());
+}
+
 OMPDeclareVariantAttr *OMPDeclareVariantAttr::clone(ASTContext &C) const {
   auto *A = new (C) OMPDeclareVariantAttr(C, *this, variantFuncRef, traitInfos, adjustArgsNothing_, adjustArgsNothing_Size, adjustArgsNeedDevicePtr_, adjustArgsNeedDevicePtr_Size, adjustArgsNeedDeviceAddr_, adjustArgsNeedDeviceAddr_Size, appendArgs_, appendArgs_Size);
   A->Inherited = Inherited;
@@ -32378,6 +33549,9 @@ bool OMPGroupPrivateDeclAttr::isEquivalent(const OMPGroupPrivateDeclAttr &Other,
   return true;
 }
 
+void OMPGroupPrivateDeclAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 OMPGroupPrivateDeclAttr *OMPGroupPrivateDeclAttr::clone(ASTContext &C) const {
   auto *A = new (C) OMPGroupPrivateDeclAttr(C, *this);
   A->Inherited = Inherited;
@@ -32437,6 +33611,10 @@ bool OMPReferencedVarAttr::isEquivalent(const OMPReferencedVarAttr &Other, Struc
   return true;
 }
 
+void OMPReferencedVarAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getRef());
+}
+
 OMPReferencedVarAttr *OMPReferencedVarAttr::clone(ASTContext &C) const {
   auto *A = new (C) OMPReferencedVarAttr(C, *this, ref);
   A->Inherited = Inherited;
@@ -32490,6 +33668,9 @@ bool OMPTargetIndirectCallAttr::isEquivalent(const OMPTargetIndirectCallAttr &Ot
   return true;
 }
 
+void OMPTargetIndirectCallAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 OMPTargetIndirectCallAttr *OMPTargetIndirectCallAttr::clone(ASTContext &C) const {
   auto *A = new (C) OMPTargetIndirectCallAttr(C, *this);
   A->Inherited = Inherited;
@@ -32541,6 +33722,9 @@ OMPThreadPrivateDeclAttr::OMPThreadPrivateDeclAttr(ASTContext &Ctx, const Attrib
 
 bool OMPThreadPrivateDeclAttr::isEquivalent(const OMPThreadPrivateDeclAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void OMPThreadPrivateDeclAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 OMPThreadPrivateDeclAttr *OMPThreadPrivateDeclAttr::clone(ASTContext &C) const {
@@ -32618,6 +33802,9 @@ OSConsumedAttr::OSConsumedAttr(ASTContext &Ctx, const AttributeCommonInfo &Commo
 
 bool OSConsumedAttr::isEquivalent(const OSConsumedAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void OSConsumedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 OSConsumedAttr *OSConsumedAttr::clone(ASTContext &C) const {
@@ -32729,6 +33916,9 @@ bool OSConsumesThisAttr::isEquivalent(const OSConsumesThisAttr &Other, Structura
   return true;
 }
 
+void OSConsumesThisAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 OSConsumesThisAttr *OSConsumesThisAttr::clone(ASTContext &C) const {
   auto *A = new (C) OSConsumesThisAttr(C, *this);
   A->Inherited = Inherited;
@@ -32836,6 +34026,9 @@ OSReturnsNotRetainedAttr::OSReturnsNotRetainedAttr(ASTContext &Ctx, const Attrib
 
 bool OSReturnsNotRetainedAttr::isEquivalent(const OSReturnsNotRetainedAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void OSReturnsNotRetainedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 OSReturnsNotRetainedAttr *OSReturnsNotRetainedAttr::clone(ASTContext &C) const {
@@ -32947,6 +34140,9 @@ bool OSReturnsRetainedAttr::isEquivalent(const OSReturnsRetainedAttr &Other, Str
   return true;
 }
 
+void OSReturnsRetainedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 OSReturnsRetainedAttr *OSReturnsRetainedAttr::clone(ASTContext &C) const {
   auto *A = new (C) OSReturnsRetainedAttr(C, *this);
   A->Inherited = Inherited;
@@ -33054,6 +34250,9 @@ OSReturnsRetainedOnNonZeroAttr::OSReturnsRetainedOnNonZeroAttr(ASTContext &Ctx, 
 
 bool OSReturnsRetainedOnNonZeroAttr::isEquivalent(const OSReturnsRetainedOnNonZeroAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void OSReturnsRetainedOnNonZeroAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 OSReturnsRetainedOnNonZeroAttr *OSReturnsRetainedOnNonZeroAttr::clone(ASTContext &C) const {
@@ -33165,6 +34364,9 @@ bool OSReturnsRetainedOnZeroAttr::isEquivalent(const OSReturnsRetainedOnZeroAttr
   return true;
 }
 
+void OSReturnsRetainedOnZeroAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 OSReturnsRetainedOnZeroAttr *OSReturnsRetainedOnZeroAttr::clone(ASTContext &C) const {
   auto *A = new (C) OSReturnsRetainedOnZeroAttr(C, *this);
   A->Inherited = Inherited;
@@ -33272,6 +34474,9 @@ ObjCBoxableAttr::ObjCBoxableAttr(ASTContext &Ctx, const AttributeCommonInfo &Com
 
 bool ObjCBoxableAttr::isEquivalent(const ObjCBoxableAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ObjCBoxableAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ObjCBoxableAttr *ObjCBoxableAttr::clone(ASTContext &C) const {
@@ -33387,6 +34592,10 @@ bool ObjCBridgeAttr::isEquivalent(const ObjCBridgeAttr &Other, StructuralEquival
   if (!equalAttrArgs(getBridgedType(), Other.getBridgedType(), Context))
     return false;
   return true;
+}
+
+void ObjCBridgeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getBridgedType());
 }
 
 ObjCBridgeAttr *ObjCBridgeAttr::clone(ASTContext &C) const {
@@ -33514,6 +34723,10 @@ bool ObjCBridgeMutableAttr::isEquivalent(const ObjCBridgeMutableAttr &Other, Str
   if (!equalAttrArgs(getBridgedType(), Other.getBridgedType(), Context))
     return false;
   return true;
+}
+
+void ObjCBridgeMutableAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getBridgedType());
 }
 
 ObjCBridgeMutableAttr *ObjCBridgeMutableAttr::clone(ASTContext &C) const {
@@ -33655,6 +34868,12 @@ bool ObjCBridgeRelatedAttr::isEquivalent(const ObjCBridgeRelatedAttr &Other, Str
   return true;
 }
 
+void ObjCBridgeRelatedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getRelatedClass());
+  profileAttrArg(ID, Ctx, getClassMethod());
+  profileAttrArg(ID, Ctx, getInstanceMethod());
+}
+
 ObjCBridgeRelatedAttr *ObjCBridgeRelatedAttr::clone(ASTContext &C) const {
   auto *A = new (C) ObjCBridgeRelatedAttr(C, *this, relatedClass, classMethod, instanceMethod);
   A->Inherited = Inherited;
@@ -33788,6 +35007,9 @@ bool ObjCClassStubAttr::isEquivalent(const ObjCClassStubAttr &Other, StructuralE
   return true;
 }
 
+void ObjCClassStubAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ObjCClassStubAttr *ObjCClassStubAttr::clone(ASTContext &C) const {
   auto *A = new (C) ObjCClassStubAttr(C, *this);
   A->Inherited = Inherited;
@@ -33895,6 +35117,9 @@ ObjCDesignatedInitializerAttr::ObjCDesignatedInitializerAttr(ASTContext &Ctx, co
 
 bool ObjCDesignatedInitializerAttr::isEquivalent(const ObjCDesignatedInitializerAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ObjCDesignatedInitializerAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ObjCDesignatedInitializerAttr *ObjCDesignatedInitializerAttr::clone(ASTContext &C) const {
@@ -34006,6 +35231,9 @@ bool ObjCDirectAttr::isEquivalent(const ObjCDirectAttr &Other, StructuralEquival
   return true;
 }
 
+void ObjCDirectAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ObjCDirectAttr *ObjCDirectAttr::clone(ASTContext &C) const {
   auto *A = new (C) ObjCDirectAttr(C, *this);
   A->Inherited = Inherited;
@@ -34113,6 +35341,9 @@ ObjCDirectMembersAttr::ObjCDirectMembersAttr(ASTContext &Ctx, const AttributeCom
 
 bool ObjCDirectMembersAttr::isEquivalent(const ObjCDirectMembersAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ObjCDirectMembersAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ObjCDirectMembersAttr *ObjCDirectMembersAttr::clone(ASTContext &C) const {
@@ -34224,6 +35455,9 @@ bool ObjCExceptionAttr::isEquivalent(const ObjCExceptionAttr &Other, StructuralE
   return true;
 }
 
+void ObjCExceptionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ObjCExceptionAttr *ObjCExceptionAttr::clone(ASTContext &C) const {
   auto *A = new (C) ObjCExceptionAttr(C, *this);
   A->Inherited = Inherited;
@@ -34333,6 +35567,9 @@ bool ObjCExplicitProtocolImplAttr::isEquivalent(const ObjCExplicitProtocolImplAt
   return true;
 }
 
+void ObjCExplicitProtocolImplAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ObjCExplicitProtocolImplAttr *ObjCExplicitProtocolImplAttr::clone(ASTContext &C) const {
   auto *A = new (C) ObjCExplicitProtocolImplAttr(C, *this);
   A->Inherited = Inherited;
@@ -34440,6 +35677,9 @@ ObjCExternallyRetainedAttr::ObjCExternallyRetainedAttr(ASTContext &Ctx, const At
 
 bool ObjCExternallyRetainedAttr::isEquivalent(const ObjCExternallyRetainedAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ObjCExternallyRetainedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ObjCExternallyRetainedAttr *ObjCExternallyRetainedAttr::clone(ASTContext &C) const {
@@ -34555,6 +35795,10 @@ bool ObjCGCAttr::isEquivalent(const ObjCGCAttr &Other, StructuralEquivalenceCont
   if (!equalAttrArgs(getKind(), Other.getKind(), Context))
     return false;
   return true;
+}
+
+void ObjCGCAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getKind());
 }
 
 ObjCGCAttr *ObjCGCAttr::clone(ASTContext &C) const {
@@ -34678,6 +35922,9 @@ bool ObjCIndependentClassAttr::isEquivalent(const ObjCIndependentClassAttr &Othe
   return true;
 }
 
+void ObjCIndependentClassAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ObjCIndependentClassAttr *ObjCIndependentClassAttr::clone(ASTContext &C) const {
   auto *A = new (C) ObjCIndependentClassAttr(C, *this);
   A->Inherited = Inherited;
@@ -34763,6 +36010,9 @@ bool ObjCInertUnsafeUnretainedAttr::isEquivalent(const ObjCInertUnsafeUnretained
   return true;
 }
 
+void ObjCInertUnsafeUnretainedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ObjCInertUnsafeUnretainedAttr *ObjCInertUnsafeUnretainedAttr::clone(ASTContext &C) const {
   auto *A = new (C) ObjCInertUnsafeUnretainedAttr(C, *this);
   A->Inherited = Inherited;
@@ -34832,6 +36082,9 @@ ObjCKindOfAttr::ObjCKindOfAttr(ASTContext &Ctx, const AttributeCommonInfo &Commo
 
 bool ObjCKindOfAttr::isEquivalent(const ObjCKindOfAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ObjCKindOfAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ObjCKindOfAttr *ObjCKindOfAttr::clone(ASTContext &C) const {
@@ -34962,6 +36215,10 @@ bool ObjCMethodFamilyAttr::isEquivalent(const ObjCMethodFamilyAttr &Other, Struc
   return true;
 }
 
+void ObjCMethodFamilyAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getFamily());
+}
+
 ObjCMethodFamilyAttr *ObjCMethodFamilyAttr::clone(ASTContext &C) const {
   auto *A = new (C) ObjCMethodFamilyAttr(C, *this, family);
   A->Inherited = Inherited;
@@ -35083,6 +36340,9 @@ bool ObjCNSObjectAttr::isEquivalent(const ObjCNSObjectAttr &Other, StructuralEqu
   return true;
 }
 
+void ObjCNSObjectAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ObjCNSObjectAttr *ObjCNSObjectAttr::clone(ASTContext &C) const {
   auto *A = new (C) ObjCNSObjectAttr(C, *this);
   A->Inherited = Inherited;
@@ -35192,6 +36452,9 @@ bool ObjCNonLazyClassAttr::isEquivalent(const ObjCNonLazyClassAttr &Other, Struc
   return true;
 }
 
+void ObjCNonLazyClassAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ObjCNonLazyClassAttr *ObjCNonLazyClassAttr::clone(ASTContext &C) const {
   auto *A = new (C) ObjCNonLazyClassAttr(C, *this);
   A->Inherited = Inherited;
@@ -35299,6 +36562,9 @@ ObjCNonRuntimeProtocolAttr::ObjCNonRuntimeProtocolAttr(ASTContext &Ctx, const At
 
 bool ObjCNonRuntimeProtocolAttr::isEquivalent(const ObjCNonRuntimeProtocolAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ObjCNonRuntimeProtocolAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ObjCNonRuntimeProtocolAttr *ObjCNonRuntimeProtocolAttr::clone(ASTContext &C) const {
@@ -35414,6 +36680,10 @@ bool ObjCOwnershipAttr::isEquivalent(const ObjCOwnershipAttr &Other, StructuralE
   if (!equalAttrArgs(getKind(), Other.getKind(), Context))
     return false;
   return true;
+}
+
+void ObjCOwnershipAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getKind());
 }
 
 ObjCOwnershipAttr *ObjCOwnershipAttr::clone(ASTContext &C) const {
@@ -35537,6 +36807,9 @@ bool ObjCPreciseLifetimeAttr::isEquivalent(const ObjCPreciseLifetimeAttr &Other,
   return true;
 }
 
+void ObjCPreciseLifetimeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ObjCPreciseLifetimeAttr *ObjCPreciseLifetimeAttr::clone(ASTContext &C) const {
   auto *A = new (C) ObjCPreciseLifetimeAttr(C, *this);
   A->Inherited = Inherited;
@@ -35644,6 +36917,9 @@ ObjCRequiresPropertyDefsAttr::ObjCRequiresPropertyDefsAttr(ASTContext &Ctx, cons
 
 bool ObjCRequiresPropertyDefsAttr::isEquivalent(const ObjCRequiresPropertyDefsAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ObjCRequiresPropertyDefsAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ObjCRequiresPropertyDefsAttr *ObjCRequiresPropertyDefsAttr::clone(ASTContext &C) const {
@@ -35755,6 +37031,9 @@ bool ObjCRequiresSuperAttr::isEquivalent(const ObjCRequiresSuperAttr &Other, Str
   return true;
 }
 
+void ObjCRequiresSuperAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ObjCRequiresSuperAttr *ObjCRequiresSuperAttr::clone(ASTContext &C) const {
   auto *A = new (C) ObjCRequiresSuperAttr(C, *this);
   A->Inherited = Inherited;
@@ -35864,6 +37143,9 @@ bool ObjCReturnsInnerPointerAttr::isEquivalent(const ObjCReturnsInnerPointerAttr
   return true;
 }
 
+void ObjCReturnsInnerPointerAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ObjCReturnsInnerPointerAttr *ObjCReturnsInnerPointerAttr::clone(ASTContext &C) const {
   auto *A = new (C) ObjCReturnsInnerPointerAttr(C, *this);
   A->Inherited = Inherited;
@@ -35971,6 +37253,9 @@ ObjCRootClassAttr::ObjCRootClassAttr(ASTContext &Ctx, const AttributeCommonInfo 
 
 bool ObjCRootClassAttr::isEquivalent(const ObjCRootClassAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ObjCRootClassAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ObjCRootClassAttr *ObjCRootClassAttr::clone(ASTContext &C) const {
@@ -36088,6 +37373,10 @@ bool ObjCRuntimeNameAttr::isEquivalent(const ObjCRuntimeNameAttr &Other, Structu
   if (!equalAttrArgs(getMetadataName(), Other.getMetadataName(), Context))
     return false;
   return true;
+}
+
+void ObjCRuntimeNameAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getMetadataName());
 }
 
 ObjCRuntimeNameAttr *ObjCRuntimeNameAttr::clone(ASTContext &C) const {
@@ -36211,6 +37500,9 @@ bool ObjCRuntimeVisibleAttr::isEquivalent(const ObjCRuntimeVisibleAttr &Other, S
   return true;
 }
 
+void ObjCRuntimeVisibleAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ObjCRuntimeVisibleAttr *ObjCRuntimeVisibleAttr::clone(ASTContext &C) const {
   auto *A = new (C) ObjCRuntimeVisibleAttr(C, *this);
   A->Inherited = Inherited;
@@ -36320,6 +37612,9 @@ bool ObjCSubclassingRestrictedAttr::isEquivalent(const ObjCSubclassingRestricted
   return true;
 }
 
+void ObjCSubclassingRestrictedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ObjCSubclassingRestrictedAttr *ObjCSubclassingRestrictedAttr::clone(ASTContext &C) const {
   auto *A = new (C) ObjCSubclassingRestrictedAttr(C, *this);
   A->Inherited = Inherited;
@@ -36405,6 +37700,9 @@ bool OpenACCRoutineAnnotAttr::isEquivalent(const OpenACCRoutineAnnotAttr &Other,
   return true;
 }
 
+void OpenACCRoutineAnnotAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 OpenACCRoutineAnnotAttr *OpenACCRoutineAnnotAttr::clone(ASTContext &C) const {
   auto *A = new (C) OpenACCRoutineAnnotAttr(C, *this);
   A->Inherited = Inherited;
@@ -36456,6 +37754,9 @@ OpenACCRoutineDeclAttr::OpenACCRoutineDeclAttr(ASTContext &Ctx, const AttributeC
 
 bool OpenACCRoutineDeclAttr::isEquivalent(const OpenACCRoutineDeclAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void OpenACCRoutineDeclAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 OpenACCRoutineDeclAttr *OpenACCRoutineDeclAttr::clone(ASTContext &C) const {
@@ -36562,6 +37863,9 @@ bool OpenCLAccessAttr::isEquivalent(const OpenCLAccessAttr &Other, StructuralEqu
   if (getSpelling() != Other.getSpelling()) return false;
 
   return true;
+}
+
+void OpenCLAccessAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 OpenCLAccessAttr *OpenCLAccessAttr::clone(ASTContext &C) const {
@@ -36708,6 +38012,9 @@ bool OpenCLConstantAddressSpaceAttr::isEquivalent(const OpenCLConstantAddressSpa
   return true;
 }
 
+void OpenCLConstantAddressSpaceAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 OpenCLConstantAddressSpaceAttr *OpenCLConstantAddressSpaceAttr::clone(ASTContext &C) const {
   auto *A = new (C) OpenCLConstantAddressSpaceAttr(C, *this);
   A->Inherited = Inherited;
@@ -36843,6 +38150,9 @@ bool OpenCLGenericAddressSpaceAttr::isEquivalent(const OpenCLGenericAddressSpace
   if (getSpelling() != Other.getSpelling()) return false;
 
   return true;
+}
+
+void OpenCLGenericAddressSpaceAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 OpenCLGenericAddressSpaceAttr *OpenCLGenericAddressSpaceAttr::clone(ASTContext &C) const {
@@ -36982,6 +38292,9 @@ bool OpenCLGlobalAddressSpaceAttr::isEquivalent(const OpenCLGlobalAddressSpaceAt
   return true;
 }
 
+void OpenCLGlobalAddressSpaceAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 OpenCLGlobalAddressSpaceAttr *OpenCLGlobalAddressSpaceAttr::clone(ASTContext &C) const {
   auto *A = new (C) OpenCLGlobalAddressSpaceAttr(C, *this);
   A->Inherited = Inherited;
@@ -37105,6 +38418,9 @@ bool OpenCLGlobalDeviceAddressSpaceAttr::isEquivalent(const OpenCLGlobalDeviceAd
   return true;
 }
 
+void OpenCLGlobalDeviceAddressSpaceAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 OpenCLGlobalDeviceAddressSpaceAttr *OpenCLGlobalDeviceAddressSpaceAttr::clone(ASTContext &C) const {
   auto *A = new (C) OpenCLGlobalDeviceAddressSpaceAttr(C, *this);
   A->Inherited = Inherited;
@@ -37214,6 +38530,9 @@ bool OpenCLGlobalHostAddressSpaceAttr::isEquivalent(const OpenCLGlobalHostAddres
   return true;
 }
 
+void OpenCLGlobalHostAddressSpaceAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 OpenCLGlobalHostAddressSpaceAttr *OpenCLGlobalHostAddressSpaceAttr::clone(ASTContext &C) const {
   auto *A = new (C) OpenCLGlobalHostAddressSpaceAttr(C, *this);
   A->Inherited = Inherited;
@@ -37303,6 +38622,10 @@ bool OpenCLIntelReqdSubGroupSizeAttr::isEquivalent(const OpenCLIntelReqdSubGroup
   if (!equalAttrArgs(getSubGroupSize(), Other.getSubGroupSize(), Context))
     return false;
   return true;
+}
+
+void OpenCLIntelReqdSubGroupSizeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getSubGroupSize());
 }
 
 OpenCLIntelReqdSubGroupSizeAttr *OpenCLIntelReqdSubGroupSizeAttr::clone(ASTContext &C) const {
@@ -37416,6 +38739,9 @@ bool OpenCLLocalAddressSpaceAttr::isEquivalent(const OpenCLLocalAddressSpaceAttr
   if (getSpelling() != Other.getSpelling()) return false;
 
   return true;
+}
+
+void OpenCLLocalAddressSpaceAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 OpenCLLocalAddressSpaceAttr *OpenCLLocalAddressSpaceAttr::clone(ASTContext &C) const {
@@ -37555,6 +38881,9 @@ bool OpenCLPrivateAddressSpaceAttr::isEquivalent(const OpenCLPrivateAddressSpace
   return true;
 }
 
+void OpenCLPrivateAddressSpaceAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 OpenCLPrivateAddressSpaceAttr *OpenCLPrivateAddressSpaceAttr::clone(ASTContext &C) const {
   auto *A = new (C) OpenCLPrivateAddressSpaceAttr(C, *this);
   A->Inherited = Inherited;
@@ -37667,6 +38996,10 @@ bool OpenCLUnrollHintAttr::isEquivalent(const OpenCLUnrollHintAttr &Other, Struc
   return true;
 }
 
+void OpenCLUnrollHintAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getUnrollHint());
+}
+
 OpenCLUnrollHintAttr *OpenCLUnrollHintAttr::clone(ASTContext &C) const {
   auto *A = new (C) OpenCLUnrollHintAttr(C, *this, unrollHint);
   A->Inherited = Inherited;
@@ -37764,6 +39097,9 @@ OptimizeNoneAttr::OptimizeNoneAttr(ASTContext &Ctx, const AttributeCommonInfo &C
 
 bool OptimizeNoneAttr::isEquivalent(const OptimizeNoneAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void OptimizeNoneAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 OptimizeNoneAttr *OptimizeNoneAttr::clone(ASTContext &C) const {
@@ -37879,6 +39215,10 @@ bool OverflowBehaviorAttr::isEquivalent(const OverflowBehaviorAttr &Other, Struc
   if (!equalAttrArgs(getBehaviorKind(), Other.getBehaviorKind(), Context))
     return false;
   return true;
+}
+
+void OverflowBehaviorAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getBehaviorKind());
 }
 
 OverflowBehaviorAttr *OverflowBehaviorAttr::clone(ASTContext &C) const {
@@ -38002,6 +39342,9 @@ bool OverloadableAttr::isEquivalent(const OverloadableAttr &Other, StructuralEqu
   return true;
 }
 
+void OverloadableAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 OverloadableAttr *OverloadableAttr::clone(ASTContext &C) const {
   auto *A = new (C) OverloadableAttr(C, *this);
   A->Inherited = Inherited;
@@ -38087,6 +39430,9 @@ bool OverrideAttr::isEquivalent(const OverrideAttr &Other, StructuralEquivalence
   return true;
 }
 
+void OverrideAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 OverrideAttr *OverrideAttr::clone(ASTContext &C) const {
   auto *A = new (C) OverrideAttr(C, *this);
   A->Inherited = Inherited;
@@ -38169,6 +39515,10 @@ bool OwnerAttr::isEquivalent(const OwnerAttr &Other, StructuralEquivalenceContex
   if (!equalAttrArgs(getDerefType(), Other.getDerefType(), Context))
     return false;
   return true;
+}
+
+void OwnerAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getDerefType());
 }
 
 OwnerAttr *OwnerAttr::clone(ASTContext &C) const {
@@ -38332,6 +39682,11 @@ bool OwnershipAttr::isEquivalent(const OwnershipAttr &Other, StructuralEquivalen
   if (!equalAttrArgs(args_begin(), args_end(), Other.args_begin(), Other.args_end(), Context))
     return false;
   return true;
+}
+
+void OwnershipAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getModule());
+  profileAttrArg(ID, Ctx, args_begin(), args_end());
 }
 
 OwnershipAttr *OwnershipAttr::clone(ASTContext &C) const {
@@ -38575,6 +39930,9 @@ bool PackedAttr::isEquivalent(const PackedAttr &Other, StructuralEquivalenceCont
   return true;
 }
 
+void PackedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 PackedAttr *PackedAttr::clone(ASTContext &C) const {
   auto *A = new (C) PackedAttr(C, *this);
   A->Inherited = Inherited;
@@ -38707,6 +40065,10 @@ bool ParamTypestateAttr::isEquivalent(const ParamTypestateAttr &Other, Structura
   return true;
 }
 
+void ParamTypestateAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getParamState());
+}
+
 ParamTypestateAttr *ParamTypestateAttr::clone(ASTContext &C) const {
   auto *A = new (C) ParamTypestateAttr(C, *this, paramState);
   A->Inherited = Inherited;
@@ -38819,6 +40181,9 @@ PascalAttr::PascalAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
 
 bool PascalAttr::isEquivalent(const PascalAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void PascalAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 PascalAttr *PascalAttr::clone(ASTContext &C) const {
@@ -38971,6 +40336,10 @@ bool PassObjectSizeAttr::isEquivalent(const PassObjectSizeAttr &Other, Structura
   if (!equalAttrArgs(getType(), Other.getType(), Context))
     return false;
   return true;
+}
+
+void PassObjectSizeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getType());
 }
 
 PassObjectSizeAttr *PassObjectSizeAttr::clone(ASTContext &C) const {
@@ -39157,6 +40526,12 @@ bool PatchableFunctionEntryAttr::isEquivalent(const PatchableFunctionEntryAttr &
   return true;
 }
 
+void PatchableFunctionEntryAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getCount());
+  profileAttrArg(ID, Ctx, getOffset());
+  profileAttrArg(ID, Ctx, getSection());
+}
+
 PatchableFunctionEntryAttr *PatchableFunctionEntryAttr::clone(ASTContext &C) const {
   auto *A = new (C) PatchableFunctionEntryAttr(C, *this, count, offset, getSection());
   A->Inherited = Inherited;
@@ -39315,6 +40690,10 @@ bool PcsAttr::isEquivalent(const PcsAttr &Other, StructuralEquivalenceContext &C
   return true;
 }
 
+void PcsAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getPCS());
+}
+
 PcsAttr *PcsAttr::clone(ASTContext &C) const {
   auto *A = new (C) PcsAttr(C, *this, pCS);
   A->Inherited = Inherited;
@@ -39442,6 +40821,10 @@ bool PersonalityAttr::isEquivalent(const PersonalityAttr &Other, StructuralEquiv
   return true;
 }
 
+void PersonalityAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getRoutine());
+}
+
 PersonalityAttr *PersonalityAttr::clone(ASTContext &C) const {
   auto *A = new (C) PersonalityAttr(C, *this, routine);
   A->Inherited = Inherited;
@@ -39552,6 +40935,10 @@ bool PointerAttr::isEquivalent(const PointerAttr &Other, StructuralEquivalenceCo
   return true;
 }
 
+void PointerAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getDerefType());
+}
+
 PointerAttr *PointerAttr::clone(ASTContext &C) const {
   auto *A = new (C) PointerAttr(C, *this, derefType);
   A->Inherited = Inherited;
@@ -39659,6 +41046,12 @@ bool PointerAuthAttr::isEquivalent(const PointerAuthAttr &Other, StructuralEquiv
   return true;
 }
 
+void PointerAuthAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getKey());
+  profileAttrArg(ID, Ctx, getAddressDiscriminated());
+  profileAttrArg(ID, Ctx, getExtraDiscriminator());
+}
+
 PointerAuthAttr *PointerAuthAttr::clone(ASTContext &C) const {
   auto *A = new (C) PointerAuthAttr(C, *this, key, addressDiscriminated, extraDiscriminator);
   A->Inherited = Inherited;
@@ -39762,6 +41155,9 @@ bool PointerFieldProtectionAttr::isEquivalent(const PointerFieldProtectionAttr &
   return true;
 }
 
+void PointerFieldProtectionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 PointerFieldProtectionAttr *PointerFieldProtectionAttr::clone(ASTContext &C) const {
   auto *A = new (C) PointerFieldProtectionAttr(C, *this);
   A->Inherited = Inherited;
@@ -39855,6 +41251,10 @@ bool PragmaClangBSSSectionAttr::isEquivalent(const PragmaClangBSSSectionAttr &Ot
   return true;
 }
 
+void PragmaClangBSSSectionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getName());
+}
+
 PragmaClangBSSSectionAttr *PragmaClangBSSSectionAttr::clone(ASTContext &C) const {
   auto *A = new (C) PragmaClangBSSSectionAttr(C, *this, getName());
   A->Inherited = Inherited;
@@ -39914,6 +41314,10 @@ bool PragmaClangDataSectionAttr::isEquivalent(const PragmaClangDataSectionAttr &
   if (!equalAttrArgs(getName(), Other.getName(), Context))
     return false;
   return true;
+}
+
+void PragmaClangDataSectionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getName());
 }
 
 PragmaClangDataSectionAttr *PragmaClangDataSectionAttr::clone(ASTContext &C) const {
@@ -39977,6 +41381,10 @@ bool PragmaClangRelroSectionAttr::isEquivalent(const PragmaClangRelroSectionAttr
   return true;
 }
 
+void PragmaClangRelroSectionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getName());
+}
+
 PragmaClangRelroSectionAttr *PragmaClangRelroSectionAttr::clone(ASTContext &C) const {
   auto *A = new (C) PragmaClangRelroSectionAttr(C, *this, getName());
   A->Inherited = Inherited;
@@ -40038,6 +41446,10 @@ bool PragmaClangRodataSectionAttr::isEquivalent(const PragmaClangRodataSectionAt
   return true;
 }
 
+void PragmaClangRodataSectionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getName());
+}
+
 PragmaClangRodataSectionAttr *PragmaClangRodataSectionAttr::clone(ASTContext &C) const {
   auto *A = new (C) PragmaClangRodataSectionAttr(C, *this, getName());
   A->Inherited = Inherited;
@@ -40097,6 +41509,10 @@ bool PragmaClangTextSectionAttr::isEquivalent(const PragmaClangTextSectionAttr &
   if (!equalAttrArgs(getName(), Other.getName(), Context))
     return false;
   return true;
+}
+
+void PragmaClangTextSectionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getName());
 }
 
 PragmaClangTextSectionAttr *PragmaClangTextSectionAttr::clone(ASTContext &C) const {
@@ -40176,6 +41592,10 @@ bool PreferredNameAttr::isEquivalent(const PreferredNameAttr &Other, StructuralE
   if (!equalAttrArgs(getTypedefType(), Other.getTypedefType(), Context))
     return false;
   return true;
+}
+
+void PreferredNameAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getTypedefType());
 }
 
 PreferredNameAttr *PreferredNameAttr::clone(ASTContext &C) const {
@@ -40299,6 +41719,10 @@ bool PreferredTypeAttr::isEquivalent(const PreferredTypeAttr &Other, StructuralE
   if (!equalAttrArgs(getType(), Other.getType(), Context))
     return false;
   return true;
+}
+
+void PreferredTypeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getType());
 }
 
 PreferredTypeAttr *PreferredTypeAttr::clone(ASTContext &C) const {
@@ -40434,6 +41858,9 @@ bool PreserveAllAttr::isEquivalent(const PreserveAllAttr &Other, StructuralEquiv
   return true;
 }
 
+void PreserveAllAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 PreserveAllAttr *PreserveAllAttr::clone(ASTContext &C) const {
   auto *A = new (C) PreserveAllAttr(C, *this);
   A->Inherited = Inherited;
@@ -40541,6 +41968,9 @@ PreserveMostAttr::PreserveMostAttr(ASTContext &Ctx, const AttributeCommonInfo &C
 
 bool PreserveMostAttr::isEquivalent(const PreserveMostAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void PreserveMostAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 PreserveMostAttr *PreserveMostAttr::clone(ASTContext &C) const {
@@ -40652,6 +42082,9 @@ bool PreserveNoneAttr::isEquivalent(const PreserveNoneAttr &Other, StructuralEqu
   return true;
 }
 
+void PreserveNoneAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 PreserveNoneAttr *PreserveNoneAttr::clone(ASTContext &C) const {
   auto *A = new (C) PreserveNoneAttr(C, *this);
   A->Inherited = Inherited;
@@ -40749,6 +42182,10 @@ bool PtGuardedByAttr::isEquivalent(const PtGuardedByAttr &Other, StructuralEquiv
   if (!equalAttrArgs(args_begin(), args_end(), Other.args_begin(), Other.args_end(), Context))
     return false;
   return true;
+}
+
+void PtGuardedByAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, args_begin(), args_end());
 }
 
 PtGuardedByAttr *PtGuardedByAttr::clone(ASTContext &C) const {
@@ -40850,6 +42287,9 @@ bool PtGuardedVarAttr::isEquivalent(const PtGuardedVarAttr &Other, StructuralEqu
   return true;
 }
 
+void PtGuardedVarAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 PtGuardedVarAttr *PtGuardedVarAttr::clone(ASTContext &C) const {
   auto *A = new (C) PtGuardedVarAttr(C, *this);
   A->Inherited = Inherited;
@@ -40928,6 +42368,9 @@ bool Ptr32Attr::isEquivalent(const Ptr32Attr &Other, StructuralEquivalenceContex
   return true;
 }
 
+void Ptr32Attr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 Ptr32Attr *Ptr32Attr::clone(ASTContext &C) const {
   auto *A = new (C) Ptr32Attr(C, *this);
   A->Inherited = Inherited;
@@ -40997,6 +42440,9 @@ Ptr64Attr::Ptr64Attr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
 
 bool Ptr64Attr::isEquivalent(const Ptr64Attr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void Ptr64Attr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 Ptr64Attr *Ptr64Attr::clone(ASTContext &C) const {
@@ -41092,6 +42538,9 @@ PureAttr::PureAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
 
 bool PureAttr::isEquivalent(const PureAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void PureAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 PureAttr *PureAttr::clone(ASTContext &C) const {
@@ -41244,6 +42693,10 @@ bool RISCVInterruptAttr::isEquivalent(const RISCVInterruptAttr &Other, Structura
   if (!equalAttrArgs(interrupt_begin(), interrupt_end(), Other.interrupt_begin(), Other.interrupt_end(), Context))
     return false;
   return true;
+}
+
+void RISCVInterruptAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, interrupt_begin(), interrupt_end());
 }
 
 RISCVInterruptAttr *RISCVInterruptAttr::clone(ASTContext &C) const {
@@ -41410,6 +42863,10 @@ bool RISCVVLSCCAttr::isEquivalent(const RISCVVLSCCAttr &Other, StructuralEquival
   return true;
 }
 
+void RISCVVLSCCAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getVectorWidth());
+}
+
 RISCVVLSCCAttr *RISCVVLSCCAttr::clone(ASTContext &C) const {
   auto *A = new (C) RISCVVLSCCAttr(C, *this, vectorWidth);
   A->Inherited = Inherited;
@@ -41571,6 +43028,9 @@ bool RISCVVectorCCAttr::isEquivalent(const RISCVVectorCCAttr &Other, StructuralE
   return true;
 }
 
+void RISCVVectorCCAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 RISCVVectorCCAttr *RISCVVectorCCAttr::clone(ASTContext &C) const {
   auto *A = new (C) RISCVVectorCCAttr(C, *this);
   A->Inherited = Inherited;
@@ -41694,6 +43154,9 @@ bool RandomizeLayoutAttr::isEquivalent(const RandomizeLayoutAttr &Other, Structu
   return true;
 }
 
+void RandomizeLayoutAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 RandomizeLayoutAttr *RandomizeLayoutAttr::clone(ASTContext &C) const {
   auto *A = new (C) RandomizeLayoutAttr(C, *this);
   A->Inherited = Inherited;
@@ -41803,6 +43266,9 @@ bool ReadOnlyPlacementAttr::isEquivalent(const ReadOnlyPlacementAttr &Other, Str
   return true;
 }
 
+void ReadOnlyPlacementAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ReadOnlyPlacementAttr *ReadOnlyPlacementAttr::clone(ASTContext &C) const {
   auto *A = new (C) ReadOnlyPlacementAttr(C, *this);
   A->Inherited = Inherited;
@@ -41910,6 +43376,9 @@ ReentrantCapabilityAttr::ReentrantCapabilityAttr(ASTContext &Ctx, const Attribut
 
 bool ReentrantCapabilityAttr::isEquivalent(const ReentrantCapabilityAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ReentrantCapabilityAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ReentrantCapabilityAttr *ReentrantCapabilityAttr::clone(ASTContext &C) const {
@@ -42025,6 +43494,9 @@ bool RegCallAttr::isEquivalent(const RegCallAttr &Other, StructuralEquivalenceCo
   return true;
 }
 
+void RegCallAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 RegCallAttr *RegCallAttr::clone(ASTContext &C) const {
   auto *A = new (C) RegCallAttr(C, *this);
   A->Inherited = Inherited;
@@ -42135,6 +43607,9 @@ ReinitializesAttr::ReinitializesAttr(ASTContext &Ctx, const AttributeCommonInfo 
 
 bool ReinitializesAttr::isEquivalent(const ReinitializesAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ReinitializesAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ReinitializesAttr *ReinitializesAttr::clone(ASTContext &C) const {
@@ -42357,6 +43832,10 @@ bool ReleaseCapabilityAttr::isEquivalent(const ReleaseCapabilityAttr &Other, Str
   return true;
 }
 
+void ReleaseCapabilityAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, args_begin(), args_end());
+}
+
 ReleaseCapabilityAttr *ReleaseCapabilityAttr::clone(ASTContext &C) const {
   auto *A = new (C) ReleaseCapabilityAttr(C, *this, args_, args_Size);
   A->Inherited = Inherited;
@@ -42574,6 +44053,10 @@ bool ReleaseHandleAttr::isEquivalent(const ReleaseHandleAttr &Other, StructuralE
   return true;
 }
 
+void ReleaseHandleAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getHandleType());
+}
+
 ReleaseHandleAttr *ReleaseHandleAttr::clone(ASTContext &C) const {
   auto *A = new (C) ReleaseHandleAttr(C, *this, getHandleType());
   A->Inherited = Inherited;
@@ -42687,6 +44170,12 @@ bool ReqdWorkGroupSizeAttr::isEquivalent(const ReqdWorkGroupSizeAttr &Other, Str
   if (!equalAttrArgs(getZDim(), Other.getZDim(), Context))
     return false;
   return true;
+}
+
+void ReqdWorkGroupSizeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getXDim());
+  profileAttrArg(ID, Ctx, getYDim());
+  profileAttrArg(ID, Ctx, getZDim());
 }
 
 ReqdWorkGroupSizeAttr *ReqdWorkGroupSizeAttr::clone(ASTContext &C) const {
@@ -42914,6 +44403,10 @@ bool RequiresCapabilityAttr::isEquivalent(const RequiresCapabilityAttr &Other, S
   if (!equalAttrArgs(args_begin(), args_end(), Other.args_begin(), Other.args_end(), Context))
     return false;
   return true;
+}
+
+void RequiresCapabilityAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, args_begin(), args_end());
 }
 
 RequiresCapabilityAttr *RequiresCapabilityAttr::clone(ASTContext &C) const {
@@ -43158,6 +44651,11 @@ bool RestrictAttr::isEquivalent(const RestrictAttr &Other, StructuralEquivalence
   return true;
 }
 
+void RestrictAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getDeallocator());
+  profileAttrArg(ID, Ctx, getDeallocatorPtrArgIndex());
+}
+
 RestrictAttr *RestrictAttr::clone(ASTContext &C) const {
   auto *A = new (C) RestrictAttr(C, *this, deallocator, deallocatorPtrArgIndex);
   A->Inherited = Inherited;
@@ -43338,6 +44836,9 @@ bool RetainAttr::isEquivalent(const RetainAttr &Other, StructuralEquivalenceCont
   return true;
 }
 
+void RetainAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 RetainAttr *RetainAttr::clone(ASTContext &C) const {
   auto *A = new (C) RetainAttr(C, *this);
   A->Inherited = Inherited;
@@ -43470,6 +44971,10 @@ bool ReturnTypestateAttr::isEquivalent(const ReturnTypestateAttr &Other, Structu
   return true;
 }
 
+void ReturnTypestateAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getState());
+}
+
 ReturnTypestateAttr *ReturnTypestateAttr::clone(ASTContext &C) const {
   auto *A = new (C) ReturnTypestateAttr(C, *this, state);
   A->Inherited = Inherited;
@@ -43580,6 +45085,9 @@ bool ReturnsNonNullAttr::isEquivalent(const ReturnsNonNullAttr &Other, Structura
   return true;
 }
 
+void ReturnsNonNullAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ReturnsNonNullAttr *ReturnsNonNullAttr::clone(ASTContext &C) const {
   auto *A = new (C) ReturnsNonNullAttr(C, *this);
   A->Inherited = Inherited;
@@ -43687,6 +45195,9 @@ ReturnsTwiceAttr::ReturnsTwiceAttr(ASTContext &Ctx, const AttributeCommonInfo &C
 
 bool ReturnsTwiceAttr::isEquivalent(const ReturnsTwiceAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ReturnsTwiceAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ReturnsTwiceAttr *ReturnsTwiceAttr::clone(ASTContext &C) const {
@@ -43820,6 +45331,11 @@ bool RootSignatureAttr::isEquivalent(const RootSignatureAttr &Other, StructuralE
   return true;
 }
 
+void RootSignatureAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getSignatureIdent());
+  profileAttrArg(ID, Ctx, getSignatureDecl());
+}
+
 RootSignatureAttr *RootSignatureAttr::clone(ASTContext &C) const {
   auto *A = new (C) RootSignatureAttr(C, *this, signatureIdent, signatureDecl);
   A->Inherited = Inherited;
@@ -43895,6 +45411,9 @@ bool SPtrAttr::isEquivalent(const SPtrAttr &Other, StructuralEquivalenceContext 
   return true;
 }
 
+void SPtrAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 SPtrAttr *SPtrAttr::clone(ASTContext &C) const {
   auto *A = new (C) SPtrAttr(C, *this);
   A->Inherited = Inherited;
@@ -43964,6 +45483,9 @@ SYCLExternalAttr::SYCLExternalAttr(ASTContext &Ctx, const AttributeCommonInfo &C
 
 bool SYCLExternalAttr::isEquivalent(const SYCLExternalAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void SYCLExternalAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 SYCLExternalAttr *SYCLExternalAttr::clone(ASTContext &C) const {
@@ -44059,6 +45581,9 @@ SYCLKernelAttr::SYCLKernelAttr(ASTContext &Ctx, const AttributeCommonInfo &Commo
 
 bool SYCLKernelAttr::isEquivalent(const SYCLKernelAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void SYCLKernelAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 SYCLKernelAttr *SYCLKernelAttr::clone(ASTContext &C) const {
@@ -44192,6 +45717,11 @@ bool SYCLKernelEntryPointAttr::isEquivalent(const SYCLKernelEntryPointAttr &Othe
   return true;
 }
 
+void SYCLKernelEntryPointAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getKernelName());
+  profileAttrArg(ID, Ctx, getInvalid());
+}
+
 SYCLKernelEntryPointAttr *SYCLKernelEntryPointAttr::clone(ASTContext &C) const {
   auto *A = new (C) SYCLKernelEntryPointAttr(C, *this, kernelName, invalid);
   A->Inherited = Inherited;
@@ -44289,6 +45819,9 @@ SYCLSpecialClassAttr::SYCLSpecialClassAttr(ASTContext &Ctx, const AttributeCommo
 
 bool SYCLSpecialClassAttr::isEquivalent(const SYCLSpecialClassAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void SYCLSpecialClassAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 SYCLSpecialClassAttr *SYCLSpecialClassAttr::clone(ASTContext &C) const {
@@ -44394,6 +45927,9 @@ ScopedLockableAttr::ScopedLockableAttr(ASTContext &Ctx, const AttributeCommonInf
 
 bool ScopedLockableAttr::isEquivalent(const ScopedLockableAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void ScopedLockableAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 ScopedLockableAttr *ScopedLockableAttr::clone(ASTContext &C) const {
@@ -44517,6 +46053,10 @@ bool SectionAttr::isEquivalent(const SectionAttr &Other, StructuralEquivalenceCo
   if (!equalAttrArgs(getName(), Other.getName(), Context))
     return false;
   return true;
+}
+
+void SectionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getName());
 }
 
 SectionAttr *SectionAttr::clone(ASTContext &C) const {
@@ -44655,6 +46195,9 @@ bool SelectAnyAttr::isEquivalent(const SelectAnyAttr &Other, StructuralEquivalen
   return true;
 }
 
+void SelectAnyAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 SelectAnyAttr *SelectAnyAttr::clone(ASTContext &C) const {
   auto *A = new (C) SelectAnyAttr(C, *this);
   A->Inherited = Inherited;
@@ -44789,6 +46332,11 @@ bool SentinelAttr::isEquivalent(const SentinelAttr &Other, StructuralEquivalence
   if (!equalAttrArgs(getNullPos(), Other.getNullPos(), Context))
     return false;
   return true;
+}
+
+void SentinelAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getSentinel());
+  profileAttrArg(ID, Ctx, getNullPos());
 }
 
 SentinelAttr *SentinelAttr::clone(ASTContext &C) const {
@@ -44941,6 +46489,10 @@ bool SetTypestateAttr::isEquivalent(const SetTypestateAttr &Other, StructuralEqu
   return true;
 }
 
+void SetTypestateAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getNewState());
+}
+
 SetTypestateAttr *SetTypestateAttr::clone(ASTContext &C) const {
   auto *A = new (C) SetTypestateAttr(C, *this, newState);
   A->Inherited = Inherited;
@@ -45070,6 +46622,11 @@ bool SizedByAttr::isEquivalent(const SizedByAttr &Other, StructuralEquivalenceCo
   if (!equalAttrArgs(getNestedLevel(), Other.getNestedLevel(), Context))
     return false;
   return true;
+}
+
+void SizedByAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getSize());
+  profileAttrArg(ID, Ctx, getNestedLevel());
 }
 
 SizedByAttr *SizedByAttr::clone(ASTContext &C) const {
@@ -45226,6 +46783,11 @@ bool SizedByOrNullAttr::isEquivalent(const SizedByOrNullAttr &Other, StructuralE
   return true;
 }
 
+void SizedByOrNullAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getSize());
+  profileAttrArg(ID, Ctx, getNestedLevel());
+}
+
 SizedByOrNullAttr *SizedByOrNullAttr::clone(ASTContext &C) const {
   auto *A = new (C) SizedByOrNullAttr(C, *this, size, nestedLevel);
   A->Inherited = Inherited;
@@ -45359,6 +46921,9 @@ bool SpeculativeLoadHardeningAttr::isEquivalent(const SpeculativeLoadHardeningAt
   return true;
 }
 
+void SpeculativeLoadHardeningAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 SpeculativeLoadHardeningAttr *SpeculativeLoadHardeningAttr::clone(ASTContext &C) const {
   auto *A = new (C) SpeculativeLoadHardeningAttr(C, *this);
   A->Inherited = Inherited;
@@ -45468,6 +47033,9 @@ bool StackProtectorIgnoreAttr::isEquivalent(const StackProtectorIgnoreAttr &Othe
   return true;
 }
 
+void StackProtectorIgnoreAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 StackProtectorIgnoreAttr *StackProtectorIgnoreAttr::clone(ASTContext &C) const {
   auto *A = new (C) StackProtectorIgnoreAttr(C, *this);
   A->Inherited = Inherited;
@@ -45571,6 +47139,9 @@ StandaloneDebugAttr::StandaloneDebugAttr(ASTContext &Ctx, const AttributeCommonI
 
 bool StandaloneDebugAttr::isEquivalent(const StandaloneDebugAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void StandaloneDebugAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 StandaloneDebugAttr *StandaloneDebugAttr::clone(ASTContext &C) const {
@@ -45679,6 +47250,9 @@ bool StdCallAttr::isEquivalent(const StdCallAttr &Other, StructuralEquivalenceCo
   return true;
 }
 
+void StdCallAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 StdCallAttr *StdCallAttr::clone(ASTContext &C) const {
   auto *A = new (C) StdCallAttr(C, *this);
   A->Inherited = Inherited;
@@ -45778,6 +47352,9 @@ bool StrictFPAttr::isEquivalent(const StrictFPAttr &Other, StructuralEquivalence
   return true;
 }
 
+void StrictFPAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 StrictFPAttr *StrictFPAttr::clone(ASTContext &C) const {
   auto *A = new (C) StrictFPAttr(C, *this);
   A->Inherited = Inherited;
@@ -45829,6 +47406,9 @@ StrictGuardStackCheckAttr::StrictGuardStackCheckAttr(ASTContext &Ctx, const Attr
 
 bool StrictGuardStackCheckAttr::isEquivalent(const StrictGuardStackCheckAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void StrictGuardStackCheckAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 StrictGuardStackCheckAttr *StrictGuardStackCheckAttr::clone(ASTContext &C) const {
@@ -45950,6 +47530,10 @@ bool SuppressAttr::isEquivalent(const SuppressAttr &Other, StructuralEquivalence
   if (!equalAttrArgs(diagnosticIdentifiers_begin(), diagnosticIdentifiers_end(), Other.diagnosticIdentifiers_begin(), Other.diagnosticIdentifiers_end(), Context))
     return false;
   return true;
+}
+
+void SuppressAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, diagnosticIdentifiers_begin(), diagnosticIdentifiers_end());
 }
 
 SuppressAttr *SuppressAttr::clone(ASTContext &C) const {
@@ -46142,6 +47726,11 @@ bool SwiftAsyncAttr::isEquivalent(const SwiftAsyncAttr &Other, StructuralEquival
   return true;
 }
 
+void SwiftAsyncAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getKind());
+  profileAttrArg(ID, Ctx, getCompletionHandlerIndex());
+}
+
 SwiftAsyncAttr *SwiftAsyncAttr::clone(ASTContext &C) const {
   auto *A = new (C) SwiftAsyncAttr(C, *this, kind, completionHandlerIndex);
   A->Inherited = Inherited;
@@ -46281,6 +47870,9 @@ bool SwiftAsyncCallAttr::isEquivalent(const SwiftAsyncCallAttr &Other, Structura
   return true;
 }
 
+void SwiftAsyncCallAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 SwiftAsyncCallAttr *SwiftAsyncCallAttr::clone(ASTContext &C) const {
   auto *A = new (C) SwiftAsyncCallAttr(C, *this);
   A->Inherited = Inherited;
@@ -46388,6 +47980,9 @@ SwiftAsyncContextAttr::SwiftAsyncContextAttr(ASTContext &Ctx, const AttributeCom
 
 bool SwiftAsyncContextAttr::isEquivalent(const SwiftAsyncContextAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void SwiftAsyncContextAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 SwiftAsyncContextAttr *SwiftAsyncContextAttr::clone(ASTContext &C) const {
@@ -46543,6 +48138,11 @@ bool SwiftAsyncErrorAttr::isEquivalent(const SwiftAsyncErrorAttr &Other, Structu
   return true;
 }
 
+void SwiftAsyncErrorAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getConvention());
+  profileAttrArg(ID, Ctx, getHandlerParamIdx());
+}
+
 SwiftAsyncErrorAttr *SwiftAsyncErrorAttr::clone(ASTContext &C) const {
   auto *A = new (C) SwiftAsyncErrorAttr(C, *this, convention, handlerParamIdx);
   A->Inherited = Inherited;
@@ -46654,6 +48254,10 @@ bool SwiftAsyncNameAttr::isEquivalent(const SwiftAsyncNameAttr &Other, Structura
   return true;
 }
 
+void SwiftAsyncNameAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getName());
+}
+
 SwiftAsyncNameAttr *SwiftAsyncNameAttr::clone(ASTContext &C) const {
   auto *A = new (C) SwiftAsyncNameAttr(C, *this, getName());
   A->Inherited = Inherited;
@@ -46735,6 +48339,10 @@ bool SwiftAttrAttr::isEquivalent(const SwiftAttrAttr &Other, StructuralEquivalen
   if (!equalAttrArgs(getAttribute(), Other.getAttribute(), Context))
     return false;
   return true;
+}
+
+void SwiftAttrAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getAttribute());
 }
 
 SwiftAttrAttr *SwiftAttrAttr::clone(ASTContext &C) const {
@@ -46820,6 +48428,10 @@ bool SwiftBridgeAttr::isEquivalent(const SwiftBridgeAttr &Other, StructuralEquiv
   return true;
 }
 
+void SwiftBridgeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getSwiftType());
+}
+
 SwiftBridgeAttr *SwiftBridgeAttr::clone(ASTContext &C) const {
   auto *A = new (C) SwiftBridgeAttr(C, *this, getSwiftType());
   A->Inherited = Inherited;
@@ -46893,6 +48505,9 @@ SwiftBridgedTypedefAttr::SwiftBridgedTypedefAttr(ASTContext &Ctx, const Attribut
 
 bool SwiftBridgedTypedefAttr::isEquivalent(const SwiftBridgedTypedefAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void SwiftBridgedTypedefAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 SwiftBridgedTypedefAttr *SwiftBridgedTypedefAttr::clone(ASTContext &C) const {
@@ -46988,6 +48603,9 @@ SwiftCallAttr::SwiftCallAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonI
 
 bool SwiftCallAttr::isEquivalent(const SwiftCallAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void SwiftCallAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 SwiftCallAttr *SwiftCallAttr::clone(ASTContext &C) const {
@@ -47097,6 +48715,9 @@ SwiftContextAttr::SwiftContextAttr(ASTContext &Ctx, const AttributeCommonInfo &C
 
 bool SwiftContextAttr::isEquivalent(const SwiftContextAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void SwiftContextAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 SwiftContextAttr *SwiftContextAttr::clone(ASTContext &C) const {
@@ -47215,6 +48836,10 @@ bool SwiftErrorAttr::isEquivalent(const SwiftErrorAttr &Other, StructuralEquival
   return true;
 }
 
+void SwiftErrorAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getConvention());
+}
+
 SwiftErrorAttr *SwiftErrorAttr::clone(ASTContext &C) const {
   auto *A = new (C) SwiftErrorAttr(C, *this, convention);
   A->Inherited = Inherited;
@@ -47314,6 +48939,9 @@ bool SwiftErrorResultAttr::isEquivalent(const SwiftErrorResultAttr &Other, Struc
   return true;
 }
 
+void SwiftErrorResultAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 SwiftErrorResultAttr *SwiftErrorResultAttr::clone(ASTContext &C) const {
   auto *A = new (C) SwiftErrorResultAttr(C, *this);
   A->Inherited = Inherited;
@@ -47399,6 +49027,9 @@ bool SwiftImportAsNonGenericAttr::isEquivalent(const SwiftImportAsNonGenericAttr
   return true;
 }
 
+void SwiftImportAsNonGenericAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 SwiftImportAsNonGenericAttr *SwiftImportAsNonGenericAttr::clone(ASTContext &C) const {
   auto *A = new (C) SwiftImportAsNonGenericAttr(C, *this);
   A->Inherited = Inherited;
@@ -47450,6 +49081,9 @@ SwiftImportPropertyAsAccessorsAttr::SwiftImportPropertyAsAccessorsAttr(ASTContex
 
 bool SwiftImportPropertyAsAccessorsAttr::isEquivalent(const SwiftImportPropertyAsAccessorsAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void SwiftImportPropertyAsAccessorsAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 SwiftImportPropertyAsAccessorsAttr *SwiftImportPropertyAsAccessorsAttr::clone(ASTContext &C) const {
@@ -47527,6 +49161,9 @@ SwiftIndirectResultAttr::SwiftIndirectResultAttr(ASTContext &Ctx, const Attribut
 
 bool SwiftIndirectResultAttr::isEquivalent(const SwiftIndirectResultAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void SwiftIndirectResultAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 SwiftIndirectResultAttr *SwiftIndirectResultAttr::clone(ASTContext &C) const {
@@ -47620,6 +49257,10 @@ bool SwiftNameAttr::isEquivalent(const SwiftNameAttr &Other, StructuralEquivalen
   if (!equalAttrArgs(getName(), Other.getName(), Context))
     return false;
   return true;
+}
+
+void SwiftNameAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getName());
 }
 
 SwiftNameAttr *SwiftNameAttr::clone(ASTContext &C) const {
@@ -47749,6 +49390,10 @@ bool SwiftNewTypeAttr::isEquivalent(const SwiftNewTypeAttr &Other, StructuralEqu
   return true;
 }
 
+void SwiftNewTypeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getNewtypeKind());
+}
+
 SwiftNewTypeAttr *SwiftNewTypeAttr::clone(ASTContext &C) const {
   auto *A = new (C) SwiftNewTypeAttr(C, *this, newtypeKind);
   A->Inherited = Inherited;
@@ -47864,6 +49509,10 @@ bool SwiftNullabilityAttr::isEquivalent(const SwiftNullabilityAttr &Other, Struc
   return true;
 }
 
+void SwiftNullabilityAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getKind());
+}
+
 SwiftNullabilityAttr *SwiftNullabilityAttr::clone(ASTContext &C) const {
   auto *A = new (C) SwiftNullabilityAttr(C, *this, kind);
   A->Inherited = Inherited;
@@ -47915,6 +49564,9 @@ SwiftObjCMembersAttr::SwiftObjCMembersAttr(ASTContext &Ctx, const AttributeCommo
 
 bool SwiftObjCMembersAttr::isEquivalent(const SwiftObjCMembersAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void SwiftObjCMembersAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 SwiftObjCMembersAttr *SwiftObjCMembersAttr::clone(ASTContext &C) const {
@@ -47986,6 +49638,9 @@ SwiftPrivateAttr::SwiftPrivateAttr(ASTContext &Ctx, const AttributeCommonInfo &C
 
 bool SwiftPrivateAttr::isEquivalent(const SwiftPrivateAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void SwiftPrivateAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 SwiftPrivateAttr *SwiftPrivateAttr::clone(ASTContext &C) const {
@@ -48067,6 +49722,10 @@ bool SwiftTypeAttr::isEquivalent(const SwiftTypeAttr &Other, StructuralEquivalen
   return true;
 }
 
+void SwiftTypeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getTypeString());
+}
+
 SwiftTypeAttr *SwiftTypeAttr::clone(ASTContext &C) const {
   auto *A = new (C) SwiftTypeAttr(C, *this, getTypeString());
   A->Inherited = Inherited;
@@ -48138,6 +49797,12 @@ bool SwiftVersionedAdditionAttr::isEquivalent(const SwiftVersionedAdditionAttr &
   return true;
 }
 
+void SwiftVersionedAdditionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getVersion());
+  profileAttrArg(ID, Ctx, getAdditionalAttr());
+  profileAttrArg(ID, Ctx, getIsReplacedByActive());
+}
+
 SwiftVersionedAdditionAttr *SwiftVersionedAdditionAttr::clone(ASTContext &C) const {
   auto *A = new (C) SwiftVersionedAdditionAttr(C, *this, getVersion(), additionalAttr, isReplacedByActive);
   A->Inherited = Inherited;
@@ -48207,6 +49872,12 @@ bool SwiftVersionedRemovalAttr::isEquivalent(const SwiftVersionedRemovalAttr &Ot
   if (!equalAttrArgs(getIsReplacedByActive(), Other.getIsReplacedByActive(), Context))
     return false;
   return true;
+}
+
+void SwiftVersionedRemovalAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getVersion());
+  profileAttrArg(ID, Ctx, getRawKind());
+  profileAttrArg(ID, Ctx, getIsReplacedByActive());
 }
 
 SwiftVersionedRemovalAttr *SwiftVersionedRemovalAttr::clone(ASTContext &C) const {
@@ -48284,6 +49955,9 @@ SysVABIAttr::SysVABIAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
 
 bool SysVABIAttr::isEquivalent(const SysVABIAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void SysVABIAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 SysVABIAttr *SysVABIAttr::clone(ASTContext &C) const {
@@ -48401,6 +50075,10 @@ bool TLSModelAttr::isEquivalent(const TLSModelAttr &Other, StructuralEquivalence
   if (!equalAttrArgs(getModel(), Other.getModel(), Context))
     return false;
   return true;
+}
+
+void TLSModelAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getModel());
 }
 
 TLSModelAttr *TLSModelAttr::clone(ASTContext &C) const {
@@ -48530,6 +50208,10 @@ bool TargetAttr::isEquivalent(const TargetAttr &Other, StructuralEquivalenceCont
   if (!equalAttrArgs(getFeaturesStr(), Other.getFeaturesStr(), Context))
     return false;
   return true;
+}
+
+void TargetAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getFeaturesStr());
 }
 
 TargetAttr *TargetAttr::clone(ASTContext &C) const {
@@ -48675,6 +50357,10 @@ bool TargetClonesAttr::isEquivalent(const TargetClonesAttr &Other, StructuralEqu
   return true;
 }
 
+void TargetClonesAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, featuresStrs_begin(), featuresStrs_end());
+}
+
 TargetClonesAttr *TargetClonesAttr::clone(ASTContext &C) const {
   auto *A = new (C) TargetClonesAttr(C, *this, featuresStrs_, featuresStrs_Size);
   A->Inherited = Inherited;
@@ -48814,6 +50500,10 @@ bool TargetVersionAttr::isEquivalent(const TargetVersionAttr &Other, StructuralE
   if (!equalAttrArgs(getNamesStr(), Other.getNamesStr(), Context))
     return false;
   return true;
+}
+
+void TargetVersionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getNamesStr());
 }
 
 TargetVersionAttr *TargetVersionAttr::clone(ASTContext &C) const {
@@ -48958,6 +50648,10 @@ bool TestTypestateAttr::isEquivalent(const TestTypestateAttr &Other, StructuralE
   return true;
 }
 
+void TestTypestateAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getTestState());
+}
+
 TestTypestateAttr *TestTypestateAttr::clone(ASTContext &C) const {
   auto *A = new (C) TestTypestateAttr(C, *this, testState);
   A->Inherited = Inherited;
@@ -49072,6 +50766,9 @@ bool ThisCallAttr::isEquivalent(const ThisCallAttr &Other, StructuralEquivalence
   return true;
 }
 
+void ThisCallAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ThisCallAttr *ThisCallAttr::clone(ASTContext &C) const {
   auto *A = new (C) ThisCallAttr(C, *this);
   A->Inherited = Inherited;
@@ -49171,6 +50868,9 @@ bool ThreadAttr::isEquivalent(const ThreadAttr &Other, StructuralEquivalenceCont
   return true;
 }
 
+void ThreadAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 ThreadAttr *ThreadAttr::clone(ASTContext &C) const {
   auto *A = new (C) ThreadAttr(C, *this);
   A->Inherited = Inherited;
@@ -49264,6 +50964,9 @@ TransparentUnionAttr::TransparentUnionAttr(ASTContext &Ctx, const AttributeCommo
 
 bool TransparentUnionAttr::isEquivalent(const TransparentUnionAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void TransparentUnionAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 TransparentUnionAttr *TransparentUnionAttr::clone(ASTContext &C) const {
@@ -49369,6 +51072,9 @@ TrivialABIAttr::TrivialABIAttr(ASTContext &Ctx, const AttributeCommonInfo &Commo
 
 bool TrivialABIAttr::isEquivalent(const TrivialABIAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void TrivialABIAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 TrivialABIAttr *TrivialABIAttr::clone(ASTContext &C) const {
@@ -49590,6 +51296,11 @@ bool TryAcquireCapabilityAttr::isEquivalent(const TryAcquireCapabilityAttr &Othe
   return true;
 }
 
+void TryAcquireCapabilityAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getSuccessValue());
+  profileAttrArg(ID, Ctx, args_begin(), args_end());
+}
+
 TryAcquireCapabilityAttr *TryAcquireCapabilityAttr::clone(ASTContext &C) const {
   auto *A = new (C) TryAcquireCapabilityAttr(C, *this, successValue, args_, args_Size);
   A->Inherited = Inherited;
@@ -49769,6 +51480,9 @@ bool TypeNonNullAttr::isEquivalent(const TypeNonNullAttr &Other, StructuralEquiv
   return true;
 }
 
+void TypeNonNullAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 TypeNonNullAttr *TypeNonNullAttr::clone(ASTContext &C) const {
   auto *A = new (C) TypeNonNullAttr(C, *this);
   A->Inherited = Inherited;
@@ -49838,6 +51552,9 @@ TypeNullUnspecifiedAttr::TypeNullUnspecifiedAttr(ASTContext &Ctx, const Attribut
 
 bool TypeNullUnspecifiedAttr::isEquivalent(const TypeNullUnspecifiedAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void TypeNullUnspecifiedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 TypeNullUnspecifiedAttr *TypeNullUnspecifiedAttr::clone(ASTContext &C) const {
@@ -49911,6 +51628,9 @@ bool TypeNullableAttr::isEquivalent(const TypeNullableAttr &Other, StructuralEqu
   return true;
 }
 
+void TypeNullableAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 TypeNullableAttr *TypeNullableAttr::clone(ASTContext &C) const {
   auto *A = new (C) TypeNullableAttr(C, *this);
   A->Inherited = Inherited;
@@ -49980,6 +51700,9 @@ TypeNullableResultAttr::TypeNullableResultAttr(ASTContext &Ctx, const AttributeC
 
 bool TypeNullableResultAttr::isEquivalent(const TypeNullableResultAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void TypeNullableResultAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 TypeNullableResultAttr *TypeNullableResultAttr::clone(ASTContext &C) const {
@@ -50099,6 +51822,13 @@ bool TypeTagForDatatypeAttr::isEquivalent(const TypeTagForDatatypeAttr &Other, S
   if (!equalAttrArgs(getMustBeNull(), Other.getMustBeNull(), Context))
     return false;
   return true;
+}
+
+void TypeTagForDatatypeAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getArgumentKind());
+  profileAttrArg(ID, Ctx, getMatchingCType());
+  profileAttrArg(ID, Ctx, getLayoutCompatible());
+  profileAttrArg(ID, Ctx, getMustBeNull());
 }
 
 TypeTagForDatatypeAttr *TypeTagForDatatypeAttr::clone(ASTContext &C) const {
@@ -50268,6 +51998,10 @@ bool TypeVisibilityAttr::isEquivalent(const TypeVisibilityAttr &Other, Structura
   return true;
 }
 
+void TypeVisibilityAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getVisibility());
+}
+
 TypeVisibilityAttr *TypeVisibilityAttr::clone(ASTContext &C) const {
   auto *A = new (C) TypeVisibilityAttr(C, *this, visibility);
   A->Inherited = Inherited;
@@ -50363,6 +52097,9 @@ UPtrAttr::UPtrAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
 
 bool UPtrAttr::isEquivalent(const UPtrAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void UPtrAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 UPtrAttr *UPtrAttr::clone(ASTContext &C) const {
@@ -50542,6 +52279,11 @@ bool UnavailableAttr::isEquivalent(const UnavailableAttr &Other, StructuralEquiv
   return true;
 }
 
+void UnavailableAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getMessage());
+  profileAttrArg(ID, Ctx, getImplicitReason());
+}
+
 UnavailableAttr *UnavailableAttr::clone(ASTContext &C) const {
   auto *A = new (C) UnavailableAttr(C, *this, getMessage(), implicitReason);
   A->Inherited = Inherited;
@@ -50659,6 +52401,9 @@ bool UninitializedAttr::isEquivalent(const UninitializedAttr &Other, StructuralE
   return true;
 }
 
+void UninitializedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 UninitializedAttr *UninitializedAttr::clone(ASTContext &C) const {
   auto *A = new (C) UninitializedAttr(C, *this);
   A->Inherited = Inherited;
@@ -50755,6 +52500,9 @@ UnlikelyAttr::UnlikelyAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInf
 
 bool UnlikelyAttr::isEquivalent(const UnlikelyAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void UnlikelyAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 UnlikelyAttr *UnlikelyAttr::clone(ASTContext &C) const {
@@ -50857,6 +52605,9 @@ UnsafeBufferUsageAttr::UnsafeBufferUsageAttr(ASTContext &Ctx, const AttributeCom
 
 bool UnsafeBufferUsageAttr::isEquivalent(const UnsafeBufferUsageAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void UnsafeBufferUsageAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 UnsafeBufferUsageAttr *UnsafeBufferUsageAttr::clone(ASTContext &C) const {
@@ -50984,6 +52735,9 @@ bool UnusedAttr::isEquivalent(const UnusedAttr &Other, StructuralEquivalenceCont
   if (getSpelling() != Other.getSpelling()) return false;
 
   return true;
+}
+
+void UnusedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 UnusedAttr *UnusedAttr::clone(ASTContext &C) const {
@@ -51117,6 +52871,10 @@ bool UseHandleAttr::isEquivalent(const UseHandleAttr &Other, StructuralEquivalen
   return true;
 }
 
+void UseHandleAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getHandleType());
+}
+
 UseHandleAttr *UseHandleAttr::clone(ASTContext &C) const {
   auto *A = new (C) UseHandleAttr(C, *this, getHandleType());
   A->Inherited = Inherited;
@@ -51238,6 +52996,9 @@ bool UsedAttr::isEquivalent(const UsedAttr &Other, StructuralEquivalenceContext 
   return true;
 }
 
+void UsedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 UsedAttr *UsedAttr::clone(ASTContext &C) const {
   auto *A = new (C) UsedAttr(C, *this);
   A->Inherited = Inherited;
@@ -51341,6 +53102,9 @@ UsingIfExistsAttr::UsingIfExistsAttr(ASTContext &Ctx, const AttributeCommonInfo 
 
 bool UsingIfExistsAttr::isEquivalent(const UsingIfExistsAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void UsingIfExistsAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 UsingIfExistsAttr *UsingIfExistsAttr::clone(ASTContext &C) const {
@@ -51509,6 +53273,11 @@ bool UuidAttr::isEquivalent(const UuidAttr &Other, StructuralEquivalenceContext 
   if (!equalAttrArgs(getGuidDecl(), Other.getGuidDecl(), Context))
     return false;
   return true;
+}
+
+void UuidAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getGuid());
+  profileAttrArg(ID, Ctx, getGuidDecl());
 }
 
 UuidAttr *UuidAttr::clone(ASTContext &C) const {
@@ -51725,6 +53494,13 @@ bool VTablePointerAuthenticationAttr::isEquivalent(const VTablePointerAuthentica
   return true;
 }
 
+void VTablePointerAuthenticationAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getKey());
+  profileAttrArg(ID, Ctx, getAddressDiscrimination());
+  profileAttrArg(ID, Ctx, getExtraDiscrimination());
+  profileAttrArg(ID, Ctx, getCustomDiscriminationValue());
+}
+
 VTablePointerAuthenticationAttr *VTablePointerAuthenticationAttr::clone(ASTContext &C) const {
   auto *A = new (C) VTablePointerAuthenticationAttr(C, *this, key, addressDiscrimination, extraDiscrimination, customDiscriminationValue);
   A->Inherited = Inherited;
@@ -51860,6 +53636,9 @@ bool VecReturnAttr::isEquivalent(const VecReturnAttr &Other, StructuralEquivalen
   return true;
 }
 
+void VecReturnAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 VecReturnAttr *VecReturnAttr::clone(ASTContext &C) const {
   auto *A = new (C) VecReturnAttr(C, *this);
   A->Inherited = Inherited;
@@ -51942,6 +53721,10 @@ bool VecTypeHintAttr::isEquivalent(const VecTypeHintAttr &Other, StructuralEquiv
   if (!equalAttrArgs(getTypeHint(), Other.getTypeHint(), Context))
     return false;
   return true;
+}
+
+void VecTypeHintAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getTypeHint());
 }
 
 VecTypeHintAttr *VecTypeHintAttr::clone(ASTContext &C) const {
@@ -52045,6 +53828,9 @@ VectorCallAttr::VectorCallAttr(ASTContext &Ctx, const AttributeCommonInfo &Commo
 
 bool VectorCallAttr::isEquivalent(const VectorCallAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void VectorCallAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 VectorCallAttr *VectorCallAttr::clone(ASTContext &C) const {
@@ -52198,6 +53984,10 @@ bool VisibilityAttr::isEquivalent(const VisibilityAttr &Other, StructuralEquival
   return true;
 }
 
+void VisibilityAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getVisibility());
+}
+
 VisibilityAttr *VisibilityAttr::clone(ASTContext &C) const {
   auto *A = new (C) VisibilityAttr(C, *this, visibility);
   A->Inherited = Inherited;
@@ -52317,6 +54107,9 @@ WarnUnusedAttr::WarnUnusedAttr(ASTContext &Ctx, const AttributeCommonInfo &Commo
 
 bool WarnUnusedAttr::isEquivalent(const WarnUnusedAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void WarnUnusedAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 WarnUnusedAttr *WarnUnusedAttr::clone(ASTContext &C) const {
@@ -52464,6 +54257,10 @@ bool WarnUnusedResultAttr::isEquivalent(const WarnUnusedResultAttr &Other, Struc
   if (!equalAttrArgs(getMessage(), Other.getMessage(), Context))
     return false;
   return true;
+}
+
+void WarnUnusedResultAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getMessage());
 }
 
 WarnUnusedResultAttr *WarnUnusedResultAttr::clone(ASTContext &C) const {
@@ -52620,6 +54417,9 @@ bool WeakAttr::isEquivalent(const WeakAttr &Other, StructuralEquivalenceContext 
   return true;
 }
 
+void WeakAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+}
+
 WeakAttr *WeakAttr::clone(ASTContext &C) const {
   auto *A = new (C) WeakAttr(C, *this);
   A->Inherited = Inherited;
@@ -52727,6 +54527,9 @@ WeakImportAttr::WeakImportAttr(ASTContext &Ctx, const AttributeCommonInfo &Commo
 
 bool WeakImportAttr::isEquivalent(const WeakImportAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void WeakImportAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 WeakImportAttr *WeakImportAttr::clone(ASTContext &C) const {
@@ -52851,6 +54654,10 @@ bool WeakRefAttr::isEquivalent(const WeakRefAttr &Other, StructuralEquivalenceCo
   if (!equalAttrArgs(getAliasee(), Other.getAliasee(), Context))
     return false;
   return true;
+}
+
+void WeakRefAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getAliasee());
 }
 
 WeakRefAttr *WeakRefAttr::clone(ASTContext &C) const {
@@ -52982,6 +54789,10 @@ bool WebAssemblyExportNameAttr::isEquivalent(const WebAssemblyExportNameAttr &Ot
   return true;
 }
 
+void WebAssemblyExportNameAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getExportName());
+}
+
 WebAssemblyExportNameAttr *WebAssemblyExportNameAttr::clone(ASTContext &C) const {
   auto *A = new (C) WebAssemblyExportNameAttr(C, *this, getExportName());
   A->Inherited = Inherited;
@@ -53077,6 +54888,9 @@ WebAssemblyFuncrefAttr::WebAssemblyFuncrefAttr(ASTContext &Ctx, const AttributeC
 
 bool WebAssemblyFuncrefAttr::isEquivalent(const WebAssemblyFuncrefAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void WebAssemblyFuncrefAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 WebAssemblyFuncrefAttr *WebAssemblyFuncrefAttr::clone(ASTContext &C) const {
@@ -53180,6 +54994,10 @@ bool WebAssemblyImportModuleAttr::isEquivalent(const WebAssemblyImportModuleAttr
   if (!equalAttrArgs(getImportModule(), Other.getImportModule(), Context))
     return false;
   return true;
+}
+
+void WebAssemblyImportModuleAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getImportModule());
 }
 
 WebAssemblyImportModuleAttr *WebAssemblyImportModuleAttr::clone(ASTContext &C) const {
@@ -53311,6 +55129,10 @@ bool WebAssemblyImportNameAttr::isEquivalent(const WebAssemblyImportNameAttr &Ot
   return true;
 }
 
+void WebAssemblyImportNameAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getImportName());
+}
+
 WebAssemblyImportNameAttr *WebAssemblyImportNameAttr::clone(ASTContext &C) const {
   auto *A = new (C) WebAssemblyImportNameAttr(C, *this, getImportName());
   A->Inherited = Inherited;
@@ -53426,6 +55248,12 @@ bool WorkGroupSizeHintAttr::isEquivalent(const WorkGroupSizeHintAttr &Other, Str
   return true;
 }
 
+void WorkGroupSizeHintAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getXDim());
+  profileAttrArg(ID, Ctx, getYDim());
+  profileAttrArg(ID, Ctx, getZDim());
+}
+
 WorkGroupSizeHintAttr *WorkGroupSizeHintAttr::clone(ASTContext &C) const {
   auto *A = new (C) WorkGroupSizeHintAttr(C, *this, xDim, yDim, zDim);
   A->Inherited = Inherited;
@@ -53533,6 +55361,9 @@ X86ForceAlignArgPointerAttr::X86ForceAlignArgPointerAttr(ASTContext &Ctx, const 
 
 bool X86ForceAlignArgPointerAttr::isEquivalent(const X86ForceAlignArgPointerAttr &Other, StructuralEquivalenceContext &Context) const {
   return true;
+}
+
+void X86ForceAlignArgPointerAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 X86ForceAlignArgPointerAttr *X86ForceAlignArgPointerAttr::clone(ASTContext &C) const {
@@ -53665,6 +55496,9 @@ bool XRayInstrumentAttr::isEquivalent(const XRayInstrumentAttr &Other, Structura
   if (getSpelling() != Other.getSpelling()) return false;
 
   return true;
+}
+
+void XRayInstrumentAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
 }
 
 XRayInstrumentAttr *XRayInstrumentAttr::clone(ASTContext &C) const {
@@ -53801,6 +55635,10 @@ bool XRayLogArgsAttr::isEquivalent(const XRayLogArgsAttr &Other, StructuralEquiv
   if (!equalAttrArgs(getArgumentCount(), Other.getArgumentCount(), Context))
     return false;
   return true;
+}
+
+void XRayLogArgsAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getArgumentCount());
 }
 
 XRayLogArgsAttr *XRayLogArgsAttr::clone(ASTContext &C) const {
@@ -53961,6 +55799,10 @@ bool ZeroCallUsedRegsAttr::isEquivalent(const ZeroCallUsedRegsAttr &Other, Struc
   if (!equalAttrArgs(getZeroCallUsedRegs(), Other.getZeroCallUsedRegs(), Context))
     return false;
   return true;
+}
+
+void ZeroCallUsedRegsAttr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  profileAttrArg(ID, Ctx, getZeroCallUsedRegs());
 }
 
 ZeroCallUsedRegsAttr *ZeroCallUsedRegsAttr::clone(ASTContext &C) const {
@@ -54342,18 +56184,20 @@ const char *Attr::getSpelling() const {
     return cast<HLSLAppliedSemanticAttr>(this)->getSpelling();
   case attr::HLSLAssociatedResourceDecl:
     return cast<HLSLAssociatedResourceDeclAttr>(this)->getSpelling();
+  case attr::HLSLColumnMajor:
+    return cast<HLSLColumnMajorAttr>(this)->getSpelling();
   case attr::HLSLContainedType:
     return cast<HLSLContainedTypeAttr>(this)->getSpelling();
   case attr::HLSLControlFlowHint:
     return cast<HLSLControlFlowHintAttr>(this)->getSpelling();
   case attr::HLSLGroupSharedAddressSpace:
     return cast<HLSLGroupSharedAddressSpaceAttr>(this)->getSpelling();
+  case attr::HLSLIsArray:
+    return cast<HLSLIsArrayAttr>(this)->getSpelling();
   case attr::HLSLIsCounter:
     return cast<HLSLIsCounterAttr>(this)->getSpelling();
   case attr::HLSLLoopHint:
     return cast<HLSLLoopHintAttr>(this)->getSpelling();
-  case attr::HLSLMatrixLayout:
-    return cast<HLSLMatrixLayoutAttr>(this)->getSpelling();
   case attr::HLSLNumThreads:
     return cast<HLSLNumThreadsAttr>(this)->getSpelling();
   case attr::HLSLPackOffset:
@@ -54372,6 +56216,8 @@ const char *Attr::getSpelling() const {
     return cast<HLSLResourceClassAttr>(this)->getSpelling();
   case attr::HLSLResourceDimension:
     return cast<HLSLResourceDimensionAttr>(this)->getSpelling();
+  case attr::HLSLRowMajor:
+    return cast<HLSLRowMajorAttr>(this)->getSpelling();
   case attr::HLSLShader:
     return cast<HLSLShaderAttr>(this)->getSpelling();
   case attr::HLSLUnparsedSemantic:
@@ -55276,18 +57122,20 @@ Attr *Attr::clone(ASTContext &C) const {
     return cast<HLSLAppliedSemanticAttr>(this)->clone(C);
   case attr::HLSLAssociatedResourceDecl:
     return cast<HLSLAssociatedResourceDeclAttr>(this)->clone(C);
+  case attr::HLSLColumnMajor:
+    return cast<HLSLColumnMajorAttr>(this)->clone(C);
   case attr::HLSLContainedType:
     return cast<HLSLContainedTypeAttr>(this)->clone(C);
   case attr::HLSLControlFlowHint:
     return cast<HLSLControlFlowHintAttr>(this)->clone(C);
   case attr::HLSLGroupSharedAddressSpace:
     return cast<HLSLGroupSharedAddressSpaceAttr>(this)->clone(C);
+  case attr::HLSLIsArray:
+    return cast<HLSLIsArrayAttr>(this)->clone(C);
   case attr::HLSLIsCounter:
     return cast<HLSLIsCounterAttr>(this)->clone(C);
   case attr::HLSLLoopHint:
     return cast<HLSLLoopHintAttr>(this)->clone(C);
-  case attr::HLSLMatrixLayout:
-    return cast<HLSLMatrixLayoutAttr>(this)->clone(C);
   case attr::HLSLNumThreads:
     return cast<HLSLNumThreadsAttr>(this)->clone(C);
   case attr::HLSLPackOffset:
@@ -55306,6 +57154,8 @@ Attr *Attr::clone(ASTContext &C) const {
     return cast<HLSLResourceClassAttr>(this)->clone(C);
   case attr::HLSLResourceDimension:
     return cast<HLSLResourceDimensionAttr>(this)->clone(C);
+  case attr::HLSLRowMajor:
+    return cast<HLSLRowMajorAttr>(this)->clone(C);
   case attr::HLSLShader:
     return cast<HLSLShaderAttr>(this)->clone(C);
   case attr::HLSLUnparsedSemantic:
@@ -56210,18 +58060,20 @@ void Attr::printPretty(raw_ostream &OS, const PrintingPolicy &Policy) const {
     return cast<HLSLAppliedSemanticAttr>(this)->printPretty(OS, Policy);
   case attr::HLSLAssociatedResourceDecl:
     return cast<HLSLAssociatedResourceDeclAttr>(this)->printPretty(OS, Policy);
+  case attr::HLSLColumnMajor:
+    return cast<HLSLColumnMajorAttr>(this)->printPretty(OS, Policy);
   case attr::HLSLContainedType:
     return cast<HLSLContainedTypeAttr>(this)->printPretty(OS, Policy);
   case attr::HLSLControlFlowHint:
     return cast<HLSLControlFlowHintAttr>(this)->printPretty(OS, Policy);
   case attr::HLSLGroupSharedAddressSpace:
     return cast<HLSLGroupSharedAddressSpaceAttr>(this)->printPretty(OS, Policy);
+  case attr::HLSLIsArray:
+    return cast<HLSLIsArrayAttr>(this)->printPretty(OS, Policy);
   case attr::HLSLIsCounter:
     return cast<HLSLIsCounterAttr>(this)->printPretty(OS, Policy);
   case attr::HLSLLoopHint:
     return cast<HLSLLoopHintAttr>(this)->printPretty(OS, Policy);
-  case attr::HLSLMatrixLayout:
-    return cast<HLSLMatrixLayoutAttr>(this)->printPretty(OS, Policy);
   case attr::HLSLNumThreads:
     return cast<HLSLNumThreadsAttr>(this)->printPretty(OS, Policy);
   case attr::HLSLPackOffset:
@@ -56240,6 +58092,8 @@ void Attr::printPretty(raw_ostream &OS, const PrintingPolicy &Policy) const {
     return cast<HLSLResourceClassAttr>(this)->printPretty(OS, Policy);
   case attr::HLSLResourceDimension:
     return cast<HLSLResourceDimensionAttr>(this)->printPretty(OS, Policy);
+  case attr::HLSLRowMajor:
+    return cast<HLSLRowMajorAttr>(this)->printPretty(OS, Policy);
   case attr::HLSLShader:
     return cast<HLSLShaderAttr>(this)->printPretty(OS, Policy);
   case attr::HLSLUnparsedSemantic:
@@ -57146,18 +59000,20 @@ if (getKind() != Other.getKind()) return false;
     return cast<HLSLAppliedSemanticAttr>(this)->isEquivalent(cast<HLSLAppliedSemanticAttr>(Other), Context);
   case attr::HLSLAssociatedResourceDecl:
     return cast<HLSLAssociatedResourceDeclAttr>(this)->isEquivalent(cast<HLSLAssociatedResourceDeclAttr>(Other), Context);
+  case attr::HLSLColumnMajor:
+    return cast<HLSLColumnMajorAttr>(this)->isEquivalent(cast<HLSLColumnMajorAttr>(Other), Context);
   case attr::HLSLContainedType:
     return cast<HLSLContainedTypeAttr>(this)->isEquivalent(cast<HLSLContainedTypeAttr>(Other), Context);
   case attr::HLSLControlFlowHint:
     return cast<HLSLControlFlowHintAttr>(this)->isEquivalent(cast<HLSLControlFlowHintAttr>(Other), Context);
   case attr::HLSLGroupSharedAddressSpace:
     return cast<HLSLGroupSharedAddressSpaceAttr>(this)->isEquivalent(cast<HLSLGroupSharedAddressSpaceAttr>(Other), Context);
+  case attr::HLSLIsArray:
+    return cast<HLSLIsArrayAttr>(this)->isEquivalent(cast<HLSLIsArrayAttr>(Other), Context);
   case attr::HLSLIsCounter:
     return cast<HLSLIsCounterAttr>(this)->isEquivalent(cast<HLSLIsCounterAttr>(Other), Context);
   case attr::HLSLLoopHint:
     return cast<HLSLLoopHintAttr>(this)->isEquivalent(cast<HLSLLoopHintAttr>(Other), Context);
-  case attr::HLSLMatrixLayout:
-    return cast<HLSLMatrixLayoutAttr>(this)->isEquivalent(cast<HLSLMatrixLayoutAttr>(Other), Context);
   case attr::HLSLNumThreads:
     return cast<HLSLNumThreadsAttr>(this)->isEquivalent(cast<HLSLNumThreadsAttr>(Other), Context);
   case attr::HLSLPackOffset:
@@ -57176,6 +59032,8 @@ if (getKind() != Other.getKind()) return false;
     return cast<HLSLResourceClassAttr>(this)->isEquivalent(cast<HLSLResourceClassAttr>(Other), Context);
   case attr::HLSLResourceDimension:
     return cast<HLSLResourceDimensionAttr>(this)->isEquivalent(cast<HLSLResourceDimensionAttr>(Other), Context);
+  case attr::HLSLRowMajor:
+    return cast<HLSLRowMajorAttr>(this)->isEquivalent(cast<HLSLRowMajorAttr>(Other), Context);
   case attr::HLSLShader:
     return cast<HLSLShaderAttr>(this)->isEquivalent(cast<HLSLShaderAttr>(Other), Context);
   case attr::HLSLUnparsedSemantic:
@@ -57756,6 +59614,944 @@ if (getKind() != Other.getKind()) return false;
     return cast<XRayLogArgsAttr>(this)->isEquivalent(cast<XRayLogArgsAttr>(Other), Context);
   case attr::ZeroCallUsedRegs:
     return cast<ZeroCallUsedRegsAttr>(this)->isEquivalent(cast<ZeroCallUsedRegsAttr>(Other), Context);
+  }
+  llvm_unreachable("Unexpected attribute kind!");
+}
+
+void Attr::Profile(llvm::FoldingSetNodeID &ID, const ASTContext &Ctx) const {
+  switch (getKind()) {
+  case attr::AArch64SVEPcs:
+    return cast<AArch64SVEPcsAttr>(this)->Profile(ID, Ctx);
+  case attr::AArch64VectorPcs:
+    return cast<AArch64VectorPcsAttr>(this)->Profile(ID, Ctx);
+  case attr::AMDGPUFlatWorkGroupSize:
+    return cast<AMDGPUFlatWorkGroupSizeAttr>(this)->Profile(ID, Ctx);
+  case attr::AMDGPUMaxNumWorkGroups:
+    return cast<AMDGPUMaxNumWorkGroupsAttr>(this)->Profile(ID, Ctx);
+  case attr::AMDGPUNumSGPR:
+    return cast<AMDGPUNumSGPRAttr>(this)->Profile(ID, Ctx);
+  case attr::AMDGPUNumVGPR:
+    return cast<AMDGPUNumVGPRAttr>(this)->Profile(ID, Ctx);
+  case attr::AMDGPUWavesPerEU:
+    return cast<AMDGPUWavesPerEUAttr>(this)->Profile(ID, Ctx);
+  case attr::ARMInterrupt:
+    return cast<ARMInterruptAttr>(this)->Profile(ID, Ctx);
+  case attr::ARMInterruptSaveFP:
+    return cast<ARMInterruptSaveFPAttr>(this)->Profile(ID, Ctx);
+  case attr::ARMSaveFP:
+    return cast<ARMSaveFPAttr>(this)->Profile(ID, Ctx);
+  case attr::AVRInterrupt:
+    return cast<AVRInterruptAttr>(this)->Profile(ID, Ctx);
+  case attr::AVRSignal:
+    return cast<AVRSignalAttr>(this)->Profile(ID, Ctx);
+  case attr::AbiTag:
+    return cast<AbiTagAttr>(this)->Profile(ID, Ctx);
+  case attr::AcquireCapability:
+    return cast<AcquireCapabilityAttr>(this)->Profile(ID, Ctx);
+  case attr::AcquireHandle:
+    return cast<AcquireHandleAttr>(this)->Profile(ID, Ctx);
+  case attr::AcquiredAfter:
+    return cast<AcquiredAfterAttr>(this)->Profile(ID, Ctx);
+  case attr::AcquiredBefore:
+    return cast<AcquiredBeforeAttr>(this)->Profile(ID, Ctx);
+  case attr::AddressSpace:
+    return cast<AddressSpaceAttr>(this)->Profile(ID, Ctx);
+  case attr::Alias:
+    return cast<AliasAttr>(this)->Profile(ID, Ctx);
+  case attr::AlignMac68k:
+    return cast<AlignMac68kAttr>(this)->Profile(ID, Ctx);
+  case attr::AlignNatural:
+    return cast<AlignNaturalAttr>(this)->Profile(ID, Ctx);
+  case attr::AlignValue:
+    return cast<AlignValueAttr>(this)->Profile(ID, Ctx);
+  case attr::Aligned:
+    return cast<AlignedAttr>(this)->Profile(ID, Ctx);
+  case attr::AllocAlign:
+    return cast<AllocAlignAttr>(this)->Profile(ID, Ctx);
+  case attr::AllocSize:
+    return cast<AllocSizeAttr>(this)->Profile(ID, Ctx);
+  case attr::Allocating:
+    return cast<AllocatingAttr>(this)->Profile(ID, Ctx);
+  case attr::AlwaysDestroy:
+    return cast<AlwaysDestroyAttr>(this)->Profile(ID, Ctx);
+  case attr::AlwaysInline:
+    return cast<AlwaysInlineAttr>(this)->Profile(ID, Ctx);
+  case attr::AnalyzerNoReturn:
+    return cast<AnalyzerNoReturnAttr>(this)->Profile(ID, Ctx);
+  case attr::Annotate:
+    return cast<AnnotateAttr>(this)->Profile(ID, Ctx);
+  case attr::AnnotateType:
+    return cast<AnnotateTypeAttr>(this)->Profile(ID, Ctx);
+  case attr::AnyX86Interrupt:
+    return cast<AnyX86InterruptAttr>(this)->Profile(ID, Ctx);
+  case attr::AnyX86NoCallerSavedRegisters:
+    return cast<AnyX86NoCallerSavedRegistersAttr>(this)->Profile(ID, Ctx);
+  case attr::AnyX86NoCfCheck:
+    return cast<AnyX86NoCfCheckAttr>(this)->Profile(ID, Ctx);
+  case attr::ArcWeakrefUnavailable:
+    return cast<ArcWeakrefUnavailableAttr>(this)->Profile(ID, Ctx);
+  case attr::ArgumentWithTypeTag:
+    return cast<ArgumentWithTypeTagAttr>(this)->Profile(ID, Ctx);
+  case attr::ArmAgnostic:
+    return cast<ArmAgnosticAttr>(this)->Profile(ID, Ctx);
+  case attr::ArmBuiltinAlias:
+    return cast<ArmBuiltinAliasAttr>(this)->Profile(ID, Ctx);
+  case attr::ArmIn:
+    return cast<ArmInAttr>(this)->Profile(ID, Ctx);
+  case attr::ArmInOut:
+    return cast<ArmInOutAttr>(this)->Profile(ID, Ctx);
+  case attr::ArmLocallyStreaming:
+    return cast<ArmLocallyStreamingAttr>(this)->Profile(ID, Ctx);
+  case attr::ArmMveStrictPolymorphism:
+    return cast<ArmMveStrictPolymorphismAttr>(this)->Profile(ID, Ctx);
+  case attr::ArmNew:
+    return cast<ArmNewAttr>(this)->Profile(ID, Ctx);
+  case attr::ArmOut:
+    return cast<ArmOutAttr>(this)->Profile(ID, Ctx);
+  case attr::ArmPreserves:
+    return cast<ArmPreservesAttr>(this)->Profile(ID, Ctx);
+  case attr::ArmStreaming:
+    return cast<ArmStreamingAttr>(this)->Profile(ID, Ctx);
+  case attr::ArmStreamingCompatible:
+    return cast<ArmStreamingCompatibleAttr>(this)->Profile(ID, Ctx);
+  case attr::Artificial:
+    return cast<ArtificialAttr>(this)->Profile(ID, Ctx);
+  case attr::AsmLabel:
+    return cast<AsmLabelAttr>(this)->Profile(ID, Ctx);
+  case attr::AssertCapability:
+    return cast<AssertCapabilityAttr>(this)->Profile(ID, Ctx);
+  case attr::AssumeAligned:
+    return cast<AssumeAlignedAttr>(this)->Profile(ID, Ctx);
+  case attr::Atomic:
+    return cast<AtomicAttr>(this)->Profile(ID, Ctx);
+  case attr::Availability:
+    return cast<AvailabilityAttr>(this)->Profile(ID, Ctx);
+  case attr::AvailableOnlyInDefaultEvalMethod:
+    return cast<AvailableOnlyInDefaultEvalMethodAttr>(this)->Profile(ID, Ctx);
+  case attr::BPFFastCall:
+    return cast<BPFFastCallAttr>(this)->Profile(ID, Ctx);
+  case attr::BPFPreserveAccessIndex:
+    return cast<BPFPreserveAccessIndexAttr>(this)->Profile(ID, Ctx);
+  case attr::BPFPreserveStaticOffset:
+    return cast<BPFPreserveStaticOffsetAttr>(this)->Profile(ID, Ctx);
+  case attr::BTFDeclTag:
+    return cast<BTFDeclTagAttr>(this)->Profile(ID, Ctx);
+  case attr::BTFTypeTag:
+    return cast<BTFTypeTagAttr>(this)->Profile(ID, Ctx);
+  case attr::Blocking:
+    return cast<BlockingAttr>(this)->Profile(ID, Ctx);
+  case attr::Blocks:
+    return cast<BlocksAttr>(this)->Profile(ID, Ctx);
+  case attr::Builtin:
+    return cast<BuiltinAttr>(this)->Profile(ID, Ctx);
+  case attr::BuiltinAlias:
+    return cast<BuiltinAliasAttr>(this)->Profile(ID, Ctx);
+  case attr::C11NoReturn:
+    return cast<C11NoReturnAttr>(this)->Profile(ID, Ctx);
+  case attr::CDecl:
+    return cast<CDeclAttr>(this)->Profile(ID, Ctx);
+  case attr::CFAuditedTransfer:
+    return cast<CFAuditedTransferAttr>(this)->Profile(ID, Ctx);
+  case attr::CFConsumed:
+    return cast<CFConsumedAttr>(this)->Profile(ID, Ctx);
+  case attr::CFGuard:
+    return cast<CFGuardAttr>(this)->Profile(ID, Ctx);
+  case attr::CFICanonicalJumpTable:
+    return cast<CFICanonicalJumpTableAttr>(this)->Profile(ID, Ctx);
+  case attr::CFISalt:
+    return cast<CFISaltAttr>(this)->Profile(ID, Ctx);
+  case attr::CFIUncheckedCallee:
+    return cast<CFIUncheckedCalleeAttr>(this)->Profile(ID, Ctx);
+  case attr::CFReturnsNotRetained:
+    return cast<CFReturnsNotRetainedAttr>(this)->Profile(ID, Ctx);
+  case attr::CFReturnsRetained:
+    return cast<CFReturnsRetainedAttr>(this)->Profile(ID, Ctx);
+  case attr::CFUnknownTransfer:
+    return cast<CFUnknownTransferAttr>(this)->Profile(ID, Ctx);
+  case attr::CPUDispatch:
+    return cast<CPUDispatchAttr>(this)->Profile(ID, Ctx);
+  case attr::CPUSpecific:
+    return cast<CPUSpecificAttr>(this)->Profile(ID, Ctx);
+  case attr::CUDAClusterDims:
+    return cast<CUDAClusterDimsAttr>(this)->Profile(ID, Ctx);
+  case attr::CUDAConstant:
+    return cast<CUDAConstantAttr>(this)->Profile(ID, Ctx);
+  case attr::CUDADevice:
+    return cast<CUDADeviceAttr>(this)->Profile(ID, Ctx);
+  case attr::CUDADeviceBuiltinSurfaceType:
+    return cast<CUDADeviceBuiltinSurfaceTypeAttr>(this)->Profile(ID, Ctx);
+  case attr::CUDADeviceBuiltinTextureType:
+    return cast<CUDADeviceBuiltinTextureTypeAttr>(this)->Profile(ID, Ctx);
+  case attr::CUDAGlobal:
+    return cast<CUDAGlobalAttr>(this)->Profile(ID, Ctx);
+  case attr::CUDAGridConstant:
+    return cast<CUDAGridConstantAttr>(this)->Profile(ID, Ctx);
+  case attr::CUDAHost:
+    return cast<CUDAHostAttr>(this)->Profile(ID, Ctx);
+  case attr::CUDAInvalidTarget:
+    return cast<CUDAInvalidTargetAttr>(this)->Profile(ID, Ctx);
+  case attr::CUDALaunchBounds:
+    return cast<CUDALaunchBoundsAttr>(this)->Profile(ID, Ctx);
+  case attr::CUDANoCluster:
+    return cast<CUDANoClusterAttr>(this)->Profile(ID, Ctx);
+  case attr::CUDAShared:
+    return cast<CUDASharedAttr>(this)->Profile(ID, Ctx);
+  case attr::CXX11NoReturn:
+    return cast<CXX11NoReturnAttr>(this)->Profile(ID, Ctx);
+  case attr::CXXAssume:
+    return cast<CXXAssumeAttr>(this)->Profile(ID, Ctx);
+  case attr::CallableWhen:
+    return cast<CallableWhenAttr>(this)->Profile(ID, Ctx);
+  case attr::Callback:
+    return cast<CallbackAttr>(this)->Profile(ID, Ctx);
+  case attr::CalledOnce:
+    return cast<CalledOnceAttr>(this)->Profile(ID, Ctx);
+  case attr::Capability:
+    return cast<CapabilityAttr>(this)->Profile(ID, Ctx);
+  case attr::CapturedRecord:
+    return cast<CapturedRecordAttr>(this)->Profile(ID, Ctx);
+  case attr::CarriesDependency:
+    return cast<CarriesDependencyAttr>(this)->Profile(ID, Ctx);
+  case attr::Cleanup:
+    return cast<CleanupAttr>(this)->Profile(ID, Ctx);
+  case attr::ClspvLibclcBuiltin:
+    return cast<ClspvLibclcBuiltinAttr>(this)->Profile(ID, Ctx);
+  case attr::CmseNSCall:
+    return cast<CmseNSCallAttr>(this)->Profile(ID, Ctx);
+  case attr::CmseNSEntry:
+    return cast<CmseNSEntryAttr>(this)->Profile(ID, Ctx);
+  case attr::CodeAlign:
+    return cast<CodeAlignAttr>(this)->Profile(ID, Ctx);
+  case attr::CodeModel:
+    return cast<CodeModelAttr>(this)->Profile(ID, Ctx);
+  case attr::CodeSeg:
+    return cast<CodeSegAttr>(this)->Profile(ID, Ctx);
+  case attr::Cold:
+    return cast<ColdAttr>(this)->Profile(ID, Ctx);
+  case attr::Common:
+    return cast<CommonAttr>(this)->Profile(ID, Ctx);
+  case attr::Const:
+    return cast<ConstAttr>(this)->Profile(ID, Ctx);
+  case attr::ConstInit:
+    return cast<ConstInitAttr>(this)->Profile(ID, Ctx);
+  case attr::Constructor:
+    return cast<ConstructorAttr>(this)->Profile(ID, Ctx);
+  case attr::Consumable:
+    return cast<ConsumableAttr>(this)->Profile(ID, Ctx);
+  case attr::ConsumableAutoCast:
+    return cast<ConsumableAutoCastAttr>(this)->Profile(ID, Ctx);
+  case attr::ConsumableSetOnRead:
+    return cast<ConsumableSetOnReadAttr>(this)->Profile(ID, Ctx);
+  case attr::Convergent:
+    return cast<ConvergentAttr>(this)->Profile(ID, Ctx);
+  case attr::CoroAwaitElidable:
+    return cast<CoroAwaitElidableAttr>(this)->Profile(ID, Ctx);
+  case attr::CoroAwaitElidableArgument:
+    return cast<CoroAwaitElidableArgumentAttr>(this)->Profile(ID, Ctx);
+  case attr::CoroDisableLifetimeBound:
+    return cast<CoroDisableLifetimeBoundAttr>(this)->Profile(ID, Ctx);
+  case attr::CoroLifetimeBound:
+    return cast<CoroLifetimeBoundAttr>(this)->Profile(ID, Ctx);
+  case attr::CoroOnlyDestroyWhenComplete:
+    return cast<CoroOnlyDestroyWhenCompleteAttr>(this)->Profile(ID, Ctx);
+  case attr::CoroReturnType:
+    return cast<CoroReturnTypeAttr>(this)->Profile(ID, Ctx);
+  case attr::CoroWrapper:
+    return cast<CoroWrapperAttr>(this)->Profile(ID, Ctx);
+  case attr::CountedBy:
+    return cast<CountedByAttr>(this)->Profile(ID, Ctx);
+  case attr::CountedByOrNull:
+    return cast<CountedByOrNullAttr>(this)->Profile(ID, Ctx);
+  case attr::DLLExport:
+    return cast<DLLExportAttr>(this)->Profile(ID, Ctx);
+  case attr::DLLExportOnDecl:
+    return cast<DLLExportOnDeclAttr>(this)->Profile(ID, Ctx);
+  case attr::DLLExportStaticLocal:
+    return cast<DLLExportStaticLocalAttr>(this)->Profile(ID, Ctx);
+  case attr::DLLImport:
+    return cast<DLLImportAttr>(this)->Profile(ID, Ctx);
+  case attr::DLLImportStaticLocal:
+    return cast<DLLImportStaticLocalAttr>(this)->Profile(ID, Ctx);
+  case attr::Deprecated:
+    return cast<DeprecatedAttr>(this)->Profile(ID, Ctx);
+  case attr::Destructor:
+    return cast<DestructorAttr>(this)->Profile(ID, Ctx);
+  case attr::DeviceKernel:
+    return cast<DeviceKernelAttr>(this)->Profile(ID, Ctx);
+  case attr::DiagnoseAsBuiltin:
+    return cast<DiagnoseAsBuiltinAttr>(this)->Profile(ID, Ctx);
+  case attr::DiagnoseIf:
+    return cast<DiagnoseIfAttr>(this)->Profile(ID, Ctx);
+  case attr::DisableSanitizerInstrumentation:
+    return cast<DisableSanitizerInstrumentationAttr>(this)->Profile(ID, Ctx);
+  case attr::DisableTailCalls:
+    return cast<DisableTailCallsAttr>(this)->Profile(ID, Ctx);
+  case attr::EmptyBases:
+    return cast<EmptyBasesAttr>(this)->Profile(ID, Ctx);
+  case attr::EnableIf:
+    return cast<EnableIfAttr>(this)->Profile(ID, Ctx);
+  case attr::EnforceTCB:
+    return cast<EnforceTCBAttr>(this)->Profile(ID, Ctx);
+  case attr::EnforceTCBLeaf:
+    return cast<EnforceTCBLeafAttr>(this)->Profile(ID, Ctx);
+  case attr::EnumExtensibility:
+    return cast<EnumExtensibilityAttr>(this)->Profile(ID, Ctx);
+  case attr::Error:
+    return cast<ErrorAttr>(this)->Profile(ID, Ctx);
+  case attr::ExcludeFromExplicitInstantiation:
+    return cast<ExcludeFromExplicitInstantiationAttr>(this)->Profile(ID, Ctx);
+  case attr::ExplicitInit:
+    return cast<ExplicitInitAttr>(this)->Profile(ID, Ctx);
+  case attr::ExtVectorType:
+    return cast<ExtVectorTypeAttr>(this)->Profile(ID, Ctx);
+  case attr::ExternalSourceSymbol:
+    return cast<ExternalSourceSymbolAttr>(this)->Profile(ID, Ctx);
+  case attr::FallThrough:
+    return cast<FallThroughAttr>(this)->Profile(ID, Ctx);
+  case attr::FastCall:
+    return cast<FastCallAttr>(this)->Profile(ID, Ctx);
+  case attr::Final:
+    return cast<FinalAttr>(this)->Profile(ID, Ctx);
+  case attr::FlagEnum:
+    return cast<FlagEnumAttr>(this)->Profile(ID, Ctx);
+  case attr::Flatten:
+    return cast<FlattenAttr>(this)->Profile(ID, Ctx);
+  case attr::Format:
+    return cast<FormatAttr>(this)->Profile(ID, Ctx);
+  case attr::FormatArg:
+    return cast<FormatArgAttr>(this)->Profile(ID, Ctx);
+  case attr::FormatMatches:
+    return cast<FormatMatchesAttr>(this)->Profile(ID, Ctx);
+  case attr::FunctionReturnThunks:
+    return cast<FunctionReturnThunksAttr>(this)->Profile(ID, Ctx);
+  case attr::GCCStruct:
+    return cast<GCCStructAttr>(this)->Profile(ID, Ctx);
+  case attr::GNUInline:
+    return cast<GNUInlineAttr>(this)->Profile(ID, Ctx);
+  case attr::GuardedBy:
+    return cast<GuardedByAttr>(this)->Profile(ID, Ctx);
+  case attr::GuardedVar:
+    return cast<GuardedVarAttr>(this)->Profile(ID, Ctx);
+  case attr::HIPManaged:
+    return cast<HIPManagedAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLAppliedSemantic:
+    return cast<HLSLAppliedSemanticAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLAssociatedResourceDecl:
+    return cast<HLSLAssociatedResourceDeclAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLColumnMajor:
+    return cast<HLSLColumnMajorAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLContainedType:
+    return cast<HLSLContainedTypeAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLControlFlowHint:
+    return cast<HLSLControlFlowHintAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLGroupSharedAddressSpace:
+    return cast<HLSLGroupSharedAddressSpaceAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLIsArray:
+    return cast<HLSLIsArrayAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLIsCounter:
+    return cast<HLSLIsCounterAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLLoopHint:
+    return cast<HLSLLoopHintAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLNumThreads:
+    return cast<HLSLNumThreadsAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLPackOffset:
+    return cast<HLSLPackOffsetAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLParamModifier:
+    return cast<HLSLParamModifierAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLParsedSemantic:
+    return cast<HLSLParsedSemanticAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLROV:
+    return cast<HLSLROVAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLRawBuffer:
+    return cast<HLSLRawBufferAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLResourceBinding:
+    return cast<HLSLResourceBindingAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLResourceClass:
+    return cast<HLSLResourceClassAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLResourceDimension:
+    return cast<HLSLResourceDimensionAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLRowMajor:
+    return cast<HLSLRowMajorAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLShader:
+    return cast<HLSLShaderAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLUnparsedSemantic:
+    return cast<HLSLUnparsedSemanticAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLVkBinding:
+    return cast<HLSLVkBindingAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLVkConstantId:
+    return cast<HLSLVkConstantIdAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLVkExtBuiltinInput:
+    return cast<HLSLVkExtBuiltinInputAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLVkExtBuiltinOutput:
+    return cast<HLSLVkExtBuiltinOutputAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLVkLocation:
+    return cast<HLSLVkLocationAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLVkPushConstant:
+    return cast<HLSLVkPushConstantAttr>(this)->Profile(ID, Ctx);
+  case attr::HLSLWaveSize:
+    return cast<HLSLWaveSizeAttr>(this)->Profile(ID, Ctx);
+  case attr::Hot:
+    return cast<HotAttr>(this)->Profile(ID, Ctx);
+  case attr::HybridPatchable:
+    return cast<HybridPatchableAttr>(this)->Profile(ID, Ctx);
+  case attr::IBAction:
+    return cast<IBActionAttr>(this)->Profile(ID, Ctx);
+  case attr::IBOutlet:
+    return cast<IBOutletAttr>(this)->Profile(ID, Ctx);
+  case attr::IBOutletCollection:
+    return cast<IBOutletCollectionAttr>(this)->Profile(ID, Ctx);
+  case attr::IFunc:
+    return cast<IFuncAttr>(this)->Profile(ID, Ctx);
+  case attr::InferredNoReturn:
+    return cast<InferredNoReturnAttr>(this)->Profile(ID, Ctx);
+  case attr::InitPriority:
+    return cast<InitPriorityAttr>(this)->Profile(ID, Ctx);
+  case attr::InitSeg:
+    return cast<InitSegAttr>(this)->Profile(ID, Ctx);
+  case attr::IntelOclBicc:
+    return cast<IntelOclBiccAttr>(this)->Profile(ID, Ctx);
+  case attr::InternalLinkage:
+    return cast<InternalLinkageAttr>(this)->Profile(ID, Ctx);
+  case attr::LTOVisibilityPublic:
+    return cast<LTOVisibilityPublicAttr>(this)->Profile(ID, Ctx);
+  case attr::LayoutVersion:
+    return cast<LayoutVersionAttr>(this)->Profile(ID, Ctx);
+  case attr::Leaf:
+    return cast<LeafAttr>(this)->Profile(ID, Ctx);
+  case attr::LifetimeBound:
+    return cast<LifetimeBoundAttr>(this)->Profile(ID, Ctx);
+  case attr::LifetimeCaptureBy:
+    return cast<LifetimeCaptureByAttr>(this)->Profile(ID, Ctx);
+  case attr::Likely:
+    return cast<LikelyAttr>(this)->Profile(ID, Ctx);
+  case attr::LoaderUninitialized:
+    return cast<LoaderUninitializedAttr>(this)->Profile(ID, Ctx);
+  case attr::LockReturned:
+    return cast<LockReturnedAttr>(this)->Profile(ID, Ctx);
+  case attr::LocksExcluded:
+    return cast<LocksExcludedAttr>(this)->Profile(ID, Ctx);
+  case attr::LoopHint:
+    return cast<LoopHintAttr>(this)->Profile(ID, Ctx);
+  case attr::M68kInterrupt:
+    return cast<M68kInterruptAttr>(this)->Profile(ID, Ctx);
+  case attr::M68kRTD:
+    return cast<M68kRTDAttr>(this)->Profile(ID, Ctx);
+  case attr::MIGServerRoutine:
+    return cast<MIGServerRoutineAttr>(this)->Profile(ID, Ctx);
+  case attr::MSABI:
+    return cast<MSABIAttr>(this)->Profile(ID, Ctx);
+  case attr::MSAllocator:
+    return cast<MSAllocatorAttr>(this)->Profile(ID, Ctx);
+  case attr::MSConstexpr:
+    return cast<MSConstexprAttr>(this)->Profile(ID, Ctx);
+  case attr::MSInheritance:
+    return cast<MSInheritanceAttr>(this)->Profile(ID, Ctx);
+  case attr::MSNoVTable:
+    return cast<MSNoVTableAttr>(this)->Profile(ID, Ctx);
+  case attr::MSP430Interrupt:
+    return cast<MSP430InterruptAttr>(this)->Profile(ID, Ctx);
+  case attr::MSStruct:
+    return cast<MSStructAttr>(this)->Profile(ID, Ctx);
+  case attr::MSVtorDisp:
+    return cast<MSVtorDispAttr>(this)->Profile(ID, Ctx);
+  case attr::MallocSpan:
+    return cast<MallocSpanAttr>(this)->Profile(ID, Ctx);
+  case attr::MaxFieldAlignment:
+    return cast<MaxFieldAlignmentAttr>(this)->Profile(ID, Ctx);
+  case attr::MayAlias:
+    return cast<MayAliasAttr>(this)->Profile(ID, Ctx);
+  case attr::MaybeUndef:
+    return cast<MaybeUndefAttr>(this)->Profile(ID, Ctx);
+  case attr::MicroMips:
+    return cast<MicroMipsAttr>(this)->Profile(ID, Ctx);
+  case attr::MinSize:
+    return cast<MinSizeAttr>(this)->Profile(ID, Ctx);
+  case attr::MinVectorWidth:
+    return cast<MinVectorWidthAttr>(this)->Profile(ID, Ctx);
+  case attr::Mips16:
+    return cast<Mips16Attr>(this)->Profile(ID, Ctx);
+  case attr::MipsInterrupt:
+    return cast<MipsInterruptAttr>(this)->Profile(ID, Ctx);
+  case attr::MipsLongCall:
+    return cast<MipsLongCallAttr>(this)->Profile(ID, Ctx);
+  case attr::MipsShortCall:
+    return cast<MipsShortCallAttr>(this)->Profile(ID, Ctx);
+  case attr::Mode:
+    return cast<ModeAttr>(this)->Profile(ID, Ctx);
+  case attr::ModularFormat:
+    return cast<ModularFormatAttr>(this)->Profile(ID, Ctx);
+  case attr::MustTail:
+    return cast<MustTailAttr>(this)->Profile(ID, Ctx);
+  case attr::NSConsumed:
+    return cast<NSConsumedAttr>(this)->Profile(ID, Ctx);
+  case attr::NSConsumesSelf:
+    return cast<NSConsumesSelfAttr>(this)->Profile(ID, Ctx);
+  case attr::NSErrorDomain:
+    return cast<NSErrorDomainAttr>(this)->Profile(ID, Ctx);
+  case attr::NSReturnsAutoreleased:
+    return cast<NSReturnsAutoreleasedAttr>(this)->Profile(ID, Ctx);
+  case attr::NSReturnsNotRetained:
+    return cast<NSReturnsNotRetainedAttr>(this)->Profile(ID, Ctx);
+  case attr::NSReturnsRetained:
+    return cast<NSReturnsRetainedAttr>(this)->Profile(ID, Ctx);
+  case attr::Naked:
+    return cast<NakedAttr>(this)->Profile(ID, Ctx);
+  case attr::NoAlias:
+    return cast<NoAliasAttr>(this)->Profile(ID, Ctx);
+  case attr::NoBuiltin:
+    return cast<NoBuiltinAttr>(this)->Profile(ID, Ctx);
+  case attr::NoCommon:
+    return cast<NoCommonAttr>(this)->Profile(ID, Ctx);
+  case attr::NoConvergent:
+    return cast<NoConvergentAttr>(this)->Profile(ID, Ctx);
+  case attr::NoDebug:
+    return cast<NoDebugAttr>(this)->Profile(ID, Ctx);
+  case attr::NoDeref:
+    return cast<NoDerefAttr>(this)->Profile(ID, Ctx);
+  case attr::NoDestroy:
+    return cast<NoDestroyAttr>(this)->Profile(ID, Ctx);
+  case attr::NoDuplicate:
+    return cast<NoDuplicateAttr>(this)->Profile(ID, Ctx);
+  case attr::NoEscape:
+    return cast<NoEscapeAttr>(this)->Profile(ID, Ctx);
+  case attr::NoFieldProtection:
+    return cast<NoFieldProtectionAttr>(this)->Profile(ID, Ctx);
+  case attr::NoInline:
+    return cast<NoInlineAttr>(this)->Profile(ID, Ctx);
+  case attr::NoInstrumentFunction:
+    return cast<NoInstrumentFunctionAttr>(this)->Profile(ID, Ctx);
+  case attr::NoMerge:
+    return cast<NoMergeAttr>(this)->Profile(ID, Ctx);
+  case attr::NoMicroMips:
+    return cast<NoMicroMipsAttr>(this)->Profile(ID, Ctx);
+  case attr::NoMips16:
+    return cast<NoMips16Attr>(this)->Profile(ID, Ctx);
+  case attr::NoOutline:
+    return cast<NoOutlineAttr>(this)->Profile(ID, Ctx);
+  case attr::NoProfileFunction:
+    return cast<NoProfileFunctionAttr>(this)->Profile(ID, Ctx);
+  case attr::NoRandomizeLayout:
+    return cast<NoRandomizeLayoutAttr>(this)->Profile(ID, Ctx);
+  case attr::NoReturn:
+    return cast<NoReturnAttr>(this)->Profile(ID, Ctx);
+  case attr::NoSanitize:
+    return cast<NoSanitizeAttr>(this)->Profile(ID, Ctx);
+  case attr::NoSpecializations:
+    return cast<NoSpecializationsAttr>(this)->Profile(ID, Ctx);
+  case attr::NoSpeculativeLoadHardening:
+    return cast<NoSpeculativeLoadHardeningAttr>(this)->Profile(ID, Ctx);
+  case attr::NoSplitStack:
+    return cast<NoSplitStackAttr>(this)->Profile(ID, Ctx);
+  case attr::NoStackProtector:
+    return cast<NoStackProtectorAttr>(this)->Profile(ID, Ctx);
+  case attr::NoThreadSafetyAnalysis:
+    return cast<NoThreadSafetyAnalysisAttr>(this)->Profile(ID, Ctx);
+  case attr::NoThrow:
+    return cast<NoThrowAttr>(this)->Profile(ID, Ctx);
+  case attr::NoTrivialAutoVarInit:
+    return cast<NoTrivialAutoVarInitAttr>(this)->Profile(ID, Ctx);
+  case attr::NoUniqueAddress:
+    return cast<NoUniqueAddressAttr>(this)->Profile(ID, Ctx);
+  case attr::NoUwtable:
+    return cast<NoUwtableAttr>(this)->Profile(ID, Ctx);
+  case attr::NonAllocating:
+    return cast<NonAllocatingAttr>(this)->Profile(ID, Ctx);
+  case attr::NonBlocking:
+    return cast<NonBlockingAttr>(this)->Profile(ID, Ctx);
+  case attr::NonNull:
+    return cast<NonNullAttr>(this)->Profile(ID, Ctx);
+  case attr::NonString:
+    return cast<NonStringAttr>(this)->Profile(ID, Ctx);
+  case attr::NotTailCalled:
+    return cast<NotTailCalledAttr>(this)->Profile(ID, Ctx);
+  case attr::OMPAllocateDecl:
+    return cast<OMPAllocateDeclAttr>(this)->Profile(ID, Ctx);
+  case attr::OMPAssume:
+    return cast<OMPAssumeAttr>(this)->Profile(ID, Ctx);
+  case attr::OMPCaptureKind:
+    return cast<OMPCaptureKindAttr>(this)->Profile(ID, Ctx);
+  case attr::OMPCaptureNoInit:
+    return cast<OMPCaptureNoInitAttr>(this)->Profile(ID, Ctx);
+  case attr::OMPDeclareSimdDecl:
+    return cast<OMPDeclareSimdDeclAttr>(this)->Profile(ID, Ctx);
+  case attr::OMPDeclareTargetDecl:
+    return cast<OMPDeclareTargetDeclAttr>(this)->Profile(ID, Ctx);
+  case attr::OMPDeclareVariant:
+    return cast<OMPDeclareVariantAttr>(this)->Profile(ID, Ctx);
+  case attr::OMPGroupPrivateDecl:
+    return cast<OMPGroupPrivateDeclAttr>(this)->Profile(ID, Ctx);
+  case attr::OMPReferencedVar:
+    return cast<OMPReferencedVarAttr>(this)->Profile(ID, Ctx);
+  case attr::OMPTargetIndirectCall:
+    return cast<OMPTargetIndirectCallAttr>(this)->Profile(ID, Ctx);
+  case attr::OMPThreadPrivateDecl:
+    return cast<OMPThreadPrivateDeclAttr>(this)->Profile(ID, Ctx);
+  case attr::OSConsumed:
+    return cast<OSConsumedAttr>(this)->Profile(ID, Ctx);
+  case attr::OSConsumesThis:
+    return cast<OSConsumesThisAttr>(this)->Profile(ID, Ctx);
+  case attr::OSReturnsNotRetained:
+    return cast<OSReturnsNotRetainedAttr>(this)->Profile(ID, Ctx);
+  case attr::OSReturnsRetained:
+    return cast<OSReturnsRetainedAttr>(this)->Profile(ID, Ctx);
+  case attr::OSReturnsRetainedOnNonZero:
+    return cast<OSReturnsRetainedOnNonZeroAttr>(this)->Profile(ID, Ctx);
+  case attr::OSReturnsRetainedOnZero:
+    return cast<OSReturnsRetainedOnZeroAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCBoxable:
+    return cast<ObjCBoxableAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCBridge:
+    return cast<ObjCBridgeAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCBridgeMutable:
+    return cast<ObjCBridgeMutableAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCBridgeRelated:
+    return cast<ObjCBridgeRelatedAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCClassStub:
+    return cast<ObjCClassStubAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCDesignatedInitializer:
+    return cast<ObjCDesignatedInitializerAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCDirect:
+    return cast<ObjCDirectAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCDirectMembers:
+    return cast<ObjCDirectMembersAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCException:
+    return cast<ObjCExceptionAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCExplicitProtocolImpl:
+    return cast<ObjCExplicitProtocolImplAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCExternallyRetained:
+    return cast<ObjCExternallyRetainedAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCGC:
+    return cast<ObjCGCAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCIndependentClass:
+    return cast<ObjCIndependentClassAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCInertUnsafeUnretained:
+    return cast<ObjCInertUnsafeUnretainedAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCKindOf:
+    return cast<ObjCKindOfAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCMethodFamily:
+    return cast<ObjCMethodFamilyAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCNSObject:
+    return cast<ObjCNSObjectAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCNonLazyClass:
+    return cast<ObjCNonLazyClassAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCNonRuntimeProtocol:
+    return cast<ObjCNonRuntimeProtocolAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCOwnership:
+    return cast<ObjCOwnershipAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCPreciseLifetime:
+    return cast<ObjCPreciseLifetimeAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCRequiresPropertyDefs:
+    return cast<ObjCRequiresPropertyDefsAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCRequiresSuper:
+    return cast<ObjCRequiresSuperAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCReturnsInnerPointer:
+    return cast<ObjCReturnsInnerPointerAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCRootClass:
+    return cast<ObjCRootClassAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCRuntimeName:
+    return cast<ObjCRuntimeNameAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCRuntimeVisible:
+    return cast<ObjCRuntimeVisibleAttr>(this)->Profile(ID, Ctx);
+  case attr::ObjCSubclassingRestricted:
+    return cast<ObjCSubclassingRestrictedAttr>(this)->Profile(ID, Ctx);
+  case attr::OpenACCRoutineAnnot:
+    return cast<OpenACCRoutineAnnotAttr>(this)->Profile(ID, Ctx);
+  case attr::OpenACCRoutineDecl:
+    return cast<OpenACCRoutineDeclAttr>(this)->Profile(ID, Ctx);
+  case attr::OpenCLAccess:
+    return cast<OpenCLAccessAttr>(this)->Profile(ID, Ctx);
+  case attr::OpenCLConstantAddressSpace:
+    return cast<OpenCLConstantAddressSpaceAttr>(this)->Profile(ID, Ctx);
+  case attr::OpenCLGenericAddressSpace:
+    return cast<OpenCLGenericAddressSpaceAttr>(this)->Profile(ID, Ctx);
+  case attr::OpenCLGlobalAddressSpace:
+    return cast<OpenCLGlobalAddressSpaceAttr>(this)->Profile(ID, Ctx);
+  case attr::OpenCLGlobalDeviceAddressSpace:
+    return cast<OpenCLGlobalDeviceAddressSpaceAttr>(this)->Profile(ID, Ctx);
+  case attr::OpenCLGlobalHostAddressSpace:
+    return cast<OpenCLGlobalHostAddressSpaceAttr>(this)->Profile(ID, Ctx);
+  case attr::OpenCLIntelReqdSubGroupSize:
+    return cast<OpenCLIntelReqdSubGroupSizeAttr>(this)->Profile(ID, Ctx);
+  case attr::OpenCLLocalAddressSpace:
+    return cast<OpenCLLocalAddressSpaceAttr>(this)->Profile(ID, Ctx);
+  case attr::OpenCLPrivateAddressSpace:
+    return cast<OpenCLPrivateAddressSpaceAttr>(this)->Profile(ID, Ctx);
+  case attr::OpenCLUnrollHint:
+    return cast<OpenCLUnrollHintAttr>(this)->Profile(ID, Ctx);
+  case attr::OptimizeNone:
+    return cast<OptimizeNoneAttr>(this)->Profile(ID, Ctx);
+  case attr::OverflowBehavior:
+    return cast<OverflowBehaviorAttr>(this)->Profile(ID, Ctx);
+  case attr::Overloadable:
+    return cast<OverloadableAttr>(this)->Profile(ID, Ctx);
+  case attr::Override:
+    return cast<OverrideAttr>(this)->Profile(ID, Ctx);
+  case attr::Owner:
+    return cast<OwnerAttr>(this)->Profile(ID, Ctx);
+  case attr::Ownership:
+    return cast<OwnershipAttr>(this)->Profile(ID, Ctx);
+  case attr::Packed:
+    return cast<PackedAttr>(this)->Profile(ID, Ctx);
+  case attr::ParamTypestate:
+    return cast<ParamTypestateAttr>(this)->Profile(ID, Ctx);
+  case attr::Pascal:
+    return cast<PascalAttr>(this)->Profile(ID, Ctx);
+  case attr::PassObjectSize:
+    return cast<PassObjectSizeAttr>(this)->Profile(ID, Ctx);
+  case attr::PatchableFunctionEntry:
+    return cast<PatchableFunctionEntryAttr>(this)->Profile(ID, Ctx);
+  case attr::Pcs:
+    return cast<PcsAttr>(this)->Profile(ID, Ctx);
+  case attr::Personality:
+    return cast<PersonalityAttr>(this)->Profile(ID, Ctx);
+  case attr::Pointer:
+    return cast<PointerAttr>(this)->Profile(ID, Ctx);
+  case attr::PointerAuth:
+    return cast<PointerAuthAttr>(this)->Profile(ID, Ctx);
+  case attr::PointerFieldProtection:
+    return cast<PointerFieldProtectionAttr>(this)->Profile(ID, Ctx);
+  case attr::PragmaClangBSSSection:
+    return cast<PragmaClangBSSSectionAttr>(this)->Profile(ID, Ctx);
+  case attr::PragmaClangDataSection:
+    return cast<PragmaClangDataSectionAttr>(this)->Profile(ID, Ctx);
+  case attr::PragmaClangRelroSection:
+    return cast<PragmaClangRelroSectionAttr>(this)->Profile(ID, Ctx);
+  case attr::PragmaClangRodataSection:
+    return cast<PragmaClangRodataSectionAttr>(this)->Profile(ID, Ctx);
+  case attr::PragmaClangTextSection:
+    return cast<PragmaClangTextSectionAttr>(this)->Profile(ID, Ctx);
+  case attr::PreferredName:
+    return cast<PreferredNameAttr>(this)->Profile(ID, Ctx);
+  case attr::PreferredType:
+    return cast<PreferredTypeAttr>(this)->Profile(ID, Ctx);
+  case attr::PreserveAll:
+    return cast<PreserveAllAttr>(this)->Profile(ID, Ctx);
+  case attr::PreserveMost:
+    return cast<PreserveMostAttr>(this)->Profile(ID, Ctx);
+  case attr::PreserveNone:
+    return cast<PreserveNoneAttr>(this)->Profile(ID, Ctx);
+  case attr::PtGuardedBy:
+    return cast<PtGuardedByAttr>(this)->Profile(ID, Ctx);
+  case attr::PtGuardedVar:
+    return cast<PtGuardedVarAttr>(this)->Profile(ID, Ctx);
+  case attr::Ptr32:
+    return cast<Ptr32Attr>(this)->Profile(ID, Ctx);
+  case attr::Ptr64:
+    return cast<Ptr64Attr>(this)->Profile(ID, Ctx);
+  case attr::Pure:
+    return cast<PureAttr>(this)->Profile(ID, Ctx);
+  case attr::RISCVInterrupt:
+    return cast<RISCVInterruptAttr>(this)->Profile(ID, Ctx);
+  case attr::RISCVVLSCC:
+    return cast<RISCVVLSCCAttr>(this)->Profile(ID, Ctx);
+  case attr::RISCVVectorCC:
+    return cast<RISCVVectorCCAttr>(this)->Profile(ID, Ctx);
+  case attr::RandomizeLayout:
+    return cast<RandomizeLayoutAttr>(this)->Profile(ID, Ctx);
+  case attr::ReadOnlyPlacement:
+    return cast<ReadOnlyPlacementAttr>(this)->Profile(ID, Ctx);
+  case attr::ReentrantCapability:
+    return cast<ReentrantCapabilityAttr>(this)->Profile(ID, Ctx);
+  case attr::RegCall:
+    return cast<RegCallAttr>(this)->Profile(ID, Ctx);
+  case attr::Reinitializes:
+    return cast<ReinitializesAttr>(this)->Profile(ID, Ctx);
+  case attr::ReleaseCapability:
+    return cast<ReleaseCapabilityAttr>(this)->Profile(ID, Ctx);
+  case attr::ReleaseHandle:
+    return cast<ReleaseHandleAttr>(this)->Profile(ID, Ctx);
+  case attr::ReqdWorkGroupSize:
+    return cast<ReqdWorkGroupSizeAttr>(this)->Profile(ID, Ctx);
+  case attr::RequiresCapability:
+    return cast<RequiresCapabilityAttr>(this)->Profile(ID, Ctx);
+  case attr::Restrict:
+    return cast<RestrictAttr>(this)->Profile(ID, Ctx);
+  case attr::Retain:
+    return cast<RetainAttr>(this)->Profile(ID, Ctx);
+  case attr::ReturnTypestate:
+    return cast<ReturnTypestateAttr>(this)->Profile(ID, Ctx);
+  case attr::ReturnsNonNull:
+    return cast<ReturnsNonNullAttr>(this)->Profile(ID, Ctx);
+  case attr::ReturnsTwice:
+    return cast<ReturnsTwiceAttr>(this)->Profile(ID, Ctx);
+  case attr::RootSignature:
+    return cast<RootSignatureAttr>(this)->Profile(ID, Ctx);
+  case attr::SPtr:
+    return cast<SPtrAttr>(this)->Profile(ID, Ctx);
+  case attr::SYCLExternal:
+    return cast<SYCLExternalAttr>(this)->Profile(ID, Ctx);
+  case attr::SYCLKernel:
+    return cast<SYCLKernelAttr>(this)->Profile(ID, Ctx);
+  case attr::SYCLKernelEntryPoint:
+    return cast<SYCLKernelEntryPointAttr>(this)->Profile(ID, Ctx);
+  case attr::SYCLSpecialClass:
+    return cast<SYCLSpecialClassAttr>(this)->Profile(ID, Ctx);
+  case attr::ScopedLockable:
+    return cast<ScopedLockableAttr>(this)->Profile(ID, Ctx);
+  case attr::Section:
+    return cast<SectionAttr>(this)->Profile(ID, Ctx);
+  case attr::SelectAny:
+    return cast<SelectAnyAttr>(this)->Profile(ID, Ctx);
+  case attr::Sentinel:
+    return cast<SentinelAttr>(this)->Profile(ID, Ctx);
+  case attr::SetTypestate:
+    return cast<SetTypestateAttr>(this)->Profile(ID, Ctx);
+  case attr::SizedBy:
+    return cast<SizedByAttr>(this)->Profile(ID, Ctx);
+  case attr::SizedByOrNull:
+    return cast<SizedByOrNullAttr>(this)->Profile(ID, Ctx);
+  case attr::SpeculativeLoadHardening:
+    return cast<SpeculativeLoadHardeningAttr>(this)->Profile(ID, Ctx);
+  case attr::StackProtectorIgnore:
+    return cast<StackProtectorIgnoreAttr>(this)->Profile(ID, Ctx);
+  case attr::StandaloneDebug:
+    return cast<StandaloneDebugAttr>(this)->Profile(ID, Ctx);
+  case attr::StdCall:
+    return cast<StdCallAttr>(this)->Profile(ID, Ctx);
+  case attr::StrictFP:
+    return cast<StrictFPAttr>(this)->Profile(ID, Ctx);
+  case attr::StrictGuardStackCheck:
+    return cast<StrictGuardStackCheckAttr>(this)->Profile(ID, Ctx);
+  case attr::Suppress:
+    return cast<SuppressAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftAsync:
+    return cast<SwiftAsyncAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftAsyncCall:
+    return cast<SwiftAsyncCallAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftAsyncContext:
+    return cast<SwiftAsyncContextAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftAsyncError:
+    return cast<SwiftAsyncErrorAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftAsyncName:
+    return cast<SwiftAsyncNameAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftAttr:
+    return cast<SwiftAttrAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftBridge:
+    return cast<SwiftBridgeAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftBridgedTypedef:
+    return cast<SwiftBridgedTypedefAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftCall:
+    return cast<SwiftCallAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftContext:
+    return cast<SwiftContextAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftError:
+    return cast<SwiftErrorAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftErrorResult:
+    return cast<SwiftErrorResultAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftImportAsNonGeneric:
+    return cast<SwiftImportAsNonGenericAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftImportPropertyAsAccessors:
+    return cast<SwiftImportPropertyAsAccessorsAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftIndirectResult:
+    return cast<SwiftIndirectResultAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftName:
+    return cast<SwiftNameAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftNewType:
+    return cast<SwiftNewTypeAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftNullability:
+    return cast<SwiftNullabilityAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftObjCMembers:
+    return cast<SwiftObjCMembersAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftPrivate:
+    return cast<SwiftPrivateAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftType:
+    return cast<SwiftTypeAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftVersionedAddition:
+    return cast<SwiftVersionedAdditionAttr>(this)->Profile(ID, Ctx);
+  case attr::SwiftVersionedRemoval:
+    return cast<SwiftVersionedRemovalAttr>(this)->Profile(ID, Ctx);
+  case attr::SysVABI:
+    return cast<SysVABIAttr>(this)->Profile(ID, Ctx);
+  case attr::TLSModel:
+    return cast<TLSModelAttr>(this)->Profile(ID, Ctx);
+  case attr::Target:
+    return cast<TargetAttr>(this)->Profile(ID, Ctx);
+  case attr::TargetClones:
+    return cast<TargetClonesAttr>(this)->Profile(ID, Ctx);
+  case attr::TargetVersion:
+    return cast<TargetVersionAttr>(this)->Profile(ID, Ctx);
+  case attr::TestTypestate:
+    return cast<TestTypestateAttr>(this)->Profile(ID, Ctx);
+  case attr::ThisCall:
+    return cast<ThisCallAttr>(this)->Profile(ID, Ctx);
+  case attr::Thread:
+    return cast<ThreadAttr>(this)->Profile(ID, Ctx);
+  case attr::TransparentUnion:
+    return cast<TransparentUnionAttr>(this)->Profile(ID, Ctx);
+  case attr::TrivialABI:
+    return cast<TrivialABIAttr>(this)->Profile(ID, Ctx);
+  case attr::TryAcquireCapability:
+    return cast<TryAcquireCapabilityAttr>(this)->Profile(ID, Ctx);
+  case attr::TypeNonNull:
+    return cast<TypeNonNullAttr>(this)->Profile(ID, Ctx);
+  case attr::TypeNullUnspecified:
+    return cast<TypeNullUnspecifiedAttr>(this)->Profile(ID, Ctx);
+  case attr::TypeNullable:
+    return cast<TypeNullableAttr>(this)->Profile(ID, Ctx);
+  case attr::TypeNullableResult:
+    return cast<TypeNullableResultAttr>(this)->Profile(ID, Ctx);
+  case attr::TypeTagForDatatype:
+    return cast<TypeTagForDatatypeAttr>(this)->Profile(ID, Ctx);
+  case attr::TypeVisibility:
+    return cast<TypeVisibilityAttr>(this)->Profile(ID, Ctx);
+  case attr::UPtr:
+    return cast<UPtrAttr>(this)->Profile(ID, Ctx);
+  case attr::Unavailable:
+    return cast<UnavailableAttr>(this)->Profile(ID, Ctx);
+  case attr::Uninitialized:
+    return cast<UninitializedAttr>(this)->Profile(ID, Ctx);
+  case attr::Unlikely:
+    return cast<UnlikelyAttr>(this)->Profile(ID, Ctx);
+  case attr::UnsafeBufferUsage:
+    return cast<UnsafeBufferUsageAttr>(this)->Profile(ID, Ctx);
+  case attr::Unused:
+    return cast<UnusedAttr>(this)->Profile(ID, Ctx);
+  case attr::UseHandle:
+    return cast<UseHandleAttr>(this)->Profile(ID, Ctx);
+  case attr::Used:
+    return cast<UsedAttr>(this)->Profile(ID, Ctx);
+  case attr::UsingIfExists:
+    return cast<UsingIfExistsAttr>(this)->Profile(ID, Ctx);
+  case attr::Uuid:
+    return cast<UuidAttr>(this)->Profile(ID, Ctx);
+  case attr::VTablePointerAuthentication:
+    return cast<VTablePointerAuthenticationAttr>(this)->Profile(ID, Ctx);
+  case attr::VecReturn:
+    return cast<VecReturnAttr>(this)->Profile(ID, Ctx);
+  case attr::VecTypeHint:
+    return cast<VecTypeHintAttr>(this)->Profile(ID, Ctx);
+  case attr::VectorCall:
+    return cast<VectorCallAttr>(this)->Profile(ID, Ctx);
+  case attr::Visibility:
+    return cast<VisibilityAttr>(this)->Profile(ID, Ctx);
+  case attr::WarnUnused:
+    return cast<WarnUnusedAttr>(this)->Profile(ID, Ctx);
+  case attr::WarnUnusedResult:
+    return cast<WarnUnusedResultAttr>(this)->Profile(ID, Ctx);
+  case attr::Weak:
+    return cast<WeakAttr>(this)->Profile(ID, Ctx);
+  case attr::WeakImport:
+    return cast<WeakImportAttr>(this)->Profile(ID, Ctx);
+  case attr::WeakRef:
+    return cast<WeakRefAttr>(this)->Profile(ID, Ctx);
+  case attr::WebAssemblyExportName:
+    return cast<WebAssemblyExportNameAttr>(this)->Profile(ID, Ctx);
+  case attr::WebAssemblyFuncref:
+    return cast<WebAssemblyFuncrefAttr>(this)->Profile(ID, Ctx);
+  case attr::WebAssemblyImportModule:
+    return cast<WebAssemblyImportModuleAttr>(this)->Profile(ID, Ctx);
+  case attr::WebAssemblyImportName:
+    return cast<WebAssemblyImportNameAttr>(this)->Profile(ID, Ctx);
+  case attr::WorkGroupSizeHint:
+    return cast<WorkGroupSizeHintAttr>(this)->Profile(ID, Ctx);
+  case attr::X86ForceAlignArgPointer:
+    return cast<X86ForceAlignArgPointerAttr>(this)->Profile(ID, Ctx);
+  case attr::XRayInstrument:
+    return cast<XRayInstrumentAttr>(this)->Profile(ID, Ctx);
+  case attr::XRayLogArgs:
+    return cast<XRayLogArgsAttr>(this)->Profile(ID, Ctx);
+  case attr::ZeroCallUsedRegs:
+    return cast<ZeroCallUsedRegsAttr>(this)->Profile(ID, Ctx);
   }
   llvm_unreachable("Unexpected attribute kind!");
 }
